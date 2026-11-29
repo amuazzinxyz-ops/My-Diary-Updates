@@ -107,6 +107,7 @@ jobs:
         run: |
           set -euo pipefail
           test -s web-source/index.html
+          git fetch --no-tags --depth=1 origin 98af2141ff1923c09840d1383cb490581e87225f
           git show 98af2141ff1923c09840d1383cb490581e87225f:web-source/index.html > /tmp/diary-web-513-source.html
           git show 98af2141ff1923c09840d1383cb490581e87225f:diary-web/index.html > /tmp/diary-web-513-mirror.html
           python3 - <<'PY'
