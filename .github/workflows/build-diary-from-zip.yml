@@ -107,8 +107,8 @@ jobs:
         run: |
           set -euo pipefail
           test -s web-source/index.html
-          git show ad3a09b601c5d60514ea6a01511cc8472d85a33d:web-source/index.html > /tmp/diary-web-513-source.html
-          git show ad3a09b601c5d60514ea6a01511cc8472d85a33d:diary-web/index.html > /tmp/diary-web-513-mirror.html
+          git show 98af2141ff1923c09840d1383cb490581e87225f:web-source/index.html > /tmp/diary-web-513-source.html
+          git show 98af2141ff1923c09840d1383cb490581e87225f:diary-web/index.html > /tmp/diary-web-513-mirror.html
           python3 - <<'PY'
           import hashlib, json
           from pathlib import Path
