@@ -566,3 +566,13 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - Source and mirror updated identically. UTF-8 SHA-256: `8490a16c7192c6533c00535ac296df26d9b5dcfc8a725fefb41e8ae684834bab`; `latest.json` declares Web Update **503** with the same hash.
 - **Phone Test PASS — user confirmed on 2026-11-28.** Web Update 503 is confirmed by the user as passing the phone test. APK remains My Diary 1.0.222 / versionCode 221; no APK built or modified.
 - APK remains My Diary 1.0.222 / versionCode 221. No APK built or modified.
+
+## APK 1.0.223 — Cumulative Web 487–513 release — 2026-11-29
+
+- Built and published **My Diary 1.0.223 / versionCode 222** as an upgrade over the previously phone-tested **1.0.222 / versionCode 221**.
+- APK embeds the exact retained Web Update **513** bundle (the cumulative requested Web 487–513 range). Web 514 was deliberately excluded from the APK. The live Web Update feed remains Web 514 separately; installing this APK does not itself apply Web 514.
+- Web 513 source and mirror were checked byte-identical. Build verification pinned the retained Web 513 source commit and checked its registered SHA-256; Web 514-only content was explicitly blocked.
+- Existing release checks passed: Diary package identity, version gate, original Android feature checks, signing-keystore/alias validation, and release signing certificate fingerprint match with the previously supplied certificate. Debug build, signed release build, APK artifact upload, and publish step completed successfully.
+- Published `latest.json` declares versionName **1.0.223**, versionCode **222**, APK SHA-256: `0f78b4b7c72d6a955d4e9bcda2241824c84783e74f84fc368c52641598045ea5`. Web feed remains version **514** with its existing SHA-256.
+- Signed APK artifact: `My-Diary-1.0.223-signed-APK`; GitHub Actions run: `46252316572`. APK is available at `My-Diary.apk` and `My-Diary-1.0.223.apk` on main.
+- **Phone Test pending.** Do not mark PASS until the user confirms installation over 1.0.222, diary opens, existing notes/photos/PINs/data remain intact, and expected functions work.
