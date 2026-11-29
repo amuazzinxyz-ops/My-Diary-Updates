@@ -1,3 +1,14 @@
+## Web Update 515 — remove the two Diary formatting headings — 2026-11-29
+
+- User requested removing only the visible **“Naam ka design”** and **“Likhai ka design”** headings from the Diary formatting controls.
+- Changed only `makeDiaryTextFormatControls`: removed the heading element; retained the font-size, font-family, bold, italic, underline, and text-colour controls and their existing behavior. No Diary save/edit behavior, stored notes/photos, PINs, locks, reminders, widgets, other modules, or native Android code was changed.
+- Safety backup branch before the source change: `backup/pre-web515-remove-design-headings-2026-11-29`. Working branch: `fix/web515-remove-design-headings-2026-11-29`. PR #558 merged to main: https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/558. Merge commit: `5dc7b0594e334e969ca128878f644b9a5ad9317d`.
+- Web-only publisher run **46291892810** completed successfully: https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/46291892810. Live `latest.json` advertises **Web Update 515** with SHA-256 `e842630f3934425a7e711c64ba24aa1933a3a315b720601db02c27d304cd2e1d`. `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `d61eb168a41964c85e927f72404e45262e5296aa`).
+- Static checks PASS: both heading insertions are absent from the formatter builder; font-size/font-family/bold/italic/underline/text-colour controls remain. APK remains My Diary **1.0.226 / versionCode 225**; no APK release was requested. **Phone Test pending**.
+- Register-update safety backup branch: `backup/pre-web515-register-notes-2026-11-29`.
+
+---
+
 ## Web Update 514 — Diary Note Search wording and slightly bolder text — 2026-11-29
 
 - User requested changing the main Diary Note Search placeholder to **“Apne notes search karein…”** and making it slightly bold.
