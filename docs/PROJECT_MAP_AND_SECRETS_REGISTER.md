@@ -629,3 +629,16 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - First run of the corrected build workflow: GitHub Actions run **46256749329** (run 620) stopped at the cache-fallback guard before asset embedding, Gradle build, signing, or publishing. Cause: the workflow guard mistakenly expected the **new selected bundle hash** in the list of **superseded cached bundle hashes**, while the updater correctly contained the **original Web 513 hash** for cache replacement.
 - Corrected only that guard expectation. The selected Web 513-derived bundle remains pinned to SHA-256 `2b020565adbd86b8d6cd4c7162f4407652fe833864450e28df660fd7401e6bf0`; the fallback guard separately checks original Web 513 `b7caf89f23a361af3d8df53980037421a03b0b5bbbee71c98b016dc74a6f8ce7`, broken/corrected Web 514, and accidental Web 515 hashes.
 - No APK was built or published by run 46256749329. New build attempt is pending this correction.
+
+
+## My Diary 1.0.225 — cumulative Web 487–513 APK build PASS — 2026-11-29
+
+- Built and published **My Diary 1.0.225 / versionCode 224**, package `com.personal.diaryapp`, as the cumulative update from the user-confirmed **1.0.222 / Web 486** baseline.
+- Embedded bundle is the Web 513-derived selected source (retained Web Updates 487–513 only), with the additional requested removal of the unintended Diary editor **“Note Hataayein”** button. Web 514 and Web 515 are excluded. The saved-note list delete action, multi-select deletion, Recently Deleted controls, and safe delete-to-trash function remain present.
+- Embedded HTML SHA-256: `2b020565adbd86b8d6cd4c7162f4407652fe833864450e28df660fd7401e6bf0`. Source/mirror are byte-identical (Git blob `49d9f06265c5d360d8fda6f49c6882fe537a7663`). Both inline JavaScript blocks passed `node --check`; no Web 514 placeholder CSS or editor delete-button reference is present in the APK asset.
+- Cache safety guard: the WebView serves the embedded selected bundle when the cached HTML matches original Web 513, broken Web 514, corrected Web 514, or accidental Web 515 hashes. This is read-only selection: it does not overwrite/delete the cached HTML and does not touch notes, photos, PINs, locks, or other app data.
+- GitHub Actions build run **46256953236** (run **621**) completed **SUCCESS**. Project verification, Web 513 bundle/hash/mirror checks, all inline JavaScript syntax checks, native feature guards, Debug build, signed Release build, signing certificate verification, publish, and signed APK artifact upload all passed.
+- Existing approved signing certificate verified: `23A4E93F3C7911DCE18389EA583548700C6AD6A3759707F1CD222D07E2408B5A`.
+- APK SHA-256: `f2b2e3c3fefab3cd7921ccf3a38c809a9c70eda1b1c183243213019927e833eb`. This matches live `latest.json` versionName **1.0.225**, versionCode **224**, and published APK URL `My-Diary.apk`.
+- Signed artifact: `My-Diary-1.0.225-signed-APK`, artifact ID **15308243950**. The downloaded artifact APK was independently extracted; its SHA-256 matched `latest.json`. Verified local deliverable: `My-Diary-1.0.225.apk`.
+- **Phone Test pending user confirmation.** Do not mark PASS until the user installs over the existing app without clearing data/uninstalling and confirms Diary opens, old notes/photos/PINs remain, Check for Update behaves correctly, and the requested button is gone.
