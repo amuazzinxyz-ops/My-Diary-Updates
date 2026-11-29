@@ -5,7 +5,7 @@
 - All other action buttons, editor behavior, note storage/data/photos, PINs, locks, widgets, reminders, other modules, and APK remain unchanged.
 - Safety backup branch: backup/pre-web505-note-action-buttons-2026-11-29. Working branch: fix/web505-note-action-buttons-auto-size-2026-11-29.
 - Source and mirror are byte-identical. UTF-8 SHA-256: 4aff98e54f704c9c7d50d1df3b436991c65824614d4abdc5ccb08622aef37fe0; latest.json advertises Web Update 505 with the same hash.
-- Static checks: exact two-button selector; no-wrap and content-width rules present; previous 42px minimum retained; source/mirror identity verified. Phone Test pending — do not mark PASS until the user confirms both buttons display correctly on the phone.
+- Static checks: exact two-button selector; no-wrap and content-width rules present; previous 42px minimum retained; source/mirror identity verified. **Phone Test: PASS — user confirmed on 2026-11-29.**
 - APK remains My Diary 1.0.222 / versionCode 221. No APK built or modified.
 
 ---
