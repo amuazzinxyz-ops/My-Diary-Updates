@@ -3657,7 +3657,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
   var detailPicker=makeDiaryImageSection('Detail',t('detailImage'));
   var detailButton=detailPicker.querySelector('#diaryDiaryDetailBtn');
   var detailInput=detailPicker.querySelector('#diaryDiaryDetailFile');
-  var label2Row=el('div',{class:'diary-diary-field-label-row'});label2Row.hidden=true;label2Row.appendChild(label2);if(detailButton)label2Row.appendChild(detailButton);
+  var label2Row=el('div',{class:'diary-diary-field-label-row'});label2Row.appendChild(label2);if(detailButton)label2Row.appendChild(detailButton);
   attachDiaryColourChooser(coverButton,coverInput,'Cover');attachDiaryColourChooser(detailButton,detailInput,'Detail');
   var photoInput=el('input',{id:'diaryMyNotesPhotoInput',type:'file',accept:'image/*'});photoInput.style.display='none';
   var photoBtn=el('button',{id:'diaryMyNotesPhotoBtn',type:'button',class:'secondary'},t('addPhoto'));
