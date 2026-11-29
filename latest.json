@@ -7,8 +7,8 @@
   "sha256": "df2a558ce528d51ae93277fd09d90f9772f53787a364b8c36cd40faec7bdc174",
   "releaseNotes": "My Diary 1.0.222: signed in-place upgrade build (versionCode 221) containing the exact published Web Update 486 bundle, including all retained Web Updates 479–486 since APK 1.0.221. Preserves app identity, notes, photos, PINs, locks, widgets, reminders, and saved data. Uses the previously approved signing certificate. Web Update 486 Phone Test PASS — user confirmed 2026-11-27; APK installation test is pending.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 509,
+  "webVersion": 510,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "4aff98e54f704c9c7d50d1df3b436991c65824614d4abdc5ccb08622aef37fe0",
-  "webReleaseNotes": "My Diary Web Update 509: Restore the exact Web Update 505 web bundle (Save Karein and Naya Note buttons auto-size to their text, remain on one line, and retain 42px minimum height). This rollback removes Web Updates 506, 507, and 508 changes. No APK or personal diary data changed."
+  "webSha256": "12f4556556ac4317bcee8cac826a53ea55fab0c244382b30c5e35500450477bb",
+  "webReleaseNotes": "My Diary Web Update 510: On mobile, remove only the existing 8px downward shift from the normal Diary panel so its lower edge and 📚 Sab Notes control remain within the screen. Button size, style, text, and click behavior are unchanged; no app functions or diary data changed."
 }
