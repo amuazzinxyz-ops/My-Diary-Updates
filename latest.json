@@ -7,8 +7,8 @@
   "sha256": "df2a558ce528d51ae93277fd09d90f9772f53787a364b8c36cd40faec7bdc174",
   "releaseNotes": "My Diary 1.0.222: signed in-place upgrade build (versionCode 221) containing the exact published Web Update 486 bundle, including all retained Web Updates 479–486 since APK 1.0.221. Preserves app identity, notes, photos, PINs, locks, widgets, reminders, and saved data. Uses the previously approved signing certificate. Web Update 486 Phone Test PASS — user confirmed 2026-11-27; APK installation test is pending.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 505,
+  "webVersion": 506,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "4aff98e54f704c9c7d50d1df3b436991c65824614d4abdc5ccb08622aef37fe0",
-  "webReleaseNotes": "My Diary Web Update 505: Make only the Save Karein and Naya Note buttons size to their own text, keep each label on one line, and let height adjust automatically with a 42px minimum. Other Diary buttons, features, data, and APK remain unchanged."
+  "webSha256": "903d6dd70dc9495e80bbd97aaed11f2760b238de1a1a654a3e9f138a652d42fb",
+  "webReleaseNotes": "My Diary Web Update 506: Set only the 📚 Sab Notes button to an exact 43px height. Keep its full-width layout, styling, label, and behavior; no other controls or features changed."
 }

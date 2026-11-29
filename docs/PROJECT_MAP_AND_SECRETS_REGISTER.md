@@ -1,3 +1,14 @@
+## Web Update 506 — Sab Notes button height 43px — 2026-11-29
+
+- User requested changing only the 📚 Sab Notes button height to exactly 43px.
+- Updated only #diaryMyNotesAllNotes: explicit height:43px, min-height:43px, border-box sizing, and adjusted vertical padding so the rendered outer height is exactly 43px. Existing full-width layout, horizontal padding, colors, typography, rounded corners, shadow, margin, label, and click behavior are retained.
+- Safety backup branch: backup/pre-web506-sab-notes-height-43px-2026-11-29. Working branch: fix/web506-sab-notes-height-43px-2026-11-29.
+- Source and mirror were byte-identical before the change and remain identical after the same one-rule edit. UTF-8 SHA-256: 903d6dd70dc9495e80bbd97aaed11f2760b238de1a1a654a3e9f138a652d42fb; latest.json advertises Web Update 506 with the same hash.
+- Static checks: only the exact Sab Notes CSS rule changed; 43px height/min-height and border-box sizing verified. Phone Test pending — wait for user confirmation.
+- APK remains My Diary 1.0.222 / versionCode 221. No APK built or modified.
+
+---
+
 ## Web Update 505 — Save and Naya Note buttons auto-size — 2026-11-29
 
 - User reported that the Save Karein button wraps onto two lines on the phone. Changed only the two requested controls: Save Karein and Naya Note.
