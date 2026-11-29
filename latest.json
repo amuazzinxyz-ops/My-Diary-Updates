@@ -7,8 +7,8 @@
   "sha256": "eae783d91f73fdaf22184f2ba4352c9ccf169b416e1693c8b745346b6ff9b406",
   "releaseNotes": "My Diary 1.0.226: cumulative rebuild from the user-confirmed My Diary 1.0.222 / Web 486 base, embedding the exact published Web Update 512 bundle and retained Web Updates 487–512 only. Web 513 and later work is excluded. Existing native app functions, updater SHA-256 verification, app identity, notes, photos, PINs, locks, widgets, reminders, and saved data are preserved.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 515,
+  "webVersion": 516,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "27252a2ce40d5cb8b204097e40ba02ebc9d2aaf5072448e5fce3ffddbdb83ab4",
-  "webReleaseNotes": "My Diary Web Update 515: Remove the visible “Naam ka design” and “Likhai ka design” headings from Diary formatting controls. Font size, font family, bold, italic, underline, and text-colour controls remain available and unchanged. No saved notes/photos, PINs, locks, reminders, widgets, other modules, or APK changes."
+  "webReleaseNotes": "My Diary Web Update 516: keep the existing 34×34px Diary clear (×) button slot reserved while hidden so the name and note fields do not shift when it appears. Button size, visible position, spacing, style, click behavior, and note logic remain unchanged. No saved notes/photos, PINs, locks, reminders, widgets, other modules, or APK changes."
 }
