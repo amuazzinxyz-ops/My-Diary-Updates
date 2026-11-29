@@ -1,3 +1,9 @@
+## Web Update 507 — Sab Notes button height 42px — 2026-11-29
+- Safety backup branch: backup/pre-web507-sab-notes-height-42px-2026-11-29. Working branch: fix/web507-sab-notes-height-42px-2026-11-29.
+- User reported no visible difference at 43px and requested 42px. Only the exact #diaryMyNotesAllNotes CSS rule changes from 43px to 42px for both height and min-height; box-sizing:border-box retained. Width, styling, label, margins, and click behavior remain unchanged.
+- Source and mirror were byte-identical before the edit and are updated identically. UTF-8 SHA-256: 06624e93f64ca55bafbdbd3039ebe92d5669c13eec445bd087a783d6d9465f4d; latest.json advertises Web Update 507 with the same hash.
+- Static scope check: only this one CSS declaration changed in each source copy; JavaScript and all other controls/features are untouched. Phone Test pending — wait for user confirmation.
+
 ## Web Update 506 — Sab Notes button height 43px — 2026-11-29
 
 - User requested changing only the 📚 Sab Notes button height to exactly 43px.
