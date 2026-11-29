@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 513,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "b7caf89f23a361af3d8df53980037421a03b0b5bbbee71c98b016dc74a6f8ce7",
-  "webReleaseNotes": "My Diary Web Update 513: keep the Diary name and note hints inside their own fields. Hide duplicate outer field labels while retaining Cover and Detail photo controls. This is the selected cumulative APK bundle; Web Update 514 and later are excluded."
+  "webSha256": "2b020565adbd86b8d6cd4c7162f4407652fe833864450e28df660fd7401e6bf0",
+  "webReleaseNotes": "Web 513-derived APK bundle: cumulative retained Web Updates 487–513 on the user-confirmed 1.0.222 / Web 486 baseline. The unintended “Note Hataayein” editor button is removed; saved-note list delete, multi-select delete, and Recently Deleted controls remain. Web 514 and 515 are excluded."
 }
