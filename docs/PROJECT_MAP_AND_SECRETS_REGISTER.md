@@ -1,3 +1,13 @@
+## Web Update 510 — Sab Notes bottom visibility — 2026-11-29
+- User authorized a narrowly scoped mobile visibility fix: prevent the lower portion of the 📚 Sab Notes control from being clipped; do not alter the button's size, appearance, label, or click behavior, and do not touch app functions.
+- Root cause addressed: the normal Diary panel was shifted down by the existing 8px mobile-only position adjustment. Added one mobile CSS override setting that panel's top offset to 0; full-screen All Notes and Recently Deleted views are excluded and retain their existing positioning.
+- Safety backup branch: `backup/pre-web510-sab-notes-bottom-visibility-2026-11-29` (based on pre-change main commit `f628b1b164e0590f61dd98eb086096020f0ca983`). Working branch: `fix/web510-sab-notes-bottom-visibility-2026-11-29`.
+- Source and mirror are byte-identical after the isolated CSS addition. UTF-8 SHA-256: `12f4556556ac4317bcee8cac826a53ea55fab0c244382b30c5e35500450477bb`; `latest.json` advertises Web Update 510 with the same hash.
+- Static scope check: one CSS override added before the document head closes; no JavaScript, button rule, app function, stored diary data, or APK changed. Phone Test pending — wait for user confirmation.
+- APK remains My Diary 1.0.222 / versionCode 221; no APK built or modified.
+
+---
+
 ## Web Update 509 — Rollback to Web Update 505 — 2026-11-29
 - User approved restoring the exact Web Update 505 web source after Web Updates 506, 507, and 508.
 - Restores the exact source and mirror from the Web 505 release commit; this removes the subsequent Sab Notes height changes (Web 506: 43px, Web 507: 42px, Web 508: 41px) and returns Sab Notes to its Web 505 44px styling.
