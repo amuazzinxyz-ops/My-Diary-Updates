@@ -1,3 +1,14 @@
+## Web Update 511 — Camera safe area; preserve Sab Notes lower position — 2026-11-29
+- User reported that after Web Update 510, the upper part of the normal Diary panel moved into the phone camera/notch area. User authorized a careful correction, requiring the 📚 Sab Notes button not to move down and the Diary to continue opening normally.
+- Added one mobile-only CSS adjustment for the normal Diary overlay: use the device's `safe-area-inset-top` for the top padding and reduce the panel's max-height by only the extra top safe-area amount. This is intended to move the upper edge below the camera while preserving the panel's lower edge and Sab Notes button position.
+- The rule excludes full-screen All Notes and Recently Deleted modes. No JavaScript, Diary opening code, button dimensions/style/label/click behavior, stored notes/photos, PINs, locks, reminders, widgets, or APK were changed.
+- Safety backup branch: `backup/pre-web511-camera-safe-top-2026-11-29`. Working branch: `fix/web511-camera-safe-top-preserve-sab-notes-2026-11-29`.
+- Source/mirror byte identity verified; latest.json advertises Web Update 511 and SHA-256 `93db94423409dad114fc7754c493ddfc0a1a2afb842610cf27b980b30eeecf54`. Static checks only; phone verification pending.
+- Phone Test pending — specifically verify camera clearance, unchanged Sab Notes position/visibility, and normal Diary open/close.
+- APK remains My Diary 1.0.222 / versionCode 221; no APK built or modified.
+
+---
+
 ## Web Update 510 — Sab Notes bottom visibility — 2026-11-29
 - User authorized a narrowly scoped mobile visibility fix: prevent the lower portion of the 📚 Sab Notes control from being clipped; do not alter the button's size, appearance, label, or click behavior, and do not touch app functions.
 - Root cause addressed: the normal Diary panel was shifted down by the existing 8px mobile-only position adjustment. Added one mobile CSS override setting that panel's top offset to 0; full-screen All Notes and Recently Deleted views are excluded and retain their existing positioning.
