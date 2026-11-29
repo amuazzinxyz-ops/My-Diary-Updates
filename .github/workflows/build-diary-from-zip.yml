@@ -126,10 +126,10 @@ jobs:
           target=Path("/tmp/diary-web-514-source.html")
           target_mirror=Path("/tmp/diary-web-514-mirror.html")
           if not target.is_file() or not target_mirror.is_file() or target.read_bytes()!=target_mirror.read_bytes():
-              raise SystemExit("BLOCKED: pinned Web 513 source and mirror are not byte-identical")
+              raise SystemExit("BLOCKED: pinned Web 514 source and mirror are not byte-identical")
           target_hash=hashlib.sha256(target.read_bytes()).hexdigest()
-          if target_hash != "b7caf89f23a361af3d8df53980037421a03b0b5bbbee71c98b016dc74a6f8ce7":
-              raise SystemExit(f"BLOCKED: pinned Web 513 SHA-256 mismatch: {target_hash}")
+          if target_hash != "78a5eec3051fbdfec4148c8ab8a4093e2c95c446ddcd966e5a71b00392ea71da":
+              raise SystemExit(f"BLOCKED: pinned Web 514 SHA-256 mismatch: {target_hash}")
           html=target.read_text(encoding="utf-8")
           if "var label1=el('label',{for:'diaryMyNotesTitle'},t('noteTitle'))" in html or "var label2=el('label',{for:'diaryMyNotesText'},t('noteBody'))" in html:
               raise SystemExit("BLOCKED: Web 514 outer Diary field labels were not removed")
@@ -543,7 +543,7 @@ jobs:
       - name: Apply independent Diary Android identity
         run: python3 scripts/apply_diary_identity.py
 
-      - name: Set approved Diary release version 1.0.223 (versionCode 222)
+      - name: Set approved Diary release version 1.0.224 (versionCode 223)
         working-directory: diary-project
         run: |
           python3 - <<'PY'
@@ -774,7 +774,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: My-Diary-1.0.223-debug-APK
+          name: My-Diary-1.0.224-debug-APK
           path: diary-project/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
