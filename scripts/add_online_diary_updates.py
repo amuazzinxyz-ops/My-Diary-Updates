@@ -153,7 +153,24 @@ handler = r"""
         override fun handle(path: String): WebResourceResponse? {
             return try {
                 val updated = File(filesDir, "diary-web/index.html")
-                val stream = if (path == "index.html" && updated.isFile) updated.inputStream() else assets.open(path)
+                // Exact-hash recovery: Web 514's broken release must never override the corrected APK asset.
+                // This changes only which HTML file WebView reads; Diary user data and the saved file are untouched.
+                val knownBrokenWeb514Hash = "73604f49e928736207c7f250ba3551111ecd0cdc22df733eaf531d159ebdc931"
+                val isKnownBrokenWeb514 = if (path == "index.html" && updated.isFile) {
+                    try {
+                        val md = java.security.MessageDigest.getInstance("SHA-256")
+                        updated.inputStream().use { input ->
+                            val buffer = ByteArray(16384)
+                            while (true) {
+                                val count = input.read(buffer)
+                                if (count < 0) break
+                                md.update(buffer, 0, count)
+                            }
+                        }
+                        md.digest().joinToString("") { "%02x".format(it.toInt() and 0xff) } == knownBrokenWeb514Hash
+                    } catch (_: Exception) { false }
+                } else false
+                val stream = if (path == "index.html" && updated.isFile && !isKnownBrokenWeb514) updated.inputStream() else assets.open(path)
                 val mime = if (path.endsWith(".html", true)) "text/html" else android.webkit.MimeTypeMap.getSingleton().getMimeTypeFromExtension(path.substringAfterLast('.', "")) ?: "application/octet-stream"
                 val noCacheHeaders = mapOf(
                     "Cache-Control" to "no-store, no-cache, must-revalidate, max-age=0",

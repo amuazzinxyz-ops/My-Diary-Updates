@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 514,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "73604f49e928736207c7f250ba3551111ecd0cdc22df733eaf531d159ebdc931",
-  "webReleaseNotes": "My Diary Web Update 514: Remove both external Diary field hint labels completely. Keep the name and note hints inside their respective fields, and move only the large note-box placeholder slightly lower. Preserve Cover and Detail photo controls and all other Diary behavior."
+  "webSha256": "78a5eec3051fbdfec4148c8ab8a4093e2c95c446ddcd966e5a71b00392ea71da",
+  "webReleaseNotes": "Web Update 514 corrected: remove both outer Diary field labels; keep hints inside fields; move only the large note-box placeholder slightly lower. Startup JavaScript syntax fixed. Preserve all other Diary behavior."
 }
