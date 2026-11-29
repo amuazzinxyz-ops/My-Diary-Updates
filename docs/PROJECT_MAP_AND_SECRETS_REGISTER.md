@@ -609,3 +609,14 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - Working branch: `fix/web515-remove-extra-note-delete-button-2026-11-29`.
 - Source and mirror are updated together and must remain byte-identical. UTF-8 SHA-256: `a22f72cce97b68ba51bf7288243f356e784bc8d246da2973b9afbd4e1b33a4cc`. `latest.json` declares Web Update **515** with this exact SHA-256.
 - Automated syntax and publish checks are pending. **Phone Test pending** — do not mark PASS until the user confirms the unwanted editor button is gone and normal note saving/opening/deletion still works.
+
+
+## Correct cumulative APK rebuild — 1.0.222 / Web 486 + retained Web 487–513 only — 2026-11-29
+
+- User clarified the required baseline: **My Diary 1.0.222 / versionCode 221**, containing Web Update 486. The requested cumulative additions are the retained Web Updates **487 through 513**. **Web 514 and Web 515 are excluded** from the new APK.
+- The exact retained Web 513 source is pinned to commit `ad3a09b601c5d60514ea6a01511cc8472d85a33d`; source and mirror are byte-identical (Git blob `2fe274604a1ce806a9fd77887a691b4c54113530`) and the verified UTF-8 SHA-256 is `b7caf89f23a361af3d8df53980037421a03b0b5bbbee71c98b016dc74a6f8ce7`.
+- The accidentally introduced Web 515 editor-button change is reverted from the active bundle. Active `web-source/index.html` and `diary-web/index.html` are restored to the exact Web 513 source; `latest.json` now declares Web 513 and the same SHA-256. Web 514/515 are not part of the selected cumulative APK bundle.
+- The earlier PR #550 build workflow was not reused because its old workflow lacked newer safety guards. The current main build workflow is updated minimally to pin Web 513 while retaining current project, signing-certificate, updater, saved-data, native feature, and inline-JavaScript verification guards.
+- The current published APK metadata is My Diary **1.0.224 / versionCode 223**. Therefore, to allow a normal in-place upgrade even if that newer build is installed, the next unique release number is **My Diary 1.0.225 / versionCode 224**. Its web bundle is still based on the user's specified 1.0.222 + Web 486 baseline with retained Web 487–513 additions only.
+- Safety backup branch: `backup/main-before-correct-1.0.223-web513-build-2026-11-29`. Working branch: `build/correct-1.0.223-from-1.0.222-web513-2026-11-29`.
+- Build/publish workflow and device tests are pending. Do not call this APK built or Phone Test PASS until signed build, APK hash/signature, embedded Web 513 bundle, and the user's device test are verified.
