@@ -7,8 +7,8 @@
   "sha256": "eae783d91f73fdaf22184f2ba4352c9ccf169b416e1693c8b745346b6ff9b406",
   "releaseNotes": "My Diary 1.0.226: cumulative rebuild from the user-confirmed My Diary 1.0.222 / Web 486 base, embedding the exact published Web Update 512 bundle and retained Web Updates 487–512 only. Web 513 and later work is excluded. Existing native app functions, updater SHA-256 verification, app identity, notes, photos, PINs, locks, widgets, reminders, and saved data are preserved.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 516,
+  "webVersion": 517,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "27252a2ce40d5cb8b204097e40ba02ebc9d2aaf5072448e5fce3ffddbdb83ab4",
-  "webReleaseNotes": "My Diary Web Update 516: keep the existing 34×34px Diary clear (×) button slot reserved while hidden so the name and note fields do not shift when it appears. Button size, visible position, spacing, style, click behavior, and note logic remain unchanged. No saved notes/photos, PINs, locks, reminders, widgets, other modules, or APK changes."
+  "webSha256": "e842630f3934425a7e711c64ba24aa1933a3a315b720601db02c27d304cd2e1d",
+  "webReleaseNotes": "My Diary Web Update 517: restore the original Diary clear (×) button hidden behavior by removing only the Web Update 516 reserved-slot CSS override. The existing button size, position, spacing, styling, click handler, and all other Diary behavior are restored to the exact Web Update 515 source. No other code, notes/photos, PINs, locks, reminders, widgets, modules, or APK changes."
 }
