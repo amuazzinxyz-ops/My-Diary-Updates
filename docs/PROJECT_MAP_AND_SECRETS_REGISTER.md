@@ -642,3 +642,14 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - Source and mirror updated identically. UTF-8 SHA-256: `8490a16c7192c6533c00535ac296df26d9b5dcfc8a725fefb41e8ae684834bab`; `latest.json` declares Web Update **503** with the same hash.
 - **Phone Test PASS — user confirmed on 2026-11-28.** Web Update 503 is confirmed by the user as passing the phone test. APK remains My Diary 1.0.222 / versionCode 221; no APK built or modified.
 - APK remains My Diary 1.0.222 / versionCode 221. No APK built or modified.
+
+
+## Web Update 519 — Diary clear × button restored to 34×34 px — 2026-11-30
+
+- User-confirmed **Phone Test PASS on 2026-11-30**. The Diary clear × button restored to its previous **34×34 px** size; the user has confirmed the phone test passed.
+- Preserved the existing right alignment, 9px bottom margin, styling, click behavior, and hidden/visible behavior. The only app-source change for this update was restoring the button width and height from 30px to 34px.
+- Web Update 519 is published in latest.json; webVersion is **519** and webSha256 is `e842630f3934425a7e711c64ba24aa1933a3a315b720601db02c27d304cd2e1d`. Source and mirror were verified byte-identical; the restored CSS source hash matches the previously verified 34×34 source.
+- Source PR #565 merged as `3ca9807dd7e01fe666f68eba07f9945e3dd07191`; manifest PR #567 merged as `67f29bce6ac0b73febd9e609895120efa8d6f2a8`.
+- APK remains **My Diary 1.0.226 / versionCode 225**; APK SHA-256 remains `eae783d91f73fdaf22184f2ba4352c9ccf169b416e1693c8b745346b6ff9b406`. No APK was built or modified.
+- Safety backup branch: `backup/pre-web519-phone-test-pass-register-2026-11-30`.
+- Working branch: `fix/web519-phone-test-pass-register-2026-11-30`.
