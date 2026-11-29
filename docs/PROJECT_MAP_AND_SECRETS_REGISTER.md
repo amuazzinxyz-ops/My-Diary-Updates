@@ -1,3 +1,15 @@
+## Web Update 505 — Save and Naya Note buttons auto-size — 2026-11-29
+
+- User reported that the Save Karein button wraps onto two lines on the phone. Changed only the two requested controls: Save Karein and Naya Note.
+- Both buttons now use content-based width (max-content), no text wrapping, and automatic height with the existing 42px minimum. Their own text and existing padding determine their width; no fixed width is imposed. The mobile flex:1 rule is overridden only for these two IDs.
+- All other action buttons, editor behavior, note storage/data/photos, PINs, locks, widgets, reminders, other modules, and APK remain unchanged.
+- Safety backup branch: backup/pre-web505-note-action-buttons-2026-11-29. Working branch: fix/web505-note-action-buttons-auto-size-2026-11-29.
+- Source and mirror are byte-identical. UTF-8 SHA-256: 4aff98e54f704c9c7d50d1df3b436991c65824614d4abdc5ccb08622aef37fe0; latest.json advertises Web Update 505 with the same hash.
+- Static checks: exact two-button selector; no-wrap and content-width rules present; previous 42px minimum retained; source/mirror identity verified. Phone Test pending — do not mark PASS until the user confirms both buttons display correctly on the phone.
+- APK remains My Diary 1.0.222 / versionCode 221. No APK built or modified.
+
+---
+
 ## Web Update 504 — Diary header date font size 12px — 2026-11-28
 
 - User requested increasing only the Diary header date text from 11px to 12px after a source-level safety check.
