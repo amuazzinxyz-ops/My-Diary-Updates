@@ -1,3 +1,15 @@
+## Web Update 514 — remove outer Diary hints and lower large-box hint slightly — 2026-11-29
+- User clarified that the two old hint texts outside the Diary fields must be removed completely (not merely hidden), while keeping the new hints inside their respective fields.
+- Removed the external label elements from the two Diary field rows. The rows remain in place for their existing Cover and Detail photo buttons.
+- Slightly lowered only the large note-box placeholder “Yahan Apni Note Likhein” using its placeholder line-height; typed text positioning, box size, and note-writing behavior are unchanged.
+- No changes to the name-field hint, note saving, search, formatting, photo controls, stored data, PIN/locks, reminders, widgets, other modules, or APK.
+- Safety backup branch: `backup/pre-web514-diary-hint-position-2026-11-29`. Working branch: `fix/web514-diary-hint-position-2026-11-29`.
+- Source and mirror are byte-identical. UTF-8 SHA-256: `73604f49e928736207c7f250ba3551111ecd0cdc22df733eaf531d159ebdc931`; `latest.json` advertises Web Update 514 with the same hash.
+- Static checks only; **Phone Test pending**. Verify the two external labels are gone, both hints remain inside their boxes, the large-box hint sits slightly lower, and Cover/Detail photo buttons remain available.
+- APK remains My Diary 1.0.222 / versionCode 221; no APK built or modified.
+
+---
+
 ## Web Update 513 — Diary field hints inside their own boxes — 2026-11-29
 - User requested the two Diary writing-field hints be moved inside their own boxes, matching the intended placeholder style: name field **“Note Ka Naam Likhein”** and note body field **“Yahan Apni Note Likhein”**.
 - Updated only the Roman Hindi wording for these two hints, set each as its corresponding input/textarea placeholder, and hid the duplicate external labels. The cover image button and detail image button remain available; the detail row was deliberately retained.
