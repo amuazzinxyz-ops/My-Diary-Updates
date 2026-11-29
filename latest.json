@@ -10,5 +10,5 @@
   "webVersion": 513,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "c1fa013f303e7fea26489963e2e57f29af382ec65ac2bc22bd2ce5858466b6f9",
-  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
+  "webReleaseNotes": "My Diary Web Update 513: Show “Note Ka Naam Likhein” inside the note-name box and “Yahan Apni Note Likhein” inside the large note box. The two outside labels are removed completely. Cover Photo and Detail Photo buttons remain in their existing rows. No other Diary functions or saved data are changed."
 }
