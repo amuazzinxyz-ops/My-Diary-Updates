@@ -6,7 +6,7 @@
 - PR #557 merged to main: https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/557. Merge commit: `56020a145f534f518095ba600af758952d12de31`.
 - Live `latest.json` advertises Web Update **514** with SHA-256 `689d769387497b446a34a4197c71be2cecd06622ffdfbcce57846ca8f3a0d2ce`. Verified computed source SHA-256 matches the manifest. `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `fde4cdfd06c08a021d44ea92dcdb4f58b3697531`).
 - Static checks PASS: exact new Roman Hindi placeholder present; previous wording absent; bold rule present; APK remains My Diary **1.0.226 / versionCode 225** and no APK was built or changed.
-- **Phone Test pending** — wait for user confirmation after Check for Update. Do not mark PASS before the user confirms.
+- User confirmed: **Phone Test PASS** for Web Update 514 on 2026-11-29.
 
 ---
 
