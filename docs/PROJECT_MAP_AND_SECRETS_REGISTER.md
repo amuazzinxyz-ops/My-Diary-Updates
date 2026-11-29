@@ -1,3 +1,14 @@
+## Web Update 519 — restore Diary clear × button to 34×34 px — 2026-11-30
+
+- User requested restoring the previous button size after the 30×30 px test. Changed only the existing visible button CSS dimensions back to `width:34px;height:34px`; retained right alignment, 9px bottom margin, all styling, visibility behavior, DOM placement, click handler, and all other logic.
+- No JavaScript, Diary opening/startup code, saved notes/photos, PINs, locks, reminders, widgets, other modules, or APK files changed.
+- Safety backup branches: `backup/pre-web519-clear-x-restore-34px-2026-11-30` and `backup/pre-web519-register-2026-11-30`. Working source branch: `fix/web519-clear-x-restore-34px-2026-11-30`.
+- PR #565 merged to main as `3ca9807dd7e01fe666f68eba07f9945e3dd07191`. Static verification: source and mirror are byte-identical (Git blob SHA `d61eb168a41964c85e927f72404e45262e5296aa`) and the original 34×34 px rule is present.
+- **Publisher not yet verified:** live `latest.json` still advertises Web Update 518 at the time of this register entry. Do not ask the user to test until the feed advertises the new web bundle and its matching SHA-256.
+- APK remains My Diary **1.0.226 / versionCode 225**; no APK was built or changed. Phone Test pending.
+
+---
+
 ## Web Update 518 — Diary clear × button 30×30 px — 2026-11-30
 
 - User requested a cautious size-only test to see whether reducing the Diary draft clear (×) button from 34×34 px to 30×30 px resolves the name-field vertical shift.
