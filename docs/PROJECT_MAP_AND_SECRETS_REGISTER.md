@@ -1,3 +1,10 @@
+## Web Update 513 — Phone Test PASS — 2026-11-29
+- User confirmed: **Phone Test PASS** for Web Update 513.
+- Verified live feed remains Web Version 513; APK remains My Diary 1.0.226 / versionCode 225 (no APK rebuild).
+- Pre-edit safety backup branch: `backup/pre-web513-phone-pass-register-2026-11-29`.
+
+---
+
 ## Web Update 513 — Diary hints inside their fields; remove outside labels — 2026-11-29
 - Starting from the currently published Web 512 source, changed only the Diary name/body hint presentation and wording.
 - The name field now shows **“Note Ka Naam Likhein”** inside its own box; the note body field shows **“Yahan Apni Note Likhein”** inside the large box.
