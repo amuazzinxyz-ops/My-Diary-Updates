@@ -1,3 +1,11 @@
+## Web Update 508 — Sab Notes button height 41px — 2026-11-29
+- User requested changing only the 📚 Sab Notes button height from 42px to exactly 41px.
+- Changed only the #diaryMyNotesAllNotes height and min-height values to 41px; box-sizing:border-box, full-width layout, margins, padding, styling, label, and click behavior remain unchanged.
+- Safety backup branch: backup/pre-web508-sab-notes-height-41px-2026-11-29. Working branch: fix/web508-sab-notes-height-41px-2026-11-29.
+- Source and mirror are byte-identical. UTF-8 SHA-256: 0aea2a66b5de0c73d43f8b97b7f06cd18a6b55d49c37cf4726e37fc1a076e7ee; latest.json advertises Web Update 508 with the same hash.
+- Static scope check: only the two height values in the exact Sab Notes CSS rule changed in each copy; no JavaScript or other controls/features changed.
+- Phone Test pending — wait for user confirmation. APK remains My Diary 1.0.222 / versionCode 221; no APK built or modified.
+
 ## Web Update 507 — Sab Notes button height 42px — 2026-11-29
 - Safety backup branch: backup/pre-web507-sab-notes-height-42px-2026-11-29. Working branch: fix/web507-sab-notes-height-42px-2026-11-29.
 - User reported no visible difference at 43px and requested 42px. Only the exact #diaryMyNotesAllNotes CSS rule changes from 43px to 42px for both height and min-height; box-sizing:border-box retained. Width, styling, label, margins, and click behavior remain unchanged.
