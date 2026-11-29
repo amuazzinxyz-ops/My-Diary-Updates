@@ -622,3 +622,10 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - The current published APK metadata is My Diary **1.0.224 / versionCode 223**. Therefore, to allow a normal in-place upgrade even if that newer build is installed, the next unique release number is **My Diary 1.0.225 / versionCode 224**. Its web bundle is based on the user's specified 1.0.222 + Web 486 baseline with retained Web 487–513 additions only.
 - Safety backup branch: `backup/main-before-correct-1.0.223-web513-build-2026-11-29`. Working branch: `build/correct-1.0.223-from-1.0.222-web513-2026-11-29`.
 - Build/publish workflow and device tests are pending. Do not call this APK built or Phone Test PASS until signed build, APK hash/signature, embedded bundle, and the user's device test are verified.
+
+
+## Web 513-only build guard correction — 2026-11-29
+
+- First run of the corrected build workflow: GitHub Actions run **46256749329** (run 620) stopped at the cache-fallback guard before asset embedding, Gradle build, signing, or publishing. Cause: the workflow guard mistakenly expected the **new selected bundle hash** in the list of **superseded cached bundle hashes**, while the updater correctly contained the **original Web 513 hash** for cache replacement.
+- Corrected only that guard expectation. The selected Web 513-derived bundle remains pinned to SHA-256 `2b020565adbd86b8d6cd4c7162f4407652fe833864450e28df660fd7401e6bf0`; the fallback guard separately checks original Web 513 `b7caf89f23a361af3d8df53980037421a03b0b5bbbee71c98b016dc74a6f8ce7`, broken/corrected Web 514, and accidental Web 515 hashes.
+- No APK was built or published by run 46256749329. New build attempt is pending this correction.
