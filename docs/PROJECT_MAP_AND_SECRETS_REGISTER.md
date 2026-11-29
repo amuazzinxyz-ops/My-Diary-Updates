@@ -1,3 +1,14 @@
+## Web Update 517 — restore original Diary clear-button behavior — 2026-11-29
+
+- User reported Web Update 516 caused the hidden clear-button space to remain after text was cleared, so the previous behavior did not return. Rolled back only the Web Update 516 CSS override. Both `web-source/index.html` and `diary-web/index.html` are restored byte-for-byte to the exact Web Update 515 source (Git blob SHA `d61eb168a41964c85e927f72404e45262e5296aa`).
+- Original clear-button 34×34px visible style, position, 9px margin, hidden behavior, click handler, and all other source logic are restored. No other code, notes/photos, PINs, locks, reminders, widgets, modules, or APK changes.
+- Backup branch: `backup/pre-web517-rollback-516-2026-11-29`. Register backup branch: `backup/pre-web517-register-update-2026-11-29`.
+- PR #562 merged: https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/562. Merge commit: `7f6f51eda987e1b2c3c0c3d117f7f1fc0711c7a0`.
+- Verification PASS: source and mirror are byte-identical and match the exact Web 515 source. Live `latest.json` advertises Web Update **517**, source SHA-256 `e842630f3934425a7e711c64ba24aa1933a3a315b720601db02c27d304cd2e1d`. APK remains **1.0.226 / versionCode 225**; no APK was built or changed.
+- **Phone Test pending** — user must verify after Check for Update.
+
+---
+
 ## Web Update 516 — keep Diary clear-button space stable — 2026-11-29
 
 - User reported that when the clear (×) button appears after typing, the Diary name/body fields shift down. Changed only the existing clear-button CSS: while the button has its `hidden` attribute, it now remains `display:block` but uses `visibility:hidden`. This reserves its existing flow slot, so the button can appear without moving the name/body fields.
