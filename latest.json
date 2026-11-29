@@ -7,8 +7,8 @@
   "sha256": "eae783d91f73fdaf22184f2ba4352c9ccf169b416e1693c8b745346b6ff9b406",
   "releaseNotes": "My Diary 1.0.226: cumulative rebuild from the user-confirmed My Diary 1.0.222 / Web 486 base, embedding the exact published Web Update 512 bundle and retained Web Updates 487–512 only. Web 513 and later work is excluded. Existing native app functions, updater SHA-256 verification, app identity, notes, photos, PINs, locks, widgets, reminders, and saved data are preserved.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 513,
+  "webVersion": 514,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "c1fa013f303e7fea26489963e2e57f29af382ec65ac2bc22bd2ce5858466b6f9",
-  "webReleaseNotes": "My Diary Web Update 513: Show “Note Ka Naam Likhein” inside the note-name box and “Yahan Apni Note Likhein” inside the large note box. The two outside labels are removed completely. Cover Photo and Detail Photo buttons remain in their existing rows. No other Diary functions or saved data are changed."
+  "webSha256": "689d769387497b446a34a4197c71be2cecd06622ffdfbcce57846ca8f3a0d2ce",
+  "webReleaseNotes": "My Diary Web Update 514: Change the main Diary Note Search Box placeholder to “Apne notes search karein…” and make the search text/placeholder slightly bolder. No other Diary UI, functions, saved notes/photos, PINs, locks, reminders, widgets, or APK are changed."
 }
