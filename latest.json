@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 506,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "903d6dd70dc9495e80bbd97aaed11f2760b238de1a1a654a3e9f138a652d42fb",
+  "webSha256": "2afb78dc4f072a23efc7e70fd80f1f2fe28049759771400308a65b25e896efd5",
   "webReleaseNotes": "My Diary Web Update 506: Set only the 📚 Sab Notes button to an exact 43px height. Keep its full-width layout, styling, label, and behavior; no other controls or features changed."
 }
