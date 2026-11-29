@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 513,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "50f76852d354eea2158d256486cf59b3f20c04331aac6e0b7d0eeaae621763ef",
+  "webSha256": "b7caf89f23a361af3d8df53980037421a03b0b5bbbee71c98b016dc74a6f8ce7",
   "webReleaseNotes": "My Diary Web Update 513: Move the Diary note-name and note-body hints inside their respective input boxes. New hints: “Note Ka Naam Likhein” and “Yahan Apni Note Likhein”. Only the two field hints/labels are changed; note saving, search, formatting, photos, and other Diary functions remain unchanged."
 }
