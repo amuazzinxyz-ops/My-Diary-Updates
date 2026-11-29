@@ -609,3 +609,16 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - Working branch: `fix/web515-remove-extra-note-delete-button-2026-11-29`.
 - Source and mirror are updated together and must remain byte-identical. UTF-8 SHA-256: `a22f72cce97b68ba51bf7288243f356e784bc8d246da2973b9afbd4e1b33a4cc`. `latest.json` declares Web Update **515** with this exact SHA-256.
 - Automated syntax and publish checks are pending. **Phone Test pending** — do not mark PASS until the user confirms the unwanted editor button is gone and normal note saving/opening/deletion still works.
+
+
+## Correct cumulative APK rebuild — 1.0.222 / Web 486 + retained Web 487–513 only — 2026-11-29
+
+- User clarified the required baseline: **My Diary 1.0.222 / versionCode 221**, containing Web Update 486. The requested cumulative additions are the retained Web Updates **487 through 513**. **Web 514 and Web 515 are excluded** from the new APK.
+- The exact retained Web 513 source is pinned to commit `d45eece249435afb065a645983cf9d78c97fce31`; this is Web 513 plus only the requested removal of the unintended “Note Hataayein” editor button. Source and mirror are byte-identical (Git blob `49d9f06265c5d360d8fda6f49c6882fe537a7663`) and the verified UTF-8 SHA-256 is `2b020565adbd86b8d6cd4c7162f4407652fe833864450e28df660fd7401e6bf0`.
+- The editor-only `diaryMyNotesDelete` button and its DOM wiring are removed. The existing saved-note list delete action, multi-select delete, Recently Deleted controls, and safe delete-to-trash function are verified to remain in the HTML.
+- The source retains the Web 513 in-field hints and hidden duplicate outer labels; Web 514-only note placeholder CSS is absent. The accidental Web 515 bundle is excluded from the active feed.
+- Android cache safety: the new APK's WebView handler checks only the SHA-256 of `filesDir/diary-web/index.html`. If it matches original Web 513 (before the editor-button removal), broken Web 514, corrected Web 514, or accidental Web 515, WebView serves the selected APK-bundled Web 513-derived HTML instead. It does **not** delete or overwrite the cached HTML and does not touch notes, photos, PINs, locks, or other app data.
+- The earlier PR #550 build workflow was not reused because its old workflow lacked newer safety guards. The current main build workflow is updated minimally to pin this Web 513-derived bundle while retaining current project, signing-certificate, updater, saved-data, native feature, and inline-JavaScript verification guards.
+- The current published APK metadata is My Diary **1.0.224 / versionCode 223**. Therefore, to allow a normal in-place upgrade even if that newer build is installed, the next unique release number is **My Diary 1.0.225 / versionCode 224**. Its web bundle is based on the user's specified 1.0.222 + Web 486 baseline with retained Web 487–513 additions only.
+- Safety backup branch: `backup/main-before-correct-1.0.223-web513-build-2026-11-29`. Working branch: `build/correct-1.0.223-from-1.0.222-web513-2026-11-29`.
+- Build/publish workflow and device tests are pending. Do not call this APK built or Phone Test PASS until signed build, APK hash/signature, embedded bundle, and the user's device test are verified.

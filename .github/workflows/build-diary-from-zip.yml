@@ -1,4 +1,4 @@
-# Corrected release build: publish signed Diary 1.0.224/223 with cumulative retained Web Updates through corrected Web 514.
+# Correct cumulative rebuild: publish signed Diary 1.0.225/224 from the user-confirmed 1.0.222 + Web 486 baseline, embedding retained Web Updates 487–513 only; exclude Web 514/515.
 name: Build Diary APK from uploaded project ZIP
 
 on:
@@ -103,13 +103,13 @@ jobs:
         working-directory: diary-project
         run: python3 scripts/verify_project.py
 
-      - name: Use the corrected Web Update 514 bundle in Android APK; validate every inline script
+      - name: Use the exact retained Web Update 513 bundle in Android APK; exclude Web 514/515 and validate every inline script
         run: |
           set -euo pipefail
           test -s web-source/index.html
-          git fetch --no-tags --depth=1 origin 2c1f54e43482e7e65ff24e5c0ec950a95a5f0527
-          git show 2c1f54e43482e7e65ff24e5c0ec950a95a5f0527:web-source/index.html > /tmp/diary-web-514-source.html
-          git show 2c1f54e43482e7e65ff24e5c0ec950a95a5f0527:diary-web/index.html > /tmp/diary-web-514-mirror.html
+          git fetch --no-tags --depth=1 origin d45eece249435afb065a645983cf9d78c97fce31
+          git show d45eece249435afb065a645983cf9d78c97fce31:web-source/index.html > /tmp/diary-web-513-source.html
+          git show d45eece249435afb065a645983cf9d78c97fce31:diary-web/index.html > /tmp/diary-web-513-mirror.html
           python3 - <<'PY'
           import hashlib, json
           from pathlib import Path
@@ -119,23 +119,28 @@ jobs:
           if not live_mirror.is_file() or live_mirror.read_bytes()!=live_source.read_bytes():
               raise SystemExit("BLOCKED: current live web-source and diary-web mirror are not byte-identical")
           live_hash=hashlib.sha256(live_source.read_bytes()).hexdigest()
-          if int(meta.get("webVersion", 0)) != 514 or meta.get("webSha256","").lower()!=live_hash:
-              raise SystemExit("BLOCKED: current live feed is not the verified Web Update 514 state")
-          if live_hash != "78a5eec3051fbdfec4148c8ab8a4093e2c95c446ddcd966e5a71b00392ea71da":
-              raise SystemExit("BLOCKED: current Web 514 bundle differs from the reviewed live source")
-          target=Path("/tmp/diary-web-514-source.html")
-          target_mirror=Path("/tmp/diary-web-514-mirror.html")
+          if int(meta.get("webVersion", 0)) != 513 or meta.get("webSha256","").lower()!=live_hash:
+              raise SystemExit("BLOCKED: current live feed is not the verified Web Update 513 state")
+          if live_hash != "2b020565adbd86b8d6cd4c7162f4407652fe833864450e28df660fd7401e6bf0":
+              raise SystemExit("BLOCKED: current Web 513 bundle differs from the reviewed live source")
+          target=Path("/tmp/diary-web-513-source.html")
+          target_mirror=Path("/tmp/diary-web-513-mirror.html")
           if not target.is_file() or not target_mirror.is_file() or target.read_bytes()!=target_mirror.read_bytes():
-              raise SystemExit("BLOCKED: pinned Web 514 source and mirror are not byte-identical")
+              raise SystemExit("BLOCKED: pinned Web 513 source and mirror are not byte-identical")
           target_hash=hashlib.sha256(target.read_bytes()).hexdigest()
-          if target_hash != "78a5eec3051fbdfec4148c8ab8a4093e2c95c446ddcd966e5a71b00392ea71da":
-              raise SystemExit(f"BLOCKED: pinned Web 514 SHA-256 mismatch: {target_hash}")
+          if target_hash != "2b020565adbd86b8d6cd4c7162f4407652fe833864450e28df660fd7401e6bf0":
+              raise SystemExit(f"BLOCKED: pinned Web 513 SHA-256 mismatch: {target_hash}")
           html=target.read_text(encoding="utf-8")
-          if "var label1=el('label',{for:'diaryMyNotesTitle'},t('noteTitle'))" in html or "var label2=el('label',{for:'diaryMyNotesText'},t('noteBody'))" in html:
-              raise SystemExit("BLOCKED: Web 514 outer Diary field labels were not removed")
-          if "#diaryMyNotesText::placeholder{line-height:2.1!important;}" not in html or "web514-diary-body-placeholder-lower" in html:
-              raise SystemExit("BLOCKED: Web 514 note placeholder styling is missing or misplaced")
-          print(f"PASS: APK embeds corrected Web 514 source/mirror ({len(html)} chars; SHA-256 {target_hash}); live feed remains Web 514")
+          if "var label1=el('label',{for:'diaryMyNotesTitle'},t('noteTitle'));label1.hidden=true;" not in html or "var label2=el('label',{for:'diaryMyNotesText'},t('noteBody'));label2.hidden=true;" not in html:
+              raise SystemExit("BLOCKED: Web 513 duplicate outer field labels are not hidden")
+          if "#diaryMyNotesText::placeholder{line-height:2.1!important;}" in html or "web514-diary-body-placeholder-lower" in html:
+              raise SystemExit("BLOCKED: Web 514-only note placeholder adjustment leaked into the Web 513 APK bundle")
+          if "diaryMyNotesDelete" in html:
+              raise SystemExit("BLOCKED: unwanted Diary editor Note Hataayein button is still present")
+          for marker in ("function deleteNote()", "function deleteSelectedNotes", "writeTrash(", "deleteAction"):
+              if marker not in html:
+                  raise SystemExit("BLOCKED: saved-note delete/Recently Deleted behavior missing: " + marker)
+          print(f"PASS: APK embeds corrected Web 513-derived bundle ({len(html)} chars; SHA-256 {target_hash}); editor delete button removed and saved-note delete actions retained")
           required_web_483=("if(kind!=='Photo')actions.append(gradBtn);",)
           missing_web_483=[x for x in required_web_483 if x not in html]
           if missing_web_483:
@@ -181,7 +186,7 @@ jobs:
               raise SystemExit("BLOCKED: Smart Reminder repeat UI/native bridge is incomplete")
           target=Path("diary-project/app/src/main/assets/index.html")
           target.write_text(html,encoding="utf-8")
-          print(f"PASS: Android APK source is the exact pinned Web 514 Diary HTML ({len(html)} chars; SHA-256 {target_hash})")
+          print(f"PASS: Android APK source is the exact pinned Web 513 Diary HTML ({len(html)} chars; SHA-256 {target_hash})")
           PY
           python3 - <<'PY'
           from pathlib import Path
@@ -462,13 +467,17 @@ jobs:
           from pathlib import Path
           updater=Path("scripts/add_online_diary_updates.py").read_text(encoding="utf-8")
           required=(
-              'val knownBrokenWeb514Hash = "73604f49e928736207c7f250ba3551111ecd0cdc22df733eaf531d159ebdc931"',
-              'val isKnownBrokenWeb514 = if (path == "index.html" && updated.isFile)',
-              'updated.isFile && !isKnownBrokenWeb514) updated.inputStream() else assets.open(path)',
+              'val supersededDiaryBundleHashes = setOf(',
+              '"2b020565adbd86b8d6cd4c7162f4407652fe833864450e28df660fd7401e6bf0"',
+              '"73604f49e928736207c7f250ba3551111ecd0cdc22df733eaf531d159ebdc931"',
+              '"78a5eec3051fbdfec4148c8ab8a4093e2c95c446ddcd966e5a71b00392ea71da"',
+              '"a22f72cce97b68ba51bf7288243f356e784bc8d246da2973b9afbd4e1b33a4cc"',
+              'val isSupersededDiaryBundle = if (path == "index.html" && updated.isFile)',
+              'updated.isFile && !isSupersededDiaryBundle) updated.inputStream() else assets.open(path)',
           )
           missing=[item for item in required if item not in updater]
-          if missing: raise SystemExit("BLOCKED: exact broken-Web-514 cache recovery guard missing: "+", ".join(missing))
-          print("PASS: exact broken Web 514 cache is bypassed in favor of the corrected APK asset without modifying saved data")
+          if missing: raise SystemExit("BLOCKED: exact superseded Diary bundle fallback guard missing: "+", ".join(missing))
+          print("PASS: original Web 513 and excluded Web 514/515 cached HTML hashes use the selected APK asset; cached file and saved data remain untouched")
           PY
           python3 scripts/add_online_diary_updates.py
           python3 - <<'PY'
@@ -555,7 +564,7 @@ jobs:
       - name: Apply independent Diary Android identity
         run: python3 scripts/apply_diary_identity.py
 
-      - name: Set approved Diary release version 1.0.224 (versionCode 223)
+      - name: Set approved Diary release version 1.0.225 (versionCode 224)
         working-directory: diary-project
         run: |
           python3 - <<'PY'
@@ -563,12 +572,12 @@ jobs:
           from pathlib import Path
           p = Path("app/build.gradle.kts")
           s = p.read_text(encoding="utf-8")
-          s, code_count = re.subn(r'versionCode\s*=\s*\d+', 'versionCode = 223', s, count=1)
-          s, name_count = re.subn(r'versionName\s*=\s*"[^"]+"', 'versionName = "1.0.224"', s, count=1)
+          s, code_count = re.subn(r'versionCode\s*=\s*\d+', 'versionCode = 224', s, count=1)
+          s, name_count = re.subn(r'versionName\s*=\s*"[^"]+"', 'versionName = "1.0.225"', s, count=1)
           if code_count != 1 or name_count != 1:
               raise SystemExit("Could not safely set exactly one Android versionCode/versionName")
           p.write_text(s, encoding="utf-8")
-          print("Set Diary release versionName=1.0.224, versionCode=223")
+          print("Set Diary release versionName=1.0.225, versionCode=224")
           PY
 
       - name: Fail closed unless source version matches the approved next Diary release
@@ -590,11 +599,11 @@ jobs:
           name = one(r'versionName\s*=\s*"([^"]+)"', "versionName")
           if package != "com.personal.diaryapp" or meta.get("packageName") != package:
               raise SystemExit("BLOCKED: APK package and update metadata do not match")
-          if code != 223 or name != "1.0.224":
-              raise SystemExit(f"BLOCKED: expected approved APK version 1.0.224/223, found {name}/{code}")
+          if code != 224 or name != "1.0.225":
+              raise SystemExit(f"BLOCKED: expected approved APK version 1.0.225/224, found {name}/{code}")
           feed_version = (int(meta.get("versionCode", 0)), meta.get("versionName"))
-          if feed_version != (222, "1.0.223") or int(meta.get("webVersion", 0)) != 514:
-              raise SystemExit(f"BLOCKED: update feed must remain My Diary 1.0.223/222 with corrected Web Update 514 before building: {feed_version}")
+          if feed_version != (223, "1.0.224") or int(meta.get("webVersion", 0)) != 513:
+              raise SystemExit(f"BLOCKED: update feed must remain My Diary 1.0.224/223 with selected Web Update 513 before building: {feed_version}")
           print(f"PASS: package={package}, release={name}/{code}; feed state is approved: {feed_version}")
           PY
 
@@ -719,7 +728,7 @@ jobs:
           echo "Release APK certificate matches the previously supplied SHA-256 fingerprint."
           rm -f app/diary-release.jks
 
-      - name: Publish verified Diary update 1.0.224 after release verification PASS
+      - name: Publish verified Diary update 1.0.225 after release verification PASS
         if: env.DIARY_RELEASE_READY == 'true'
         shell: bash
         run: |
@@ -728,7 +737,7 @@ jobs:
           test -s "$APK"
           SHA256="$(sha256sum "$APK" | awk '{print $1}')"
           cp "$APK" /tmp/My-Diary-verified.apk
-          printf '1.0.224\n223\n%s\n' "$SHA256" > /tmp/diary-release-version.txt
+          printf '1.0.225\n224\n%s\n' "$SHA256" > /tmp/diary-release-version.txt
           git fetch origin main
           git checkout -f -B diary-publish-main origin/main
           python3 - <<'PY'
@@ -736,8 +745,8 @@ jobs:
           from pathlib import Path
           meta = json.loads(Path("latest.json").read_text(encoding="utf-8"))
           feed_version = (int(meta.get("versionCode", 0)), meta.get("versionName"))
-          if meta.get("packageName") != "com.personal.diaryapp" or feed_version != (222, "1.0.223") or int(meta.get("webVersion", 0)) != 514:
-              raise SystemExit(f"BLOCKED: live main feed is not the exact approved APK 1.0.222 + Web 514 state: {feed_version}")
+          if meta.get("packageName") != "com.personal.diaryapp" or feed_version != (223, "1.0.224") or int(meta.get("webVersion", 0)) != 513:
+              raise SystemExit(f"BLOCKED: live main feed is not the exact approved APK 1.0.224 + selected Web 513 state: {feed_version}")
           lines = Path("/tmp/diary-release-version.txt").read_text(encoding="utf-8").splitlines()
           meta["appName"] = "My Diary"
           meta["packageName"] = "com.personal.diaryapp"
@@ -745,17 +754,17 @@ jobs:
           meta["versionCode"] = int(lines[1])
           meta["apkUrl"] = "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/My-Diary.apk"
           meta["sha256"] = lines[2]
-          meta["releaseNotes"] = "My Diary 1.0.224: corrected cumulative APK upgrading 1.0.223, embedding the syntax-verified Web Update 514 bundle. Web 514 startup syntax and placeholder CSS placement are fixed; existing native functions and saved Diary data are preserved."
+          meta["releaseNotes"] = "My Diary 1.0.225: cumulative rebuild from the user-confirmed My Diary 1.0.222 / Web 486 baseline, embedding retained Web Updates 487–513 only. Web Update 514 and later are excluded from the APK. Existing Android features, signing identity, and saved Diary data are preserved."
           meta["webSha256"] = hashlib.sha256(Path("web-source/index.html").read_bytes()).hexdigest()
           Path("latest.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           PY
           cp /tmp/My-Diary-verified.apk My-Diary.apk
-          cp /tmp/My-Diary-verified.apk My-Diary-1.0.224.apk
+          cp /tmp/My-Diary-verified.apk My-Diary-1.0.225.apk
           python3 -m json.tool latest.json >/dev/null
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add My-Diary.apk My-Diary-1.0.224.apk latest.json
-          git commit -m "Publish My Diary update 1.0.224 with corrected Web 514"
+          git add My-Diary.apk My-Diary-1.0.225.apk latest.json
+          git commit -m "Publish My Diary update 1.0.225 with retained Web 513"
           git push origin HEAD:main
       - name: Upload unsigned Release APK for private owner-side signing
         if: env.DIARY_RELEASE_READY != 'true'
@@ -770,7 +779,7 @@ jobs:
         if: env.DIARY_RELEASE_READY == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: My-Diary-1.0.224-signed-APK
+          name: My-Diary-1.0.225-signed-APK
           path: diary-project/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 30
@@ -786,7 +795,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: My-Diary-1.0.224-debug-APK
+          name: My-Diary-1.0.225-debug-APK
           path: diary-project/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14

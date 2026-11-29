@@ -678,8 +678,6 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
 #diaryMyNotesSearch::placeholder,
 #diaryMyNotesTitle::placeholder,
 #diaryMyNotesText::placeholder { color:#64766a; opacity:1; }
-/* Web 514 fix: lower only the large note-box placeholder, not the user's typed text. */
-#diaryMyNotesText::placeholder{line-height:2.1!important;}
 .dark #diaryMyNotesSearch,
 .dark #diaryMyNotesSearch::placeholder,
 .dark #diaryMyNotesTitle,
@@ -3644,20 +3642,22 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
   clearDraftX.hidden=true;
   clearDraftX.addEventListener('click',function(){if(activeId===null)newNote();else clearEditedNoteDraft();updateDiaryDraftClearXVisibility();});
   editor.appendChild(clearDraftX);
+  var label1=el('label',{for:'diaryMyNotesTitle'},t('noteTitle'));label1.hidden=true;
   var title=el('input',{id:'diaryMyNotesTitle',type:'text',maxlength:'160',dir:'auto',placeholder:t('noteTitle')});
   title.addEventListener('input',updateDiaryDraftClearXVisibility);
   var coverFormatControls=makeDiaryTextFormatControls('cover','diaryMyNotesTitle');
   var coverPicker=makeDiaryImageSection('Cover',t('coverImage'));
   var coverButton=coverPicker.querySelector('#diaryDiaryCoverBtn');
   var coverInput=coverPicker.querySelector('#diaryDiaryCoverFile');
-  var label1Row=el('div',{class:'diary-diary-field-label-row'});if(coverButton)label1Row.appendChild(coverButton);
+  var label1Row=el('div',{class:'diary-diary-field-label-row'});label1Row.appendChild(label1);if(coverButton)label1Row.appendChild(coverButton);
+  var label2=el('label',{for:'diaryMyNotesText'},t('noteBody'));label2.hidden=true;
   var note=el('textarea',{id:'diaryMyNotesText',dir:'auto',spellcheck:'true',placeholder:t('noteBody')});
   note.addEventListener('input',updateDiaryDraftClearXVisibility);
   var detailFormatControls=makeDiaryTextFormatControls('detail','diaryMyNotesText');
   var detailPicker=makeDiaryImageSection('Detail',t('detailImage'));
   var detailButton=detailPicker.querySelector('#diaryDiaryDetailBtn');
   var detailInput=detailPicker.querySelector('#diaryDiaryDetailFile');
-  var label2Row=el('div',{class:'diary-diary-field-label-row'});if(detailButton)label2Row.appendChild(detailButton);
+  var label2Row=el('div',{class:'diary-diary-field-label-row'});label2Row.appendChild(label2);if(detailButton)label2Row.appendChild(detailButton);
   attachDiaryColourChooser(coverButton,coverInput,'Cover');attachDiaryColourChooser(detailButton,detailInput,'Detail');
   var photoInput=el('input',{id:'diaryMyNotesPhotoInput',type:'file',accept:'image/*'});photoInput.style.display='none';
   var photoBtn=el('button',{id:'diaryMyNotesPhotoBtn',type:'button',class:'secondary'},t('addPhoto'));

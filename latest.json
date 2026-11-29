@@ -7,8 +7,8 @@
   "sha256": "0c2df3a579cbc549825a4bc242197f38e9bd5614d9a90b75964ba5c08a7d4e74",
   "releaseNotes": "My Diary 1.0.224: corrected cumulative APK upgrading 1.0.223, embedding the syntax-verified Web Update 514 bundle. Web 514 startup syntax and placeholder CSS placement are fixed; existing native functions and saved Diary data are preserved.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 515,
+  "webVersion": 513,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "a22f72cce97b68ba51bf7288243f356e784bc8d246da2973b9afbd4e1b33a4cc",
-  "webReleaseNotes": "Web Update 515: removed the unintended “Note Hataayein” button from the Diary editor action row. Note deletion controls in saved-note lists and Recently Deleted remain unchanged; no saved data or other Diary features are changed."
+  "webSha256": "2b020565adbd86b8d6cd4c7162f4407652fe833864450e28df660fd7401e6bf0",
+  "webReleaseNotes": "Web 513-derived APK bundle: cumulative retained Web Updates 487–513 on the user-confirmed 1.0.222 / Web 486 baseline. The unintended “Note Hataayein” editor button is removed; saved-note list delete, multi-select delete, and Recently Deleted controls remain. Web 514 and 515 are excluded."
 }
