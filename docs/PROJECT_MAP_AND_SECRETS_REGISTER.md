@@ -1,3 +1,16 @@
+## APK 1.0.226 — cumulative Web Update 512 bundle — 2026-11-29
+
+- Built **My Diary 1.0.226**, **versionCode 225**, package `com.personal.diaryapp`, as a clean in-place upgrade build from the user-confirmed **My Diary 1.0.222 / versionCode 221 / Web 486** baseline.
+- The APK embeds the exact published `web-source/index.html` for **Web Update 512**. It therefore includes all retained Web Updates **487–512** on top of the Web 486 baseline. **Web 513 and all later work are excluded.**
+- Exact published Web source and mirror are byte-identical: Git blob SHA `4f844f42df5b0d74568b10c0218e5c1c83a767a4`. Verified UTF-8 Web SHA-256: `c94adc53fdda55ec51c9d93de515f1b4fef7953cc894d4ce542201213f2974dd`; `latest.json` advertises Web Update 512 with this same hash.
+- APK SHA-256: `eae783d91f73fdaf22184f2ba4352c9ccf169b416e1693c8b745346b6ff9b406`. Published as `My-Diary.apk` and `My-Diary-1.0.226.apk` (same Git blob SHA `7020708cb0a3bb0c1b38ad44fc92f23740eabe6f`). The update feed now advertises versionName `1.0.226`, versionCode `225`, and Web Update `512`.
+- Verification: original Android project checks PASS; source/mirror byte identity and exact Web 512 SHA guard PASS; package/version/feed guard PASS; debug build PASS; signed Release build PASS; signing certificate fingerprint PASS; publication and signed APK artifact upload PASS. Verified signing certificate SHA-256 fingerprint: `23A4E93F3C7911DCE18389EA583548700C6AD6A3759707F1CD222D07E2408B5A`.
+- GitHub Actions build run **46258231616** completed **success**: https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/46258231616. Signed APK artifact ID: `15309251156` (2,051,160 bytes). Workflow preparation commit: `73cf962581ec150ea1b31b0875c548afa1a2bc13`; APK publication commit: `dadaeb7c7c85b695a6396c0b07b5d2a2b56f1f7f`.
+- Safety backup of the prior main state: `backup/pre-clean-web512-apk-build-2026-11-29`. Master Register backup before this entry: `backups/2026-11-29-before-apk-1.0.226-register-update.md`.
+- **Phone installation / in-place upgrade test: pending user confirmation.** Do not mark Phone Test PASS until the user confirms installation over the currently installed app and Check for Updates on the phone.
+
+---
+
 ## Web Update 512 — reduce camera safe-area gap by about half — 2026-11-29
 - User asked to reduce the camera-to-Diary gap to about half after Web Update 511. Changed only the existing mobile-only safe-area CSS values for the normal Diary panel: top padding now uses half of `safe-area-inset-top` (with the existing 10px minimum), and the max-height compensation uses the corresponding half inset so the panel's lower edge and 📚 Sab Notes position are intended to remain unchanged.
 - Full-screen All Notes and Recently Deleted remain excluded. No JavaScript, Diary opening/closing logic, button dimensions/style/label/click behavior, stored notes/photos, PINs, locks, reminders, widgets, other modules, or APK were changed.
