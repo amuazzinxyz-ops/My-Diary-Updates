@@ -598,3 +598,14 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - Do not clear app data or uninstall as a troubleshooting step. Preserve all existing Diary notes, photos, PINs, locks, and saved data. Phone Test for 1.0.224 remains pending until user confirmation.
 
 - Additional safety repair in the replacement APK: the Android WebView asset path handler now checks the SHA-256 of the previously published broken Web 514 file (`73604f49e928736207c7f250ba3551111ecd0cdc22df733eaf531d159ebdc931`). If and only if that exact known-bad HTML file is present, WebView serves the corrected APK-bundled asset instead. The old file is not deleted or overwritten by this fallback, and this check does not read, modify, or clear Diary notes, photos, PINs, locks, or other app data. The normal Check for Update path can then replace the bad HTML with the corrected Web 514 file after SHA-256 verification.
+
+
+## Web Update 515 — Remove unintended Diary editor “Note Hataayein” button — 2026-11-29
+
+- User reported an unexpected **“Note Hataayein”** button in the Diary editor and asked for it to be removed.
+- Source inspection identified it as the extra `diaryMyNotesDelete` button inserted into the editor action row. Removed only that button and its direct DOM wiring/display references. The existing saved-note list delete actions, multi-select delete, Recently Deleted restore/permanent-delete controls, and the underlying safe delete-to-trash implementation are retained.
+- No note storage, saved notes, photos, PINs, locks, reminders, widgets, or other module behavior was changed. APK remains **My Diary 1.0.224 / versionCode 223**; no APK build requested or performed.
+- Safety backup branch: `backup/before-web515-remove-extra-note-button-2026-11-29`.
+- Working branch: `fix/web515-remove-extra-note-delete-button-2026-11-29`.
+- Source and mirror are updated together and must remain byte-identical. UTF-8 SHA-256: `a22f72cce97b68ba51bf7288243f356e784bc8d246da2973b9afbd4e1b33a4cc`. `latest.json` declares Web Update **515** with this exact SHA-256.
+- Automated syntax and publish checks are pending. **Phone Test pending** — do not mark PASS until the user confirms the unwanted editor button is gone and normal note saving/opening/deletion still works.
