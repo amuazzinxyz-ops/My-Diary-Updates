@@ -1,3 +1,14 @@
+## Web Update 513 — Diary field hints inside their own boxes — 2026-11-29
+- User requested the two Diary writing-field hints be moved inside their own boxes, matching the intended placeholder style: name field **“Note Ka Naam Likhein”** and note body field **“Yahan Apni Note Likhein”**.
+- Updated only the Roman Hindi wording for these two hints, set each as its corresponding input/textarea placeholder, and hid the duplicate external labels. The cover image button and detail image button remain available; the detail row was deliberately retained.
+- Placeholder text is refreshed when the Diary language is changed. Note saving, searching, formatting, photos, data storage, PIN/locks, reminders, widgets, and other modules were not intentionally changed.
+- Safety backup branch: `backup/pre-web513-diary-input-hints-2026-11-29`. Working branch: `fix/web513-diary-input-hints-2026-11-29`.
+- Source and mirror are expected to be byte-identical; Web Update 513 SHA-256: `b7caf89f23a361af3d8df53980037421a03b0b5bbbee71c98b016dc74a6f8ce7`; `latest.json` advertises Web Update 513 with this hash.
+- Static checks only; **Phone Test pending**. Please verify both hints appear inside their respective boxes and the cover/detail photo controls still work.
+- APK remains My Diary 1.0.222 / versionCode 221; no APK built or modified.
+
+---
+
 ## Web Update 512 — reduce camera safe-area gap by about half — 2026-11-29
 - User asked to reduce the camera-to-Diary gap to about half after Web Update 511. Changed only the existing mobile-only safe-area CSS values for the normal Diary panel: top padding now uses half of `safe-area-inset-top` (with the existing 10px minimum), and the max-height compensation uses the corresponding half inset so the panel's lower edge and 📚 Sab Notes position are intended to remain unchanged.
 - Full-screen All Notes and Recently Deleted remain excluded. No JavaScript, Diary opening/closing logic, button dimensions/style/label/click behavior, stored notes/photos, PINs, locks, reminders, widgets, other modules, or APK were changed.
