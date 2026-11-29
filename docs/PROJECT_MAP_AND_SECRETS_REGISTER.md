@@ -3,7 +3,7 @@
 - Full-screen All Notes and Recently Deleted remain excluded. No JavaScript, Diary opening/closing logic, button dimensions/style/label/click behavior, stored notes/photos, PINs, locks, reminders, widgets, other modules, or APK were changed.
 - Safety backup branch: `backup/pre-web512-half-camera-gap-2026-11-29`. Working branch: `fix/web512-half-camera-gap-2026-11-29`.
 - Source and mirror are byte-identical. UTF-8 SHA-256: `c94adc53fdda55ec51c9d93de515f1b4fef7953cc894d4ce542201213f2974dd`; `latest.json` advertises Web Update 512 with the same hash.
-- Static scope checks only; phone verification pending. Please verify camera clearance, unchanged 📚 Sab Notes position/visibility, and normal Diary open/close.
+- Static scope checks completed. **Phone Test PASS — user confirmed 2026-11-29**: Web Update 512 camera gap adjustment accepted; 📚 Sab Notes position/visibility and normal Diary behavior passed in the user's phone test.
 - APK remains My Diary 1.0.222 / versionCode 221; no APK built or modified.
 
 ---
