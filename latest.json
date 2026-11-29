@@ -10,5 +10,5 @@
   "webVersion": 515,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "e842630f3934425a7e711c64ba24aa1933a3a315b720601db02c27d304cd2e1d",
-  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
+  "webReleaseNotes": "My Diary Web Update 515: Remove the visible “Naam ka design” and “Likhai ka design” headings from Diary formatting controls. Font size, font family, bold, italic, underline, and text-colour controls remain available and unchanged. No saved notes/photos, PINs, locks, reminders, widgets, other modules, or APK changes."
 }
