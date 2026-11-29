@@ -607,5 +607,5 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - No note storage, saved notes, photos, PINs, locks, reminders, widgets, or other module behavior was changed. APK remains **My Diary 1.0.224 / versionCode 223**; no APK build requested or performed.
 - Safety backup branch: `backup/before-web515-remove-extra-note-button-2026-11-29`.
 - Working branch: `fix/web515-remove-extra-note-delete-button-2026-11-29`.
-- Source and mirror are updated together and must remain byte-identical. UTF-8 SHA-256: `b113ddaff8372855663683267801ea4991897246076056368b25f67e057ba118`. `latest.json` declares Web Update **515** with this exact SHA-256.
+- Source and mirror are updated together and must remain byte-identical. UTF-8 SHA-256: `a22f72cce97b68ba51bf7288243f356e784bc8d246da2973b9afbd4e1b33a4cc`. `latest.json` declares Web Update **515** with this exact SHA-256.
 - Automated syntax and publish checks are pending. **Phone Test pending** — do not mark PASS until the user confirms the unwanted editor button is gone and normal note saving/opening/deletion still works.
