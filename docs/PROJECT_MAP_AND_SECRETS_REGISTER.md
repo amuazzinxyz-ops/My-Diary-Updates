@@ -1,3 +1,14 @@
+## Web Update 518 — Diary clear × button 30×30 px — 2026-11-30
+
+- User requested a cautious size-only test to see whether reducing the Diary draft clear (×) button from 34×34 px to 30×30 px resolves the name-field vertical shift.
+- Changed only the existing visible button CSS dimensions: `width:30px;height:30px` (previously 34px × 34px). Kept its right alignment (`margin-left:auto`), 9px bottom margin, border, colors, font, shadow, hidden behavior, DOM placement, click handler, and visibility logic unchanged.
+- No JavaScript, Diary editor startup/opening code, saved notes/photos, PINs, locks, reminders, widgets, other modules, or APK files were changed.
+- Safety backup branch: `backup/pre-web518-clear-x-30px-2026-11-30`. Register backup branch: `backup/pre-web518-register-2026-11-30`. Working branch: `fix/web518-clear-x-30px-2026-11-30`.
+- Web-only publish will increment the live web version from 517 to 518 and update the mirror/checksum through the existing publisher workflow after merge. APK remains My Diary **1.0.226 / versionCode 225**.
+- **Phone Test pending** — user must verify Diary opening, typing/clearing behavior, and button click after Check for Update.
+
+---
+
 ## Web Update 517 — restore original Diary clear-button behavior — 2026-11-29
 
 - User reported Web Update 516 caused the hidden clear-button space to remain after text was cleared, so the previous behavior did not return. Rolled back only the Web Update 516 CSS override. Both `web-source/index.html` and `diary-web/index.html` are restored byte-for-byte to the exact Web Update 515 source (Git blob SHA `d61eb168a41964c85e927f72404e45262e5296aa`).
