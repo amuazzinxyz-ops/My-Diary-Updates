@@ -468,7 +468,7 @@ jobs:
           updater=Path("scripts/add_online_diary_updates.py").read_text(encoding="utf-8")
           required=(
               'val supersededDiaryBundleHashes = setOf(',
-              '"2b020565adbd86b8d6cd4c7162f4407652fe833864450e28df660fd7401e6bf0"',
+              '"b7caf89f23a361af3d8df53980037421a03b0b5bbbee71c98b016dc74a6f8ce7"',
               '"73604f49e928736207c7f250ba3551111ecd0cdc22df733eaf531d159ebdc931"',
               '"78a5eec3051fbdfec4148c8ab8a4093e2c95c446ddcd966e5a71b00392ea71da"',
               '"a22f72cce97b68ba51bf7288243f356e784bc8d246da2973b9afbd4e1b33a4cc"',
