@@ -133,7 +133,6 @@ jobs:
           if "label2Row.hidden=true" in html:
               raise SystemExit("BLOCKED: Web 514-only outer-hint removal leaked into the Web 513 APK bundle")
           print(f"PASS: APK embeds exact retained Web 513 source/mirror ({len(html)} chars; SHA-256 {target_hash}); live feed remains Web 514")
-          PY
           required_web_483=("if(kind!=='Photo')actions.append(gradBtn);",)
           missing_web_483=[x for x in required_web_483 if x not in html]
           if missing_web_483:
