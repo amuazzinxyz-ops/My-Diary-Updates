@@ -1,3 +1,14 @@
+## Web Update 513 — Diary hints inside their fields; remove outside labels — 2026-11-29
+- Starting from the currently published Web 512 source, changed only the Diary name/body hint presentation and wording.
+- The name field now shows **“Note Ka Naam Likhein”** inside its own box; the note body field shows **“Yahan Apni Note Likhein”** inside the large box.
+- Removed the two outside label elements completely. Kept the Cover Photo and Detail Photo buttons in their existing rows; neither photo control was removed or moved out of its row.
+- Placeholder text is refreshed when the Diary language changes. No save/search/formatting/photo handling, note storage, PIN/locks, reminders, widgets, other modules, or APK changes were made.
+- Safety backup branch: `backup/pre-web513-publish-from-web512-2026-11-29`. Working branch: `fix/publish-web513-diary-hints-2026-11-29`.
+- Web-only publication will increment the live feed from Web 512 to Web 513 and generate the mirror/checksum through the existing publisher workflow. Static verification and publication are pending; **Phone Test pending**.
+- APK remains My Diary 1.0.226 / versionCode 225; this Web Update does not build or modify an APK.
+
+---
+
 ## APK 1.0.226 — cumulative Web Update 512 bundle — 2026-11-29
 
 - Built **My Diary 1.0.226**, **versionCode 225**, package `com.personal.diaryapp`, as a clean in-place upgrade build from the user-confirmed **My Diary 1.0.222 / versionCode 221 / Web 486** baseline.
