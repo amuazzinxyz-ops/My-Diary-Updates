@@ -153,7 +153,29 @@ handler = r"""
         override fun handle(path: String): WebResourceResponse? {
             return try {
                 val updated = File(filesDir, "diary-web/index.html")
-                val stream = if (path == "index.html" && updated.isFile) updated.inputStream() else assets.open(path)
+                // Exact-hash recovery: known superseded Diary HTML bundles use the APK's selected Web 513 asset.
+                // Only the HTML source choice changes; the cached file and all Diary user data remain untouched.
+                val supersededDiaryBundleHashes = setOf(
+                    "b7caf89f23a361af3d8df53980037421a03b0b5bbbee71c98b016dc74a6f8ce7", // original Web 513 before editor-button removal
+                    "73604f49e928736207c7f250ba3551111ecd0cdc22df733eaf531d159ebdc931", // broken Web 514
+                    "78a5eec3051fbdfec4148c8ab8a4093e2c95c446ddcd966e5a71b00392ea71da", // corrected Web 514, excluded by request
+                    "a22f72cce97b68ba51bf7288243f356e784bc8d246da2973b9afbd4e1b33a4cc"  // accidental Web 515, excluded by request
+                )
+                val isSupersededDiaryBundle = if (path == "index.html" && updated.isFile) {
+                    try {
+                        val md = java.security.MessageDigest.getInstance("SHA-256")
+                        updated.inputStream().use { input ->
+                            val buffer = ByteArray(16384)
+                            while (true) {
+                                val count = input.read(buffer)
+                                if (count < 0) break
+                                md.update(buffer, 0, count)
+                            }
+                        }
+                        md.digest().joinToString("") { "%02x".format(it.toInt() and 0xff) } in supersededDiaryBundleHashes
+                    } catch (_: Exception) { false }
+                } else false
+                val stream = if (path == "index.html" && updated.isFile && !isSupersededDiaryBundle) updated.inputStream() else assets.open(path)
                 val mime = if (path.endsWith(".html", true)) "text/html" else android.webkit.MimeTypeMap.getSingleton().getMimeTypeFromExtension(path.substringAfterLast('.', "")) ?: "application/octet-stream"
                 val noCacheHeaders = mapOf(
                     "Cache-Control" to "no-store, no-cache, must-revalidate, max-age=0",

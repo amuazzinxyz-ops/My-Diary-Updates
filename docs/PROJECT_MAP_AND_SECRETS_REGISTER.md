@@ -1,3 +1,26 @@
+## Web Update 514 — remove outer Diary hints and lower large-box hint slightly — 2026-11-29
+- User clarified that the two old hint texts outside the Diary fields must be removed completely (not merely hidden), while keeping the new hints inside their respective fields.
+- Removed the external label elements from the two Diary field rows. The rows remain in place for their existing Cover and Detail photo buttons.
+- Slightly lowered only the large note-box placeholder “Yahan Apni Note Likhein” using its placeholder line-height; typed text positioning, box size, and note-writing behavior are unchanged.
+- No changes to the name-field hint, note saving, search, formatting, photo controls, stored data, PIN/locks, reminders, widgets, other modules, or APK.
+- Safety backup branch: `backup/pre-web514-diary-hint-position-2026-11-29`. Working branch: `fix/web514-diary-hint-position-2026-11-29`.
+- Source and mirror are byte-identical. UTF-8 SHA-256: `73604f49e928736207c7f250ba3551111ecd0cdc22df733eaf531d159ebdc931`; `latest.json` advertises Web Update 514 with the same hash.
+- Static checks only; **Phone Test pending**. Verify the two external labels are gone, both hints remain inside their boxes, the large-box hint sits slightly lower, and Cover/Detail photo buttons remain available.
+- APK remains My Diary 1.0.222 / versionCode 221; no APK built or modified.
+
+---
+
+## Web Update 513 — Diary field hints inside their own boxes — 2026-11-29
+- User requested the two Diary writing-field hints be moved inside their own boxes, matching the intended placeholder style: name field **“Note Ka Naam Likhein”** and note body field **“Yahan Apni Note Likhein”**.
+- Updated only the Roman Hindi wording for these two hints, set each as its corresponding input/textarea placeholder, and hid the duplicate external labels. The cover image button and detail image button remain available; the detail row was deliberately retained.
+- Placeholder text is refreshed when the Diary language is changed. Note saving, searching, formatting, photos, data storage, PIN/locks, reminders, widgets, and other modules were not intentionally changed.
+- Safety backup branch: `backup/pre-web513-diary-input-hints-2026-11-29`. Working branch: `fix/web513-diary-input-hints-2026-11-29`.
+- Source and mirror are expected to be byte-identical; Web Update 513 SHA-256: `b7caf89f23a361af3d8df53980037421a03b0b5bbbee71c98b016dc74a6f8ce7`; `latest.json` advertises Web Update 513 with this hash.
+- Static checks only; **Phone Test pending**. Please verify both hints appear inside their respective boxes and the cover/detail photo controls still work.
+- APK remains My Diary 1.0.222 / versionCode 221; no APK built or modified.
+
+---
+
 ## Web Update 512 — reduce camera safe-area gap by about half — 2026-11-29
 - User asked to reduce the camera-to-Diary gap to about half after Web Update 511. Changed only the existing mobile-only safe-area CSS values for the normal Diary panel: top padding now uses half of `safe-area-inset-top` (with the existing 10px minimum), and the max-height compensation uses the corresponding half inset so the panel's lower edge and 📚 Sab Notes position are intended to remain unchanged.
 - Full-screen All Notes and Recently Deleted remain excluded. No JavaScript, Diary opening/closing logic, button dimensions/style/label/click behavior, stored notes/photos, PINs, locks, reminders, widgets, other modules, or APK were changed.
@@ -543,3 +566,66 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - Source and mirror updated identically. UTF-8 SHA-256: `8490a16c7192c6533c00535ac296df26d9b5dcfc8a725fefb41e8ae684834bab`; `latest.json` declares Web Update **503** with the same hash.
 - **Phone Test PASS — user confirmed on 2026-11-28.** Web Update 503 is confirmed by the user as passing the phone test. APK remains My Diary 1.0.222 / versionCode 221; no APK built or modified.
 - APK remains My Diary 1.0.222 / versionCode 221. No APK built or modified.
+
+## APK 1.0.223 — Cumulative Web 487–513 release — 2026-11-29
+
+- Built and published **My Diary 1.0.223 / versionCode 222** as an upgrade over the previously phone-tested **1.0.222 / versionCode 221**.
+- APK embeds the exact retained Web Update **513** bundle (the cumulative requested Web 487–513 range). Web 514 was deliberately excluded from the APK. The live Web Update feed remains Web 514 separately; installing this APK does not itself apply Web 514.
+- Web 513 source and mirror were checked byte-identical. Build verification pinned the retained Web 513 source commit and checked its registered SHA-256; Web 514-only content was explicitly blocked.
+- Existing release checks passed: Diary package identity, version gate, original Android feature checks, signing-keystore/alias validation, and release signing certificate fingerprint match with the previously supplied certificate. Debug build, signed release build, APK artifact upload, and publish step completed successfully.
+- Published `latest.json` declares versionName **1.0.223**, versionCode **222**, APK SHA-256: `0f78b4b7c72d6a955d4e9bcda2241824c84783e74f84fc368c52641598045ea5`. Web feed remains version **514** with its existing SHA-256.
+- Signed APK artifact: `My-Diary-1.0.223-signed-APK`; GitHub Actions run: `46252316572`. APK is available at `My-Diary.apk` and `My-Diary-1.0.223.apk` on main.
+- **Phone Test pending.** Do not mark PASS until the user confirms installation over 1.0.222, diary opens, existing notes/photos/PINs/data remain intact, and expected functions work.
+
+## APK 1.0.223 — user-reported launch failure — 2026-11-29
+
+- **Phone Test FAIL — user reported on 2026-11-29: “Diary khulti nahi” (My Diary does not open).** The release must not be treated as phone-tested or successful for use.
+- Stop further rollout/testing of APK 1.0.223 until the launch failure is isolated and corrected. Do not clear app data, uninstall, or overwrite the user's existing installation as a diagnostic step; preserve local Diary data.
+- Build-side checks observed so far: JavaScript syntax check of the embedded HTML scripts passed, release signing certificate fingerprint matched the previously supplied certificate, and CI build/publish completed. These checks do **not** prove the app launches on a real phone.
+- No root cause is confirmed yet. Need distinguish whether Android closes/crashes immediately, or the app opens to a blank/loading screen; inspect launch/runtime logs and compare against the exact phone-tested 1.0.222 baseline before any source change or replacement APK.
+- Keep Phone Test status **FAIL / investigation pending**. Do not mark PASS without the user's confirmation.
+
+## Web Update 514 — startup syntax failure isolated and corrected — 2026-11-29
+
+- User clarified the failure: after Web Update 514 was applied, My Diary stayed on the Welcome Screen showing only a line; the Diary editor/home did not open.
+- Root cause confirmed in Web 514 source: a literal newline had been inserted inside a single-quoted JavaScript string passed to `reportWindow.document.write(...)`. This made the first inline JavaScript block fail parsing with `SyntaxError: Invalid or unexpected token`. The prior Web 513 bundle passed the same script parse check.
+- The placeholder CSS had also been placed inside the generated report-window HTML string rather than the main Diary page stylesheet, so it did not reliably adjust the actual Diary note-box hint.
+- Corrected Web 514 with the smallest source change: remove the unintended line break from the report HTML string, remove the misplaced CSS from that string, and place the placeholder-only `line-height:2.1` rule in the main Diary stylesheet. The rule targets only `#diaryMyNotesText::placeholder`; typed note text positioning is unchanged. Both external field labels remain removed, and the existing in-field hints and Cover/Detail photo controls remain.
+- Corrected source and `diary-web/index.html` mirror are byte-identical. UTF-8 SHA-256: `78a5eec3051fbdfec4148c8ab8a4093e2c95c446ddcd966e5a71b00392ea71da`. `latest.json` Web Update 514 hash updated to this value.
+- Both inline JavaScript blocks in corrected Web 514 pass JavaScript syntax parsing. Release workflow now pins the corrected Web 514 source/mirror, validates the exact SHA-256, verifies the requested label/placeholder changes, and runs `node --check` against every inline JavaScript block before building.
+- Safety backup branch: `backup/before-apk-1.0.224-web514-fix-2026-11-29`. Working branch: `fix/apk-1.0.224-web514-startup-syntax-2026-11-29`.
+- Replacement release built and published: My Diary **1.0.224 / versionCode 223**, cumulative APK embedding corrected Web 514. GitHub Actions run **46253905330** completed successfully; Debug Build, signed Release build, existing signing-certificate verification, APK artifact upload, and publish steps all passed. Signed artifact: `My-Diary-1.0.224-signed-APK` (artifact ID `15306988433`). Published APK SHA-256: `0c2df3a579cbc549825a4bc242197f38e9bd5614d9a90b75964ba5c08a7d4e74`; `latest.json` declares versionName `1.0.224`, versionCode `223`, and the same hash. APK file was extracted from the signed artifact and its SHA-256 independently matched `latest.json`. Do not treat APK 1.0.223 as safe or phone-tested; its phone test remains **FAIL**.
+- Do not clear app data or uninstall as a troubleshooting step. Preserve all existing Diary notes, photos, PINs, locks, and saved data. Phone Test for 1.0.224 remains pending until user confirmation.
+
+- Additional safety repair in the replacement APK: the Android WebView asset path handler now checks the SHA-256 of the previously published broken Web 514 file (`73604f49e928736207c7f250ba3551111ecd0cdc22df733eaf531d159ebdc931`). If and only if that exact known-bad HTML file is present, WebView serves the corrected APK-bundled asset instead. The old file is not deleted or overwritten by this fallback, and this check does not read, modify, or clear Diary notes, photos, PINs, locks, or other app data. The normal Check for Update path can then replace the bad HTML with the corrected Web 514 file after SHA-256 verification.
+
+
+## Web Update 515 — Remove unintended Diary editor “Note Hataayein” button — 2026-11-29
+
+- User reported an unexpected **“Note Hataayein”** button in the Diary editor and asked for it to be removed.
+- Source inspection identified it as the extra `diaryMyNotesDelete` button inserted into the editor action row. Removed only that button and its direct DOM wiring/display references. The existing saved-note list delete actions, multi-select delete, Recently Deleted restore/permanent-delete controls, and the underlying safe delete-to-trash implementation are retained.
+- No note storage, saved notes, photos, PINs, locks, reminders, widgets, or other module behavior was changed. APK remains **My Diary 1.0.224 / versionCode 223**; no APK build requested or performed.
+- Safety backup branch: `backup/before-web515-remove-extra-note-button-2026-11-29`.
+- Working branch: `fix/web515-remove-extra-note-delete-button-2026-11-29`.
+- Source and mirror are updated together and must remain byte-identical. UTF-8 SHA-256: `a22f72cce97b68ba51bf7288243f356e784bc8d246da2973b9afbd4e1b33a4cc`. `latest.json` declares Web Update **515** with this exact SHA-256.
+- Automated syntax and publish checks are pending. **Phone Test pending** — do not mark PASS until the user confirms the unwanted editor button is gone and normal note saving/opening/deletion still works.
+
+
+## Correct cumulative APK rebuild — 1.0.222 / Web 486 + retained Web 487–513 only — 2026-11-29
+
+- User clarified the required baseline: **My Diary 1.0.222 / versionCode 221**, containing Web Update 486. The requested cumulative additions are the retained Web Updates **487 through 513**. **Web 514 and Web 515 are excluded** from the new APK.
+- The exact retained Web 513 source is pinned to commit `d45eece249435afb065a645983cf9d78c97fce31`; this is Web 513 plus only the requested removal of the unintended “Note Hataayein” editor button. Source and mirror are byte-identical (Git blob `49d9f06265c5d360d8fda6f49c6882fe537a7663`) and the verified UTF-8 SHA-256 is `2b020565adbd86b8d6cd4c7162f4407652fe833864450e28df660fd7401e6bf0`.
+- The editor-only `diaryMyNotesDelete` button and its DOM wiring are removed. The existing saved-note list delete action, multi-select delete, Recently Deleted controls, and safe delete-to-trash function are verified to remain in the HTML.
+- The source retains the Web 513 in-field hints and hidden duplicate outer labels; Web 514-only note placeholder CSS is absent. The accidental Web 515 bundle is excluded from the active feed.
+- Android cache safety: the new APK's WebView handler checks only the SHA-256 of `filesDir/diary-web/index.html`. If it matches original Web 513 (before the editor-button removal), broken Web 514, corrected Web 514, or accidental Web 515, WebView serves the selected APK-bundled Web 513-derived HTML instead. It does **not** delete or overwrite the cached HTML and does not touch notes, photos, PINs, locks, or other app data.
+- The earlier PR #550 build workflow was not reused because its old workflow lacked newer safety guards. The current main build workflow is updated minimally to pin this Web 513-derived bundle while retaining current project, signing-certificate, updater, saved-data, native feature, and inline-JavaScript verification guards.
+- The current published APK metadata is My Diary **1.0.224 / versionCode 223**. Therefore, to allow a normal in-place upgrade even if that newer build is installed, the next unique release number is **My Diary 1.0.225 / versionCode 224**. Its web bundle is based on the user's specified 1.0.222 + Web 486 baseline with retained Web 487–513 additions only.
+- Safety backup branch: `backup/main-before-correct-1.0.223-web513-build-2026-11-29`. Working branch: `build/correct-1.0.223-from-1.0.222-web513-2026-11-29`.
+- Build/publish workflow and device tests are pending. Do not call this APK built or Phone Test PASS until signed build, APK hash/signature, embedded bundle, and the user's device test are verified.
+
+
+## Web 513-only build guard correction — 2026-11-29
+
+- First run of the corrected build workflow: GitHub Actions run **46256749329** (run 620) stopped at the cache-fallback guard before asset embedding, Gradle build, signing, or publishing. Cause: the workflow guard mistakenly expected the **new selected bundle hash** in the list of **superseded cached bundle hashes**, while the updater correctly contained the **original Web 513 hash** for cache replacement.
+- Corrected only that guard expectation. The selected Web 513-derived bundle remains pinned to SHA-256 `2b020565adbd86b8d6cd4c7162f4407652fe833864450e28df660fd7401e6bf0`; the fallback guard separately checks original Web 513 `b7caf89f23a361af3d8df53980037421a03b0b5bbbee71c98b016dc74a6f8ce7`, broken/corrected Web 514, and accidental Web 515 hashes.
+- No APK was built or published by run 46256749329. New build attempt is pending this correction.
