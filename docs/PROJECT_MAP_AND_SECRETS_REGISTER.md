@@ -3,7 +3,7 @@
 - Root cause addressed: the normal Diary panel was shifted down by the existing 8px mobile-only position adjustment. Added one mobile CSS override setting that panel's top offset to 0; full-screen All Notes and Recently Deleted views are excluded and retain their existing positioning.
 - Safety backup branch: `backup/pre-web510-sab-notes-bottom-visibility-2026-11-29` (based on pre-change main commit `f628b1b164e0590f61dd98eb086096020f0ca983`). Working branch: `fix/web510-sab-notes-bottom-visibility-2026-11-29`.
 - Source and mirror are byte-identical after the isolated CSS addition. UTF-8 SHA-256: `12f4556556ac4317bcee8cac826a53ea55fab0c244382b30c5e35500450477bb`; `latest.json` advertises Web Update 510 with the same hash.
-- Static scope check: one CSS override added before the document head closes; no JavaScript, button rule, app function, stored diary data, or APK changed. Phone Test pending — wait for user confirmation.
+- Static scope check: one CSS override added before the document head closes; no JavaScript, button rule, app function, stored diary data, or APK changed. Phone Test PASS — user confirmed 2026-11-29.
 - APK remains My Diary 1.0.222 / versionCode 221; no APK built or modified.
 
 ---
