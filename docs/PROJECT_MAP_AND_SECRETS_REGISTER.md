@@ -576,3 +576,11 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - Published `latest.json` declares versionName **1.0.223**, versionCode **222**, APK SHA-256: `0f78b4b7c72d6a955d4e9bcda2241824c84783e74f84fc368c52641598045ea5`. Web feed remains version **514** with its existing SHA-256.
 - Signed APK artifact: `My-Diary-1.0.223-signed-APK`; GitHub Actions run: `46252316572`. APK is available at `My-Diary.apk` and `My-Diary-1.0.223.apk` on main.
 - **Phone Test pending.** Do not mark PASS until the user confirms installation over 1.0.222, diary opens, existing notes/photos/PINs/data remain intact, and expected functions work.
+
+## APK 1.0.223 — user-reported launch failure — 2026-11-29
+
+- **Phone Test FAIL — user reported on 2026-11-29: “Diary khulti nahi” (My Diary does not open).** The release must not be treated as phone-tested or successful for use.
+- Stop further rollout/testing of APK 1.0.223 until the launch failure is isolated and corrected. Do not clear app data, uninstall, or overwrite the user's existing installation as a diagnostic step; preserve local Diary data.
+- Build-side checks observed so far: JavaScript syntax check of the embedded HTML scripts passed, release signing certificate fingerprint matched the previously supplied certificate, and CI build/publish completed. These checks do **not** prove the app launches on a real phone.
+- No root cause is confirmed yet. Need distinguish whether Android closes/crashes immediately, or the app opens to a blank/loading screen; inspect launch/runtime logs and compare against the exact phone-tested 1.0.222 baseline before any source change or replacement APK.
+- Keep Phone Test status **FAIL / investigation pending**. Do not mark PASS without the user's confirmation.
