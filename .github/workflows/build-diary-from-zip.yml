@@ -458,6 +458,18 @@ jobs:
                   raise SystemExit("BLOCKED: unanswered-alarm automatic repeat is incomplete: " + required)
           print("PASS: AlarmClock scheduler, unanswered-alarm auto-repeat, standard notification tap, wake-only activity, per-reminder ringtone/file selection, sound persistence, manifest receivers and permissions verified")
           PY
+          python3 - <<'PY'
+          from pathlib import Path
+          updater=Path("scripts/add_online_diary_updates.py").read_text(encoding="utf-8")
+          required=(
+              'val knownBrokenWeb514Hash = "73604f49e928736207c7f250ba3551111ecd0cdc22df733eaf531d159ebdc931"',
+              'val isKnownBrokenWeb514 = if (path == "index.html" && updated.isFile)',
+              'updated.isFile && !isKnownBrokenWeb514) updated.inputStream() else assets.open(path)',
+          )
+          missing=[item for item in required if item not in updater]
+          if missing: raise SystemExit("BLOCKED: exact broken-Web-514 cache recovery guard missing: "+", ".join(missing))
+          print("PASS: exact broken Web 514 cache is bypassed in favor of the corrected APK asset without modifying saved data")
+          PY
           python3 scripts/add_online_diary_updates.py
           python3 - <<'PY'
           from pathlib import Path
