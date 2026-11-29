@@ -1,3 +1,13 @@
+## Web Update 509 — Rollback to Web Update 505 — 2026-11-29
+- User approved restoring the exact Web Update 505 web source after Web Updates 506, 507, and 508.
+- Restores the exact source and mirror from the Web 505 release commit; this removes the subsequent Sab Notes height changes (Web 506: 43px, Web 507: 42px, Web 508: 41px) and returns Sab Notes to its Web 505 44px styling.
+- Preserves the Web 505 Save Karein and Naya Note button auto-size behavior. No APK, personal notes, photos, PINs, locks, widgets, reminders, or stored diary data are changed by this web-bundle rollback.
+- Safety backup branch: `backup/pre-web509-rollback-to-505-2026-11-29` (pre-rollback main commit `b4d40b2e4367872343efd114f555ac8aec2129b0`). Working branch: `rollback/web509-restore-web505-2026-11-29`.
+- Source and mirror are restored byte-for-byte from the Web 505 commit. Web Update 509 manifest points to that exact bundle SHA-256: `4aff98e54f704c9c7d50d1df3b436991c65824614d4abdc5ccb08622aef37fe0`.
+- Phone Test pending — user must confirm after Check for Update. APK remains My Diary 1.0.222 / versionCode 221; no APK built or modified.
+
+---
+
 ## Web Update 508 — Sab Notes button height 41px — 2026-11-29
 - User requested changing only the 📚 Sab Notes button height from 42px to exactly 41px.
 - Changed only the #diaryMyNotesAllNotes height and min-height values to 41px; box-sizing:border-box, full-width layout, margins, padding, styling, label, and click behavior remain unchanged.
