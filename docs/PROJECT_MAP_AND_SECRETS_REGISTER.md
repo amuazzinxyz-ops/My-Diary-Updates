@@ -4,7 +4,7 @@
 - Preserves the Web 505 Save Karein and Naya Note button auto-size behavior. No APK, personal notes, photos, PINs, locks, widgets, reminders, or stored diary data are changed by this web-bundle rollback.
 - Safety backup branch: `backup/pre-web509-rollback-to-505-2026-11-29` (pre-rollback main commit `b4d40b2e4367872343efd114f555ac8aec2129b0`). Working branch: `rollback/web509-restore-web505-2026-11-29`.
 - Source and mirror are restored byte-for-byte from the Web 505 commit. Web Update 509 manifest points to that exact bundle SHA-256: `4aff98e54f704c9c7d50d1df3b436991c65824614d4abdc5ccb08622aef37fe0`.
-- Phone Test pending — user must confirm after Check for Update. APK remains My Diary 1.0.222 / versionCode 221; no APK built or modified.
+- Phone Test PASS — user confirmed after installing Web Update 509 through Check for Update on 2026-11-29. APK remains My Diary 1.0.222 / versionCode 221; no APK built or modified.
 
 ---
 
