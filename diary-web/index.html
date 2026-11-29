@@ -345,14 +345,14 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
  #diaryMyNotesPanel:not(.diary-all-notes-fullscreen):not(.diary-trash-fullscreen){top:0!important}
 }
 </style>
-<style id="web511-camera-safe-top-preserve-sab-notes">
-/* Respect the device camera/status-bar safe area without changing the lower edge of the normal Diary panel. */
+<style id="web512-camera-gap-half-preserve-sab-notes">
+/* Reduce the extra camera safe-area gap by about half while preserving the normal Diary panel lower edge. */
 @media(max-width:760px){
  #diaryMyNotesOverlay:not(:has(#diaryMyNotesPanel.diary-all-notes-fullscreen)):not(:has(#diaryMyNotesPanel.diary-trash-fullscreen)){
-  padding-top:max(10px,env(safe-area-inset-top,0px))!important;
+  padding-top:max(10px,calc(env(safe-area-inset-top,0px) / 2))!important;
  }
  #diaryMyNotesOverlay:not(:has(#diaryMyNotesPanel.diary-all-notes-fullscreen)):not(:has(#diaryMyNotesPanel.diary-trash-fullscreen)) #diaryMyNotesPanel{
-  max-height:calc(94dvh - max(0px,env(safe-area-inset-top,0px) - 10px))!important;
+  max-height:calc(94dvh - max(0px,calc(env(safe-area-inset-top,0px) / 2) - 10px))!important;
  }
 }
 </style>
