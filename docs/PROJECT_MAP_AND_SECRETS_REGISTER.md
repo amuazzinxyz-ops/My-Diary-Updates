@@ -4,7 +4,7 @@
 - No JavaScript, Diary opening/startup code, saved notes/photos, PINs, locks, reminders, widgets, other modules, or APK files changed.
 - Safety backup branches: `backup/pre-web519-clear-x-restore-34px-2026-11-30` and `backup/pre-web519-register-2026-11-30`. Working source branch: `fix/web519-clear-x-restore-34px-2026-11-30`.
 - PR #565 merged to main as `3ca9807dd7e01fe666f68eba07f9945e3dd07191`. Static verification: source and mirror are byte-identical (Git blob SHA `d61eb168a41964c85e927f72404e45262e5296aa`) and the original 34×34 px rule is present.
-- **Publisher not yet verified:** live `latest.json` still advertises Web Update 518 at the time of this register entry. Do not ask the user to test until the feed advertises the new web bundle and its matching SHA-256.
+- Web Update **519 is published and verified**: live `latest.json` advertises webVersion 519 and SHA-256 `e842630f3934425a7e711c64ba24aa1933a3a315b720601db02c27d304cd2e1d`, matching the exact restored source previously verified for Web 517. Source and mirror remain byte-identical (Git blob SHA `d61eb168a41964c85e927f72404e45262e5296aa`). PR #567 merged as `67f29bce6ac0b73febd9e609895120efa8d6f2a8`.
 - APK remains My Diary **1.0.226 / versionCode 225**; no APK was built or changed. Phone Test pending.
 
 ---
