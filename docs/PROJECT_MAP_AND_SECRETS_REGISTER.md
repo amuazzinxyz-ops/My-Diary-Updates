@@ -1,3 +1,15 @@
+## Web Update 516 — keep Diary clear-button space stable — 2026-11-29
+
+- User reported that when the clear (×) button appears after typing, the Diary name/body fields shift down. Changed only the existing clear-button CSS: while the button has its `hidden` attribute, it now remains `display:block` but uses `visibility:hidden`. This reserves its existing flow slot, so the button can appear without moving the name/body fields.
+- Preserved the button's existing visible size (34×34px), location, 9px bottom margin, styling, click handler, visibility logic, and note/edit/save behavior. No JavaScript, stored notes/photos, PINs, locks, reminders, widgets, other modules, or APK were changed.
+- Safety backup branch: `backup/pre-web516-clear-x-layout-2026-11-29`. Register backup branch: `backup/pre-web516-register-notes-2026-11-29`. Working branch: `fix/web516-clear-x-stable-space-2026-11-29`.
+- PR #561 merged to main: https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/561. Merge commit: `61ba7302e221722fd08ce4bb75710080b43362a7`.
+- Static verification PASS: only two CSS lines added to each of `web-source/index.html` and `diary-web/index.html`; source and mirror are byte-identical (Git blob SHA `16360418f50bb927e12789cd29ddcffb35bfbf9d`). Existing visible 34×34px rule, click handler, and visibility function remain unchanged.
+- Live `latest.json` now advertises Web Update **516** with Web source SHA-256 `27252a2ce40d5cb8b204097e40ba02ebc9d2aaf5072448e5fce3ffddbdb83ab4`. APK remains My Diary **1.0.226 / versionCode 225**; no APK was built or changed.
+- **Phone Test pending** — wait for user confirmation after Check for Update.
+
+---
+
 ## Web Update 515 — remove the two Diary formatting headings — 2026-11-29
 
 - User requested removing only the visible **“Naam ka design”** and **“Likhai ka design”** headings from the Diary formatting controls.
