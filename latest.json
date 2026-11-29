@@ -7,8 +7,8 @@
   "sha256": "df2a558ce528d51ae93277fd09d90f9772f53787a364b8c36cd40faec7bdc174",
   "releaseNotes": "My Diary 1.0.222: signed in-place upgrade build (versionCode 221) containing the exact published Web Update 486 bundle, including all retained Web Updates 479–486 since APK 1.0.221. Preserves app identity, notes, photos, PINs, locks, widgets, reminders, and saved data. Uses the previously approved signing certificate. Web Update 486 Phone Test PASS — user confirmed 2026-11-27; APK installation test is pending.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 513,
+  "webVersion": 514,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "b7caf89f23a361af3d8df53980037421a03b0b5bbbee71c98b016dc74a6f8ce7",
-  "webReleaseNotes": "My Diary Web Update 513: Move the Diary note-name and note-body hints inside their respective input boxes. New hints: “Note Ka Naam Likhein” and “Yahan Apni Note Likhein”. Only the two field hints/labels are changed; note saving, search, formatting, photos, and other Diary functions remain unchanged."
+  "webSha256": "73604f49e928736207c7f250ba3551111ecd0cdc22df733eaf531d159ebdc931",
+  "webReleaseNotes": "My Diary Web Update 514: Remove both external Diary field hint labels completely. Keep the name and note hints inside their respective fields, and move only the large note-box placeholder slightly lower. Preserve Cover and Detail photo controls and all other Diary behavior."
 }
