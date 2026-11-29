@@ -1,3 +1,13 @@
+## Web Update 512 — reduce camera safe-area gap by about half — 2026-11-29
+- User asked to reduce the camera-to-Diary gap to about half after Web Update 511. Changed only the existing mobile-only safe-area CSS values for the normal Diary panel: top padding now uses half of `safe-area-inset-top` (with the existing 10px minimum), and the max-height compensation uses the corresponding half inset so the panel's lower edge and 📚 Sab Notes position are intended to remain unchanged.
+- Full-screen All Notes and Recently Deleted remain excluded. No JavaScript, Diary opening/closing logic, button dimensions/style/label/click behavior, stored notes/photos, PINs, locks, reminders, widgets, other modules, or APK were changed.
+- Safety backup branch: `backup/pre-web512-half-camera-gap-2026-11-29`. Working branch: `fix/web512-half-camera-gap-2026-11-29`.
+- Source and mirror are byte-identical. UTF-8 SHA-256: `c94adc53fdda55ec51c9d93de515f1b4fef7953cc894d4ce542201213f2974dd`; `latest.json` advertises Web Update 512 with the same hash.
+- Static scope checks only; phone verification pending. Please verify camera clearance, unchanged 📚 Sab Notes position/visibility, and normal Diary open/close.
+- APK remains My Diary 1.0.222 / versionCode 221; no APK built or modified.
+
+---
+
 ## Web Update 511 — Camera safe area; preserve Sab Notes lower position — 2026-11-29
 - User reported that after Web Update 510, the upper part of the normal Diary panel moved into the phone camera/notch area. User authorized a careful correction, requiring the 📚 Sab Notes button not to move down and the Diary to continue opening normally.
 - Added one mobile-only CSS adjustment for the normal Diary overlay: use the device's `safe-area-inset-top` for the top padding and reduce the panel's max-height by only the extra top safe-area amount. This is intended to move the upper edge below the camera while preserving the panel's lower edge and Sab Notes button position.
