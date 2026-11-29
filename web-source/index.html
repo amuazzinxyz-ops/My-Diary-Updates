@@ -1490,7 +1490,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
  function setDiaryTextFormat(kind,value){if(kind==='cover')activeCoverTextFormat=cleanDiaryTextFormat(value);else activeDetailTextFormat=cleanDiaryTextFormat(value);}
  function applyDiaryTextFormat(field,format){if(!field)return;format=cleanDiaryTextFormat(format);field.style.setProperty('font-size',format.size+'px','important');field.style.setProperty('font-family',format.family,'important');field.style.setProperty('font-weight',format.bold?'900':'400','important');field.style.setProperty('font-style',format.italic?'italic':'normal','important');field.style.setProperty('text-decoration',format.underline?'underline':'none','important');field.style.setProperty('color',format.colorCustom?format.color:(field.classList.contains('diary-diary-field-has-image')?'#ffffff':'#172033'),'important');}
  function makeDiaryTextFormatControls(kind,targetId){
-  var wrap=el('div',{class:'diary-diary-format-tools','data-format-kind':kind});wrap.appendChild(el('strong',{class:'diary-diary-format-heading'},kind==='cover'?t('formatCoverHeading'):t('formatTextHeading')));
+  var wrap=el('div',{class:'diary-diary-format-tools','data-format-kind':kind});
   var size=el('input',{type:'range',min:'12',max:'36',step:'1','aria-label':t('fontSizeLabel')}),sizeValue=el('span',{class:'diary-diary-format-size'},'18 px');
   var sizeToggle=el('button',{type:'button',class:'diary-diary-format-size-toggle','aria-expanded':'false'},t('fontSizeLabel'));
   sizeToggle.style.cssText='min-height:32px;padding:6px 11px;border:1px solid #bda7d5;border-radius:8px;background:linear-gradient(145deg,#fff,#eee5fb);color:#432b66;font-size:12px;font-weight:900;';
