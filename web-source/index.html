@@ -322,6 +322,22 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
 .dark #diaryHeaderButtonLayoutEditor{background:#263a2b;color:#f5e9c4;border-color:#a98b3f}
 .dark #diaryHeaderButtonLayoutOpen,#diaryHeaderButtonLayoutEditor button,#diaryHeaderButtonLayoutEditor select{background:linear-gradient(145deg,#314b39,#243c2d);color:#fff0c4;border-color:#927638}
 </style>
+
+<style id="web505-note-action-buttons-auto-size">
+/* Save and New Note stay on one line; each button sizes to its own text. */
+#diaryMyNotesActions #diaryMyNotesSave,
+#diaryMyNotesActions #diaryMyNotesNew{
+  display:inline-flex!important;
+  flex:0 0 auto!important;
+  width:max-content!important;
+  max-width:100%!important;
+  height:auto!important;
+  min-height:42px!important;
+  white-space:nowrap!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+</style>
 </head>
 <body>
 
