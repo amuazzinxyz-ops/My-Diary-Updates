@@ -4,7 +4,7 @@
 - Removed the two outside label elements completely. Kept the Cover Photo and Detail Photo buttons in their existing rows; neither photo control was removed or moved out of its row.
 - Placeholder text is refreshed when the Diary language changes. No save/search/formatting/photo handling, note storage, PIN/locks, reminders, widgets, other modules, or APK changes were made.
 - Safety backup branch: `backup/pre-web513-publish-from-web512-2026-11-29`. Working branch: `fix/publish-web513-diary-hints-2026-11-29`.
-- Web-only publication will increment the live feed from Web 512 to Web 513 and generate the mirror/checksum through the existing publisher workflow. Static verification and publication are pending; **Phone Test pending**.
+- Published successfully through the existing web-only publisher. Live `latest.json` advertises **Web 513** with SHA-256 `c1fa013f303e7fea26489963e2e57f29af382ec65ac2bc22bd2ce5858466b6f9`; source and `diary-web/index.html` mirror are byte-identical (Git blob SHA `5b94566e1b445b59bcd8c34c1353c6f73a9131ba`). Static scope checks confirm both exact placeholders, no outside labels, and both photo buttons retained. Publisher workflow run **46262146697** succeeded: https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/46262146697. **Phone Test pending**.
 - APK remains My Diary 1.0.226 / versionCode 225; this Web Update does not build or modify an APK.
 
 ---
