@@ -7,7 +7,6 @@ on:
       - main
     paths:
       - "Diary-Android-Project-v13 (6).zip"
-      - "web-source/index.html"
       - ".github/workflows/build-diary-from-zip.yml"
       - "scripts/**"
       - "assets/my-diary-icon.jpg"
