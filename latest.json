@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 519,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "e842630f3934425a7e711c64ba24aa1933a3a315b720601db02c27d304cd2e1d",
+  "webSha256": "d9b5430d20646a5938bc4435c1acf71f5efe43ad42ff31833c0675e6543ba148",
   "webReleaseNotes": "Web Update 519: restore the Diary clear × button to its previous 34×34 px size. Existing alignment, 9px bottom margin, styling, click behavior, hidden behavior, saved data, and app identity are preserved. APK unchanged."
 }
