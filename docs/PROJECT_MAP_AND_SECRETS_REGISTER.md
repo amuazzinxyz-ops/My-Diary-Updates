@@ -48,6 +48,20 @@ When asked “last kaam kya tha?”, “last PASS konsa hai?”, or similar: giv
 
 ---
 
+
+## Web Update 528 — Private Locker Date Wise filter DD-MM-YYYY — 2026-12-01
+
+- User requested correction of the Private Locker date shown as `11 30 2026`. The source inspection identified the Date Wise Diary filter as a native HTML `input type="date"`, whose visible format depends on Android WebView/device locale.
+- Replaced only that filter control with a numeric text field using placeholder `DD-MM-YYYY`, and added strict day/month/year validation before converting the selected date to the existing internal `YYYY-MM-DD` comparison key. Invalid dates (for example, `31-02-2026`) are rejected.
+- The saved-entry gold date badge was not changed; it already formats using `en-IN`. The encrypted entry save/edit/delete flow, IndexedDB storage, PIN/lock/recovery logic, and all unrelated modules remain unchanged.
+- PR #588 merged successfully. Web-only publisher workflow run **46491111739** completed successfully.
+- Live `latest.json`: Web Update **528**, web SHA-256 `b44d86db7a6f3a51644ea136cff7c77a10a723b84350ad33f4c4f7c5c9463cb6`. Source and mirror are byte-identical (Git blob SHA `8fb74012d3fb2733bcea6de0cf45076711366f11`).
+- APK remains **1.0.227 / versionCode 226**. No APK build, signing, or release was performed.
+- Static verification: `30-11-2026` converts to `2026-11-30`; invalid `31-02-2026` is rejected. **Phone test pending — do not mark PASS until user confirms on device.**
+- Pre-Register safety backup branch: `backup/pre-web528-register-update-2026-12-01`.
+
+---
+
 ## Native Emergency Recovery — Web 524 automatic rollback phone test PASS — 2026-11-30
 
 - User confirmed **Phone Test PASS** after the intentional broken Web 524 startup test. The phone displayed the recovery message, **“Diary mein dikkat mili. Pichhla safe version wapas lagaya ja raha hai”**, and the user subsequently confirmed the Diary phone test passed.
