@@ -7,8 +7,8 @@
   "sha256": "c21bb5e427ecd2488c7e299400ce5d879520d6eef4c732a2a0caf1186c092a14",
   "releaseNotes": "My Diary 1.0.227: cumulative rebuild from the user-confirmed My Diary 1.0.222 / Web 486 base, embedding the exact published Web Update 523 bundle and all retained Web Updates 487–523. Native Emergency Recovery adds startup health verification, automatic rollback to the last known-good Web bundle, and an Android repair option that can reopen the APK-bundled Diary if WebView cannot start. Existing app identity, notes, photos, PINs, locks, widgets, reminders, and saved data are preserved.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 524,
+  "webVersion": 525,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "45af3989f7dfced5c134aff5f12c37e764e35af0aaacaf275ccefae3ed80d16b",
+  "webSha256": "8a70e40471a807e138e0fe30e5872daa3fbdf53dde24ebde0bdb9751c4ee530f",
   "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
 }
