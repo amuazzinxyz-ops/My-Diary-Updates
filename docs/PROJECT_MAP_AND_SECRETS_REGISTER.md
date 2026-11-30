@@ -1,3 +1,13 @@
+## APK 1.0.227 — user phone test PASS — 2026-11-30
+
+- User confirmed **APK 1.0.226 → APK 1.0.227 in-place update: PASS** and **Phone Test: PASS**.
+- User also confirmed that **Check for Update** displayed **Web 523** first and **APK 1.0.227** in the update report.
+- This confirms the installed app version and update-report display on the user's phone. The user did not separately report exercising the native Emergency Recovery/repair path, so that specific recovery scenario remains unverified by phone test.
+- Release identity remains package `com.personal.diaryapp`, versionName **1.0.227**, versionCode **226**, Web Update **523**.
+- Register-update safety backup branch: `backup/phone-test-pass-apk-1.0.227-2026-11-30`. Working branch: `docs/register-phone-test-pass-apk-1.0.227-2026-11-30`.
+
+---
+
 ## APK 1.0.227 — cumulative Web 523 rebuild with native Emergency Recovery — 2026-11-30
 
 - User approved building a new cumulative APK from the confirmed My Diary 1.0.226 / versionCode 225 baseline. The resulting APK is **My Diary 1.0.227 / versionCode 226**, package `com.personal.diaryapp`.
