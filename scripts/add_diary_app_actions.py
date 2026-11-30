@@ -1890,6 +1890,4 @@ print("PASS: Diary PIN fields disable address autofill and native PIN prompts us
 # Trigger APK 1.0.152 build after reminder notification persistence fix.
 
 
-# Add the selectable native Android Home Screen widget and its Me settings.
-import runpy
-runpy.run_path("scripts/add_diary_home_widget.py", run_name="__main__")
+# Widget wiring is not part of this isolated Emergency Recovery test; Web 523 is copied afterward.
