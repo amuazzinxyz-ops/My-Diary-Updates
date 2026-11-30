@@ -7,8 +7,8 @@
   "sha256": "eae783d91f73fdaf22184f2ba4352c9ccf169b416e1693c8b745346b6ff9b406",
   "releaseNotes": "My Diary 1.0.226: cumulative rebuild from the user-confirmed My Diary 1.0.222 / Web 486 base, embedding the exact published Web Update 512 bundle and retained Web Updates 487–512 only. Web 513 and later work is excluded. Existing native app functions, updater SHA-256 verification, app identity, notes, photos, PINs, locks, widgets, reminders, and saved data are preserved.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 519,
+  "webVersion": 520,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "d9b5430d20646a5938bc4435c1acf71f5efe43ad42ff31833c0675e6543ba148",
-  "webReleaseNotes": "Web Update 519: restore the Diary clear × button to its previous 34×34 px size. Existing alignment, 9px bottom margin, styling, click behavior, hidden behavior, saved data, and app identity are preserved. APK unchanged."
+  "webReleaseNotes": "Web Update 520: show saved-entry dates as raised gold 3D badges in My Kharcha, My Documents, and My Memories. Reuses the existing Calendar badge design; date values/format and existing save/data behavior are unchanged. APK unchanged."
 }
