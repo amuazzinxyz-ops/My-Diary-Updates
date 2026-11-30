@@ -2424,10 +2424,9 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
    var filterWrap=el('div',{style:'display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px;'});
    var viewFilter=el('select',{ 'aria-label':'Private Locker notes filter',style:'min-height:44px;min-width:0;padding:8px;border:1.5px solid #c7b4dd;border-radius:11px;background:#fff;font-size:14px;font-weight:900;color:#43245f;'});
    [['all','📚 Sabhi Notes'],['favourite','⭐ Favourite'],['pinned','📌 Important Pin']].forEach(function(item){viewFilter.appendChild(el('option',{value:item[0]},item[1]));});
-   var dateField=el('div',{'aria-label':'Date Wise Diary — date chunein'});
-   var dateFilter=mfField(dateField,'📅 Date Wise Diary','date','privateLockerDateFilter',false,'-');
-   dateFilter.setAttribute('aria-label','Date Wise Diary calendar picker');
-   dateFilter.value='';   filterWrap.append(viewFilter,dateField);
+   var dateFilter=el('input',{type:'date','aria-label':'Date Wise Diary filter',style:'min-height:44px;min-width:0;width:100%;box-sizing:border-box;padding:7px;border:1.5px solid #c7b4dd;border-radius:11px;background:#fff;font-size:14px;font-weight:800;color:#43245f;'});
+   var dateLabel=el('label',{style:'grid-column:1/-1;font-size:12px;font-weight:900;color:#62477b;'},'📅 Date Wise Diary — date chunein');
+   filterWrap.append(viewFilter,dateFilter,dateLabel);
    var list=el('div',{style:'display:grid;gap:10px;'});
    privateLockerContent.append(searchWrap,filterWrap,form,list);
 
@@ -2438,7 +2437,8 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
     return privateLockerAll().then(function(rows){return Promise.all((rows||[]).map(function(row){return privateLockerDecrypt(privateLockerKey,row);}));}).then(function(records){
      allRecords=records;privateLockerRecords=records;
      records.sort(function(a,b){return (Number(!!b.pinned)-Number(!!a.pinned))||(Number(!!b.favourite)-Number(!!a.favourite))||((Number(b.created)||0)-(Number(a.created)||0));});
-     var q=search.value.trim().toLocaleLowerCase(),words=q.split(/\s+/).filter(Boolean),mode=viewFilter.value,chosenDate=dateFilter.value||'';var shown=records.filter(function(record){var hay=(String(record.name||'')+' '+String(record.details||'')).toLocaleLowerCase();var textMatch=!words.length||words.every(function(word){return hay.indexOf(word)>=0;});var viewMatch=mode==='favourite'?!!record.favourite:(mode==='pinned'?!!record.pinned:true);var dateMatch=!chosenDate||privateLockerDateKey(record.created)===chosenDate;return textMatch&&viewMatch&&dateMatch;});
+     var q=search.value.trim().toLocaleLowerCase(),words=q.split(/\s+/).filter(Boolean),mode=viewFilter.value,chosenDate=dateFilter.value;
+     var shown=records.filter(function(record){var hay=(String(record.name||'')+' '+String(record.details||'')).toLocaleLowerCase();var textMatch=!words.length||words.every(function(word){return hay.indexOf(word)>=0;});var viewMatch=mode==='favourite'?!!record.favourite:(mode==='pinned'?!!record.pinned:true);var dateMatch=!chosenDate||privateLockerDateKey(record.created)===chosenDate;return textMatch&&viewMatch&&dateMatch;});
      if(!shown.length){list.appendChild(el('p',{style:'padding:14px;border:1px dashed #c7b4dd;border-radius:12px;color:#62477b;font-weight:700;'},records.length?'Is search mein koi likhai nahi mili.':'Abhi koi private likhai save nahi hai.'));return;}
      shown.forEach(function(record){
       var card=el('article',{style:'border:1px solid #d8c6eb;border-radius:14px;padding:13px;background:linear-gradient(145deg,#fff,#faf7ff);box-shadow:inset 0 2px 0 #fff,0 3px 0 #e4d8ee,0 7px 14px #35145f14;'});
@@ -2459,7 +2459,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
    }
    search.addEventListener('input',function(){render().catch(function(err){privateLockerMessage(err.message||'Search nahi ho saki.',true);});});
    viewFilter.addEventListener('change',function(){render().catch(function(err){privateLockerMessage(err.message||'Filter nahi lag saka.',true);});});
-   dateFilter.addEventListener('change',function(){var parts=dateFilter.value.trim().match(/^(\d{2})-(\d{2})-(\d{4})$/);datePicker.value=parts?parts[3]+'-'+parts[2]+'-'+parts[1]:'';render().catch(function(err){privateLockerMessage(err.message||'Date filter nahi lag saka.',true);});});
+   dateFilter.addEventListener('change',function(){render().catch(function(err){privateLockerMessage(err.message||'Date filter nahi lag saka.',true);});});
    form.addEventListener('submit',function(e){
     e.preventDefault();if(!privateLockerKey)return;
     var title=name.value.trim(),text=details.value.trim();if(!text){privateLockerMessage('Pehle kuch likhein.',true);return;}
@@ -2732,7 +2732,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
    record.reminderIds=ids;return true;
   }
   function mfEl(tag,attrs,label){var n=el(tag,attrs||{});if(label!==undefined)n.textContent=label;return n;}
-  function mfField(parent,label,type,name,required,dateSeparator){
+  function mfField(parent,label,type,name,required){
    var wrap=mfEl('label',{class:'diary-me-feature-field'});wrap.appendChild(mfEl('span',{},label));
    var inputAttrs={type:type||'text',name:name};if(required)inputAttrs.required='required';var input=mfEl('input',inputAttrs);
    if(type==='date'){
@@ -2744,7 +2744,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
     dateDisplay.style.position='absolute';dateDisplay.style.left='12px';dateDisplay.style.right='42px';dateDisplay.style.top='0';dateDisplay.style.bottom='0';dateDisplay.style.display='flex';dateDisplay.style.alignItems='center';dateDisplay.style.pointerEvents='none';dateDisplay.style.zIndex='2';dateDisplay.style.fontSize='16px';dateDisplay.style.fontWeight='600';dateDisplay.style.whiteSpace='nowrap';dateDisplay.style.overflow='hidden';dateDisplay.style.color='#8b8495';
     function syncDayFirstDateDisplay(){
      var match=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(input.value||''));
-     var separator=dateSeparator||'/';dateDisplay.textContent=match?match[3]+separator+match[2]+separator+match[1]:'DD'+separator+'MM'+separator+'YYYY';
+     dateDisplay.textContent=match?match[3]+'/'+match[2]+'/'+match[1]:'DD/MM/YYYY';
      dateDisplay.style.color=match?'#241a31':'#8b8495';
     }
     var nativeDateValue=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
@@ -5879,11 +5879,3 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
 #diaryMeFeatureModal .diary-me-feature-card .diary-calendar-entry-date-time-row .diary-calendar-type-badge{flex:0 1 auto!important;width:max-content!important;max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere!important}
 </style>
 <!-- Web-only refresh marker: force Check for Update to fetch the verified Private Locker name/date badge bundle. -->
-
-<!-- Private Locker DD-MM-YYYY web update publish marker 2026-12-01 -->
-
-<!-- Web 529 publish trigger: restore Private Locker date calendar while retaining DD-MM-YYYY. -->
-
-<!-- Web Update 530: Private Locker Date Wise Diary matches Smart Reminder date control. -->
-
-<!-- Web Update 531 publish trigger: Private Locker date picker matches Smart Reminder; DD-MM-YYYY retained. -->
