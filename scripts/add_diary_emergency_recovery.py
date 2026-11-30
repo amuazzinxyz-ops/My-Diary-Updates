@@ -33,8 +33,7 @@ s = s.replace(anchor, anchor + """                if (url.startsWith("https://ap
 anchor = "            override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): android.webkit.WebResourceResponse? {\n"
 if s.count(anchor) != 1:
     raise SystemExit("Expected exactly one WebView shouldInterceptRequest callback")
-s = s.replace(anchor, """            override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
-                super.onReceivedError(view, request, error)
+s = s.replace(anchor, """            override fun onReceivedError(view: WebView, request: WebResourceRequest, error: androidx.webkit.WebResourceErrorCompat) {
                 if (request.isForMainFrame && request.url.host == "appassets.androidplatform.net") {
                     handleDiaryWebStartupFailure("Diary page load failed")
                 }
