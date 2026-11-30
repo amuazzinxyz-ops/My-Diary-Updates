@@ -1,3 +1,15 @@
+## Web Update 520 — show saved-entry dates as raised 3D badges in three sections — 2026-11-30
+
+- User requested that the saved-entry date in **My Kharcha**, **My Documents**, and **My Memories** appear as a 3D button/badge after saving.
+- Changed only the saved-card date element for those three kinds: it now uses the existing `diary-calendar-badge` class and the existing `📅` date label. This reuses the app's established gold raised badge style (32px minimum height, gold gradient, raised shadow); date value/format is unchanged.
+- No form, Save action, storage, edit/delete/download behavior, PINs, locks, calendar/reminder logic, other modules, or APK/native files were changed.
+- Safety backup branches: `backup/pre-web520-3d-dates-2026-11-30` and `backup/pre-web520-register-2026-11-30`. Working branch: `fix/web520-three-modules-date-3d-2026-11-30`.
+- Source and mirror were verified byte-identical after the isolated change (Git blob SHA `eda9604ce725efb5ce411f41cb0043c41a1a747f`). The existing shared 3D badge CSS rule is reused; no new styling rule was added.
+- PR and web-only publication status: pending.
+- APK remains **My Diary 1.0.226 / versionCode 225**; no APK build or modification. Phone Test pending user confirmation after Check for Update.
+
+---
+
 ## Web Update 519 — restore Diary clear × button to 34×34 px — 2026-11-30
 
 - User requested restoring the previous button size after the 30×30 px test. Changed only the existing visible button CSS dimensions back to `width:34px;height:34px`; retained right alignment, 9px bottom margin, all styling, visibility behavior, DOM placement, click handler, and all other logic.
