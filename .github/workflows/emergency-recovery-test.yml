@@ -1,0 +1,155 @@
+name: Emergency Recovery Web 524 isolated emulator test
+
+on:
+  push:
+    branches:
+      - test/emergency-recovery-web524-2026-11-30
+    paths:
+      - ".github/workflows/emergency-recovery-test.yml"
+      - "scripts/add_diary_emergency_recovery.py"
+      - "Diary-Android-Project-v13 (6).zip"
+      - "web-source/index.html"
+      - "diary-web/index.html"
+      - "latest.json"
+
+permissions:
+  contents: read
+
+jobs:
+  recovery-emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout isolated test branch
+        uses: actions/checkout@v4
+
+      - name: Validate exact Web 523 source and mirrors
+        run: |
+          python3 - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          meta = json.loads(Path("latest.json").read_text())
+          source = Path("web-source/index.html").read_bytes()
+          mirror = Path("diary-web/index.html").read_bytes()
+          assert meta["versionName"] == "1.0.227" and meta["webVersion"] == 523
+          assert source == mirror, "Web source and mirror differ"
+          assert hashlib.sha256(source).hexdigest() == meta["webSha256"], "Web 523 SHA-256 mismatch"
+          print("PASS: test base is exact published APK 1.0.227 / Web 523")
+          PY
+
+      - name: Extract Android project
+        run: |
+          test -s 'Diary-Android-Project-v13 (6).zip'
+          mkdir -p diary-project
+          unzip -q 'Diary-Android-Project-v13 (6).zip' -d diary-project
+          test -f diary-project/app/build.gradle.kts
+          test -f diary-project/app/src/main/assets/index.html
+
+      - name: Set up Java and Android SDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK packages
+        run: |
+          yes | sdkmanager --licenses
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Verify and prepare the isolated APK source
+        run: |
+          (cd diary-project && python3 scripts/verify_project.py)
+          python3 scripts/add_online_diary_updates.py
+          python3 scripts/add_diary_app_actions.py
+          python3 scripts/apply_diary_identity.py
+          python3 -m py_compile scripts/add_diary_emergency_recovery.py
+          python3 scripts/add_diary_emergency_recovery.py
+          python3 - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          meta=json.loads(Path("latest.json").read_text())
+          src=Path("web-source/index.html")
+          target=Path("diary-project/app/src/main/assets/index.html")
+          target.write_bytes(src.read_bytes())
+          Path("diary-project/app/src/main/assets/web-bundle-version.txt").write_text("523\\n")
+          assert hashlib.sha256(target.read_bytes()).hexdigest()==meta["webSha256"]
+          kotlin=Path("diary-project/app/src/main/java/com/muazzin/diary/MainActivity.kt").read_text()
+          required=("DIARY_WEB_STARTUP_RECOVERY_V1","prepareDiaryWebStartupRecovery()","scheduleDiaryWebStartupHealthCheck(view: WebView)","restorePreviousDiaryHtml(): Boolean","handleDiaryWebStartupFailure(reason: String)","webStartupPending","pendingWebVersion","previousWebVersion","forceDownloadedWebBundle")
+          missing=[x for x in required if x not in kotlin]
+          if missing: raise SystemExit("Missing recovery code: "+", ".join(missing))
+          print("PASS: exact Web 523 embedded; test-only Emergency Recovery patch applied")
+          PY
+
+      - name: Build test-only debug APK (no release signing or publishing)
+        working-directory: diary-project
+        run: gradle --no-daemon :app:assembleDebug
+
+      - name: Run real Android Web 524 failure and Web 523 rollback test
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          profile: pixel_2
+          script: |
+            set -euo pipefail
+            APK="diary-project/app/build/outputs/apk/debug/app-debug.apk"
+            test -s "$APK"
+            PKG="$(python3 - <<'PY'
+            import re
+            from pathlib import Path
+            s=Path("diary-project/app/build.gradle.kts").read_text()
+            m=re.search(r'applicationId\\s*=\\s*"([^"]+)"',s)
+            if not m: raise SystemExit("applicationId not found")
+            print(m.group(1))
+            PY
+            )"
+            adb install "$APK"
+            unzip -p "$APK" assets/index.html > /tmp/diary-web-523-known-good.html
+            test -s /tmp/diary-web-523-known-good.html
+            adb push /tmp/diary-web-523-known-good.html /data/local/tmp/diary-web-523-known-good.html
+            printf '<!doctype html><html><head><title>Test Web 524 failure</title></head><body><h1>Simulated broken Web 524</h1><script>throw new Error("intentional Web 524 startup failure");</script></body></html>\n' > /tmp/diary-web-524-broken.html
+            adb push /tmp/diary-web-524-broken.html /data/local/tmp/diary-web-524-broken.html
+            adb shell "run-as $PKG sh -c 'mkdir -p files/diary-web shared_prefs; cp /data/local/tmp/diary-web-523-known-good.html files/diary-web/index.html.previous; cp /data/local/tmp/diary-web-524-broken.html files/diary-web/index.html; cat > shared_prefs/diary_web_updates.xml <<EOF
+            <?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\" ?>
+            <map>
+              <int name=\"webVersion\" value=\"524\" />
+              <int name=\"previousWebVersion\" value=\"523\" />
+              <boolean name=\"webStartupPending\" value=\"true\" />
+              <int name=\"pendingWebVersion\" value=\"524\" />
+              <boolean name=\"forceDownloadedWebBundle\" value=\"false\" />
+            </map>
+            EOF
+            '"
+            adb shell monkey -p "$PKG" 1
+            PASS=0
+            for attempt in $(seq 1 30); do
+              PREFS="$(adb shell run-as "$PKG" cat shared_prefs/diary_web_updates.xml 2>/dev/null || true)"
+              if echo "$PREFS" | grep -q 'name="webVersion" value="523"' && ! echo "$PREFS" | grep -q 'name="webStartupPending" value="true"'; then
+                PASS=1
+                break
+              fi
+              sleep 2
+            done
+            if [ "$PASS" -ne 1 ]; then
+              echo "FAIL: app did not complete Web 523 rollback health check"
+              adb logcat -d -s MyDiaryRecovery:E chromium:E AndroidRuntime:E
+              exit 1
+            fi
+            adb exec-out run-as "$PKG" cat files/diary-web/index.html > /tmp/diary-web-523-restored.html
+            cmp /tmp/diary-web-523-known-good.html /tmp/diary-web-523-restored.html
+            echo "PASS: simulated broken Web 524 automatically rolled back to exact Web 523 HTML"
+            echo "PASS: Android startup health check completed and committed webVersion=523"
+            echo "PASS: no Check for Update interaction was used"
+
+      - name: Upload isolated test-only APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Emergency-Recovery-Web524-Test-Only-Debug-APK
+          path: diary-project/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 7
