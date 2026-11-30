@@ -2424,27 +2424,10 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
    var filterWrap=el('div',{style:'display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px;'});
    var viewFilter=el('select',{ 'aria-label':'Private Locker notes filter',style:'min-height:44px;min-width:0;padding:8px;border:1.5px solid #c7b4dd;border-radius:11px;background:#fff;font-size:14px;font-weight:900;color:#43245f;'});
    [['all','📚 Sabhi Notes'],['favourite','⭐ Favourite'],['pinned','📌 Important Pin']].forEach(function(item){viewFilter.appendChild(el('option',{value:item[0]},item[1]));});
-   var dateField=el('label',{class:'diary-me-feature-field','aria-label':'Date Wise Diary — date chunein'});
-   dateField.appendChild(el('span',{},'📅 Date Wise Diary'));
-   var datePickerWrap=el('span',{class:'diary-me-date-display-wrap'});
-   datePickerWrap.style.position='relative';datePickerWrap.style.display='block';datePickerWrap.style.width='100%';
-   var dateFilter=el('input',{type:'date',lang:'en-GB','aria-label':'Date Wise Diary calendar picker'});
-   dateFilter.style.setProperty('color','transparent','important');dateFilter.style.setProperty('-webkit-text-fill-color','transparent','important');dateFilter.style.setProperty('caret-color','transparent','important');dateFilter.style.setProperty('background','transparent','important');dateFilter.style.setProperty('position','relative','important');dateFilter.style.setProperty('z-index','1','important');dateFilter.style.setProperty('padding-right','42px','important');
-   var dateDisplay=el('span',{'aria-hidden':'true',class:'diary-me-date-display'},'DD-MM-YYYY');
-   dateDisplay.style.position='absolute';dateDisplay.style.left='12px';dateDisplay.style.right='42px';dateDisplay.style.top='0';dateDisplay.style.bottom='0';dateDisplay.style.display='flex';dateDisplay.style.alignItems='center';dateDisplay.style.pointerEvents='none';dateDisplay.style.zIndex='2';dateDisplay.style.fontSize='16px';dateDisplay.style.fontWeight='600';dateDisplay.style.whiteSpace='nowrap';dateDisplay.style.overflow='hidden';dateDisplay.style.color='#8b8495';
-   function syncPrivateLockerDateDisplay(){
-    var match=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateFilter.value||''));
-    dateDisplay.textContent=match?match[3]+'-'+match[2]+'-'+match[1]:'DD-MM-YYYY';
-    dateDisplay.style.color=match?'#241a31':'#8b8495';
-   }
-   var nativeDateValue=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
-   if(nativeDateValue&&nativeDateValue.get&&nativeDateValue.set){
-    try{Object.defineProperty(dateFilter,'value',{configurable:true,enumerable:true,get:function(){return nativeDateValue.get.call(dateFilter);},set:function(value){nativeDateValue.set.call(dateFilter,value);syncPrivateLockerDateDisplay();}});}catch(_){}
-   }
-   dateFilter.addEventListener('input',syncPrivateLockerDateDisplay);dateFilter.addEventListener('change',function(){syncPrivateLockerDateDisplay();render().catch(function(err){privateLockerMessage(err.message||'Date filter nahi lag saka.',true);});});dateFilter.addEventListener('blur',syncPrivateLockerDateDisplay);
-   datePickerWrap.appendChild(dateFilter);datePickerWrap.appendChild(dateDisplay);dateField.appendChild(datePickerWrap);
-   dateFilter.value='';syncPrivateLockerDateDisplay();
-   filterWrap.append(viewFilter,dateField);
+   var dateField=el('div',{'aria-label':'Date Wise Diary — date chunein'});
+   dateFilter=mfField(dateField,'📅 Date Wise Diary','date','privateLockerDateFilter',false,'-');
+   dateFilter.setAttribute('aria-label','Date Wise Diary calendar picker');
+   dateFilter.value='';   filterWrap.append(viewFilter,dateField);
    var list=el('div',{style:'display:grid;gap:10px;'});
    privateLockerContent.append(searchWrap,filterWrap,form,list);
 
@@ -2749,7 +2732,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
    record.reminderIds=ids;return true;
   }
   function mfEl(tag,attrs,label){var n=el(tag,attrs||{});if(label!==undefined)n.textContent=label;return n;}
-  function mfField(parent,label,type,name,required){
+  function mfField(parent,label,type,name,required,dateSeparator){
    var wrap=mfEl('label',{class:'diary-me-feature-field'});wrap.appendChild(mfEl('span',{},label));
    var inputAttrs={type:type||'text',name:name};if(required)inputAttrs.required='required';var input=mfEl('input',inputAttrs);
    if(type==='date'){
@@ -2761,7 +2744,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
     dateDisplay.style.position='absolute';dateDisplay.style.left='12px';dateDisplay.style.right='42px';dateDisplay.style.top='0';dateDisplay.style.bottom='0';dateDisplay.style.display='flex';dateDisplay.style.alignItems='center';dateDisplay.style.pointerEvents='none';dateDisplay.style.zIndex='2';dateDisplay.style.fontSize='16px';dateDisplay.style.fontWeight='600';dateDisplay.style.whiteSpace='nowrap';dateDisplay.style.overflow='hidden';dateDisplay.style.color='#8b8495';
     function syncDayFirstDateDisplay(){
      var match=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(input.value||''));
-     dateDisplay.textContent=match?match[3]+'/'+match[2]+'/'+match[1]:'DD/MM/YYYY';
+     var separator=dateSeparator||'/';dateDisplay.textContent=match?match[3]+separator+match[2]+separator+match[1]:'DD'+separator+'MM'+separator+'YYYY';
      dateDisplay.style.color=match?'#241a31':'#8b8495';
     }
     var nativeDateValue=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
