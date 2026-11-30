@@ -44,6 +44,7 @@ When asked “last kaam kya tha?”, “last PASS konsa hai?”, or similar: giv
 - Web-only publisher workflow run **46486560758** completed successfully. Live `latest.json` advertises Web Update **527** with SHA-256 `35cac3281c96a94f12750bcbcd6ec1edff76c49bc8e7644dcb4d46cb5a070d89`. Source and mirror are byte-identical (Git blob SHA `f34ec763bb3f71c568d5b4eccd0b6cd7dc96a83f`).
 - APK remains My Diary **1.0.227 / versionCode 226**. No APK was built, modified, or published.
 - **Phone Test PASS — user confirmed on 2026-12-01:** after Check for Update, the Private Locker saved-entry name and date appeared as separate gold 3D badges, as requested. This PASS is limited to the reported Private Locker phone test; do not infer tests of unrelated features.
+- Register update safety backup branch created before recording this phone-test result: `backup/pre-web527-phone-test-pass-register-2026-12-01`.
 
 ---
 
