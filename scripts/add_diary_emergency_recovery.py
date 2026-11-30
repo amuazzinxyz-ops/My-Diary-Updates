@@ -230,7 +230,7 @@ new_swap = '''                    if (backup.exists()) backup.delete()
                     } else {
                         assets.open("index.html").use { input -> backup.outputStream().use { output -> input.copyTo(output) } }
                     }
-                    prefs.edit().putInt("previousWebVersion", backupVersion).apply()
+                    prefs.edit().putInt("previousWebVersion", backupVersion).putBoolean("webStartupPending", true).putInt("pendingWebVersion", target).apply()
                     if (!part.renameTo(current)) {
                         if (backup.exists()) backup.copyTo(current, overwrite = true)
                         prefs.edit().putBoolean("webStartupPending", false).remove("pendingWebVersion").apply()
