@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 532,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "35cac3281c96a94f12750bcbcd6ec1edff76c49bc8e7644dcb4d46cb5a070d89",
+  "webSha256": "56dfd5f2b6b50d54a42e63ae8a2610fe87a663e43187cd12d4999a1a011db052",
   "webReleaseNotes": "Rollback to the exact user-confirmed Web Update 527 content. All Web source changes after Web Update 527 are reverted; APK version and user data remain unchanged."
 }
