@@ -2,7 +2,7 @@
 
 > **Aakhiri confirmed Phone Test PASS:** Private Locker saved-entry name/date gold 3D badges — Web Update **527** — **PASS, 01-12-2026**. User confirmed the badges appeared after Check for Update. This confirms the requested Private Locker display on the phone; it does not imply unrelated modules were retested.
 >
-> **Live versions checked:** My Diary APK **1.0.227** (versionCode **226**); live Web Update **527**. Confirm these again from live `latest.json` whenever answering a future status question.
+> **Live versions checked:** My Diary APK **1.0.227** (versionCode **226**); live Web Update **530**. Confirm these again from live `latest.json` whenever answering a future status question.
 
 ## Before every new task — mandatory order
 
@@ -836,3 +836,16 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - Live source and mirror are byte-identical; both have Git blob SHA `6297c925222178c43e5d6151913ef66b1905b896`. Calendar picker and DD-MM-YYYY format were verified in the published source.
 - **Phone Test pending** — user confirmation is required that the calendar opens and selecting a date filters the correct entries while displaying DD-MM-YYYY.
 - No APK was built, signed, or released. Delivery remains through **Me → Check for Update**.
+
+---
+
+## Web Update 530 — Private Locker Date Wise filter matches Smart Reminder date field — 2026-12-01
+
+- User asked to remove the manual DD-MM-YYYY text-entry option and make the Private Locker Date Wise Diary filter look and work like the date field in Smart Reminder.
+- Removed the separate manual DD-MM-YYYY text box and the extra custom calendar button. Reused the Smart Reminder date-field structure/classes with a native date input and its calendar picker. The selected date is displayed as DD-MM-YYYY; the underlying native value remains ISO YYYY-MM-DD for the existing Date Wise filter comparison.
+- Only the Private Locker Date Wise filter UI and its date-value parsing were changed. Private Locker saved entries, encrypted IndexedDB records, save/edit/delete actions, PIN/lock/recovery, and all other modules were left unchanged.
+- Source safety backup branch: backup/pre-web530-private-locker-date-design-2026-12-01. Register-update safety backup branch: backup/pre-web530-register-update-2026-12-01.
+- PR #590 merged to main; merge commit ddf56a1af30ac3c37f09e9d09877e503270ae4f3. Source and mirror were verified byte-identical after publication (Git blob SHA e342dfea5bda683dc7968c564fe99e2d2a35ecf4).
+- Web-only publisher workflow run 46494728015 (run #758) completed successfully. Live latest.json advertises Web Update 530 with SHA-256 c230b33a9cf7b950d3e1e17750d3ad210149876fe5a7248acbc1c74d6ff5bb0e. APK remains My Diary 1.0.227 / versionCode 226.
+- Phone Test pending — user must confirm that the calendar opens, the field matches Smart Reminder's layout, the selected date appears as DD-MM-YYYY, and Date Wise Diary filters the correct entries.
+- No APK was built, signed, modified, or released. Delivery remains through Me → Check for Update.
