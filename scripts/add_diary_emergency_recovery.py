@@ -41,10 +41,10 @@ s = s.replace(anchor, """            override fun onReceivedError(view: WebView,
             }
 """ + anchor, 1)
 
-old = "        if (savedInstanceState != null) webView.restoreState(savedInstanceState)\n        else webView.loadUrl(\"https://appassets.androidplatform.net/assets/index.html\")"
-new = "        if (savedInstanceState != null && !forceSafeDiaryReload) webView.restoreState(savedInstanceState)\n        else webView.loadUrl(\"https://appassets.androidplatform.net/assets/index.html\")"
+old = '        if (savedInstanceState != null && pendingWidgetTarget == null) webView.restoreState(savedInstanceState)\n        else webView.loadUrl("https://appassets.androidplatform.net/assets/index.html" + if (pendingWidgetTarget != null) "?diary_widget_launch=1" else "")'
+new = '        if (savedInstanceState != null && pendingWidgetTarget == null && !forceSafeDiaryReload) webView.restoreState(savedInstanceState)\n        else webView.loadUrl("https://appassets.androidplatform.net/assets/index.html" + if (pendingWidgetTarget != null) "?diary_widget_launch=1" else "")'
 if s.count(old) != 1:
-    raise SystemExit("Could not safely add safe reload after saved WebView state")
+    raise SystemExit("Could not safely add safe reload while preserving Home Screen widget launch")
 s = s.replace(old, new, 1)
 
 anchor = "    override fun onSaveInstanceState(outState: Bundle) {\n"
@@ -231,6 +231,7 @@ new_swap = '''                    if (backup.exists()) backup.delete()
                         assets.open("index.html").use { input -> backup.outputStream().use { output -> input.copyTo(output) } }
                     }
                     prefs.edit().putInt("previousWebVersion", backupVersion).putBoolean("webStartupPending", true).putInt("pendingWebVersion", target).apply()
+                    if (current.exists() && !current.delete()) throw Exception("Purana Diary version replace nahi ho saka")
                     if (!part.renameTo(current)) {
                         if (backup.exists()) backup.copyTo(current, overwrite = true)
                         prefs.edit().putBoolean("webStartupPending", false).remove("pendingWebVersion").apply()
