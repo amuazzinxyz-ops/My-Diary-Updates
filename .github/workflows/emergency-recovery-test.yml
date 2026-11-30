@@ -74,8 +74,9 @@ jobs:
       - name: Verify and prepare the isolated APK source
         run: |
           (cd diary-project && python3 scripts/verify_project.py)
-          python3 scripts/add_online_diary_updates.py
+          # Native bridge must exist before the online updater adds its methods.
           python3 scripts/add_diary_app_actions.py
+          python3 scripts/add_online_diary_updates.py
           python3 scripts/apply_diary_identity.py
           python3 -m py_compile scripts/add_diary_emergency_recovery.py
           python3 scripts/add_diary_emergency_recovery.py
