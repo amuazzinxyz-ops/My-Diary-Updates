@@ -119,7 +119,6 @@ jobs:
 
       - name: Run real Android Web 524 failure and Web 523 rollback test
         uses: reactivecircus/android-emulator-runner@v2
-        with:
         env:
           ANDROID_I_WANT_MY_TCG: "yes"
         with:
