@@ -1,3 +1,22 @@
+## APK 1.0.227 — cumulative Web 523 rebuild with native Emergency Recovery — 2026-11-30
+
+- User approved building a new cumulative APK from the confirmed My Diary 1.0.226 / versionCode 225 baseline. The resulting APK is **My Diary 1.0.227 / versionCode 226**, package `com.personal.diaryapp`.
+- The APK embeds the exact published Web Update **523** bundle. It retains the approved Web Updates **487–512** from the 1.0.222 / Web 486 cumulative base and includes the later retained Web Updates **513–523**. Live `latest.json` confirms webVersion 523 and web SHA-256 `8a70e40471a807e138e0fe30e5872daa3fbdf53dde24ebde0bdb9751c4ee530f`.
+- Native Emergency Recovery added without changing Diary data or ordinary module behavior:
+  - A native startup health check verifies that the Diary home and notes interface have initialized; a failed or timed-out startup triggers recovery.
+  - The online updater stages the incoming HTML, verifies SHA-256, preserves the last-known-good bundle (or the APK-bundled HTML when newer), and writes the pending recovery marker before activating the new file.
+  - If the new Web bundle does not start correctly, Android restores the saved safe bundle and reloads the Diary. The recovery selector can deliberately prefer the restored known-good bundle even when its version is lower than the APK's embedded Web bundle.
+  - A native Android Repair dialog, outside the WebView, can restore the previous bundle or reopen the APK-bundled Diary if the Web UI cannot be used.
+  - The APK embeds a Web bundle version marker so an older downloaded Web file does not normally override a newer APK-bundled Web bundle.
+- Safety backup branch for the pre-build Register: `backup/pre-apk-1.0.227-emergency-recovery-2026-11-30`. Separate Register backup: `backup/pre-apk-1.0.227-register-2026-11-30`. Working Register branch: `docs/register-apk-1.0.227-web523-emergency-recovery-2026-11-30`.
+- Source changes merged through PR #574 and the crash-window hardening in PR #575. Build workflow run **46402739970** completed successfully. Diary project verification, Web 523 source/hash guard, version/package guard, debug compilation, signed Release build, APK signature verification, publication, and artifact uploads all passed.
+- Signing certificate SHA-256 fingerprint matched the previously approved release certificate: `23a4e93f3c7911dce18389ea583548700c6ad6a3759707f1cd222d07e2408b5a`.
+- Published APK SHA-256: `c21bb5e427ecd2488c7e299400ce5d879520d6eef4c732a2a0caf1186c092a14`. The downloaded signed APK artifact was independently hashed and matched this exact value. Live `latest.json` now advertises versionName **1.0.227**, versionCode **226**, and Web 523. Published APK URL: `https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/My-Diary.apk`.
+- Existing package identity, notes, photos, PINs, locks, widgets, reminders, and saved data were preserved by the rebuild workflow. The previous installed APK 1.0.226 remains unchanged on the user's phone until they install the new APK.
+- **Phone Test pending** — user must install 1.0.227 over the previous APK and verify Diary opening, existing data/PINs, Check for Update, and the new recovery path before this release is marked phone-test PASS.
+
+---
+
 ## Web Update 520 — show saved-entry dates as raised 3D badges in three sections — 2026-11-30
 
 - User requested that the saved-entry date in **My Kharcha**, **My Documents**, and **My Memories** appear as a 3D button/badge after saving.
