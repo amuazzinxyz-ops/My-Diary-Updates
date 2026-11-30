@@ -713,7 +713,7 @@ jobs:
           from pathlib import Path
           meta = json.loads(Path("latest.json").read_text(encoding="utf-8"))
           feed_version = (int(meta.get("versionCode", 0)), meta.get("versionName"))
-          if meta.get("packageName") != "com.personal.diaryapp" or feed_version != (221, "1.0.222") or int(meta.get("webVersion", 0)) != 523:
+          if meta.get("packageName") != "com.personal.diaryapp" or feed_version != (225, "1.0.226") or int(meta.get("webVersion", 0)) != 523:
               raise SystemExit(f"BLOCKED: live main feed is neither the installed baseline nor the approved target release: {feed_version}")
           lines = Path("/tmp/diary-release-version.txt").read_text(encoding="utf-8").splitlines()
           meta["appName"] = "My Diary"
