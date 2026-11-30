@@ -2424,9 +2424,15 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
    var filterWrap=el('div',{style:'display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px;'});
    var viewFilter=el('select',{ 'aria-label':'Private Locker notes filter',style:'min-height:44px;min-width:0;padding:8px;border:1.5px solid #c7b4dd;border-radius:11px;background:#fff;font-size:14px;font-weight:900;color:#43245f;'});
    [['all','📚 Sabhi Notes'],['favourite','⭐ Favourite'],['pinned','📌 Important Pin']].forEach(function(item){viewFilter.appendChild(el('option',{value:item[0]},item[1]));});
-   var dateFilter=el('input',{type:'text',inputmode:'numeric',maxlength:'10',placeholder:'DD-MM-YYYY','aria-label':'Date Wise Diary filter (DD-MM-YYYY)',style:'min-height:44px;min-width:0;width:100%;box-sizing:border-box;padding:7px;border:1.5px solid #c7b4dd;border-radius:11px;background:#fff;font-size:14px;font-weight:800;color:#43245f;'});
+   var dateFilter=el('input',{type:'text',inputmode:'numeric',maxlength:'10',placeholder:'DD-MM-YYYY','aria-label':'Date Wise Diary filter (DD-MM-YYYY)',style:'min-height:44px;min-width:0;width:100%;box-sizing:border-box;padding:7px 52px 7px 7px;border:1.5px solid #c7b4dd;border-radius:11px;background:#fff;font-size:14px;font-weight:800;color:#43245f;'});
+   var datePickerWrap=el('div',{style:'position:relative;display:flex;min-width:0;width:100%;'});
+   var dateCalendarButton=el('button',{type:'button','aria-label':'Calendar kholein','title':'Calendar kholein',style:'position:absolute;right:2px;top:2px;width:40px;height:40px;padding:0;border:1.5px solid #b69bd8;border-radius:9px;background:linear-gradient(145deg,#fff,#f1e8fb);color:#43245f;font-size:20px;font-weight:900;'} ,'📅');
+   var datePicker=el('input',{type:'date','aria-label':'Date Wise Diary calendar picker',style:'position:absolute;right:2px;top:2px;width:40px;height:40px;opacity:0;pointer-events:none;'});
+   dateCalendarButton.addEventListener('click',function(){try{if(typeof datePicker.showPicker==='function')datePicker.showPicker();else datePicker.click();}catch(_){datePicker.click();}});
+   datePicker.addEventListener('change',function(){var parts=datePicker.value.split('-');dateFilter.value=parts.length===3?parts[2]+'-'+parts[1]+'-'+parts[0]:'';render().catch(function(err){privateLockerMessage(err.message||'Date filter nahi lag saka.',true);});});
+   datePickerWrap.append(dateFilter,dateCalendarButton,datePicker);
    var dateLabel=el('label',{style:'grid-column:1/-1;font-size:12px;font-weight:900;color:#62477b;'},'📅 Date Wise Diary — date chunein');
-   filterWrap.append(viewFilter,dateFilter,dateLabel);
+   filterWrap.append(viewFilter,datePickerWrap,dateLabel);
    var list=el('div',{style:'display:grid;gap:10px;'});
    privateLockerContent.append(searchWrap,filterWrap,form,list);
 
@@ -2459,7 +2465,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
    }
    search.addEventListener('input',function(){render().catch(function(err){privateLockerMessage(err.message||'Search nahi ho saki.',true);});});
    viewFilter.addEventListener('change',function(){render().catch(function(err){privateLockerMessage(err.message||'Filter nahi lag saka.',true);});});
-   dateFilter.addEventListener('change',function(){render().catch(function(err){privateLockerMessage(err.message||'Date filter nahi lag saka.',true);});});
+   dateFilter.addEventListener('change',function(){var parts=dateFilter.value.trim().match(/^(\d{2})-(\d{2})-(\d{4})$/);datePicker.value=parts?parts[3]+'-'+parts[2]+'-'+parts[1]:'';render().catch(function(err){privateLockerMessage(err.message||'Date filter nahi lag saka.',true);});});
    form.addEventListener('submit',function(e){
     e.preventDefault();if(!privateLockerKey)return;
     var title=name.value.trim(),text=details.value.trim();if(!text){privateLockerMessage('Pehle kuch likhein.',true);return;}
