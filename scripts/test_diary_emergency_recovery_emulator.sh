@@ -9,7 +9,7 @@ PKG="$(python3 - <<'PY'
 import re
 from pathlib import Path
 s=Path("diary-project/app/build.gradle.kts").read_text()
-m=re.search(r'applicationId\\s*=\\s*"([^"]+)"',s)
+m=re.search(r'applicationId\s*=\s*"([^"]+)"',s)
 if not m:
     raise SystemExit("applicationId not found")
 print(m.group(1))
