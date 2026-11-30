@@ -57,8 +57,14 @@ jobs:
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --version || sdkmanager --version
       - name: Install Android SDK packages
         run: |
-          yes | sdkmanager --licenses
-          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          set -e
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then SDKMANAGER="$(command -v sdkmanager)"; fi
+          # Accept licenses without letting yes/SIGPIPE abort the job.
+          yes | "$SDKMANAGER" --licenses || true
+          [ -d "$ANDROID_HOME/platform-tools" ] || "$SDKMANAGER" "platform-tools"
+          [ -d "$ANDROID_HOME/platforms/android-35" ] || "$SDKMANAGER" "platforms;android-35"
+          [ -d "$ANDROID_HOME/build-tools/35.0.0" ] || "$SDKMANAGER" "build-tools;35.0.0"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
