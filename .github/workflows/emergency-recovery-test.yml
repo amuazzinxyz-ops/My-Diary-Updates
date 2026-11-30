@@ -136,7 +136,7 @@ jobs:
             import re
             from pathlib import Path
             s=Path("diary-project/app/build.gradle.kts").read_text()
-            m=re.search(r'applicationId\\s*=\\s*"([^"]+)"',s)
+            m=re.search(r'applicationId\s*=\s*"([^"]+)"',s)
             if not m: raise SystemExit("applicationId not found")
             print(m.group(1))
             PY
@@ -147,17 +147,18 @@ jobs:
             adb push /tmp/diary-web-523-known-good.html /data/local/tmp/diary-web-523-known-good.html
             printf '<!doctype html><html><head><title>Test Web 524 failure</title></head><body><h1>Simulated broken Web 524</h1><script>throw new Error("intentional Web 524 startup failure");</script></body></html>\n' > /tmp/diary-web-524-broken.html
             adb push /tmp/diary-web-524-broken.html /data/local/tmp/diary-web-524-broken.html
-            adb shell "run-as $PKG sh -c 'mkdir -p files/diary-web shared_prefs; cp /data/local/tmp/diary-web-523-known-good.html files/diary-web/index.html.previous; cp /data/local/tmp/diary-web-524-broken.html files/diary-web/index.html; cat > shared_prefs/diary_web_updates.xml <<EOF
-            <?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\" ?>
+            adb shell "run-as $PKG sh -c 'mkdir -p files/diary-web shared_prefs; cat > files/diary-web/index.html.previous'" < /tmp/diary-web-523-known-good.html
+            adb shell "run-as $PKG sh -c 'cat > files/diary-web/index.html'" < /tmp/diary-web-524-broken.html
+            adb shell "run-as $PKG sh -c 'cat > shared_prefs/diary_web_updates.xml'" <<'EOF'
+            <?xml version="1.0" encoding="utf-8" standalone="yes" ?>
             <map>
-              <int name=\"webVersion\" value=\"524\" />
-              <int name=\"previousWebVersion\" value=\"523\" />
-              <boolean name=\"webStartupPending\" value=\"true\" />
-              <int name=\"pendingWebVersion\" value=\"524\" />
-              <boolean name=\"forceDownloadedWebBundle\" value=\"false\" />
+              <int name="webVersion" value="524" />
+              <int name="previousWebVersion" value="523" />
+              <boolean name="webStartupPending" value="true" />
+              <int name="pendingWebVersion" value="524" />
+              <boolean name="forceDownloadedWebBundle" value="false" />
             </map>
             EOF
-            '"
             adb shell monkey -p "$PKG" 1
             PASS=0
             for attempt in $(seq 1 30); do
