@@ -64,12 +64,16 @@ helpers = r'''    // DIARY_WEB_STARTUP_RECOVERY_V1
                 current.parentFile?.mkdirs()
                 previous.copyTo(current, overwrite = true)
                 val previousVersion = prefs.getInt("previousWebVersion", 0)
-                // Unknown legacy backup versions are not trusted over the APK-bundled safe HTML.
-                prefs.edit().putInt("webVersion", previousVersion).apply()
+                val bundledVersion = try { assets.open("web-bundle-version.txt").bufferedReader().use { it.readText().trim().toInt() } } catch (_: Exception) { 0 }
+                prefs.edit()
+                    .putInt("webVersion", previousVersion)
+                    .putBoolean("forceDownloadedWebBundle", true)
+                    .putInt("recoveryPinnedBundleVersion", bundledVersion)
+                    .apply()
                 true
             } else {
                 if (current.exists()) current.delete()
-                prefs.edit().putInt("webVersion", 0).apply()
+                prefs.edit().putInt("webVersion", 0).putBoolean("forceDownloadedWebBundle", false).apply()
                 false
             }
         } catch (error: Exception) {
@@ -80,6 +84,10 @@ helpers = r'''    // DIARY_WEB_STARTUP_RECOVERY_V1
 
     private fun prepareDiaryWebStartupRecovery() {
         val prefs = diaryWebUpdatePrefs()
+        val bundledVersion = try { assets.open("web-bundle-version.txt").bufferedReader().use { it.readText().trim().toInt() } } catch (_: Exception) { 0 }
+        if (prefs.getBoolean("forceDownloadedWebBundle", false) && bundledVersion > prefs.getInt("recoveryPinnedBundleVersion", 0)) {
+            prefs.edit().putBoolean("forceDownloadedWebBundle", false).apply()
+        }
         if (prefs.getBoolean("webStartupPending", false)) {
             restorePreviousDiaryHtml()
             prefs.edit().putBoolean("webStartupPending", false).remove("pendingWebVersion").apply()
@@ -172,7 +180,7 @@ helpers = r'''    // DIARY_WEB_STARTUP_RECOVERY_V1
                 .setMessage("Diary screen sahi tarah nahi khul rahi. Aapke notes, photos aur PIN data ko touch nahi kiya gaya.\n\nWajah: " + reason)
                 .setPositiveButton("APK wala safe Diary kholein") { _, _ ->
                     diaryUpdatedHtmlFile().delete()
-                    diaryWebUpdatePrefs().edit().putInt("webVersion", 0).putBoolean("webStartupPending", false).remove("pendingWebVersion").apply()
+                    diaryWebUpdatePrefs().edit().putInt("webVersion", 0).putBoolean("forceDownloadedWebBundle", false).putBoolean("webStartupPending", false).remove("pendingWebVersion").apply()
                     reloadSafeDiaryFromNative()
                 }
                 .setNegativeButton("Band karein", null)
@@ -200,7 +208,7 @@ new_handler = '''                val updated = File(filesDir, "diary-web/index.h
                 val prefs = getSharedPreferences("diary_web_updates", MODE_PRIVATE)
                 val bundledVersion = try { assets.open("web-bundle-version.txt").bufferedReader().use { it.readText().trim().toInt() } } catch (_: Exception) { 0 }
                 val activeVersion = if (prefs.getBoolean("webStartupPending", false)) prefs.getInt("pendingWebVersion", prefs.getInt("webVersion", 0)) else prefs.getInt("webVersion", 0)
-                val useDownloaded = updated.isFile && (bundledVersion <= 0 || activeVersion >= bundledVersion)
+                val useDownloaded = updated.isFile && (prefs.getBoolean("forceDownloadedWebBundle", false) || bundledVersion <= 0 || activeVersion >= bundledVersion)
                 val stream = if (path == "index.html" && useDownloaded) updated.inputStream() else assets.open(path)
 '''
 if s.count(old_handler) != 1:
@@ -224,8 +232,9 @@ old_swap = '''                    if (backup.exists()) backup.delete()
 new_swap = '''                    if (backup.exists()) backup.delete()
                     val bundledVersion = try { assets.open("web-bundle-version.txt").bufferedReader().use { it.readText().trim().toInt() } } catch (_: Exception) { 0 }
                     val installedVersion = prefs.getInt("webVersion", 0)
-                    val backupVersion = if (current.isFile && (bundledVersion <= 0 || installedVersion >= bundledVersion)) installedVersion else bundledVersion
-                    if (current.isFile && (bundledVersion <= 0 || installedVersion >= bundledVersion)) {
+                    val keepActiveDownloaded = prefs.getBoolean("forceDownloadedWebBundle", false) || bundledVersion <= 0 || installedVersion >= bundledVersion
+                    val backupVersion = if (current.isFile && keepActiveDownloaded) installedVersion else bundledVersion
+                    if (current.isFile && keepActiveDownloaded) {
                         current.copyTo(backup, overwrite = true)
                     } else {
                         assets.open("index.html").use { input -> backup.outputStream().use { output -> input.copyTo(output) } }
