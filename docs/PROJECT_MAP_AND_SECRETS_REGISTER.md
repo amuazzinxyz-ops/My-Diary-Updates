@@ -703,5 +703,5 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - Safety backup branch: `backup/pre-web523-date-badge-center-correction-2026-11-30`.
 - Working branch: `fix/web523-date-badge-center-correction-2026-11-30`.
 - Web source and mirror are updated identically; `latest.json` advertises Web Update **523** with SHA-256 `8a70e40471a807e138e0fe30e5872daa3fbdf53dde24ebde0bdb9751c4ee530f`.
-- **Phone Test pending** — user confirmation required after Check for Update.
+- **Phone Test PASS — user confirmed on 2026-11-30.** After Check for Update, the user confirmed Web Update 523 works correctly; the saved-entry date badges are centered beneath their names in all three modules.
 - APK remains **My Diary 1.0.226 / versionCode 225**; no APK build requested.
