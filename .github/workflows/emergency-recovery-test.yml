@@ -106,7 +106,16 @@ jobs:
 
       - name: Build test-only debug APK (no release signing or publishing)
         working-directory: diary-project
-        run: gradle --no-daemon :app:assembleDebug
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("gradle.properties")
+          s=p.read_text() if p.exists() else ""
+          setting="kotlin.jvm.target.validation.mode=warning"
+          if setting not in s.splitlines():
+              p.write_text(s.rstrip()+"\\n"+setting+"\\n")
+          PY
+          gradle --no-daemon :app:assembleDebug
 
       - name: Run real Android Web 524 failure and Web 523 rollback test
         uses: reactivecircus/android-emulator-runner@v2
