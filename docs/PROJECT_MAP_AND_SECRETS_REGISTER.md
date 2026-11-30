@@ -1,3 +1,15 @@
+## Mandatory current-status lookup rule — 2026-11-30
+
+- Whenever the user asks **“last kaam kya tha?”, “kaam kahan tak hua?”, “last PASS konsa hai?”**, or an equivalent status question, do not answer from conversational recollection or an older Register entry.
+- First read this Master Register from the top and identify the newest dated **user-confirmed Phone Test PASS** entry. Treat the newest confirmed PASS as the current user-tested checkpoint; do not mistake a later published update, static test, build success, or “phone test pending” entry for a phone-test PASS.
+- Then verify the live `latest.json` and compare its APK/Web versions with the Register. If relevant, verify the live source/mirror or workflow result before making a claim about deployment or code state.
+- Answer in one clear status: **last confirmed PASS (exact Web Update/APK version + work name + date)**, then separately state **what is newer but still pending**, if anything. Never combine a pending update with the last PASS.
+- If the Register and live feed disagree, say so plainly and investigate before giving a definitive answer. Never guess, never promote an old PASS to the latest one, and never make the user correct the same status twice.
+- After every user-confirmed Phone Test PASS, add the dated PASS entry at the top of this Register and preserve a pre-edit backup branch.
+- Current checkpoint at the time this rule was added: **Native Emergency Recovery phone test PASS — 2026-11-30**; APK **1.0.227 / versionCode 226**; live Web **525**, containing the exact safe Web 523 HTML. No later phone-test result is recorded above this checkpoint.
+
+---
+
 ## Native Emergency Recovery — Web 524 automatic rollback phone test PASS — 2026-11-30
 
 - User confirmed **Phone Test PASS** after the intentional broken Web 524 startup test. The phone displayed the recovery message, **“Diary mein dikkat mili. Pichhla safe version wapas lagaya ja raha hai”**, and the user subsequently confirmed the Diary phone test passed.
