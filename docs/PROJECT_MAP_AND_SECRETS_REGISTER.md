@@ -682,3 +682,15 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - Working branch: `fix/web521-auto-date-width-2026-11-30`.
 - **Phone Test pending** — do not mark PASS until the user confirms each date button fits its own date text in all three modules.
 - APK remains **My Diary 1.0.226 / versionCode 225**. No APK was built or modified.
+
+
+## Web Update 522 — Date badge centered under saved-entry name — 2026-11-30
+
+- In **My Kharcha**, **My Documents**, and **My Memories**, each saved-entry date badge is positioned directly below its own name and centered in the card, rather than appearing at the left edge.
+- Retains the Web 521 content-fit width: each badge sizes to its date text (`max-content`), with responsive max-width. One separate badge remains per saved record.
+- Reuses the existing gold 3D badge appearance. Date values/format, record order, save/edit/delete behavior, stored data, and all other modules are unchanged. Calendar and Smart Reminder sizing is unchanged.
+- Source and mirror are byte-identical. UTF-8 SHA-256: `ce0eed0e3ef4ffeb8059dc48756552c8255961bb42a340e079c52ac026c2e8b1`; `latest.json` declares Web Update **522** with the same hash.
+- Safety backup branch: `backup/pre-web522-date-badge-under-name-2026-11-30`.
+- Working branch: `fix/web522-date-badge-under-name-2026-11-30`.
+- **Phone Test pending** — user confirmation required.
+- APK remains **My Diary 1.0.226 / versionCode 225**; no APK build was requested or published.
