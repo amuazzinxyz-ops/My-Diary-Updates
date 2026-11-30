@@ -871,3 +871,14 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - Web-only publisher workflow run 46494728015 (run #758) completed successfully. Live latest.json advertises Web Update 530 with SHA-256 c230b33a9cf7b950d3e1e17750d3ad210149876fe5a7248acbc1c74d6ff5bb0e. APK remains My Diary 1.0.227 / versionCode 226.
 - Phone Test pending — user must confirm that the calendar opens, the field matches Smart Reminder's layout, the selected date appears as DD-MM-YYYY, and Date Wise Diary filters the correct entries.
 - No APK was built, signed, modified, or released. Delivery remains through Me → Check for Update.
+
+
+## Web Update 533 — Private Locker automatic save date and DD.MM.YYYY display — 2026-12-01
+
+- In **Private Locker**, new entries automatically store the date at the time the user taps Save. There is no date chooser in the Save Entry form; the separate **Date Wise Diary** filter remains unchanged.
+- Saved-entry date badges now display **DD.MM.YYYY** (example: **30.11.2026**) instead of the abbreviated month format. Editing an existing entry preserves its original creation date; only a newly saved entry gets the current date.
+- Only `web-source/index.html` and its identical mirror `diary-web/index.html` were changed. Source/mirror were fetched after merge and verified byte-identical (Git blob SHA `5040c6e1329433ec93aca5b3d7e29b4d36505db3`). Published web SHA-256: `56dfd5f2b6b50d54a42e63ae8a2610fe87a663e43187cd12d4999a1a011db052`.
+- Source safety backup: `backup/pre-private-locker-auto-date-format-2026-12-01`. Manifest/register safety backup: `backup/pre-web533-manifest-register-2026-12-01`. Register-entry safety backup: `backup/pre-web533-register-entry-2026-12-01`.
+- PR #594 merged to main as `9c4a81b8d787502dd15c5d1a1db843e035e8e5e6`. Web-only publisher run **46498493205** completed successfully and repaired the source checksum. The manifest was then explicitly advanced to **Web Update 533** (the publisher's source/mirror-equal safeguard otherwise would not increment the version); publisher run **46498659562** completed successfully and verified the published source/mirror/checksum.
+- Live `latest.json` advertises Web Update **533**, APK **My Diary 1.0.227 / versionCode 226**, and the SHA-256 above. No APK was built, signed, changed, or released. Delivery is through **Me → Check for Update**.
+- **Phone Test pending** — user must confirm the saved-entry date shows DD.MM.YYYY, a new entry gets today's date automatically, and editing an older entry keeps its original date. Do not mark PASS until user confirms.
