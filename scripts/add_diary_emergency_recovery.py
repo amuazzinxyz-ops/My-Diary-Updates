@@ -109,7 +109,7 @@ helpers = r'''    // DIARY_WEB_STARTUP_RECOVERY_V1
         webStartupHealthCheckScheduled = true
         view.postDelayed({
             if (isFinishing || isDestroyed) { webStartupHealthCheckScheduled = false; return@postDelayed }
-            val healthCheck = "(function(){try{return document.readyState==='complete' && !!document.getElementById('diaryHomeEntryHost') && !!document.getElementById('diaryMyNotesOverlay') && !!document.body && document.body.innerText.trim().length>0;}catch(e){return false;}})()"
+            val healthCheck = "(function(){try{return document.readyState==='complete' && !!document.getElementById('diaryHomeEntryHost') && !!document.getElementById('diaryMyNotesEntry') && (!!document.getElementById('diaryMyNotesOverlay') || !!document.getElementById('diaryDiaryUnlockShade')) && !!document.body && document.body.innerText.trim().length>0;}catch(e){return false;}})()"
             view.evaluateJavascript(healthCheck) { result ->
                 if (!webStartupHealthCheckScheduled) return@evaluateJavascript
                 webStartupHealthCheckScheduled = false
