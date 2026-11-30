@@ -115,7 +115,7 @@ jobs:
           if setting not in s.splitlines():
               p.write_text(s.rstrip()+"\\n"+setting+"\\n")
           PY
-          gradle --no-daemon :app:assembleDebug
+          gradle --no-daemon -Pkotlin.jvm.target.validation.mode=warning :app:assembleDebug
 
       - name: Run real Android Web 524 failure and Web 523 rollback test
         uses: reactivecircus/android-emulator-runner@v2
