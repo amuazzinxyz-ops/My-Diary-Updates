@@ -209,12 +209,9 @@ s = s.replace(old_handler, new_handler, 1)
 
 # A downloaded bundle is pending until the native startup health check succeeds.
 old_commit = '                    prefs.edit().putInt("webVersion", target).apply()'
-if s.count(old_commit) != 2:
-    raise SystemExit(f"Expected two online updater version-commit points, found {s.count(old_commit)}")
-head, separator, tail = s.rpartition(old_commit)
-if not separator:
-    raise SystemExit("Could not locate the new-bundle success commit")
-s = head + '                    prefs.edit().putBoolean("webStartupPending", true).putInt("pendingWebVersion", target).apply()' + tail
+if s.count(old_commit) != 1:
+    raise SystemExit(f"Expected one new-bundle version-commit point, found {s.count(old_commit)}")
+s = s.replace(old_commit, '                    prefs.edit().putBoolean("webStartupPending", true).putInt("pendingWebVersion", target).apply()', 1)
 
 # Preserve the last known-good active file, or the APK's bundled HTML if it is newer.
 old_swap = '''                    if (backup.exists()) backup.delete()
