@@ -169,7 +169,7 @@ jobs:
               raise SystemExit("BLOCKED: Smart Reminder repeat UI/native bridge is incomplete")
           target=Path("diary-project/app/src/main/assets/index.html")
           target.write_text(html,encoding="utf-8")
-          Path("diary-project/app/src/main/assets/web-bundle-version.txt").write_text(str(int(meta.get("webVersion", 0))) + "\\n", encoding="utf-8")
+          Path("diary-project/app/src/main/assets/web-bundle-version.txt").write_text(str(int(meta.get("webVersion", 0))) + "\n", encoding="utf-8")
           print(f"PASS: Android APK source is the exact published Diary HTML ({len(html)} chars; SHA-256 {actual})")
           PY
           python3 - <<'PY'
@@ -532,7 +532,7 @@ jobs:
       - name: Apply independent Diary Android identity
         run: python3 scripts/apply_diary_identity.py
 
-      - name: Set approved Diary release version 1.0.227 (versionCode 221)
+      - name: Set approved Diary release version 1.0.227 (versionCode 226)
         working-directory: diary-project
         run: |
           python3 - <<'PY'
