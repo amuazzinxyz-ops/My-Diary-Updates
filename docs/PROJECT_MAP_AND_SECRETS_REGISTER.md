@@ -665,3 +665,20 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - APK remains **My Diary 1.0.226 / versionCode 225**; APK SHA-256 remains `eae783d91f73fdaf22184f2ba4352c9ccf169b416e1693c8b745346b6ff9b406`. No APK was built or modified.
 - Safety backup branch: `backup/pre-web519-phone-test-pass-register-2026-11-30`.
 - Working branch: `fix/web519-phone-test-pass-register-2026-11-30`.
+
+
+## Web Update 520 — Saved-entry dates shown as gold 3D badges — 2026-11-30
+
+- In My Kharcha, My Documents, and My Memories, saved-entry dates use the existing gold raised Calendar badge style. Each saved record gets its own date badge; date values/format and save/data behavior are unchanged.
+- Source and mirror are identical; `latest.json` declares Web Update **520**. APK remains My Diary 1.0.226 / versionCode 225; no APK built or modified.
+
+## Web Update 521 — Date badges auto-size to date text — 2026-11-30
+
+- In **My Kharcha**, **My Documents**, and **My Memories**, each saved record continues to render its own separate date badge.
+- Added a dedicated `diary-entry-date-badge` class to these three modules only. Its width is explicitly `max-content`, with responsive `max-width:100%` and no flex shrinking, so each gold 3D button fits its own date text rather than using a fixed/shared width.
+- Existing badge appearance, date value/format, record order, save/edit/delete behavior, stored data, and all other modules remain unchanged. Calendar and Smart Reminder badge sizing is not changed by this dedicated class.
+- Source and mirror were byte-compared and are identical. UTF-8 SHA-256: `3be48a15ab31c7e9221c6d436eec78a36f68bd657318ff17c1875697a6234162`; `latest.json` declares Web Update **521** with the same hash.
+- Safety backup branch: `backup/pre-web521-auto-date-width-2026-11-30` (pre-change main).
+- Working branch: `fix/web521-auto-date-width-2026-11-30`.
+- **Phone Test pending** — do not mark PASS until the user confirms each date button fits its own date text in all three modules.
+- APK remains **My Diary 1.0.226 / versionCode 225**. No APK was built or modified.
