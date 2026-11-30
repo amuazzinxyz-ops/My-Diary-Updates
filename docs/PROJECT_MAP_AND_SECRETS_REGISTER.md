@@ -1,3 +1,14 @@
+# Web Update 532 — Restore exact Web Update 527 content — 2026-12-01
+
+- User explicitly requested removal of all Web source work after the user-confirmed Web Update 527 checkpoint because the later changes were unwanted.
+- Restored `web-source/index.html` and `diary-web/index.html` byte-for-byte to the exact Web 527 checkpoint (Git blob SHA `f34ec763bb3f71c568d5b4eccd0b6cd7dc96a83f`; Web 527 SHA-256 `35cac3281c96a94f12750bcbcd6ec1edff76c49bc8e7644dcb4d46cb5a070d89`). This reverts the post-527 Private Locker Date Wise filter/date-picker source changes from Web 528–531. The Web 527 saved-entry name/date gold 3D badges are retained.
+- Published feed is assigned Web Update **532** so devices on later web versions can download the restored 527 content. APK remains **1.0.227 / versionCode 226**; no APK was built or changed.
+- Pre-rollback safety backup branch preserving the then-current main state: `backup/pre-web527-rollback-current-2026-12-01`. Working branch: `rollback/restore-web527-2026-12-01`.
+- Pre-publish checks: source and mirror are byte-identical and match the exact Web 527 blob; `latest.json` advertises Web 532 with the exact Web 527 SHA-256 and retains APK 1.0.227.
+- **Phone Test pending** — do not mark PASS until the user confirms after Check for Update that the app behaves as the Web 527 version did, including the restored Private Locker Date Wise filter/calendar behavior. Existing saved data, PIN, and recovery behavior must remain intact.
+
+---
+
 # Web Update 531 — Private Locker date picker matches Smart Reminder — 2026-12-01
 
 - User requested removal of manual date typing and asked that **Private Locker → Date Wise Diary** use the same date-control design as **Smart Reminder**.
@@ -13,7 +24,7 @@
 
 > **Aakhiri confirmed Phone Test PASS:** Private Locker saved-entry name/date gold 3D badges — Web Update **527** — **PASS, 01-12-2026**. User confirmed the badges appeared after Check for Update. This confirms the requested Private Locker display on the phone; it does not imply unrelated modules were retested.
 >
-> **Live versions checked:** My Diary APK **1.0.227** (versionCode **226**); live Web Update **530**. Confirm these again from live `latest.json` whenever answering a future status question.
+> **Live versions checked:** My Diary APK **1.0.227** (versionCode **226**); live Web Update **532**. Confirm these again from live `latest.json` whenever answering a future status question.
 
 ## Before every new task — mandatory order
 
