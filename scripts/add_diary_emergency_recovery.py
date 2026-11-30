@@ -1,0 +1,245 @@
+from pathlib import Path
+
+p = Path("diary-project/app/src/main/java/com/muazzin/diary/MainActivity.kt")
+s = p.read_text(encoding="utf-8")
+marker = "// DIARY_WEB_STARTUP_RECOVERY_V1"
+if marker in s:
+    raise SystemExit("Emergency Recovery already applied")
+
+# Keep the existing native WebView and UI intact; only add an Android-side startup guard.
+anchor = "    private lateinit var webView: WebView\n"
+if s.count(anchor) != 1:
+    raise SystemExit("Expected exactly one MainActivity WebView property")
+s = s.replace(anchor, anchor + """    // DIARY_WEB_STARTUP_RECOVERY_V1
+    private var forceSafeDiaryReload = false
+    private var webStartupRecoveryAttempted = false
+    private var webStartupHealthCheckScheduled = false
+    private var repairDialogShowing = false
+""", 1)
+
+anchor = "        setContentView(root)\n\n        val assetLoader ="
+if s.count(anchor) != 1:
+    raise SystemExit("Could not uniquely locate MainActivity root content view before asset loader")
+s = s.replace(anchor, "        setContentView(root)\n        prepareDiaryWebStartupRecovery()\n\n        val assetLoader =", 1)
+
+anchor = "                super.onPageFinished(view, url)\n"
+if s.count(anchor) != 1:
+    raise SystemExit("Expected exactly one WebView onPageFinished callback")
+s = s.replace(anchor, anchor + """                if (url.startsWith("https://appassets.androidplatform.net/assets/index.html")) {
+                    scheduleDiaryWebStartupHealthCheck(view)
+                }
+""", 1)
+
+anchor = "            override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): android.webkit.WebResourceResponse? {\n"
+if s.count(anchor) != 1:
+    raise SystemExit("Expected exactly one WebView shouldInterceptRequest callback")
+s = s.replace(anchor, """            override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
+                super.onReceivedError(view, request, error)
+                if (request.isForMainFrame && request.url.host == "appassets.androidplatform.net") {
+                    handleDiaryWebStartupFailure("Diary page load failed")
+                }
+            }
+""" + anchor, 1)
+
+old = "        if (savedInstanceState != null) webView.restoreState(savedInstanceState)\n        else webView.loadUrl(\"https://appassets.androidplatform.net/assets/index.html\")"
+new = "        if (savedInstanceState != null && !forceSafeDiaryReload) webView.restoreState(savedInstanceState)\n        else webView.loadUrl(\"https://appassets.androidplatform.net/assets/index.html\")"
+if s.count(old) != 1:
+    raise SystemExit("Could not safely add safe reload after saved WebView state")
+s = s.replace(old, new, 1)
+
+anchor = "    override fun onSaveInstanceState(outState: Bundle) {\n"
+if s.count(anchor) != 1:
+    raise SystemExit("Could not locate MainActivity lifecycle helper insertion point")
+helpers = r'''    // DIARY_WEB_STARTUP_RECOVERY_V1
+    private fun diaryUpdatedHtmlFile(): File = File(filesDir, "diary-web/index.html")
+    private fun diaryPreviousHtmlFile(): File = File(filesDir, "diary-web/index.html.previous")
+    private fun diaryWebUpdatePrefs() = getSharedPreferences("diary_web_updates", MODE_PRIVATE)
+
+    private fun restorePreviousDiaryHtml(): Boolean {
+        val current = diaryUpdatedHtmlFile()
+        val previous = diaryPreviousHtmlFile()
+        val prefs = diaryWebUpdatePrefs()
+        return try {
+            if (previous.isFile) {
+                current.parentFile?.mkdirs()
+                previous.copyTo(current, overwrite = true)
+                val previousVersion = prefs.getInt("previousWebVersion", 0)
+                // Unknown legacy backup versions are not trusted over the APK-bundled safe HTML.
+                prefs.edit().putInt("webVersion", previousVersion).apply()
+                true
+            } else {
+                if (current.exists()) current.delete()
+                prefs.edit().putInt("webVersion", 0).apply()
+                false
+            }
+        } catch (error: Exception) {
+            android.util.Log.e("MyDiaryRecovery", "Could not restore previous Diary bundle", error)
+            false
+        }
+    }
+
+    private fun prepareDiaryWebStartupRecovery() {
+        val prefs = diaryWebUpdatePrefs()
+        if (prefs.getBoolean("webStartupPending", false)) {
+            restorePreviousDiaryHtml()
+            prefs.edit().putBoolean("webStartupPending", false).remove("pendingWebVersion").apply()
+            forceSafeDiaryReload = true
+            android.widget.Toast.makeText(this, "Pichhla safe Diary version restore kiya ja raha hai.", android.widget.Toast.LENGTH_LONG).show()
+        }
+        // A prior WebView update is checked on every cold app start. If the process dies
+        // before the health check completes, the next start automatically restores backup.
+        if (diaryUpdatedHtmlFile().isFile) {
+            prefs.edit()
+                .putBoolean("webStartupPending", true)
+                .putInt("pendingWebVersion", prefs.getInt("webVersion", 0))
+                .apply()
+        }
+    }
+
+    private fun scheduleDiaryWebStartupHealthCheck(view: WebView) {
+        val prefs = diaryWebUpdatePrefs()
+        if (!prefs.getBoolean("webStartupPending", false) || webStartupHealthCheckScheduled) return
+        webStartupHealthCheckScheduled = true
+        view.postDelayed({
+            if (isFinishing || isDestroyed) { webStartupHealthCheckScheduled = false; return@postDelayed }
+            val healthCheck = "(function(){try{return document.readyState==='complete' && !!document.getElementById('diaryHomeEntryHost') && !!document.getElementById('diaryMyNotesEntry') && !!document.body && document.body.innerText.trim().length>0;}catch(e){return false;}})()"
+            view.evaluateJavascript(healthCheck) { result ->
+                if (!webStartupHealthCheckScheduled) return@evaluateJavascript
+                webStartupHealthCheckScheduled = false
+                if (result == "true") {
+                    val target = prefs.getInt("pendingWebVersion", 0)
+                    val edit = prefs.edit().putBoolean("webStartupPending", false).remove("pendingWebVersion")
+                    if (target > 0) edit.putInt("webVersion", target)
+                    edit.apply()
+                    webStartupRecoveryAttempted = false
+                } else {
+                    handleDiaryWebStartupFailure("Diary startup health check failed")
+                }
+            }
+            view.postDelayed({
+                if (webStartupHealthCheckScheduled && prefs.getBoolean("webStartupPending", false)) {
+                    webStartupHealthCheckScheduled = false
+                    handleDiaryWebStartupFailure("Diary startup health check timed out")
+                }
+            }, 12000L)
+        }, 5000L)
+    }
+
+    private fun handleDiaryWebStartupFailure(reason: String) {
+        if (webStartupRecoveryAttempted) {
+            showNativeDiaryRepairDialog(reason)
+            return
+        }
+        webStartupRecoveryAttempted = true
+        val restored = restorePreviousDiaryHtml()
+        val prefs = diaryWebUpdatePrefs()
+        prefs.edit()
+            .putBoolean("webStartupPending", true)
+            .putInt("pendingWebVersion", if (restored) prefs.getInt("webVersion", 0) else 0)
+            .apply()
+        android.widget.Toast.makeText(
+            this,
+            if (restored) "Diary mein dikkat mili. Pichhla safe version wapas lagaya ja raha hai." else "Diary update mein dikkat mili. APK ka built-in safe version khola ja raha hai.",
+            android.widget.Toast.LENGTH_LONG
+        ).show()
+        if (::webView.isInitialized) {
+            webView.post {
+                webView.stopLoading()
+                webView.clearCache(true)
+                webView.loadUrl("https://appassets.androidplatform.net/assets/index.html?diarySafeRestore=" + System.currentTimeMillis())
+            }
+        } else {
+            showNativeDiaryRepairDialog(reason)
+        }
+    }
+
+    private fun reloadSafeDiaryFromNative() {
+        diaryWebUpdatePrefs().edit().putBoolean("webStartupPending", false).remove("pendingWebVersion").apply()
+        webView.post {
+            webView.stopLoading()
+            webView.clearCache(true)
+            webView.clearHistory()
+            webView.loadUrl("https://appassets.androidplatform.net/assets/index.html?diaryNativeRepair=" + System.currentTimeMillis())
+        }
+    }
+
+    private fun showNativeDiaryRepairDialog(reason: String) {
+        if (repairDialogShowing || isFinishing || isDestroyed) return
+        repairDialogShowing = true
+        runOnUiThread {
+            val builder = android.app.AlertDialog.Builder(this)
+                .setTitle("My Diary — Repair")
+                .setMessage("Diary screen sahi tarah nahi khul rahi. Aapke notes, photos aur PIN data ko touch nahi kiya gaya.\n\nWajah: " + reason)
+                .setPositiveButton("APK wala safe Diary kholein") { _, _ ->
+                    diaryUpdatedHtmlFile().delete()
+                    diaryWebUpdatePrefs().edit().putInt("webVersion", 0).putBoolean("webStartupPending", false).remove("pendingWebVersion").apply()
+                    reloadSafeDiaryFromNative()
+                }
+                .setNegativeButton("Band karein", null)
+            if (diaryPreviousHtmlFile().isFile) {
+                builder.setNeutralButton("Pichhla version restore karein") { _, _ ->
+                    restorePreviousDiaryHtml()
+                    diaryWebUpdatePrefs().edit().putBoolean("webStartupPending", false).remove("pendingWebVersion").apply()
+                    reloadSafeDiaryFromNative()
+                }
+            }
+            val dialog = builder.create()
+            dialog.setOnDismissListener { repairDialogShowing = false }
+            dialog.show()
+        }
+    }
+
+'''
+s = s.replace(anchor, helpers + anchor, 1)
+
+# A newer APK-embedded bundle outranks an older downloaded file; newer online updates win.
+old_handler = '''                val updated = File(filesDir, "diary-web/index.html")
+                val stream = if (path == "index.html" && updated.isFile) updated.inputStream() else assets.open(path)
+'''
+new_handler = '''                val updated = File(filesDir, "diary-web/index.html")
+                val prefs = getSharedPreferences("diary_web_updates", MODE_PRIVATE)
+                val bundledVersion = try { assets.open("web-bundle-version.txt").bufferedReader().use { it.readText().trim().toInt() } } catch (_: Exception) { 0 }
+                val activeVersion = if (prefs.getBoolean("webStartupPending", false)) prefs.getInt("pendingWebVersion", prefs.getInt("webVersion", 0)) else prefs.getInt("webVersion", 0)
+                val useDownloaded = updated.isFile && (bundledVersion <= 0 || activeVersion >= bundledVersion)
+                val stream = if (path == "index.html" && useDownloaded) updated.inputStream() else assets.open(path)
+'''
+if s.count(old_handler) != 1:
+    raise SystemExit("Could not safely update DiaryBundlePathHandler source selection")
+s = s.replace(old_handler, new_handler, 1)
+
+# A downloaded bundle is pending until the native startup health check succeeds.
+old_commit = '                    prefs.edit().putInt("webVersion", target).apply()'
+if s.count(old_commit) != 1:
+    raise SystemExit(f"Expected one new-bundle version-commit point, found {s.count(old_commit)}")
+s = s.replace(old_commit, '                    prefs.edit().putBoolean("webStartupPending", true).putInt("pendingWebVersion", target).apply()', 1)
+
+# Preserve the last known-good active file, or the APK's bundled HTML if it is newer.
+old_swap = '''                    if (backup.exists()) backup.delete()
+                    if (current.exists() && !current.renameTo(backup)) throw Exception("Purana Diary version safe nahi ho saka")
+                    if (!part.renameTo(current)) {
+                        if (backup.exists()) backup.renameTo(current)
+                        throw Exception("Naya Diary update apply nahi hua")
+                    }
+'''
+new_swap = '''                    if (backup.exists()) backup.delete()
+                    val bundledVersion = try { assets.open("web-bundle-version.txt").bufferedReader().use { it.readText().trim().toInt() } } catch (_: Exception) { 0 }
+                    val installedVersion = prefs.getInt("webVersion", 0)
+                    val backupVersion = if (current.isFile && (bundledVersion <= 0 || installedVersion >= bundledVersion)) installedVersion else bundledVersion
+                    if (current.isFile && (bundledVersion <= 0 || installedVersion >= bundledVersion)) {
+                        current.copyTo(backup, overwrite = true)
+                    } else {
+                        assets.open("index.html").use { input -> backup.outputStream().use { output -> input.copyTo(output) } }
+                    }
+                    prefs.edit().putInt("previousWebVersion", backupVersion).apply()
+                    if (!part.renameTo(current)) {
+                        if (backup.exists()) backup.copyTo(current, overwrite = true)
+                        prefs.edit().putBoolean("webStartupPending", false).remove("pendingWebVersion").apply()
+                        throw Exception("Naya Diary update apply nahi hua")
+                    }
+'''
+if s.count(old_swap) != 1:
+    raise SystemExit("Could not safely stage new bundle with last-known-good fallback")
+s = s.replace(old_swap, new_swap, 1)
+
+p.write_text(s, encoding="utf-8")
+print("PASS: native startup health check, automatic rollback, APK-bundled fallback, and Android repair dialog added")
