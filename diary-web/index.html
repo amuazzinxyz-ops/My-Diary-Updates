@@ -2424,7 +2424,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
    var filterWrap=el('div',{style:'display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px;'});
    var viewFilter=el('select',{ 'aria-label':'Private Locker notes filter',style:'min-height:44px;min-width:0;padding:8px;border:1.5px solid #c7b4dd;border-radius:11px;background:#fff;font-size:14px;font-weight:900;color:#43245f;'});
    [['all','📚 Sabhi Notes'],['favourite','⭐ Favourite'],['pinned','📌 Important Pin']].forEach(function(item){viewFilter.appendChild(el('option',{value:item[0]},item[1]));});
-   var dateFilter=el('input',{type:'date','aria-label':'Date Wise Diary filter',style:'min-height:44px;min-width:0;width:100%;box-sizing:border-box;padding:7px;border:1.5px solid #c7b4dd;border-radius:11px;background:#fff;font-size:14px;font-weight:800;color:#43245f;'});
+   var dateFilter=el('input',{type:'text',inputmode:'numeric',maxlength:'10',placeholder:'DD-MM-YYYY','aria-label':'Date Wise Diary filter (DD-MM-YYYY)',style:'min-height:44px;min-width:0;width:100%;box-sizing:border-box;padding:7px;border:1.5px solid #c7b4dd;border-radius:11px;background:#fff;font-size:14px;font-weight:800;color:#43245f;'});
    var dateLabel=el('label',{style:'grid-column:1/-1;font-size:12px;font-weight:900;color:#62477b;'},'📅 Date Wise Diary — date chunein');
    filterWrap.append(viewFilter,dateFilter,dateLabel);
    var list=el('div',{style:'display:grid;gap:10px;'});
@@ -2437,7 +2437,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
     return privateLockerAll().then(function(rows){return Promise.all((rows||[]).map(function(row){return privateLockerDecrypt(privateLockerKey,row);}));}).then(function(records){
      allRecords=records;privateLockerRecords=records;
      records.sort(function(a,b){return (Number(!!b.pinned)-Number(!!a.pinned))||(Number(!!b.favourite)-Number(!!a.favourite))||((Number(b.created)||0)-(Number(a.created)||0));});
-     var q=search.value.trim().toLocaleLowerCase(),words=q.split(/\s+/).filter(Boolean),mode=viewFilter.value,chosenDate=dateFilter.value;
+     var q=search.value.trim().toLocaleLowerCase(),words=q.split(/\s+/).filter(Boolean),mode=viewFilter.value,dateParts=dateFilter.value.trim().match(/^(\d{2})-(\d{2})-(\d{4})$/),chosenDate='';if(dateFilter.value.trim()){if(!dateParts){chosenDate='__invalid__';}else{var dateCheck=new Date(Number(dateParts[3]),Number(dateParts[2])-1,Number(dateParts[1]));chosenDate=dateCheck.getFullYear()===Number(dateParts[3])&&dateCheck.getMonth()===Number(dateParts[2])-1&&dateCheck.getDate()===Number(dateParts[1])?dateParts[3]+'-'+dateParts[2]+'-'+dateParts[1]:'__invalid__';}}
      var shown=records.filter(function(record){var hay=(String(record.name||'')+' '+String(record.details||'')).toLocaleLowerCase();var textMatch=!words.length||words.every(function(word){return hay.indexOf(word)>=0;});var viewMatch=mode==='favourite'?!!record.favourite:(mode==='pinned'?!!record.pinned:true);var dateMatch=!chosenDate||privateLockerDateKey(record.created)===chosenDate;return textMatch&&viewMatch&&dateMatch;});
      if(!shown.length){list.appendChild(el('p',{style:'padding:14px;border:1px dashed #c7b4dd;border-radius:12px;color:#62477b;font-weight:700;'},records.length?'Is search mein koi likhai nahi mili.':'Abhi koi private likhai save nahi hai.'));return;}
      shown.forEach(function(record){
