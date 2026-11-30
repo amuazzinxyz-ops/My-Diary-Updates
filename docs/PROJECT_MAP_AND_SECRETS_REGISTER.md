@@ -5,7 +5,7 @@
 - Web feed is assigned **534** (same approved Web 532 content) so phones already on Web 533 can receive the rollback through **Me → Check for Update**. This is a rollback delivery version, not a new feature.
 - APK remains **My Diary 1.0.227 / versionCode 226**. No APK build, signing, or release. Existing saved data, PIN/lock/recovery, and unrelated modules are not intentionally changed.
 - Pre-rollback safety backup branch: `backup/pre-remove-after-web532-2026-12-01`. Working branch: `rollback/remove-after-web532-2026-12-01`.
-- **Phone Test pending** — do not mark PASS until the user confirms after Check for Update. The last confirmed PASS remains Web Update 532, dated 01-12-2026.
+- **Phone Test PASS — user confirmed 2026-12-01:** Web Update 534 rollback successfully tested after Check for Update. The exact Web 532 / Web 527 content is restored and working on the phone. This remains the latest confirmed PASS.
 
 ---
 
