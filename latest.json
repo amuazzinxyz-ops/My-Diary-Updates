@@ -7,8 +7,8 @@
   "sha256": "c21bb5e427ecd2488c7e299400ce5d879520d6eef4c732a2a0caf1186c092a14",
   "releaseNotes": "My Diary 1.0.227: cumulative rebuild from the user-confirmed My Diary 1.0.222 / Web 486 base, embedding the exact published Web Update 523 bundle and all retained Web Updates 487–523. Native Emergency Recovery adds startup health verification, automatic rollback to the last known-good Web bundle, and an Android repair option that can reopen the APK-bundled Diary if WebView cannot start. Existing app identity, notes, photos, PINs, locks, widgets, reminders, and saved data are preserved.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 532,
+  "webVersion": 533,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "56dfd5f2b6b50d54a42e63ae8a2610fe87a663e43187cd12d4999a1a011db052",
-  "webReleaseNotes": "Rollback to the exact user-confirmed Web Update 527 content. All Web source changes after Web Update 527 are reverted; APK version and user data remain unchanged."
+  "webReleaseNotes": "Private Locker saved-entry dates now display as DD.MM.YYYY (for example, 30.11.2026). New entries automatically record the date when saved; editing an entry preserves its original save date. No date chooser was added to Save Entry. Existing encrypted entries, PIN/lock/recovery, and APK remain unchanged."
 }
