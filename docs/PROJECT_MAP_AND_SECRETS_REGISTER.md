@@ -5,7 +5,7 @@
 - No form, Save action, storage, edit/delete/download behavior, PINs, locks, calendar/reminder logic, other modules, or APK/native files were changed.
 - Safety backup branches: `backup/pre-web520-3d-dates-2026-11-30` and `backup/pre-web520-register-2026-11-30`. Working branch: `fix/web520-three-modules-date-3d-2026-11-30`.
 - Source and mirror were verified byte-identical after the isolated change (Git blob SHA `eda9604ce725efb5ce411f41cb0043c41a1a747f`). The existing shared 3D badge CSS rule is reused; no new styling rule was added.
-- PR and web-only publication status: pending.
+- PR #570 merged to main as `d3c604c0c264dcc1150b5669f0b4eccadcc7be18`. Web-only publisher workflow run `46381126499` completed successfully. Live `latest.json` now advertises Web Update **520** with web SHA-256 `d9b5430d20646a5938bc4435c1acf71f5efe43ad42ff31833c0675e6543ba148`; source and mirror remain byte-identical (Git blob SHA `eda9604ce725efb5ce411f41cb0043c41a1a747f`).
 - APK remains **My Diary 1.0.226 / versionCode 225**; no APK build or modification. Phone Test pending user confirmation after Check for Update.
 
 ---
