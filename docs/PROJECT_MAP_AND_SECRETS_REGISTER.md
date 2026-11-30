@@ -2,7 +2,7 @@
 
 > **Aakhiri confirmed Phone Test PASS:** Native Emergency Recovery — Web Update 524 automatic rollback test; phone recovered to the safe Web Update **525** bundle — **PASS, 30-11-2026**. The safe Web 525 restore was part of this same recovery phone test. Do **not** describe Web 525 as simply “pending”; there was no separate standalone Web 525 test, but the phone-confirmed recovery ended with the safe Web 525 bundle restored.
 >
-> **Live versions checked:** My Diary APK **1.0.227** (versionCode **226**); live Web Update **525**. Confirm these again from live `latest.json` whenever answering a future status question.
+> **Live versions checked:** My Diary APK **1.0.227** (versionCode **226**); live Web Update **527**. Confirm these again from live `latest.json` whenever answering a future status question.
 
 ## Before every new task — mandatory order
 
@@ -30,6 +30,20 @@ When asked “last kaam kya tha?”, “last PASS konsa hai?”, or similar: giv
 - If the Register and live feed disagree, say so plainly and investigate before giving a definitive answer. Never guess, never promote an old PASS to the latest one, and never make the user correct the same status twice.
 - After every user-confirmed Phone Test PASS, add the dated PASS entry at the top of this Register and preserve a pre-edit backup branch.
 - Current checkpoint: **Native Emergency Recovery phone test PASS — 2026-11-30**; during that same confirmed recovery test, the broken Web 524 was rolled back and the exact safe Web 523 HTML was restored/published as live Web **525**. Treat Web 525 as the safe restored result of the PASS, not as an unrelated pending test. APK **1.0.227 / versionCode 226**.
+
+---
+
+## Web Update 527 — force Check for Update to download Private Locker badges — 2026-12-01
+
+- User reported that after Check for Update, the phone displayed “Diary pehle se update hai” but the Private Locker saved-entry name/date badges were still not visible.
+- Rechecked the full Register, live feed, source, mirror, and publisher workflow. The Register had not recorded Web 526 and its live-version line still said 525; live `latest.json` actually advertised Web 526. Web 526's publisher workflow run **46485030282** completed successfully.
+- The Web 526 source already contained the requested separate centered gold 3D name and date badges in `privateLockerShowEntries()`, appended to each saved-entry card. The source and mirror were byte-identical.
+- The native updater's current logic treats an installed HTML SHA-256 equal to the feed SHA-256 as already current, refreshes the WebView, and does not download the file. Because the user still did not see the badges, a Web-only refresh was prepared to make the feed hash differ and force the updater down its verified download/apply path.
+- The only source change for Web 527 was one inert HTML comment at the end of `web-source/index.html`. No Private Locker rendering logic, CSS, encrypted storage, save/edit/delete actions, PIN, recovery behavior, native Android code, or APK was changed.
+- Pre-change source safety backup branch: `backup/pre-web527-private-locker-refresh-2026-12-01`. Pre-Register safety backup branch: `backup/pre-register-web527-reconcile-2026-12-01`.
+- Web-only publisher workflow run **46486560758** completed successfully. Live `latest.json` advertises Web Update **527** with SHA-256 `35cac3281c96a94f12750bcbcd6ec1edff76c49bc8e7644dcb4d46cb5a070d89`. Source and mirror are byte-identical (Git blob SHA `f34ec763bb3f71c568d5b4eccd0b6cd7dc96a83f`).
+- APK remains My Diary **1.0.227 / versionCode 226**. No APK was built, modified, or published.
+- **Phone Test pending** — user must run Check for Update and confirm the Private Locker name/date badges actually appear. Do not mark PASS until the user confirms.
 
 ---
 
