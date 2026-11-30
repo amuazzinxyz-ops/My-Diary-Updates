@@ -8,6 +8,7 @@ on:
       - ".github/workflows/emergency-recovery-test.yml"
       - "scripts/add_diary_emergency_recovery.py"
       - "scripts/add_diary_app_actions.py"
+      - "scripts/add_diary_home_widget.py"
       - "Diary-Android-Project-v13 (6).zip"
       - "web-source/index.html"
       - "diary-web/index.html"
@@ -79,8 +80,6 @@ jobs:
           python3 scripts/add_diary_app_actions.py
           python3 scripts/add_online_diary_updates.py
           python3 scripts/apply_diary_identity.py
-          python3 -m py_compile scripts/add_diary_emergency_recovery.py
-          python3 scripts/add_diary_emergency_recovery.py
           python3 - <<'PY'
           import hashlib, json
           from pathlib import Path
@@ -90,11 +89,19 @@ jobs:
           target.write_bytes(src.read_bytes())
           Path("diary-project/app/src/main/assets/web-bundle-version.txt").write_text("523\\n")
           assert hashlib.sha256(target.read_bytes()).hexdigest()==meta["webSha256"]
+          print("PASS: exact Web 523 copied and SHA-256 verified before native widget/recovery wiring")
+          PY
+          # Run the existing widget bridge against Web 523, not the older HTML bundled in the project ZIP.
+          python3 scripts/add_diary_home_widget.py
+          python3 -m py_compile scripts/add_diary_emergency_recovery.py
+          python3 scripts/add_diary_emergency_recovery.py
+          python3 - <<'PY'
+          from pathlib import Path
           kotlin=Path("diary-project/app/src/main/java/com/muazzin/diary/MainActivity.kt").read_text()
           required=("DIARY_WEB_STARTUP_RECOVERY_V1","prepareDiaryWebStartupRecovery()","scheduleDiaryWebStartupHealthCheck(view: WebView)","restorePreviousDiaryHtml(): Boolean","handleDiaryWebStartupFailure(reason: String)","webStartupPending","pendingWebVersion","previousWebVersion","forceDownloadedWebBundle")
           missing=[x for x in required if x not in kotlin]
           if missing: raise SystemExit("Missing recovery code: "+", ".join(missing))
-          print("PASS: exact Web 523 embedded; test-only Emergency Recovery patch applied")
+          print("PASS: test-only Emergency Recovery patch applied")
           PY
 
       - name: Build test-only debug APK (no release signing or publishing)
