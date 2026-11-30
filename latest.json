@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 523,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "02179985b870015acb672a532500958992b3fed8c02653beed55513fed6d0efb",
+  "webSha256": "8a70e40471a807e138e0fe30e5872daa3fbdf53dde24ebde0bdb9751c4ee530f",
   "webReleaseNotes": "Web Update 523: in My Kharcha, My Documents, and My Memories, each saved-entry date badge is centered beneath its own name using a narrowly scoped card-child alignment rule. Existing date-fit width, gold 3D appearance, data, and other modules unchanged. APK unchanged."
 }
