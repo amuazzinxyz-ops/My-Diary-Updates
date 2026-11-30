@@ -1,3 +1,26 @@
+# 🚦 START HERE — CURRENT LAST PASS & SAFE WORKFLOW (2026-11-30)
+
+> **Aakhiri confirmed Phone Test PASS:** Native Emergency Recovery — Web Update 524 automatic rollback test; phone recovered to the safe Web Update **525** bundle — **PASS, 30-11-2026**. The safe Web 525 restore was part of this same recovery phone test. Do **not** describe Web 525 as simply “pending”; there was no separate standalone Web 525 test, but the phone-confirmed recovery ended with the safe Web 525 bundle restored.
+>
+> **Live versions checked:** My Diary APK **1.0.227** (versionCode **226**); live Web Update **525**. Confirm these again from live `latest.json` whenever answering a future status question.
+
+## Before every new task — mandatory order
+
+1. **Read this Master Register from the top** and identify the newest user-confirmed Phone Test PASS. Read the full relevant entry, not just a version number.
+2. **Fetch live `latest.json`** and compare APK version/code and Web version/hash with the Register. If anything disagrees, stop and investigate; do not guess.
+3. **Inspect the live source and its mirror** (and relevant workflow/build evidence) before editing. Work from the latest verified source only; never use an old library copy as the base.
+4. **Create a pre-edit safety backup branch** and preserve the current known-good files.
+5. **Make only the minimum requested change** in the My Diary project. Do not touch MUAZZIN. Preserve existing features, buttons, PINs, notes, photos, reminders, widgets, and user data.
+6. **Verify the exact diff, source/mirror equality, hashes, version metadata, and relevant build/publish checks.** If a check fails or evidence is incomplete, stop and report it honestly.
+7. **Do not publish, merge a release, or build an APK without the user's explicit permission.** Normal updates use Check for Update / Web Update; do not create an APK unless requested.
+8. **After the user confirms a phone test PASS**, add the dated PASS to the top of this Register, with a pre-edit backup branch. Never call a publish/build/static check a phone PASS.
+
+## Status-answer rule
+
+When asked “last kaam kya tha?”, “last PASS konsa hai?”, or similar: give **one** newest user-confirmed Phone Test PASS with its exact work name, Web/APK version, and date. Explain any safe restore that was part of that same test. Mention a later item as pending only if it truly has no user-confirmed phone PASS. Always re-check this Register and live `latest.json`; if unavailable, say verification could not be completed and do not guess.
+
+---
+
 ## Mandatory current-status lookup rule — 2026-11-30
 
 - Whenever the user asks **“last kaam kya tha?”, “kaam kahan tak hua?”, “last PASS konsa hai?”**, or an equivalent status question, do not answer from conversational recollection or an older Register entry.
@@ -6,7 +29,7 @@
 - Answer in one clear status: **last confirmed PASS (exact Web Update/APK version + work name + date)**, then separately state **what is newer but still pending**, if anything. Never combine a pending update with the last PASS.
 - If the Register and live feed disagree, say so plainly and investigate before giving a definitive answer. Never guess, never promote an old PASS to the latest one, and never make the user correct the same status twice.
 - After every user-confirmed Phone Test PASS, add the dated PASS entry at the top of this Register and preserve a pre-edit backup branch.
-- Current checkpoint at the time this rule was added: **Native Emergency Recovery phone test PASS — 2026-11-30**; APK **1.0.227 / versionCode 226**; live Web **525**, containing the exact safe Web 523 HTML. No later phone-test result is recorded above this checkpoint.
+- Current checkpoint: **Native Emergency Recovery phone test PASS — 2026-11-30**; during that same confirmed recovery test, the broken Web 524 was rolled back and the exact safe Web 523 HTML was restored/published as live Web **525**. Treat Web 525 as the safe restored result of the PASS, not as an unrelated pending test. APK **1.0.227 / versionCode 226**.
 
 ---
 
@@ -17,7 +40,7 @@
 - To avoid leaving the intentionally broken test bundle live, the exact backed-up Web 523 HTML was restored and republished as **Web Update 525**. Web 525 is intentionally the safe Web 523 content under a new version number so the app can fetch it as the latest update.
 - Live verification: `latest.json` advertises Web **525** and APK **1.0.227 / versionCode 226**. The source and mirror (`web-source/index.html` and `diary-web/index.html`) are byte-identical and match the exact Web 523 backup (Git blob SHA `5e18ba8ab9a500202af17ee89c512195a0f7b263`). No intentional Web 524 startup-failure marker remains in the live source.
 - Live Web 525 SHA-256: `8a70e40471a807e138e0fe30e5872daa3fbdf53dde24ebde0bdb9751c4ee530f`. APK remains My Diary **1.0.227 / versionCode 226**, SHA-256 `c21bb5e427ecd2488c7e299400ce5d879520d6eef4c732a2a0caf1186c092a14`; no APK rebuild or replacement was made for this test.
-- The user's update report showed **My Diary 1.0.227 / Web Update 525 / Status: Phone test pending** before confirmation; Check for Update correctly reported the Diary was already updated because Web 525 was already current.
+- Before the recovery phone test was confirmed, the update report showed **My Diary 1.0.227 / Web Update 525 / Status: Phone test pending**. The user then confirmed **Phone Test PASS** for the Emergency Recovery scenario; the safe Web 525 restore is documented as the successful outcome of that same test.
 - Safety backup branch for the pre-entry Register: `backup/pre-emergency-recovery-phone-pass-register-2026-11-30`. Working Register branch: `docs/register-emergency-recovery-phone-pass-2026-11-30`.
 - **Emergency Recovery phone test: PASS — user confirmed on 2026-11-30.**
 
