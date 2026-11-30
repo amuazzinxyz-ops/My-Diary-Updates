@@ -17,10 +17,10 @@ s = s.replace(anchor, anchor + """    // DIARY_WEB_STARTUP_RECOVERY_V1
     private var repairDialogShowing = false
 """, 1)
 
-anchor = "        setContentView(root)\n"
+anchor = "        setContentView(root)\n\n        val assetLoader ="
 if s.count(anchor) != 1:
-    raise SystemExit("Expected exactly one MainActivity root content view")
-s = s.replace(anchor, anchor + "        prepareDiaryWebStartupRecovery()\n", 1)
+    raise SystemExit("Could not uniquely locate MainActivity root content view before asset loader")
+s = s.replace(anchor, "        setContentView(root)\n        prepareDiaryWebStartupRecovery()\n\n        val assetLoader =", 1)
 
 anchor = "                super.onPageFinished(view, url)\n"
 if s.count(anchor) != 1:
