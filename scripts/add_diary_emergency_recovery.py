@@ -64,7 +64,8 @@ helpers = r'''    // DIARY_WEB_STARTUP_RECOVERY_V1
                 current.parentFile?.mkdirs()
                 previous.copyTo(current, overwrite = true)
                 val previousVersion = prefs.getInt("previousWebVersion", 0)
-                if (previousVersion > 0) prefs.edit().putInt("webVersion", previousVersion).apply()
+                // Unknown legacy backup versions are not trusted over the APK-bundled safe HTML.
+                prefs.edit().putInt("webVersion", previousVersion).apply()
                 true
             } else {
                 if (current.exists()) current.delete()
@@ -103,6 +104,7 @@ helpers = r'''    // DIARY_WEB_STARTUP_RECOVERY_V1
             if (isFinishing || isDestroyed) { webStartupHealthCheckScheduled = false; return@postDelayed }
             val healthCheck = "(function(){try{return document.readyState==='complete' && !!document.getElementById('diaryHomeEntryHost') && !!document.getElementById('diaryMyNotesEntry') && !!document.body && document.body.innerText.trim().length>0;}catch(e){return false;}})()"
             view.evaluateJavascript(healthCheck) { result ->
+                if (!webStartupHealthCheckScheduled) return@evaluateJavascript
                 webStartupHealthCheckScheduled = false
                 if (result == "true") {
                     val target = prefs.getInt("pendingWebVersion", 0)
@@ -114,6 +116,12 @@ helpers = r'''    // DIARY_WEB_STARTUP_RECOVERY_V1
                     handleDiaryWebStartupFailure("Diary startup health check failed")
                 }
             }
+            view.postDelayed({
+                if (webStartupHealthCheckScheduled && prefs.getBoolean("webStartupPending", false)) {
+                    webStartupHealthCheckScheduled = false
+                    handleDiaryWebStartupFailure("Diary startup health check timed out")
+                }
+            }, 12000L)
         }, 5000L)
     }
 
