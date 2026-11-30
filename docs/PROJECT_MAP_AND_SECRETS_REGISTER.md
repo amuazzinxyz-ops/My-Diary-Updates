@@ -5,7 +5,7 @@
 - Published feed is assigned Web Update **532** so devices on later web versions can download the restored 527 content. APK remains **1.0.227 / versionCode 226**; no APK was built or changed.
 - Pre-rollback safety backup branch preserving the then-current main state: `backup/pre-web527-rollback-current-2026-12-01`. Working branch: `rollback/restore-web527-2026-12-01`.
 - Pre-publish checks: source and mirror are byte-identical and match the exact Web 527 blob; `latest.json` advertises Web 532 with the exact Web 527 SHA-256 and retains APK 1.0.227.
-- **Phone Test pending** — do not mark PASS until the user confirms after Check for Update that the app behaves as the Web 527 version did, including the restored Private Locker Date Wise filter/calendar behavior. Existing saved data, PIN, and recovery behavior must remain intact.
+- **Phone Test PASS — user confirmed 2026-12-01:** after Check for Update to Web 532, the user confirmed the restored Web 527 content passed on phone. This confirms the rollback test only; no unrelated modules are implied as retested.
 
 ---
 
