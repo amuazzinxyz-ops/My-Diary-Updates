@@ -782,3 +782,13 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - Web source and mirror are updated identically; `latest.json` advertises Web Update **523** with SHA-256 `8a70e40471a807e138e0fe30e5872daa3fbdf53dde24ebde0bdb9751c4ee530f`.
 - **Phone Test PASS — user confirmed on 2026-11-30.** After Check for Update, the user confirmed Web Update 523 works correctly; the saved-entry date badges are centered beneath their names in all three modules.
 - APK remains **My Diary 1.0.226 / versionCode 225**; no APK build requested.
+
+## Web Update 526 — Private Locker saved-entry name and date badges — 2026-11-30
+
+- In **Private Locker**, each saved entry now displays its name in a centered gold raised 3D badge, with its date in a separate centered gold raised 3D badge directly underneath, matching the saved-entry presentation in **My Documents**.
+- The existing saved name, date value/format, encrypted record schema, record ordering, save/edit/delete/search/filter behavior, PIN, lock, and recovery behavior are unchanged. No other module was modified.
+- Safety backup branch: `backup/pre-private-locker-name-date-buttons-2-2026-11-30` (pre-change main state). Working branch: `fix/private-locker-save-name-date-buttons-2026-11-30`.
+- PR #585 merged to main as commit `7d3b581f9b384b3d601fda295d1836f0d8f98eef`. Only `web-source/index.html` and its mirror `diary-web/index.html` changed.
+- Source and mirror were fetched after merge and verified byte-identical. UTF-8 SHA-256: `08c1218b6835b67703372b9ece9705ad1689b26674d5f2f8506bcee337396c08`. Updating `latest.json` to Web Update **526** with the same verified SHA-256.
+- **Phone Test pending** — do not mark PASS until the user confirms the Private Locker saved-entry name and date appear as separate centered gold 3D buttons and that existing save/open/edit/delete/PIN functions continue working.
+- APK remains **My Diary 1.0.227 / versionCode 226**; no APK was built or changed. Delivery is through the app's **Check for Update**.
