@@ -1,3 +1,14 @@
+# Web Update 531 — Private Locker date picker matches Smart Reminder — 2026-12-01
+
+- User requested removal of manual date typing and asked that **Private Locker → Date Wise Diary** use the same date-control design as **Smart Reminder**.
+- Reused the existing `mfField(..., 'date', ...)` date-picker implementation used by Smart Reminder, including its native calendar picker, transparent native date input with overlaid display, and shared `diary-me-feature-field` styling. Added an optional separator parameter to the shared helper; existing Calendar and Smart Reminder controls retain their original **DD/MM/YYYY** display, while Private Locker displays **DD-MM-YYYY**.
+- Removed the separate manual text-entry field and its custom overlay implementation. The filter still compares the selected native date value against the existing saved-record date key; encrypted records, PIN/lock/recovery, save/edit/delete, and other modules are untouched.
+- Pre-edit safety backup branch: `backup/pre-web531-private-locker-reminder-date-style-2026-12-01`. Working branch: `fix/web531-private-locker-reminder-date-style-2026-12-01`.
+- Source and mirror were updated to the same content and must be re-verified after merge/publish. Web-only change; APK remains **1.0.227 / versionCode 226**. No APK build, signing, or release.
+- **Phone Test pending** — user must confirm calendar opening, DD-MM-YYYY display, and correct date filtering after Check for Update.
+
+---
+
 # 🚦 START HERE — CURRENT LAST PASS & SAFE WORKFLOW (2026-12-01)
 
 > **Aakhiri confirmed Phone Test PASS:** Private Locker saved-entry name/date gold 3D badges — Web Update **527** — **PASS, 01-12-2026**. User confirmed the badges appeared after Check for Update. This confirms the requested Private Locker display on the phone; it does not imply unrelated modules were retested.
