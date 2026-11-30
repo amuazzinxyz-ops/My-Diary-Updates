@@ -149,7 +149,7 @@ jobs:
           script: |
             set -euo pipefail
             echo "Emulator test working directory: $PWD"
-            APK="$(find . -type f -path "*/build/outputs/apk/debug/*.apk" -print -quit)"
+            APK="$(find . -type f -name app-debug.apk -print -quit)"
             if [ -z "$APK" ] || [ ! -s "$APK" ]; then echo "Debug APK not found; listing build outputs"; find . -maxdepth 8 -type f -path "*/build/outputs/*" -print; exit 1; fi
             echo "Using test APK: $APK"
             PKG="$(python3 - <<'PY'
