@@ -57,7 +57,7 @@ When asked “last kaam kya tha?”, “last PASS konsa hai?”, or similar: giv
 - PR #588 merged successfully. Web-only publisher workflow run **46491111739** completed successfully.
 - Live `latest.json`: Web Update **528**, web SHA-256 `b44d86db7a6f3a51644ea136cff7c77a10a723b84350ad33f4c4f7c5c9463cb6`. Source and mirror are byte-identical (Git blob SHA `8fb74012d3fb2733bcea6de0cf45076711366f11`).
 - APK remains **1.0.227 / versionCode 226**. No APK build, signing, or release was performed.
-- Static verification: `30-11-2026` converts to `2026-11-30`; invalid `31-02-2026` is rejected. **Phone test pending — do not mark PASS until user confirms on device.**
+- Static verification: `30-11-2026` converts to `2026-11-30`; invalid `31-02-2026` is rejected. The user then reported that the original calendar picker had disappeared; this regression was corrected in Web 529. **Web 528 is not marked PASS.**
 - Pre-Register safety backup branch: `backup/pre-web528-register-update-2026-12-01`.
 
 ---
@@ -821,3 +821,18 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - Source and mirror were fetched after merge and verified byte-identical. UTF-8 SHA-256: `08c1218b6835b67703372b9ece9705ad1689b26674d5f2f8506bcee337396c08`. Updating `latest.json` to Web Update **526** with the same verified SHA-256.
 - **Phone Test pending** — do not mark PASS until the user confirms the Private Locker saved-entry name and date appear as separate centered gold 3D buttons and that existing save/open/edit/delete/PIN functions continue working.
 - APK remains **My Diary 1.0.227 / versionCode 226**; no APK was built or changed. Delivery is through the app's **Check for Update**.
+
+
+---
+
+## Web Update 529 — Restore Private Locker Date Wise calendar picker — 2026-12-01
+
+- Corrected the Web 528 regression: the **Private Locker → Date Wise Diary** filter again has a visible calendar button that opens the native Android/WebView date picker.
+- Selecting a date in the picker fills the adjacent text field in **DD-MM-YYYY** format. Manual DD-MM-YYYY entry and the existing strict date validation/filter comparison remain available.
+- The existing encrypted save/edit/delete flow, IndexedDB records, PIN/lock/recovery logic, and all other modules were not changed.
+- Safety backup branch: `backup/pre-web529-restore-private-locker-calendar-2026-12-01`. Register-update backup branch: `backup/pre-web529-register-update-2026-12-01`.
+- PR #589 merged to main as `229e52e6d07991403647e9cd5732447917b3fda4`. Only `web-source/index.html` and `diary-web/index.html` were changed by the PR; a harmless source publish marker was added to trigger the web-only publisher.
+- Web-only publisher workflow run **46492792077** (run #755) completed successfully. Live `latest.json` now advertises Web Update **529**, APK **1.0.227 / versionCode 226**, and web SHA-256 `8a72bfd49613886d0c865e2eaaaefc9118472cf635dd30a724986d93021b26b1`.
+- Live source and mirror are byte-identical; both have Git blob SHA `6297c925222178c43e5d6151913ef66b1905b896`. Calendar picker and DD-MM-YYYY format were verified in the published source.
+- **Phone Test pending** — user confirmation is required that the calendar opens and selecting a date filters the correct entries while displaying DD-MM-YYYY.
+- No APK was built, signed, or released. Delivery remains through **Me → Check for Update**.
