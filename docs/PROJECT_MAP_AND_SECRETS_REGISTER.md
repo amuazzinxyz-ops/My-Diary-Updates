@@ -694,3 +694,14 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - Working branch: `fix/web522-date-badge-under-name-2026-11-30`.
 - **Phone Test pending** — user confirmation required.
 - APK remains **My Diary 1.0.226 / versionCode 225**; no APK build was requested or published.
+
+
+## Web Update 523 — Center saved-entry date badges beneath names — 2026-11-30
+
+- Corrected only the alignment of the date badge in **My Kharcha**, **My Documents**, and **My Memories**. A higher-specificity rule targets the date badge as a direct child of its saved-entry card and centers it with both flex alignment and automatic side margins, directly beneath the name.
+- Retains Web 521 content-fit width, the existing gold 3D badge appearance, one badge per saved entry, and all date values/formats. No save/edit/delete behavior, stored data, other modules, or APK files changed.
+- Safety backup branch: `backup/pre-web523-date-badge-center-correction-2026-11-30`.
+- Working branch: `fix/web523-date-badge-center-correction-2026-11-30`.
+- Web source and mirror are updated identically; `latest.json` advertises Web Update **523** with SHA-256 `02179985b870015acb672a532500958992b3fed8c02653beed55513fed6d0efb`.
+- **Phone Test pending** — user confirmation required after Check for Update.
+- APK remains **My Diary 1.0.226 / versionCode 225**; no APK build requested.
