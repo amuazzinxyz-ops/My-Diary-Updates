@@ -7,6 +7,7 @@ on:
     paths:
       - ".github/workflows/emergency-recovery-test.yml"
       - "scripts/add_diary_emergency_recovery.py"
+      - "scripts/add_diary_app_actions.py"
       - "Diary-Android-Project-v13 (6).zip"
       - "web-source/index.html"
       - "diary-web/index.html"
