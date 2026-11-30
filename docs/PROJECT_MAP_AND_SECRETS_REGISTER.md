@@ -1,3 +1,16 @@
+## Native Emergency Recovery — Web 524 automatic rollback phone test PASS — 2026-11-30
+
+- User confirmed **Phone Test PASS** after the intentional broken Web 524 startup test. The phone displayed the recovery message, **“Diary mein dikkat mili. Pichhla safe version wapas lagaya ja raha hai”**, and the user subsequently confirmed the Diary phone test passed.
+- This confirms the native Emergency Recovery path successfully detected the failed Web 524 startup and returned the app to a working Diary state without requiring the user to reinstall the APK or manually trigger Check for Update during recovery.
+- To avoid leaving the intentionally broken test bundle live, the exact backed-up Web 523 HTML was restored and republished as **Web Update 525**. Web 525 is intentionally the safe Web 523 content under a new version number so the app can fetch it as the latest update.
+- Live verification: `latest.json` advertises Web **525** and APK **1.0.227 / versionCode 226**. The source and mirror (`web-source/index.html` and `diary-web/index.html`) are byte-identical and match the exact Web 523 backup (Git blob SHA `5e18ba8ab9a500202af17ee89c512195a0f7b263`). No intentional Web 524 startup-failure marker remains in the live source.
+- Live Web 525 SHA-256: `8a70e40471a807e138e0fe30e5872daa3fbdf53dde24ebde0bdb9751c4ee530f`. APK remains My Diary **1.0.227 / versionCode 226**, SHA-256 `c21bb5e427ecd2488c7e299400ce5d879520d6eef4c732a2a0caf1186c092a14`; no APK rebuild or replacement was made for this test.
+- The user's update report showed **My Diary 1.0.227 / Web Update 525 / Status: Phone test pending** before confirmation; Check for Update correctly reported the Diary was already updated because Web 525 was already current.
+- Safety backup branch for the pre-entry Register: `backup/pre-emergency-recovery-phone-pass-register-2026-11-30`. Working Register branch: `docs/register-emergency-recovery-phone-pass-2026-11-30`.
+- **Emergency Recovery phone test: PASS — user confirmed on 2026-11-30.**
+
+---
+
 ## APK 1.0.227 — user phone test PASS — 2026-11-30
 
 - User confirmed **APK 1.0.226 → APK 1.0.227 in-place update: PASS** and **Phone Test: PASS**.
