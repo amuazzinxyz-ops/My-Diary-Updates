@@ -1,6 +1,6 @@
-# 🚦 START HERE — CURRENT LAST PASS & SAFE WORKFLOW (2026-11-30)
+# 🚦 START HERE — CURRENT LAST PASS & SAFE WORKFLOW (2026-12-01)
 
-> **Aakhiri confirmed Phone Test PASS:** Native Emergency Recovery — Web Update 524 automatic rollback test; phone recovered to the safe Web Update **525** bundle — **PASS, 30-11-2026**. The safe Web 525 restore was part of this same recovery phone test. Do **not** describe Web 525 as simply “pending”; there was no separate standalone Web 525 test, but the phone-confirmed recovery ended with the safe Web 525 bundle restored.
+> **Aakhiri confirmed Phone Test PASS:** Private Locker saved-entry name/date gold 3D badges — Web Update **527** — **PASS, 01-12-2026**. User confirmed the badges appeared after Check for Update. This confirms the requested Private Locker display on the phone; it does not imply unrelated modules were retested.
 >
 > **Live versions checked:** My Diary APK **1.0.227** (versionCode **226**); live Web Update **527**. Confirm these again from live `latest.json` whenever answering a future status question.
 
@@ -21,7 +21,7 @@ When asked “last kaam kya tha?”, “last PASS konsa hai?”, or similar: giv
 
 ---
 
-## Mandatory current-status lookup rule — 2026-11-30
+## Mandatory current-status lookup rule — 2026-12-01
 
 - Whenever the user asks **“last kaam kya tha?”, “kaam kahan tak hua?”, “last PASS konsa hai?”**, or an equivalent status question, do not answer from conversational recollection or an older Register entry.
 - First read this Master Register from the top and identify the newest dated **user-confirmed Phone Test PASS** entry. Treat the newest confirmed PASS as the current user-tested checkpoint; do not mistake a later published update, static test, build success, or “phone test pending” entry for a phone-test PASS.
@@ -29,7 +29,7 @@ When asked “last kaam kya tha?”, “last PASS konsa hai?”, or similar: giv
 - Answer in one clear status: **last confirmed PASS (exact Web Update/APK version + work name + date)**, then separately state **what is newer but still pending**, if anything. Never combine a pending update with the last PASS.
 - If the Register and live feed disagree, say so plainly and investigate before giving a definitive answer. Never guess, never promote an old PASS to the latest one, and never make the user correct the same status twice.
 - After every user-confirmed Phone Test PASS, add the dated PASS entry at the top of this Register and preserve a pre-edit backup branch.
-- Current checkpoint: **Native Emergency Recovery phone test PASS — 2026-11-30**; during that same confirmed recovery test, the broken Web 524 was rolled back and the exact safe Web 523 HTML was restored/published as live Web **525**. Treat Web 525 as the safe restored result of the PASS, not as an unrelated pending test. APK **1.0.227 / versionCode 226**.
+- Current checkpoint: **Private Locker saved-entry name/date badges — Web Update 527 — Phone Test PASS, user confirmed 2026-12-01.** The user confirmed the separate gold 3D name and date badges appeared after Check for Update. Live APK remains **1.0.227 / versionCode 226**.
 
 ---
 
@@ -43,7 +43,7 @@ When asked “last kaam kya tha?”, “last PASS konsa hai?”, or similar: giv
 - Pre-change source safety backup branch: `backup/pre-web527-private-locker-refresh-2026-12-01`. Pre-Register safety backup branch: `backup/pre-register-web527-reconcile-2026-12-01`.
 - Web-only publisher workflow run **46486560758** completed successfully. Live `latest.json` advertises Web Update **527** with SHA-256 `35cac3281c96a94f12750bcbcd6ec1edff76c49bc8e7644dcb4d46cb5a070d89`. Source and mirror are byte-identical (Git blob SHA `f34ec763bb3f71c568d5b4eccd0b6cd7dc96a83f`).
 - APK remains My Diary **1.0.227 / versionCode 226**. No APK was built, modified, or published.
-- **Phone Test pending** — user must run Check for Update and confirm the Private Locker name/date badges actually appear. Do not mark PASS until the user confirms.
+- **Phone Test PASS — user confirmed on 2026-12-01:** after Check for Update, the Private Locker saved-entry name and date appeared as separate gold 3D badges, as requested. This PASS is limited to the reported Private Locker phone test; do not infer tests of unrelated features.
 
 ---
 
