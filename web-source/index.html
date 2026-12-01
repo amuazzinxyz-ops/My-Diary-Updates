@@ -2421,24 +2421,21 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
    var searchHeading=el('strong',{style:'display:block;margin:0 0 7px;font-size:15px;font-weight:900;color:#35145f;'},'🔎 Private Locker — Search');
    var search=el('input',{type:'search',placeholder:'Naam ya likhai ke alfaaz dhoondein…','aria-label':'Private Locker Search',style:'display:block;width:100%;min-height:52px;box-sizing:border-box;padding:12px 14px;border:1.5px solid #c7b4dd;border-radius:15px;background:#fff;font-size:16px;font-weight:700;box-shadow:inset 0 2px 4px #35145f14,0 4px 0 #e4d8ee,0 7px 12px #35145f12;'});
    searchWrap.append(searchHeading,search);
-   var filterWrap=el('div',{style:'display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px;'});
+   var filterWrap=el('div',{style:'display:grid;grid-template-columns:1fr;gap:8px;margin:0 0 12px;'});
    var viewFilter=el('select',{ 'aria-label':'Private Locker notes filter',style:'min-height:44px;min-width:0;padding:8px;border:1.5px solid #c7b4dd;border-radius:11px;background:#fff;font-size:14px;font-weight:900;color:#43245f;'});
    [['all','📚 Sabhi Notes'],['favourite','⭐ Favourite'],['pinned','📌 Important Pin']].forEach(function(item){viewFilter.appendChild(el('option',{value:item[0]},item[1]));});
-   var dateFilter=el('input',{type:'date','aria-label':'Date Wise Diary filter',style:'min-height:44px;min-width:0;width:100%;box-sizing:border-box;padding:7px;border:1.5px solid #c7b4dd;border-radius:11px;background:#fff;font-size:14px;font-weight:800;color:#43245f;'});
-   var dateLabel=el('label',{style:'grid-column:1/-1;font-size:12px;font-weight:900;color:#62477b;'},'📅 Date Wise Diary — date chunein');
-   filterWrap.append(viewFilter,dateFilter,dateLabel);
+   filterWrap.append(viewFilter);
    var list=el('div',{style:'display:grid;gap:10px;'});
    privateLockerContent.append(searchWrap,filterWrap,form,list);
 
-   function privateLockerDateKey(timestamp){var d=new Date(Number(timestamp)||0);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
    var allRecords=[];
    function render(){
     list.replaceChildren();
     return privateLockerAll().then(function(rows){return Promise.all((rows||[]).map(function(row){return privateLockerDecrypt(privateLockerKey,row);}));}).then(function(records){
      allRecords=records;privateLockerRecords=records;
      records.sort(function(a,b){return (Number(!!b.pinned)-Number(!!a.pinned))||(Number(!!b.favourite)-Number(!!a.favourite))||((Number(b.created)||0)-(Number(a.created)||0));});
-     var q=search.value.trim().toLocaleLowerCase(),words=q.split(/\s+/).filter(Boolean),mode=viewFilter.value,chosenDate=dateFilter.value;
-     var shown=records.filter(function(record){var hay=(String(record.name||'')+' '+String(record.details||'')).toLocaleLowerCase();var textMatch=!words.length||words.every(function(word){return hay.indexOf(word)>=0;});var viewMatch=mode==='favourite'?!!record.favourite:(mode==='pinned'?!!record.pinned:true);var dateMatch=!chosenDate||privateLockerDateKey(record.created)===chosenDate;return textMatch&&viewMatch&&dateMatch;});
+     var q=search.value.trim().toLocaleLowerCase(),words=q.split(/\s+/).filter(Boolean),mode=viewFilter.value;
+     var shown=records.filter(function(record){var hay=(String(record.name||'')+' '+String(record.details||'')).toLocaleLowerCase();var textMatch=!words.length||words.every(function(word){return hay.indexOf(word)>=0;});var viewMatch=mode==='favourite'?!!record.favourite:(mode==='pinned'?!!record.pinned:true);return textMatch&&viewMatch;});
      if(!shown.length){list.appendChild(el('p',{style:'padding:14px;border:1px dashed #c7b4dd;border-radius:12px;color:#62477b;font-weight:700;'},records.length?'Is search mein koi likhai nahi mili.':'Abhi koi private likhai save nahi hai.'));return;}
      shown.forEach(function(record){
       var card=el('article',{style:'border:1px solid #d8c6eb;border-radius:14px;padding:13px;background:linear-gradient(145deg,#fff,#faf7ff);box-shadow:inset 0 2px 0 #fff,0 3px 0 #e4d8ee,0 7px 14px #35145f14;'});
@@ -2459,7 +2456,6 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
    }
    search.addEventListener('input',function(){render().catch(function(err){privateLockerMessage(err.message||'Search nahi ho saki.',true);});});
    viewFilter.addEventListener('change',function(){render().catch(function(err){privateLockerMessage(err.message||'Filter nahi lag saka.',true);});});
-   dateFilter.addEventListener('change',function(){render().catch(function(err){privateLockerMessage(err.message||'Date filter nahi lag saka.',true);});});
    form.addEventListener('submit',function(e){
     e.preventDefault();if(!privateLockerKey)return;
     var title=name.value.trim(),text=details.value.trim();if(!text){privateLockerMessage('Pehle kuch likhein.',true);return;}
