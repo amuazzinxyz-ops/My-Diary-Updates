@@ -2466,6 +2466,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
      allRecords=records;privateLockerRecords=records;
      records.sort(function(a,b){return (Number(!!b.favourite)-Number(!!a.favourite))||((Number(b.created)||0)-(Number(a.created)||0));});
      var q=search.value.trim().toLocaleLowerCase(),words=q.split(/\s+/).filter(Boolean),mode=viewFilter.value;
+     if(q){privateLockerContent.insertBefore(list,filterWrap);privateLockerContent.insertBefore(filterWrap,form);}else{privateLockerContent.insertBefore(filterWrap,form);privateLockerContent.insertBefore(form,list);}
      var shown=records.filter(function(record){var hay=(String(record.name||'')+' '+String(record.details||'')).toLocaleLowerCase();var textMatch=!words.length||words.every(function(word){return hay.indexOf(word)>=0;});var viewMatch=mode==='favourite'?!!record.favourite:true;return textMatch&&viewMatch;});
      if(!shown.length){list.appendChild(el('p',{style:'padding:14px;border:1px dashed #c7b4dd;border-radius:12px;color:#62477b;font-weight:700;'},records.length?'Is search mein koi likhai nahi mili.':'Abhi koi private likhai save nahi hai.'));return;}
      shown.forEach(function(record){
