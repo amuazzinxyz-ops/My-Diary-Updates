@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 545,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "ce096cf8d1455008dfe22c9e5a6232a2bd1e2f0753b67d97c14121f02e960e0b",
+  "webSha256": "6ab4b2c608dad996be9da7327f07b8feec28fc10f2a2e120ec6ac5aaebb23910",
   "webReleaseNotes": "My Diary Web Update 545: Private Locker search results now render in a dedicated stable area directly below the search bar. The page no longer moves the original list, filter, or entry form around during search. Clearing search restores the original layout. Existing encrypted entries, Favourite, Edit, Delete, PIN/lock/recovery remain unchanged. No APK changes."
 }
