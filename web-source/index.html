@@ -2151,7 +2151,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
   function privateLockerDecrypt(key,record){return crypto.subtle.decrypt({name:'AES-GCM',iv:privateLockerUnB64(record.iv)},key,privateLockerUnB64(record.cipher)).then(function(data){return JSON.parse(new TextDecoder().decode(data));});}
   function privateLockerMessage(msg,bad){privateLockerStatus.hidden=false;privateLockerStatus.textContent=msg;privateLockerStatus.style.color=bad?'#a11':'#17633c';}
   function privateLockerShowSavedPopup(){
-   var message='🔐 आपकी Private Entry सुरक्षित सेव हो गई है। आपकी लिखाई Encryption के साथ सुरक्षित रखी गई है।';
+   var message='🔐 Aapki Private Entry surakshit save ho gayi hai. Aapki likhai Encryption ke saath surakshit rakhi gayi hai.';
    privateLockerStatus.textContent='';privateLockerStatus.hidden=true;
    var existing=privateLockerModal.querySelector('[data-private-locker-save-popup]');
    if(existing)existing.remove();
