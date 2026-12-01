@@ -3,8 +3,8 @@
 - User requested: remove the Private Locker **Date Wise Diary** date filter so saved entries remain visible regardless of which date is selected; no date selector is shown in this view.
 - Removed only the date picker, its label, date-key helper, date-match condition, and date-change listener. Search plus the existing All/Favourite/Important Pin view selector remain. Each entry's saved date badge, creation timestamp, encrypted record, edit/save/delete, PIN/lock/recovery, and all unrelated modules are preserved.
 - Pre-edit safety backup branch: `backup/pre-private-locker-remove-date-filter-2026-12-01`. Working branch: `fix/private-locker-show-entries-all-dates-2026-12-01`.
-- Source and mirror updated together on the working branch. This is not published; `main`, `latest.json`, Web Update feed, and APK **1.0.227 / versionCode 226** are unchanged. No APK build or release.
-- Static verification PASS: source and mirror have identical blob SHA `fc796240f517c1b370c2ad32cfe0f484cf643019`; no date-filter code/labels/listeners remain; saved date badge, search, Favourite/Important Pin selector, and record sorting remain. Live `main/latest.json` remains Web 534 / APK 1.0.227 and is unchanged. **Phone Test pending**; do not record PASS until user confirms after an authorized update.
+- Merged to `main` via PR #597 after user explicitly authorized publication. Published as **Web Update 535** by updating `latest.json`; live feed SHA-256 is `455f896cdafb67a79a7eee0dc3adacfa779e6e7e9d038067492ea82d4eb55a70`. Source and mirror have identical Git blob SHA `fc796240f517c1b370c2ad32cfe0f484cf643019`.
+- Static verification PASS: no date-filter code/labels/listeners remain; saved date badge, search, Favourite/Important Pin selector, and record sorting remain. APK stays **1.0.227 / versionCode 226**; no APK build, signing, or release. **Phone Test pending**; do not record PASS until user confirms after Check for Update.
 
 ---
 
