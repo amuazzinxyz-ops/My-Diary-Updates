@@ -1,3 +1,15 @@
+# Web Update 537 — Private Locker save confirmation popup — 2026-12-01
+
+- User requested that the Private Locker save-success confirmation no longer appear as inline text. It now appears in a centered popup with the message: **“🔐 आपकी Private Entry सुरक्षित सेव हो गई है। आपकी लिखाई Encryption के साथ सुरक्षित रखी गई है।”**
+- Popup controls: **Copy** copies the complete message (Clipboard API with fallback); **×** closes the popup. The inline status area is hidden while this save popup is shown. Other Private Locker status/error messages remain available normally.
+- Only `web-source/index.html` and its exact mirror `diary-web/index.html` changed. Encrypted record format, save/edit behavior, existing entries/data, PIN, lock, recovery, and unrelated modules are unchanged.
+- Pre-edit safety backup branch: `backup/pre-private-locker-save-popup-2026-12-01`. Register/feed backup branch before release metadata changes: `backup/pre-web537-release-register-2026-12-01`. Working branch: `fix/private-locker-save-confirmation-popup-2026-12-01`.
+- PR #599 merged to main as squash commit `846eff12a89191c1f61ee7bf02617ceca7fca2a4`. Only the web source and mirror changed in the PR. Source and mirror are byte-identical (Git blob SHA `ccdf02cff0e28e6214349130b3e223db94a721c9`); verified UTF-8 SHA-256: `285775822e50009603a8637e34e791cb6cd30300f7759e7272b98324ad6fa160`.
+- `latest.json` updated to **Web Update 537** with the matching web SHA-256 and popup release notes. APK remains **My Diary 1.0.227 / versionCode 226**, APK SHA-256 unchanged; no APK was built, signed, or modified.
+- Static source verification PASS: old inline save-success string removed from the save path; popup is called once after successful save; Copy and × controls exist; clipboard fallback exists; source/mirror match. **Phone Test pending** — user must confirm the popup appears after saving, Copy works, × closes it, and no old inline success text appears.
+
+---
+
 # Web Update 536 — Private Locker edit refreshes saved date — 2026-12-01
 
 - User reported that editing an older Private Locker entry and saving did not change its displayed date. Root cause: the edit/save payload reused `record.created`, preserving the original timestamp.
