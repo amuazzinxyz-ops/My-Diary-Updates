@@ -1,3 +1,15 @@
+# Web Update 536 — Private Locker edit refreshes saved date — 2026-12-01
+
+- User reported that editing an older Private Locker entry and saving did not change its displayed date. Root cause: the edit/save payload reused `record.created`, preserving the original timestamp.
+- Changed only the Private Locker save payload so both new entries and edited entries receive the current `Date.now()` timestamp. The encrypted record and IndexedDB wrapper store that same timestamp.
+- Existing entry name and text, Favourite and Important Pin flags, encrypted storage format, search, all-date listing, delete, PIN/lock/recovery, other modules, and saved data remain unchanged.
+- Safety backup branch: `backup/pre-private-locker-edit-refresh-date-2026-12-01`. Register backup branch: `backup/pre-register-web536-edit-date-2026-12-01`. Working branch: `fix/private-locker-edit-refresh-date-2026-12-01`.
+- PR #598 merged to main as `d6eed5c0231ccdf88ee2a07e22b7eb1019c528f2`. Source and mirror are byte-identical (Git blob SHA `bbcaa3a51bb96b674b6a50ed60705ad8b658813f`); verified Web SHA-256: `01ce3036871f21dd8db3d0199dd0dedd4fad85b9dea8206ea6b4fa18d7fa94e2`.
+- Live `latest.json` advertises Web Update **536** with the matching SHA-256. APK remains **1.0.227 / versionCode 226**; no APK was built or modified.
+- Static source verification PASS. **Phone Test pending** — after Me → Check for Update, edit an older Private Locker entry, save it, and confirm its date changes to today's date while its name/text and Favourite/Important Pin states remain.
+ 
+---
+
 # Web Update — Private Locker entries visible across all dates — 2026-12-01
 
 - User requested: remove the Private Locker **Date Wise Diary** date filter so saved entries remain visible regardless of which date is selected; no date selector is shown in this view.
@@ -72,7 +84,7 @@ When asked “last kaam kya tha?”, “last PASS konsa hai?”, or similar: giv
 - Answer in one clear status: **last confirmed PASS (exact Web Update/APK version + work name + date)**, then separately state **what is newer but still pending**, if anything. Never combine a pending update with the last PASS.
 - If the Register and live feed disagree, say so plainly and investigate before giving a definitive answer. Never guess, never promote an old PASS to the latest one, and never make the user correct the same status twice.
 - After every user-confirmed Phone Test PASS, add the dated PASS entry at the top of this Register and preserve a pre-edit backup branch.
-- Current checkpoint: **Web Update 532 — Web 527 wala Private Locker name/date gold 3D badge content restore — Phone Test PASS, user confirmed 2026-12-01.** The user confirmed the separate gold 3D name and date badges appeared after Check for Update. Live APK remains **1.0.227 / versionCode 226**.
+- Current latest user-confirmed Phone Test PASS: **Web Update 534 — rollback restored exact Web 527 content — PASS, user confirmed 2026-12-01.** Web Updates **535** (remove Private Locker Date Filter) and **536** (refresh entry date after edit) are published but Phone Test pending. Live APK remains **1.0.227 / versionCode 226**.
 
 ---
 
