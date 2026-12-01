@@ -5046,7 +5046,7 @@ if(patternPanel)box.appendChild(patternPanel);
   document.getElementById('diaryMyNotesSearch').focus();
  }
  window.__diaryShowFavouriteNotesFromWidget=function(){
-  if(!document.getElementById('diaryMyNotesOverlay'))makeOverlay();
+  var currentOverlay=document.getElementById('diaryMyNotesOverlay');if(!currentOverlay||currentOverlay.getAttribute('data-diary-startup-health-placeholder')==='true')makeOverlay();
   showingTrash=false;showingFavouriteNotes=true;
   var ov=document.getElementById('diaryMyNotesOverlay'),bodyEl=document.getElementById('diaryMyNotesBody'),list=document.getElementById('diaryMyNotesList'),allBtn=document.getElementById('diaryMyNotesAllNotes'),search=document.getElementById('diaryMyNotesSearch'),filterEl=document.getElementById('diaryMyNotesCategoryFilter'),trashBtn=document.getElementById('diaryMyNotesTrash');
   if(ov){ov.classList.add('open');ov.setAttribute('aria-hidden','false');}
