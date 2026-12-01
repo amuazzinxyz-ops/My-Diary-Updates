@@ -5,7 +5,7 @@
 - Updated both web source and mirror; identical Git blob SHA `8272b55bd30d549e9f7cf1335b2800305ffc7d5c`.
 - Live feed advanced to Web Update **541**. Web SHA-256: `19382e874a1c281ddf16fa33ed2cf7983f4747b8a5385c0697e6664c155e2947`. APK remains **My Diary 1.0.227 / versionCode 226**, unchanged; no APK build or signing.
 - Static verification PASS: widget launch guard handles missing and marked-placeholder states; normal overlay path and Web 540 startup health-check placeholder remain present.
-- **Phone Test pending** — test Check for Update, app startup without rollback, opening Diary, and Favourite Notes widget launch.
+- **Phone Test PASS — user confirmed 2026-12-01.** After Me → Check for Update, the app started without the Emergency Recovery false rollback; Diary opened normally; Favourite Notes widget launch worked. This confirms the Web 540 + Web 541 startup compatibility path on the phone.
 
 ---
 
@@ -16,7 +16,7 @@
 - Updated both `web-source/index.html` and `diary-web/index.html`; source and mirror have identical Git blob SHA `a0befff6d2cb1acdf6affef5ba0c822152275d67`.
 - Live feed advanced to Web Update **540**. Web SHA-256: `bf72ab5e83f818b411610b4f432731f51a5d0b48807ef3cb371c5a65dc039549`. APK remains **My Diary 1.0.227 / versionCode 226**, unchanged. No APK was built, signed, or modified.
 - Static verification PASS: exactly one marked placeholder; native health-check ID is present; placeholder is removed before real overlay creation; existing overlay guard remains; Web 539 Private Locker popup text remains present.
-- **Phone Test pending** — user must use Me → Check for Update and confirm the app no longer rolls back, then open Diary and verify it works normally.
+- **Phone Test PASS — covered by the user's 2026-12-01 Web Update 541 test above.** Emergency Recovery no longer falsely rolls back on valid startup; Diary opens normally. Native APK code was not changed.
 
 ---
 
@@ -111,9 +111,9 @@
 
 # 🚦 START HERE — CURRENT LAST PASS & SAFE WORKFLOW (2026-12-01)
 
-> **Aakhiri confirmed Phone Test PASS:** Web Update **536** — Private Locker edit karke save karne par entry ki date current date/time par refresh — **PASS, 01-12-2026**. User confirmed the date-refresh phone test. This PASS does not imply unrelated modules were retested.
+> **Aakhiri confirmed Phone Test PASS:** Web Update **541** (Web 540 + 541 startup recovery compatibility) — Emergency Recovery false rollback stopped; app startup, Diary opening, and Favourite Notes widget launch passed — **PASS, 01-12-2026**. User confirmed the phone test.
 >
-> **Live versions checked:** My Diary APK **1.0.227** (versionCode **226**); live Web Update **539** (Private Locker popup heading Roman Hindi + Copy full popup). Confirm these again from live `latest.json` whenever answering a future status question.
+> **Live versions:** My Diary APK **1.0.227** (versionCode **226**); Web Update **541**. APK unchanged; no APK build/signing. Re-check live `latest.json` before future status answers.
 
 ## Before every new task — mandatory order
 
