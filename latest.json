@@ -7,8 +7,8 @@
   "sha256": "c21bb5e427ecd2488c7e299400ce5d879520d6eef4c732a2a0caf1186c092a14",
   "releaseNotes": "My Diary 1.0.227: cumulative rebuild from the user-confirmed My Diary 1.0.222 / Web 486 base, embedding the exact published Web Update 523 bundle and all retained Web Updates 487–523. Native Emergency Recovery adds startup health verification, automatic rollback to the last known-good Web bundle, and an Android repair option that can reopen the APK-bundled Diary if WebView cannot start. Existing app identity, notes, photos, PINs, locks, widgets, reminders, and saved data are preserved.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 539,
+  "webVersion": 540,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "89fcd534de6f575b60ec4897788863e9cf515b8118815ae5f3218c72b8d9945c",
-  "webReleaseNotes": "My Diary Web Update 539: Private Locker save popup heading is now Roman Hindi: “🔐 Private Entry surakshit save ho gayi”. Copy now copies the heading and full save message together. Clipboard and fallback copy both include the complete popup. Popup layout, encrypted saving, existing data, PIN/lock/recovery, all other modules, and APK remain unchanged."
+  "webSha256": "bf72ab5e83f818b411610b4f432731f51a5d0b48807ef3cb371c5a65dc039549",
+  "webReleaseNotes": "My Diary Web Update 540: Fix compatibility with APK 1.0.227 startup health check. A hidden startup placeholder satisfies the native page-presence check while keeping the Diary overlay lazy; when Diary is opened, the placeholder is removed and the real overlay is created normally. No visible screen, saved data, PIN/lock, reminders, widgets, or APK changes."
 }
