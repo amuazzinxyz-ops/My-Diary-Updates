@@ -7,8 +7,8 @@
   "sha256": "c21bb5e427ecd2488c7e299400ce5d879520d6eef4c732a2a0caf1186c092a14",
   "releaseNotes": "My Diary 1.0.227: cumulative rebuild from the user-confirmed My Diary 1.0.222 / Web 486 base, embedding the exact published Web Update 523 bundle and all retained Web Updates 487–523. Native Emergency Recovery adds startup health verification, automatic rollback to the last known-good Web bundle, and an Android repair option that can reopen the APK-bundled Diary if WebView cannot start. Existing app identity, notes, photos, PINs, locks, widgets, reminders, and saved data are preserved.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 543,
+  "webVersion": 544,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "2ef1e08224f7d16566c21f228c91abdd628dbefd821b65c66aa046873ff0bf5b",
-  "webReleaseNotes": "My Diary Web Update 543: Removed the redundant per-entry Pin button and Important Pin filter from Private Locker because Favourite is available. Favourite, search, edit, delete, encrypted entries, existing saved data, and the Private Locker security PIN/lock settings remain unchanged. No APK changes."
+  "webSha256": "c0a5578bc25bb5a97dde14d4cd300cb17fb6d9da6d0ba962b534765d10c118aa",
+  "webReleaseNotes": "My Diary Web Update 544: When searching Private Locker by entry name or text inside an entry, matching entries move directly below the search bar. Clearing the search restores the original layout. Favourite filter, saved entries, encryption, PIN/lock/recovery, and all other modules remain unchanged. No APK changes."
 }
