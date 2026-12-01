@@ -6,7 +6,7 @@
 - Safety backup branch: `backup/pre-private-locker-edit-refresh-date-2026-12-01`. Register backup branch: `backup/pre-register-web536-edit-date-2026-12-01`. Working branch: `fix/private-locker-edit-refresh-date-2026-12-01`.
 - PR #598 merged to main as `d6eed5c0231ccdf88ee2a07e22b7eb1019c528f2`. Source and mirror are byte-identical (Git blob SHA `bbcaa3a51bb96b674b6a50ed60705ad8b658813f`); verified Web SHA-256: `01ce3036871f21dd8db3d0199dd0dedd4fad85b9dea8206ea6b4fa18d7fa94e2`.
 - Live `latest.json` advertises Web Update **536** with the matching SHA-256. APK remains **1.0.227 / versionCode 226**; no APK was built or modified.
-- Static source verification PASS. **Phone Test pending** — after Me → Check for Update, edit an older Private Locker entry, save it, and confirm its date changes to today's date while its name/text and Favourite/Important Pin states remain.
+- Static source verification PASS. **Phone Test PASS — user confirmed 2026-12-01.** User tested Web Update 536 on phone and confirmed PASS. Editing and saving an older Private Locker entry now refreshes its date to the current date; existing entry details and Favourite/Important Pin states remain safe.
  
 ---
 
