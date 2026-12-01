@@ -1,3 +1,13 @@
+# Web Update — Private Locker entries visible across all dates — 2026-12-01
+
+- User requested: remove the Private Locker **Date Wise Diary** date filter so saved entries remain visible regardless of which date is selected; no date selector is shown in this view.
+- Removed only the date picker, its label, date-key helper, date-match condition, and date-change listener. Search plus the existing All/Favourite/Important Pin view selector remain. Each entry's saved date badge, creation timestamp, encrypted record, edit/save/delete, PIN/lock/recovery, and all unrelated modules are preserved.
+- Pre-edit safety backup branch: `backup/pre-private-locker-remove-date-filter-2026-12-01`. Working branch: `fix/private-locker-show-entries-all-dates-2026-12-01`.
+- Source and mirror updated together on the working branch. This is not published; `main`, `latest.json`, Web Update feed, and APK **1.0.227 / versionCode 226** are unchanged. No APK build or release.
+- Static source verification is pending final reread/diff checks. **Phone Test pending**; do not record PASS until user confirms after an authorized update.
+
+---
+
 # Web Update 534 — Remove post-532 work and restore exact Web 532 content — 2026-12-01
 
 - User requested: **remove all work after Web Update 532**.
