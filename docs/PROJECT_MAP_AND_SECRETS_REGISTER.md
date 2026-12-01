@@ -1,3 +1,14 @@
+# Web Update 541 — Startup placeholder-aware Favourite Notes widget launch — 2026-12-01
+
+- Completed the Web 540 startup health-check compatibility fix for the Home Screen Favourite Notes widget path.
+- The widget's lazy-initialization guard now treats the marked hidden startup placeholder as not-yet-initialized, so it removes the placeholder and creates the real Diary overlay before opening Favourite Notes. Existing real overlays remain untouched.
+- Updated both web source and mirror; identical Git blob SHA `8272b55bd30d549e9f7cf1335b2800305ffc7d5c`.
+- Live feed advanced to Web Update **541**. Web SHA-256: `19382e874a1c281ddf16fa33ed2cf7983f4747b8a5385c0697e6664c155e2947`. APK remains **My Diary 1.0.227 / versionCode 226**, unchanged; no APK build or signing.
+- Static verification PASS: widget launch guard handles missing and marked-placeholder states; normal overlay path and Web 540 startup health-check placeholder remain present.
+- **Phone Test pending** — test Check for Update, app startup without rollback, opening Diary, and Favourite Notes widget launch.
+
+---
+
 # Web Update 540 — Web-only startup health-check compatibility fix — 2026-12-01
 
 - Fixed the APK 1.0.227 Emergency Recovery false rollback without changing native code or making a new APK.
