@@ -1,3 +1,14 @@
+# Web Update 539 — Private Locker popup heading Roman Hindi + Copy full popup — 2026-12-01
+
+- User reported that the Private Locker save popup still had a Devanagari heading and that Copy omitted the heading. Updated the heading to **“🔐 Private Entry surakshit save ho gayi”** and changed Copy to include both the heading and the full save message, separated by a newline.
+- Both Clipboard API and fallback copy now use the complete popup text. Popup layout, close control, encrypted saving, saved entries, PIN/lock/recovery, and unrelated modules remain unchanged.
+- Pre-edit safety backup branch: `backup/pre-web539-popup-heading-copy-2026-12-01`. Feed/Register backup branch: `backup/pre-web539-feed-register-2026-12-01`. Working branch: `fix/web539-private-locker-heading-copy-2026-12-01`.
+- PR #601 merged to main as squash commit `4b204f051128b41c1f1dec7fd129eb3341847d93`. Only `web-source/index.html` and its exact mirror `diary-web/index.html` changed. Both files have identical Git blob SHA `82d5dc6058097a139ae5bfe7625bb47a59b19768`.
+- Static verification PASS: Roman Hindi heading present; old Devanagari heading absent; Clipboard API and fallback both copy heading + full message. Published `latest.json` now advertises Web Update **539** with web SHA-256 `89fcd534de6f575b60ec4897788863e9cf515b8118815ae5f3218c72b8d9945c`. APK remains **My Diary 1.0.227 / versionCode 226**, APK SHA-256 unchanged; no APK was built, signed, or modified.
+- **Phone Test pending** — after Me → Check for Update, save a Private Locker entry and verify the Roman Hindi heading, full-message Copy, and × close control.
+
+---
+
 # Web Update 538 — Private Locker save popup Roman Hindi message — 2026-12-01
 
 - User requested that the Private Locker save-confirmation popup message be shown in **Roman Hindi** instead of Devanagari Hindi. Approved wording: **“🔐 Aapki Private Entry surakshit save ho gayi hai. Aapki likhai Encryption ke saath surakshit rakhi gayi hai.”**
@@ -107,7 +118,7 @@ When asked “last kaam kya tha?”, “last PASS konsa hai?”, or similar: giv
 - Answer in one clear status: **last confirmed PASS (exact Web Update/APK version + work name + date)**, then separately state **what is newer but still pending**, if anything. Never combine a pending update with the last PASS.
 - If the Register and live feed disagree, say so plainly and investigate before giving a definitive answer. Never guess, never promote an old PASS to the latest one, and never make the user correct the same status twice.
 - After every user-confirmed Phone Test PASS, add the dated PASS entry at the top of this Register and preserve a pre-edit backup branch.
-- Current latest user-confirmed Phone Test PASS: **Web Update 536 — Private Locker edit/save refreshes entry date to current date/time — PASS, user confirmed 2026-12-01.** Web Update **535** (remove Private Locker Date Filter) remains Phone Test pending. Web Update **537** (save popup with Devanagari message) has been superseded by **538** (same popup with Roman Hindi message); Phone Test for the current popup is pending. Live APK remains **1.0.227 / versionCode 226**; live Web Update is **538**.
+- Current latest user-confirmed Phone Test PASS: **Web Update 536 — Private Locker edit/save refreshes entry date to current date/time — PASS, user confirmed 2026-12-01.** Web Update **535** (remove Private Locker Date Filter) remains Phone Test pending. Web Update **537** (save popup with Devanagari message) has been superseded by **538** (same popup with Roman Hindi message); Phone Test for the current popup is pending. Live APK remains **1.0.227 / versionCode 226**; live Web Update is **539**.
 
 ---
 
