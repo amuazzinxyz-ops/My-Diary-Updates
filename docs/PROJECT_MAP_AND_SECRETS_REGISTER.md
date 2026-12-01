@@ -1,3 +1,13 @@
+# Web Update 544 — Private Locker search results below search bar — 2026-12-01
+
+- User confirmed **Phone Test PASS — 2026-12-01** after Check for Update. Searching by entry name or text inside an entry displays matching Private Locker entries directly below the search bar; clearing search restores the original layout.
+- Live `latest.json` advertises Web Update **544** with Web SHA-256 `c0a5578bc25bb5a97dde14d4cd300cb17fb6d9da6d0ba962b534765d10c118aa`. Source and mirror `web-source/index.html` and `diary-web/index.html` have identical Git blob SHA `ba9a87d5613e820cef196a1e1ecf7f475e0ec0ff`.
+- APK remains **My Diary 1.0.227 / versionCode 226**, unchanged; no APK build or signing. Favourite, saved entries, encryption, PIN/lock/recovery, and unrelated modules remain unchanged.
+- Safety backup branch before this Register update: `backup/pre-register-web544-phone-pass-2026-12-01`.
+- **Phone Test PASS — user confirmed 2026-12-01.**
+
+---
+
 # Web Update 543 — Remove redundant Private Locker entry Pin button — 2026-12-01
 
 - User confirmed that Private Locker already has a **Favourite** button and does not need a separate per-entry **Pin** button.
