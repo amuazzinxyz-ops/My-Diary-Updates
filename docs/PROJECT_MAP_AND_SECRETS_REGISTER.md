@@ -1,3 +1,13 @@
+# Startup recovery loop — root cause found; native fix staged — 2026-12-01
+
+- Diagnosed the repeated “Pichhla safe Diary version restore kiya ja raha hai” cycle in `scripts/add_diary_emergency_recovery.py`: `prepareDiaryWebStartupRecovery()` was re-arming `webStartupPending` on every cold app start whenever a downloaded HTML file existed. This caused ordinary restarts to be treated as a fresh pending update and could repeatedly trigger rollback when startup health verification did not complete.
+- Prepared a minimal native fix in PR [#622](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/622): remove the unconditional cold-start re-arm; retain pending validation and automatic rollback only for newly staged Web bundles. Added a fail-closed assertion to the patch script.
+- Static checks on the PR branch PASS: old cold-start re-arm absent; normal startup does not set `webStartupPending`; new staged bundles still set the pending flag; previous-bundle restore and health-check functions remain.
+- Safety backup branch: `backup/pre-startup-recovery-pending-fix-2026-12-01`. Working branch: `fix/startup-recovery-only-after-web-update-2026-12-01`.
+- **Not merged or deployed.** Merging a change under `scripts/**` automatically triggers the APK build workflow. To respect the standing instruction not to build an APK unless explicitly requested, PR #622 remains open pending approval for the required native APK rebuild. No APK, Web source, or live feed was changed; current live Web feed remains **548**, APK feed remains **1.0.227 / versionCode 226**.
+
+---
+
 # Web Update 548 — Remove Private Locker “＋ Private Likhai” heading — 2026-12-01
 
 - Removed only the visible **“＋ Private Likhai”** heading from the Private Locker entry form. The form itself remains: name field, writing field, Save, Edit, and Cancel actions are retained.
