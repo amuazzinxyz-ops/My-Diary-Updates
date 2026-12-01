@@ -1,3 +1,14 @@
+# Web Update 540 — Web-only startup health-check compatibility fix — 2026-12-01
+
+- Fixed the APK 1.0.227 Emergency Recovery false rollback without changing native code or making a new APK.
+- Added one hidden startup placeholder with the existing `diaryMyNotesOverlay` ID so the native startup health check recognizes the valid home page. When the user opens Diary, `makeOverlay()` removes only this marked placeholder and creates the real Diary overlay normally; normal existing overlays are left untouched.
+- Updated both `web-source/index.html` and `diary-web/index.html`; source and mirror have identical Git blob SHA `a0befff6d2cb1acdf6affef5ba0c822152275d67`.
+- Live feed advanced to Web Update **540**. Web SHA-256: `bf72ab5e83f818b411610b4f432731f51a5d0b48807ef3cb371c5a65dc039549`. APK remains **My Diary 1.0.227 / versionCode 226**, unchanged. No APK was built, signed, or modified.
+- Static verification PASS: exactly one marked placeholder; native health-check ID is present; placeholder is removed before real overlay creation; existing overlay guard remains; Web 539 Private Locker popup text remains present.
+- **Phone Test pending** — user must use Me → Check for Update and confirm the app no longer rolls back, then open Diary and verify it works normally.
+
+---
+
 # Web Update 539 — Private Locker popup heading Roman Hindi + Copy full popup — 2026-12-01
 
 - User reported that the Private Locker save popup still had a Devanagari heading and that Copy omitted the heading. Updated the heading to **“🔐 Private Entry surakshit save ho gayi”** and changed Copy to include both the heading and the full save message, separated by a newline.

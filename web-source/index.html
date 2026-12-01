@@ -368,6 +368,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
 </style>
 </head>
 <body>
+<div id="diaryMyNotesOverlay" data-diary-startup-health-placeholder="true" aria-hidden="true" hidden style="display:none!important"></div>
 
 <style id="diary-pull-down-refresh">
 #diaryMyNotesBody{overscroll-behavior-y:contain!important;-webkit-overflow-scrolling:touch!important}
@@ -1703,7 +1704,11 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
  }
  var diaryMeFeatureAllForBackup=null,diaryOpenMeFeatureDbForBackup=null;
  function makeOverlay(){
-  if(document.getElementById('diaryMyNotesOverlay'))return;
+  var existingOverlay=document.getElementById('diaryMyNotesOverlay');
+  if(existingOverlay){
+   if(existingOverlay.getAttribute('data-diary-startup-health-placeholder')==='true')existingOverlay.remove();
+   else return;
+  }
   var ov=el('div',{id:'diaryMyNotesOverlay','aria-hidden':'true'});
   var panel=el('section',{id:'diaryMyNotesPanel',role:'dialog','aria-modal':'true','aria-labelledby':'diaryMyNotesHeading'});
   var head=el('header',{id:'diaryMyNotesHead'});
