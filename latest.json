@@ -7,8 +7,8 @@
   "sha256": "c21bb5e427ecd2488c7e299400ce5d879520d6eef4c732a2a0caf1186c092a14",
   "releaseNotes": "My Diary 1.0.227: cumulative rebuild from the user-confirmed My Diary 1.0.222 / Web 486 base, embedding the exact published Web Update 523 bundle and all retained Web Updates 487–523. Native Emergency Recovery adds startup health verification, automatic rollback to the last known-good Web bundle, and an Android repair option that can reopen the APK-bundled Diary if WebView cannot start. Existing app identity, notes, photos, PINs, locks, widgets, reminders, and saved data are preserved.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 537,
+  "webVersion": 538,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "b0f44d1b7ea64d6709f29fa865b4f801fed3a40dab5fe4079df89a0bdfb407b0",
-  "webReleaseNotes": "My Diary Web Update 537: Private Locker save confirmations now appear in a centered popup instead of inline text. The popup includes a Copy button and × close control. Other status/error messages, encrypted storage, saved entries, PIN/lock/recovery, all other modules, and APK remain unchanged."
+  "webReleaseNotes": "My Diary Web Update 538: Private Locker save confirmation popup message is now in Roman Hindi: “🔐 Aapki Private Entry surakshit save ho gayi hai. Aapki likhai Encryption ke saath surakshit rakhi gayi hai.” Copy and × controls, popup layout, encrypted saving, existing data, PIN/lock/recovery, all other modules, and APK remain unchanged."
 }
