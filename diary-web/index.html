@@ -3975,7 +3975,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
    if(value.length!==4)return;
    var token=stage+':'+value;if(lastSubmitted===token)return;lastSubmitted=token;
    if(stage==='old'){
-    if(value!==current){setupStatus.textContent=t('diaryPinWrong');input.value='';lastSubmitted='';input.focus();return;}
+    if(value!==current){setupStatus.textContent='';input.value='';lastSubmitted='';showDiaryErrorMessage(t('diaryPinWrong'),function(){input.focus();});return;}
     var hasRecovery=!!(localStorage.getItem(DIARY_RECOVERY_NAME_SALT_KEY)&&localStorage.getItem(DIARY_RECOVERY_NAME_HASH_KEY));
     if(!hasRecovery){newPin=current;setStage('recoveryName');return;}
     setStage('new');return;
@@ -4029,7 +4029,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
    if(String(input.value)===saved&&saved){
     try{localStorage.removeItem(DIARY_MASTER_PIN_KEY);localStorage.removeItem(DIARY_MASTER_PATTERN_KEY);localStorage.removeItem(DIARY_RECOVERY_NAME_SALT_KEY);localStorage.removeItem(DIARY_RECOVERY_NAME_HASH_KEY);localStorage.removeItem('diaryDiaryMustChooseNewPinAfterRecovery');try{sessionStorage.removeItem('diaryDiaryMustChooseNewPinAfterRecovery');}catch(recoveryFlagError){}if(shade.parentNode)shade.parentNode.removeChild(shade);var st=document.getElementById('diaryMyNotesStatus');if(st)st.textContent=t('diaryLockRemoved');}
     catch(e){pinStatus.textContent=t('storageUnavailable');}
-   }else{pinStatus.textContent=t('diaryPinWrong');input.value='';input.focus();}
+   }else{pinStatus.textContent='';input.value='';showDiaryErrorMessage(t('diaryPinWrong'),function(){input.focus();});}
   }
   input.addEventListener('input',function(){input.value=String(input.value||'').replace(/\\D/g,'').slice(0,4);if(input.value.length===4)submitPin();});
   input.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();submitPin();}});
@@ -4069,7 +4069,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
     recoveryNameSubmit.disabled=true;
     verifyDiaryFavouriteName(answer).then(function(ok){
      recoveryNameSubmit.disabled=false;
-     if(!ok){recoveryStatus.textContent=t('favouriteNameWrong');focusPin();return;}
+     if(!ok){recoveryStatus.textContent='';showDiaryErrorMessage(t('favouriteNameWrong'),focusPin);return;}
      recoveryStage='new';recoveryNameSubmit.hidden=true;input.type='password';input.inputMode='numeric';input.maxLength=4;input.style.letterSpacing='8px';input.style.textAlign='center';input.style.fontSize='22px';input.style.padding='14px 12px';heading.textContent=t('pinSet');input.placeholder=t('pinPrompt');recoveryStatus.textContent='';focusPin();
     }).catch(function(){recoveryNameSubmit.disabled=false;recoveryStatus.textContent=t('codeVerifyError');focusPin();});
     return;
@@ -4078,7 +4078,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
    if(value.length!==4)return;
    if(recoveryStage==='unlock'){
     var current=localStorage.getItem(DIARY_MASTER_PIN_KEY)||'';
-    if(value!==current||!current){recoveryStatus.textContent=t('diaryPinWrong');focusPin();return;}
+    if(value!==current||!current){recoveryStatus.textContent='';showDiaryErrorMessage(t('diaryPinWrong'),focusPin);return;}
     if(diaryRecoveryPending()){
      if(!diaryHasFavouriteName()){recoveryStatus.textContent=t('favouriteNameRequired');focusPin();return;}
      recoveryStage='recoveryName';heading.textContent=t('favouriteNameTitle');input.type='text';input.inputMode='text';input.maxLength=80;input.style.letterSpacing='normal';input.style.textAlign='left';input.style.fontSize='19px';input.style.padding='15px 13px';input.placeholder=t('favouriteNamePrompt');recoveryNameSubmit.hidden=false;recoveryStatus.textContent='';focusPin();return;
