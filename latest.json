@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 543,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "4abc351386ee308663d2360dd903a380a90bc40b6c4e1a2289bb153de08c648b",
+  "webSha256": "2ef1e08224f7d16566c21f228c91abdd628dbefd821b65c66aa046873ff0bf5b",
   "webReleaseNotes": "My Diary Web Update 543: Removed the redundant per-entry Pin button and Important Pin filter from Private Locker because Favourite is available. Favourite, search, edit, delete, encrypted entries, existing saved data, and the Private Locker security PIN/lock settings remain unchanged. No APK changes."
 }
