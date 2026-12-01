@@ -1001,3 +1001,16 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - Safety backup branch: `backup/pre-private-locker-entry-pin-removal-2026-12-01`. Feature branch: `fix/private-locker-remove-entry-pin-button-2026-12-01`.
 - PR #606 merged to Main as `2b115a089b189e8a01d5230f38d77ffc98e97203`. Source and mirror were verified byte-identical. Web SHA-256: `2ef1e08224f7d16566c21f228c91abdd628dbefd821b65c66aa046873ff0bf5b`; live `latest.json` advertises Web Update **543** with this hash.
 - APK remains **My Diary 1.0.227 / versionCode 226**; no APK was built or changed. Delivery is through **Me → Check for Update**.
+
+
+---
+
+## Web Update 544 — Show Private Locker search matches directly below search bar — 2026-12-01
+
+- Updated only the Private Locker saved-entry list placement while a search term is present. Searching by an entry's **name** or any text in its **entry body** continues to match against both fields; matching entries now appear directly below the search bar (before the filter and writing form), instead of below the writing form.
+- When the search is cleared, the original layout returns: search bar, Favourite filter, writing form, then the full saved-entry list. The Favourite filter remains available and continues to apply to search results.
+- No saved entry, encrypted record, IndexedDB data, name/body content, Favourite state, PIN, lock, recovery, save/edit/delete behavior, or other module was changed.
+- Safety backup branch: `backup/pre-web544-private-locker-search-results-near-bar-2026-12-01`. Working branch: `fix/web544-private-locker-search-results-near-bar-2026-12-01`.
+- Web source and mirror were updated identically. UTF-8 SHA-256: `c0a5578bc25bb5a97dde14d4cd300cb17fb6d9da6d0ba962b534765d10c118aa`. `latest.json` advertises Web Update **544** with this hash.
+- **Phone Test pending** — user confirmation required that searching by name and by words inside the entry shows the matching entry directly below the search bar, and clearing search restores the original layout.
+- APK remains **My Diary 1.0.227 / versionCode 226**; no APK was built, signed, modified, or released. Delivery remains through **Me → Check for Update**.
