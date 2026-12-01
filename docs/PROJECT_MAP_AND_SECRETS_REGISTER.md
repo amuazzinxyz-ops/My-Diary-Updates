@@ -988,3 +988,16 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - Web-only publisher workflow run 46494728015 (run #758) completed successfully. Live latest.json advertises Web Update 530 with SHA-256 c230b33a9cf7b950d3e1e17750d3ad210149876fe5a7248acbc1c74d6ff5bb0e. APK remains My Diary 1.0.227 / versionCode 226.
 - Phone Test pending — user must confirm that the calendar opens, the field matches Smart Reminder's layout, the selected date appears as DD-MM-YYYY, and Date Wise Diary filters the correct entries.
 - No APK was built, signed, modified, or released. Delivery remains through Me → Check for Update.
+
+
+---
+
+## Web Update 543 — Remove redundant per-entry Pin from Private Locker — 2026-12-01
+
+- Removed the per-entry **Pin** button, **Important Pin** filter, pinned-first sorting, and 📌 title marker from Private Locker. The existing **Favourite** button/filter remains available.
+- User confirmed on 2026-12-01 that Check for Update initially reported the Diary was already updated; after pressing Check for Update again, the update was received and the per-entry Pin button was gone.
+- **Phone Test PASS — user confirmed on 2026-12-01.**
+- Existing encrypted entries and saved data are preserved; no entry records were rewritten or deleted. Search, Favourite, edit, delete, and save behavior remain. The separate 🔑 security PIN control, Private Locker PIN gate, lock, encryption, and recovery remain unchanged.
+- Safety backup branch: `backup/pre-private-locker-entry-pin-removal-2026-12-01`. Feature branch: `fix/private-locker-remove-entry-pin-button-2026-12-01`.
+- PR #606 merged to Main as `2b115a089b189e8a01d5230f38d77ffc98e97203`. Source and mirror were verified byte-identical. Web SHA-256: `2ef1e08224f7d16566c21f228c91abdd628dbefd821b65c66aa046873ff0bf5b`; live `latest.json` advertises Web Update **543** with this hash.
+- APK remains **My Diary 1.0.227 / versionCode 226**; no APK was built or changed. Delivery is through **Me → Check for Update**.
