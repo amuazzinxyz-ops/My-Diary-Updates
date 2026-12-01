@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 535,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "455f896cdafb67a79a7eee0dc3adacfa779e6e7e9d038067492ea82d4eb55a70",
+  "webSha256": "01ce3036871f21dd8db3d0199dd0dedd4fad85b9dea8206ea6b4fa18d7fa94e2",
   "webReleaseNotes": "My Diary Web Update 535: Private Locker Date Wise Diary date filter removed. Saved entries from all dates remain visible together; search and All/Favourite/Important Pin selection remain, and each saved entry keeps its date badge. No saved data, encryption, PIN/lock/recovery, unrelated module, or APK changes."
 }
