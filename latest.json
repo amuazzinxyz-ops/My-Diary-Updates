@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 548,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "09c80a7188a5dc8eb8e9ece444ee0fb07a4ff1a9d02af9a8607152a1e4cdcfa5",
+  "webSha256": "1391c7c75e625e955f975beeb162f8629baf5653bfa4328a4a9857b7e3d8781a",
   "webReleaseNotes": "My Diary Web Update 548: Removed the “＋ Private Likhai” heading text from the Private Locker entry form. The name and writing fields, Save/Edit actions, saved entries, search, Favourite, encryption, PIN/lock, and recovery remain unchanged. No APK changes."
 }
