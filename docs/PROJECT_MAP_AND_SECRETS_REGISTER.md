@@ -6,7 +6,7 @@
 - Safety backup branch: `backup/pre-private-locker-encrypted-storage-notice-2026-12-01`.
 - APK remains **My Diary 1.0.227 / versionCode 226**, unchanged; no APK build, signing, or release.
 - Static verification PASS: old notice absent; source and mirror identical; the Private Locker open/unlock path remains intact.
-- **Phone Test pending** — after Me → Check for Update, open Private Locker and confirm this sentence no longer appears and that existing entries remain accessible.
+- **Phone Test PASS — user confirmed 2026-12-01.** User confirmed Web Update 547 works on the phone; the removed encrypted-storage reassurance sentence no longer appears.
 
 ---
 
@@ -18,7 +18,7 @@
 - Safety backup branch: `backup/pre-private-locker-lockoff-message-2026-12-01`. Working branch: `fix/private-locker-lockoff-message-2026-12-01`.
 - APK remains **My Diary 1.0.227 / versionCode 226**, unchanged; no APK build, signing, or release.
 - Static verification PASS: old Lock OFF opening notice absent from both files; source and mirror identical; PIN/key import and entry rendering paths retained.
-- **Phone Test PASS — user confirmed 2026-12-01** after Me → Check for Update. Private Locker opened with Lock OFF without the removed notice; user confirmed the phone test passed.
+- **Phone Test PASS — user confirmed 2026-12-01** after Me → Check for Update. Private Locker opened with Lock OFF without the removed notice; user confirmed the phone test passed. The user subsequently confirmed both Web Update 546 and Web Update 547 phone tests PASS.
 
 ---
 
