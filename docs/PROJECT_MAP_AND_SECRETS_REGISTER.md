@@ -1,3 +1,15 @@
+# Web Update 546 — Remove Lock OFF opening notice — 2026-12-01
+
+- Removed only the Private Locker opening notice **“Lock OFF hai. Private Locker bina PIN khul gaya.”** when Lock is OFF. Opening with Lock enabled continues to show the normal **“Private Locker khul gaya.”** message.
+- No changes to PIN verification, Lock ON/OFF setting, master-key import, encryption, recovery, saved entries, or unrelated modules.
+- PR #611 merged to `main` as squash commit `423741ebca7a48207624166a2ee1f23b1b58f359`. Only `web-source/index.html` and exact mirror `diary-web/index.html` changed; identical Git blob SHA `f033fbedeee37f8a0fbf4dd104fbfa6dea51cfeb`. Web SHA-256: `6ab4b2c608dad996be9da7327f07b8feec28fc10f2a2e120ec6ac5aaebb23910`.
+- Safety backup branch: `backup/pre-private-locker-lockoff-message-2026-12-01`. Working branch: `fix/private-locker-lockoff-message-2026-12-01`.
+- APK remains **My Diary 1.0.227 / versionCode 226**, unchanged; no APK build, signing, or release.
+- Static verification PASS: old Lock OFF opening notice absent from both files; source and mirror identical; PIN/key import and entry rendering paths retained.
+- **Phone Test pending** — after Me → Check for Update, open Private Locker with Lock OFF and confirm the notice no longer appears; also confirm Locker opens normally and existing entries remain accessible.
+
+---
+
 # Web Update 545 — Private Locker search layout stability — 2026-12-01
 
 - Fixed the Private Locker search layout after diagnosing the Web Update 544 DOM reordering. Search results now render in a dedicated container immediately below the search bar; the original filter → entry form → full saved-entry list order remains in place and is restored automatically when search is cleared.
