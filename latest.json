@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 544,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "c0a5578bc25bb5a97dde14d4cd300cb17fb6d9da6d0ba962b534765d10c118aa",
+  "webSha256": "ce096cf8d1455008dfe22c9e5a6232a2bd1e2f0753b67d97c14121f02e960e0b",
   "webReleaseNotes": "My Diary Web Update 544: When searching Private Locker by entry name or text inside an entry, matching entries move directly below the search bar. Clearing the search restores the original layout. Favourite filter, saved entries, encryption, PIN/lock/recovery, and all other modules remain unchanged. No APK changes."
 }
