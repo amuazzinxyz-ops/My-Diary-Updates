@@ -7,7 +7,7 @@
 - Safety backup branch: `backup/pre-private-locker-heading-removal-2026-12-01`. Separate feed-hash correction backup: `backup/pre-web548-feed-sha256-correction-2026-12-01`.
 - APK remains **My Diary 1.0.227 / versionCode 226**, unchanged; no APK build, signing, or release.
 - Static verification PASS: old heading absent; source and mirror byte-identical; form fields and Save/Edit/Cancel actions retained.
-- **Phone Test: Pending user confirmation.**
+- **Phone Test PASS — user confirmed 2026-12-01.** User confirmed Web Update 548 works on the phone; the “＋ Private Likhai” heading is no longer displayed.
 
 ---
 
