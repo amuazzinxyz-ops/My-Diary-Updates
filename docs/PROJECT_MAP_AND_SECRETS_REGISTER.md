@@ -1,13 +1,11 @@
-# Widget direct-launch rollback reproduced — native fix required — 2026-12-02
+# Widget direct-launch rollback reproduced — native fix merged; APK 1.0.228 build running — 2026-12-02
 
-- User confirmed **50 consecutive normal Diary openings did not roll back Web Update 549**. After opening Diary directly from a Home Screen widget, the app reverted by one Web Update. This reproduces the issue specifically on the widget-launch path; it is not yet a verified permanent fix.
-- Widget launch uses a separate Android intent with `diary_widget_launch=1`; the page then dispatches the saved widget target. The native startup recovery guard still treats an existing downloaded HTML file as a pending startup on cold start, which can re-arm rollback if health verification does not clear the flag.
-- The minimal native correction is already staged in PR [#622](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/622): only newly staged Web bundles remain pending; ordinary cold starts no longer re-arm rollback. Static checks are PASS. The PR is **not merged or deployed**, so no phone fix is claimed.
-- **Release/build blocker checked:** live feed is Web Update 549 and APK 1.0.227 / versionCode 226. The current build workflow still hard-codes APK 1.0.227 / versionCode 226 and validates an old feed state (1.0.226 / versionCode 225 with Web Update 523). A merge under `scripts/**` triggers that workflow, so merging/building without first reconciling the release workflow could run an obsolete or failing build.
-- No Web source, `latest.json`, APK, signing, or release changed during this diagnosis. Next safe step is to reconcile the build workflow against the current source/feed and then make the native APK only with explicit APK-build approval. Keep widget launches paused until the native fix is installed and tested.
-
----
-
+- User confirmed **50 consecutive normal Diary openings did not roll back Web Update 549**. Opening Diary directly from a Home Screen widget reproduced a one-Web-Update rollback. Keep widget launches paused until the corrected native APK is installed and phone-tested.
+- Widget launch uses a separate Android intent with `diary_widget_launch=1`. The root cause was native startup recovery re-arming `webStartupPending` on ordinary cold starts whenever downloaded HTML existed. The native patch now arms rollback only for a newly staged Web bundle; ordinary cold starts no longer re-arm it. Health-check and one-time rollback for newly downloaded bundles remain.
+- PR [#622](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/622) merged successfully as commit `9cf42443b4743259b77508cacf66109ad4959567`. It includes the native recovery correction and release workflow reconciliation.
+- Release workflow now embeds the exact published **Web Update 549** source and verifies the My Memories saved-card dark/bold styling marker. Target APK is **My Diary 1.0.228 / versionCode 227**, upgrading from current **1.0.227 / versionCode 226**. Existing live feed remains Web 549; source and mirror are byte-identical (Git blob SHA `1596cfbd0ff285eef133b0411afda2d76277652f`).
+- GitHub Actions build run [#645](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/46723432950), run ID `46723432950`, is **in progress**. Exact Web 549/hash check, release version/feed baseline check, signing keystore/alias validation, project verification and source extraction have passed; Android debug APK build is currently running.
+- **No new APK has been published yet.** Until build, signing-certificate, SHA-256 and feed-publication checks pass, live `latest.json` remains APK 1.0.227 / code 226 with Web Update 549. No phone test is claimed for the native fix.
 # Web Update 549 — My Memories saved-box text dark black and bold — 2026-12-01
 
 - Made text inside **My Memories saved-entry boxes** dark black and bold. Styling is scoped only to saved-memory cards; the My Memories heading, search area, forms, image previews, and other modules are unchanged.
