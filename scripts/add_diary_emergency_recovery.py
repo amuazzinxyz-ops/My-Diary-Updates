@@ -93,14 +93,9 @@ helpers = r'''    // DIARY_WEB_STARTUP_RECOVERY_V1
             forceSafeDiaryReload = true
             android.widget.Toast.makeText(this, "Pichhla safe Diary version restore kiya ja raha hai.", android.widget.Toast.LENGTH_LONG).show()
         }
-        // A prior WebView update is checked on every cold app start. If the process dies
-        // before the health check completes, the next start automatically restores backup.
-        if (diaryUpdatedHtmlFile().isFile) {
-            prefs.edit()
-                .putBoolean("webStartupPending", true)
-                .putInt("pendingWebVersion", prefs.getInt("webVersion", 0))
-                .apply()
-        }
+        // Only a newly downloaded bundle is pending validation. Do not re-arm
+        // rollback on ordinary cold starts after a bundle has already been accepted.
+        // The updater sets webStartupPending when it stages a new bundle.
     }
 
     private fun scheduleDiaryWebStartupHealthCheck(view: WebView) {
@@ -250,5 +245,14 @@ if s.count(old_swap) != 1:
     raise SystemExit("Could not safely stage new bundle with last-known-good fallback")
 s = s.replace(old_swap, new_swap, 1)
 
+prepare_start = s.index("private fun prepareDiaryWebStartupRecovery()")
+prepare_end = s.index("private fun scheduleDiaryWebStartupHealthCheck", prepare_start)
+prepare_body = s[prepare_start:prepare_end]
+if 'putBoolean("webStartupPending", true)' in prepare_body or "if (diaryUpdatedHtmlFile().isFile)" in prepare_body:
+    raise SystemExit("BLOCKED: ordinary app startup must not re-arm Web rollback")
+if 'putBoolean("webStartupPending", true).putInt("pendingWebVersion", target)' not in s:
+    raise SystemExit("BLOCKED: new downloaded bundles must still be marked pending for health verification")
+
 p.write_text(s, encoding="utf-8")
-print("PASS: native startup health check, automatic rollback, APK-bundled fallback, and Android repair dialog added")
+print("PASS: startup rollback is armed only for a newly staged Web bundle; normal cold starts do not re-arm it")
+print("PASS: native startup health check, one-time automatic rollback, APK-bundled fallback, and Android repair dialog added")
