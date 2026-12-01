@@ -7,8 +7,8 @@
   "sha256": "c21bb5e427ecd2488c7e299400ce5d879520d6eef4c732a2a0caf1186c092a14",
   "releaseNotes": "My Diary 1.0.227: cumulative rebuild from the user-confirmed My Diary 1.0.222 / Web 486 base, embedding the exact published Web Update 523 bundle and all retained Web Updates 487–523. Native Emergency Recovery adds startup health verification, automatic rollback to the last known-good Web bundle, and an Android repair option that can reopen the APK-bundled Diary if WebView cannot start. Existing app identity, notes, photos, PINs, locks, widgets, reminders, and saved data are preserved.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 545,
+  "webVersion": 546,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "6ab4b2c608dad996be9da7327f07b8feec28fc10f2a2e120ec6ac5aaebb23910",
-  "webReleaseNotes": "My Diary Web Update 545: Private Locker search results now render in a dedicated stable area directly below the search bar. The page no longer moves the original list, filter, or entry form around during search. Clearing search restores the original layout. Existing encrypted entries, Favourite, Edit, Delete, PIN/lock/recovery remain unchanged. No APK changes."
+  "webReleaseNotes": "My Diary Web Update 546: Removed the “Lock OFF hai. Private Locker bina PIN khul gaya.” notice when Private Locker opens with Lock OFF. Lock-enabled opening keeps its normal success message. PIN, lock settings, encryption, recovery, saved entries, and APK remain unchanged."
 }
