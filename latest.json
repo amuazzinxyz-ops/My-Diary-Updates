@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 546,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "6ab4b2c608dad996be9da7327f07b8feec28fc10f2a2e120ec6ac5aaebb23910",
+  "webSha256": "4607680eb8ea7c1fb59b30a6562c0b4dc24b13c2c4b2094eac5e8f4066fa2249",
   "webReleaseNotes": "My Diary Web Update 546: Removed the “Lock OFF hai. Private Locker bina PIN khul gaya.” notice when Private Locker opens with Lock OFF. Lock-enabled opening keeps its normal success message. PIN, lock settings, encryption, recovery, saved entries, and APK remain unchanged."
 }
