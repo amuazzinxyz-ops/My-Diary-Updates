@@ -109,7 +109,8 @@ helpers = r'''    // DIARY_WEB_STARTUP_RECOVERY_V1
         webStartupHealthCheckScheduled = true
         view.postDelayed({
             if (isFinishing || isDestroyed) { webStartupHealthCheckScheduled = false; return@postDelayed }
-            val healthCheck = "(function(){try{return document.readyState==='complete' && !!document.getElementById('diaryHomeEntryHost') && !!document.getElementById('diaryMyNotesOverlay') && !!document.body && document.body.innerText.trim().length>0;}catch(e){return false;}})()"
+            // The Diary notes overlay is created lazily after the user opens Diary; it is not a startup prerequisite.
+            val healthCheck = "(function(){try{return document.readyState==='complete' && !!document.getElementById('diaryHomeEntryHost') && !!document.body && document.body.innerText.trim().length>0;}catch(e){return false;}})()"
             view.evaluateJavascript(healthCheck) { result ->
                 if (!webStartupHealthCheckScheduled) return@evaluateJavascript
                 webStartupHealthCheckScheduled = false
