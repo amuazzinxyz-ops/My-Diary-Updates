@@ -7,8 +7,8 @@
   "sha256": "c21bb5e427ecd2488c7e299400ce5d879520d6eef4c732a2a0caf1186c092a14",
   "releaseNotes": "My Diary 1.0.227: cumulative rebuild from the user-confirmed My Diary 1.0.222 / Web 486 base, embedding the exact published Web Update 523 bundle and all retained Web Updates 487–523. Native Emergency Recovery adds startup health verification, automatic rollback to the last known-good Web bundle, and an Android repair option that can reopen the APK-bundled Diary if WebView cannot start. Existing app identity, notes, photos, PINs, locks, widgets, reminders, and saved data are preserved.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 541,
+  "webVersion": 542,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "19382e874a1c281ddf16fa33ed2cf7983f4747b8a5385c0697e6664c155e2947",
-  "webReleaseNotes": "My Diary Web Update 541: Complete the Web 540 startup-placeholder compatibility fix for Home Screen Favourite Notes widget launches. If the marked hidden placeholder exists, the widget now removes it and creates the real Diary overlay before opening favourites. Normal Diary overlay behavior and all saved data remain unchanged. No APK changes."
+  "webSha256": "06b524c6a8e70b20be78cb702b2b32d2166775fad0eb2eda5d4682c6a508f7b0",
+  "webReleaseNotes": "My Diary Web Update 542: Show incorrect Diary PIN and Favourite Name messages in a centered popup instead of inline status text. Messages remain in Roman Hindi. Existing PIN verification, Favourite Name verification, lock/recovery flow, and saved data remain unchanged. No APK changes."
 }
