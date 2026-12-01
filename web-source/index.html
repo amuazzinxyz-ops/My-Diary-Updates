@@ -2440,14 +2440,13 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
   function privateLockerShowEntries(){
    privateLockerGate.replaceChildren();   privateLockerContent.replaceChildren();
    var form=el('form',{style:'display:grid;gap:10px;margin:14px 0;padding:14px;border:1px solid #d8c6eb;border-radius:16px;background:linear-gradient(145deg,#fff,#f7f1ff);box-shadow:inset 0 2px 0 #fff,0 4px 0 #e3d6f0,0 9px 18px #35145f18;'});
-   var heading=el('strong',{style:'font-size:17px;font-weight:900;color:#35145f;text-shadow:0 1px #fff,0 2px 2px #35145f30;'},'＋ Private Likhai');
    var name=el('input',{name:'name',maxlength:'100',placeholder:'Note ka naam (optional)',style:'min-height:48px;padding:10px 12px;border:1.5px solid #c7b4dd;border-radius:12px;font-size:16px;font-weight:800;box-shadow:inset 0 2px 4px #35145f14,0 3px 0 #e4d8ee;'});
    var details=el('textarea',{name:'details',required:'required',rows:'5',maxlength:'20000',placeholder:'Yahan apni private baat likhein…',style:'width:100%;min-height:135px;box-sizing:border-box;padding:11px;border:1.5px solid #c7b4dd;border-radius:12px;font-size:15px;line-height:1.55;resize:vertical;box-shadow:inset 0 2px 4px #35145f14,0 3px 0 #e4d8ee;'});
    var save=el('button',{type:'submit',style:'min-height:46px;border:2px solid #b18b32;border-radius:12px;background:linear-gradient(145deg,#fff4bd,#e5c76c);font-weight:900;color:#3d2b08;box-shadow:inset 0 2px 0 #fff9,0 4px 0 #b18b32,0 7px 12px #0002;'},'💾 Mehfooz Save Karein');
    var editingId=null;
    var cancel=el('button',{type:'button',hidden:'hidden',style:'min-height:42px;border:1px solid #b9a4d0;border-radius:10px;background:#f2eafb;font-weight:800;color:#43245f;'},'✖ Edit Radd Karein');
    cancel.addEventListener('click',function(){editingId=null;form.reset();cancel.hidden=true;save.textContent='💾 Mehfooz Save Karein';});
-   form.append(heading,name,details,save,cancel);
+   form.append(name,details,save,cancel);
    var searchWrap=el('div',{style:'position:sticky;top:0;z-index:5;margin:0 0 12px;padding:8px 0;background:linear-gradient(180deg,#fff 75%,#ffffff00);'});
    var searchHeading=el('strong',{style:'display:block;margin:0 0 7px;font-size:15px;font-weight:900;color:#35145f;'},'🔎 Private Locker — Search');
    var search=el('input',{type:'search',placeholder:'Naam ya likhai ke alfaaz dhoondein…','aria-label':'Private Locker Search',style:'display:block;width:100%;min-height:52px;box-sizing:border-box;padding:12px 14px;border:1.5px solid #c7b4dd;border-radius:15px;background:#fff;font-size:16px;font-weight:700;box-shadow:inset 0 2px 4px #35145f14,0 4px 0 #e4d8ee,0 7px 12px #35145f12;'});
