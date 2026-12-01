@@ -5,7 +5,7 @@
 - PR #609 merged to `main` as squash commit `3df4c483d8d21499df1b4e210aaff7c02b2e613c`. Only `web-source/index.html` and `diary-web/index.html` changed; both are byte-identical with Git blob SHA `3e3d925f39bb562b32102daf289d2b383ca883d4`. Verified Web SHA-256: `ce096cf8d1455008dfe22c9e5a6232a2bd1e2f0753b67d97c14121f02e960e0b`.
 - Safety backup branches: `backup/pre-private-locker-search-stability-2026-12-01` (pre-code) and `backup/pre-web545-release-metadata-2026-12-01` (pre-feed/Register update). APK remains **My Diary 1.0.227 / versionCode 226**, unchanged; no APK build, signing, or release.
 - Static verification PASS: old DOM reordering absent; dedicated search result container present below search; original no-search layout order retained; Favourite filter, encrypted decrypt path, and existing entry actions remain. Source/mirror match.
-- **Phone Test pending** — after Me → Check for Update, search by an entry name and text inside an entry; confirm the result appears below the search bar, the rest of the page does not jump, clearing search restores the original layout, and Favourite/Edit/Delete still work.
+- **Phone Test PASS — user confirmed 2026-12-01** after Me → Check for Update. Search by entry name and text inside an entry works; results appear below the search bar without the page jumping; clearing search restores the original layout. User confirmed the phone test passed.
 
 ---
 
