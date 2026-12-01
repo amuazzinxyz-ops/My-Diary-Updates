@@ -1,3 +1,14 @@
+# Web Update 545 — Private Locker search layout stability — 2026-12-01
+
+- Fixed the Private Locker search layout after diagnosing the Web Update 544 DOM reordering. Search results now render in a dedicated container immediately below the search bar; the original filter → entry form → full saved-entry list order remains in place and is restored automatically when search is cleared.
+- Removed dynamic `insertBefore` movement of the original list/filter/form. Search rendering no longer clears the original list before asynchronous encrypted-record loading completes, reducing visible layout collapse while results refresh.
+- PR #609 merged to `main` as squash commit `3df4c483d8d21499df1b4e210aaff7c02b2e613c`. Only `web-source/index.html` and `diary-web/index.html` changed; both are byte-identical with Git blob SHA `3e3d925f39bb562b32102daf289d2b383ca883d4`. Verified Web SHA-256: `ce096cf8d1455008dfe22c9e5a6232a2bd1e2f0753b67d97c14121f02e960e0b`.
+- Safety backup branches: `backup/pre-private-locker-search-stability-2026-12-01` (pre-code) and `backup/pre-web545-release-metadata-2026-12-01` (pre-feed/Register update). APK remains **My Diary 1.0.227 / versionCode 226**, unchanged; no APK build, signing, or release.
+- Static verification PASS: old DOM reordering absent; dedicated search result container present below search; original no-search layout order retained; Favourite filter, encrypted decrypt path, and existing entry actions remain. Source/mirror match.
+- **Phone Test pending** — after Me → Check for Update, search by an entry name and text inside an entry; confirm the result appears below the search bar, the rest of the page does not jump, clearing search restores the original layout, and Favourite/Edit/Delete still work.
+
+---
+
 # Web Update 544 — Private Locker search results below search bar — 2026-12-01
 
 - User confirmed **Phone Test PASS — 2026-12-01** after Check for Update. Searching by entry name or text inside an entry displays matching Private Locker entries directly below the search bar; clearing search restores the original layout.
