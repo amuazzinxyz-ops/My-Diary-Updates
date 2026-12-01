@@ -6,7 +6,7 @@
 - Safety backup branch: `backup/pre-private-locker-lockoff-message-2026-12-01`. Working branch: `fix/private-locker-lockoff-message-2026-12-01`.
 - APK remains **My Diary 1.0.227 / versionCode 226**, unchanged; no APK build, signing, or release.
 - Static verification PASS: old Lock OFF opening notice absent from both files; source and mirror identical; PIN/key import and entry rendering paths retained.
-- **Phone Test pending** — after Me → Check for Update, open Private Locker with Lock OFF and confirm the notice no longer appears; also confirm Locker opens normally and existing entries remain accessible.
+- **Phone Test PASS — user confirmed 2026-12-01** after Me → Check for Update. Private Locker opened with Lock OFF without the removed notice; user confirmed the phone test passed.
 
 ---
 
