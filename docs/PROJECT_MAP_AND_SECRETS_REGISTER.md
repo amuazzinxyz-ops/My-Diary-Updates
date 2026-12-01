@@ -1,3 +1,15 @@
+# Web Update 549 — My Memories saved-box text dark black and bold — 2026-12-01
+
+- Made text inside **My Memories saved-entry boxes** dark black and bold. Styling is scoped only to saved-memory cards; the My Memories heading, search area, forms, image previews, and other modules are unchanged.
+- Added a dedicated My Memories modal class and remove it on close. No saved records, image blobs, file names, open/download actions, PIN, or security logic changed.
+- PR [#623](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/623) merged to `main` as squash commit `7d87e40654d05b63af75b519c957ca1389549333`.
+- Only `web-source/index.html` and exact mirror `diary-web/index.html` changed; both are byte-identical with Git blob SHA `1596cfbd0ff285eef133b0411afda2d76277652f`. Verified Web SHA-256: `1391c7c75e625e955f975beeb162f8629baf5653bfa4328a4a9857b7e3d8781a`.
+- Live feed updated to **Web Update 549**. APK remains **My Diary 1.0.227 / versionCode 226**, unchanged; no APK build, signing, or release.
+- Static verification PASS: source/mirror identical; dedicated My Memories class is set on entry and removed on close; dark-black and bold styles apply only to saved-memory cards.
+- **Phone Test pending.**
+
+---
+
 # Startup recovery loop — root cause found; native fix staged — 2026-12-01
 
 - Diagnosed the repeated “Pichhla safe Diary version restore kiya ja raha hai” cycle in `scripts/add_diary_emergency_recovery.py`: `prepareDiaryWebStartupRecovery()` was re-arming `webStartupPending` on every cold app start whenever a downloaded HTML file existed. This caused ordinary restarts to be treated as a fresh pending update and could repeatedly trigger rollback when startup health verification did not complete.
