@@ -197,9 +197,9 @@
 
 # 🚦 START HERE — CURRENT LAST PASS & SAFE WORKFLOW (2026-12-01)
 
-> **Aakhiri confirmed Phone Test PASS:** Web Update **541** (Web 540 + 541 startup recovery compatibility) — Emergency Recovery false rollback stopped; app startup, Diary opening, and Favourite Notes widget launch passed — **PASS, 01-12-2026**. User confirmed the phone test.
+> **Aakhiri confirmed Phone Test PASS:** Web Update **548** — Private Locker entry form se “＋ Private Likhai” heading hatayi gayi; user ne phone par confirm kiya — **PASS, 01-12-2026**. Web Updates 545–548 ke phone tests user-confirmed PASS hain.
 >
-> **Live versions:** My Diary APK **1.0.227** (versionCode **226**); Web Update **541**. APK unchanged; no APK build/signing. Re-check live `latest.json` before future status answers.
+> **Live versions:** My Diary APK **1.0.227** (versionCode **226**); Web Update **548**. APK unchanged; no APK build/signing. Re-check live `latest.json` before future status answers.
 
 ## Before every new task — mandatory order
 
@@ -211,6 +211,19 @@
 6. **Verify the exact diff, source/mirror equality, hashes, version metadata, and relevant build/publish checks.** If a check fails or evidence is incomplete, stop and report it honestly.
 7. **Do not publish, merge a release, or build an APK without the user's explicit permission.** Normal updates use Check for Update / Web Update; do not create an APK unless requested.
 8. **After the user confirms a phone test PASS**, add the dated PASS to the top of this Register, with a pre-edit backup branch. Never call a publish/build/static check a phone PASS.
+
+### Phone Test PASS darj karne se bilkul pehle — compulsory safety checklist
+
+1. **Master Register + live feed:** Kaam shuru karne se pehle Register, live `latest.json`, current APK/Web versions aur hashes verify karein. Koi mismatch ho to ruk kar jaanch karein.
+2. **Live source + mirror:** Latest `web-source/index.html` aur `diary-web/index.html` check karein; purani library copy ko base na banayein.
+3. **Safety backup:** Edit se pehle current `main` ka backup branch banayein; uske baad alag working branch par kaam karein.
+4. **Minimum change:** Sirf user ka bataya hua kaam karein. Exact diff dekh kar confirm karein ki purane working features, PIN/lock, notes, photos, reminders, widgets aur saved data ko anavashyak chheda nahi.
+5. **Source/mirror + hash:** Dono web files byte-for-byte match hon; Git blob SHA aur actual UTF-8 SHA-256 dobara verify karein.
+6. **Live update metadata:** `latest.json` ka Web version aur `webSha256` usi verified source se match karein; publisher/workflow ka result bhi check karein. APK tabhi banayein jab user alag se kahe.
+7. **Phone PASS ka saboot:** User ke phone par Check for Update ke baad wahi exact badlav test ho aur user khud PASS confirm kare. Static check, merge ya publish ko Phone Test PASS na kahein.
+8. **Register entry:** User ki confirmation ke turant baad dated PASS top par likhein; exact Web Update, kya phone par test hua, backup branch aur PR/commit reference darj karein. Koi check pending ho to PASS nahi—pending hi likhein.
+
+**Rule:** Is checklist ka koi bhi zaroori check fail ya unverified ho to PASS darj/publish na karein; pehle ruk kar issue saaf karein.
 
 ## Status-answer rule
 
@@ -226,7 +239,7 @@ When asked “last kaam kya tha?”, “last PASS konsa hai?”, or similar: giv
 - Answer in one clear status: **last confirmed PASS (exact Web Update/APK version + work name + date)**, then separately state **what is newer but still pending**, if anything. Never combine a pending update with the last PASS.
 - If the Register and live feed disagree, say so plainly and investigate before giving a definitive answer. Never guess, never promote an old PASS to the latest one, and never make the user correct the same status twice.
 - After every user-confirmed Phone Test PASS, add the dated PASS entry at the top of this Register and preserve a pre-edit backup branch.
-- Current latest user-confirmed Phone Test PASS: **Web Update 536 — Private Locker edit/save refreshes entry date to current date/time — PASS, user confirmed 2026-12-01.** Web Update **535** (remove Private Locker Date Filter) remains Phone Test pending. Web Update **537** (save popup with Devanagari message) has been superseded by **538** (Roman Hindi message), then **539** (Roman Hindi heading and Copy includes the full popup); Phone Test for Web 539 is pending. Live APK remains **1.0.227 / versionCode 226**; live Web Update is **539**.
+- Current latest user-confirmed Phone Test PASS: **Web Update 548 — Private Locker entry form se “＋ Private Likhai” heading removed — PASS, user confirmed 2026-12-01.** Web Updates **545, 546, 547, and 548** are user-confirmed Phone Test PASS. Live APK remains **1.0.227 / versionCode 226**; live Web Update is **548**.
 
 ---
 
