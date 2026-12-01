@@ -7,8 +7,8 @@
   "sha256": "c21bb5e427ecd2488c7e299400ce5d879520d6eef4c732a2a0caf1186c092a14",
   "releaseNotes": "My Diary 1.0.227: cumulative rebuild from the user-confirmed My Diary 1.0.222 / Web 486 base, embedding the exact published Web Update 523 bundle and all retained Web Updates 487–523. Native Emergency Recovery adds startup health verification, automatic rollback to the last known-good Web bundle, and an Android repair option that can reopen the APK-bundled Diary if WebView cannot start. Existing app identity, notes, photos, PINs, locks, widgets, reminders, and saved data are preserved.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 547,
+  "webVersion": 548,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "4607680eb8ea7c1fb59b30a6562c0b4dc24b13c2c4b2094eac5e8f4066fa2249",
-  "webReleaseNotes": "My Diary Web Update 547: Removed the Private Locker opening status text “Aapki private likhai alag encrypted storage mein rahegi.” Only the displayed reassurance text was cleared; encrypted storage, PIN/lock, recovery, and saved entries remain unchanged. No APK changes."
+  "webSha256": "386359a9ccc421d33c6a204f465eed67efc250001de3bc99c761bd313ec7dd4e",
+  "webReleaseNotes": "My Diary Web Update 548: Removed the “＋ Private Likhai” heading text from the Private Locker entry form. The name and writing fields, Save/Edit actions, saved entries, search, Favourite, encryption, PIN/lock, and recovery remain unchanged. No APK changes."
 }
