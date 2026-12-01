@@ -1,3 +1,15 @@
+# Web Update 547 — Remove Private Locker encrypted-storage notice — 2026-12-01
+
+- Removed only the opening status text **“Aapki private likhai alag encrypted storage mein rahegi.”** from Private Locker. The status line is left blank.
+- No changes to encrypted storage implementation, PIN verification, Lock ON/OFF, master-key import, recovery, saved entries, or other modules.
+- PR #614 merged to `main` as squash commit `7acd8832656229826a0220d5b74ddd5b57bc532e`. Only `web-source/index.html` and exact mirror `diary-web/index.html` changed; identical Git blob SHA `5ba643e3a2453db964343d6d423de4e294af0f26`. Web SHA-256: `40aa1a6d8d226e82b2a52eea0b4e707fa338255889be817b58f96a0366b0ba6d`.
+- Safety backup branch: `backup/pre-private-locker-encrypted-storage-notice-2026-12-01`.
+- APK remains **My Diary 1.0.227 / versionCode 226**, unchanged; no APK build, signing, or release.
+- Static verification PASS: old notice absent; source and mirror identical; the Private Locker open/unlock path remains intact.
+- **Phone Test pending** — after Me → Check for Update, open Private Locker and confirm this sentence no longer appears and that existing entries remain accessible.
+
+---
+
 # Web Update 546 — Remove Lock OFF opening notice — 2026-12-01
 
 - Removed only the Private Locker opening notice **“Lock OFF hai. Private Locker bina PIN khul gaya.”** when Lock is OFF. Opening with Lock enabled continues to show the normal **“Private Locker khul gaya.”** message.
