@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 537,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "285775822e50009603a8637e34e791cb6cd30300f7759e7272b98324ad6fa160",
+  "webSha256": "b0f44d1b7ea64d6709f29fa865b4f801fed3a40dab5fe4079df89a0bdfb407b0",
   "webReleaseNotes": "My Diary Web Update 537: Private Locker save confirmations now appear in a centered popup instead of inline text. The popup includes a Copy button and × close control. Other status/error messages, encrypted storage, saved entries, PIN/lock/recovery, all other modules, and APK remain unchanged."
 }
