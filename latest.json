@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 538,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "b0f44d1b7ea64d6709f29fa865b4f801fed3a40dab5fe4079df89a0bdfb407b0",
+  "webSha256": "89fcd534de6f575b60ec4897788863e9cf515b8118815ae5f3218c72b8d9945c",
   "webReleaseNotes": "My Diary Web Update 538: Private Locker save confirmation popup message is now in Roman Hindi: “🔐 Aapki Private Entry surakshit save ho gayi hai. Aapki likhai Encryption ke saath surakshit rakhi gayi hai.” Copy and × controls, popup layout, encrypted saving, existing data, PIN/lock/recovery, all other modules, and APK remain unchanged."
 }
