@@ -8,7 +8,7 @@
 - Updated `web-source/index.html` and `diary-web/index.html`; both have identical Git blob SHA `41c84edd4d2efc3cab4e875f6f524f77a3476ee7`. Verified Web SHA-256: `06b524c6a8e70b20be78cb702b2b32d2166775fad0eb2eda5d4682c6a508f7b0`.
 - Live feed staged as **Web Update 542**. APK remains **My Diary 1.0.227 / versionCode 226**, unchanged; no APK build or signing.
 - Static verification PASS: all affected wrong-PIN and wrong-Favourite-Name paths call the popup helper; old inline wrong-answer assignments are absent; source and mirror match.
-- **Phone Test pending** — after Me → Check for Update, verify wrong PIN and wrong Favourite Name each show a popup and that closing it allows another attempt.
+- **Phone Test PASS — 2026-12-01:** User confirmed the Web Update 542 phone test passed after Check for Update. Wrong PIN and wrong Favourite Name popup behavior tested successfully.
 
 ---
 
