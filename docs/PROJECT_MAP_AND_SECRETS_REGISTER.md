@@ -1,3 +1,13 @@
+# Widget direct-launch rollback reproduced — native fix required — 2026-12-02
+
+- User confirmed **50 consecutive normal Diary openings did not roll back Web Update 549**. After opening Diary directly from a Home Screen widget, the app reverted by one Web Update. This reproduces the issue specifically on the widget-launch path; it is not yet a verified permanent fix.
+- Widget launch uses a separate Android intent with `diary_widget_launch=1`; the page then dispatches the saved widget target. The native startup recovery guard still treats an existing downloaded HTML file as a pending startup on cold start, which can re-arm rollback if health verification does not clear the flag.
+- The minimal native correction is already staged in PR [#622](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/622): only newly staged Web bundles remain pending; ordinary cold starts no longer re-arm rollback. Static checks are PASS. The PR is **not merged or deployed**, so no phone fix is claimed.
+- **Release/build blocker checked:** live feed is Web Update 549 and APK 1.0.227 / versionCode 226. The current build workflow still hard-codes APK 1.0.227 / versionCode 226 and validates an old feed state (1.0.226 / versionCode 225 with Web Update 523). A merge under `scripts/**` triggers that workflow, so merging/building without first reconciling the release workflow could run an obsolete or failing build.
+- No Web source, `latest.json`, APK, signing, or release changed during this diagnosis. Next safe step is to reconcile the build workflow against the current source/feed and then make the native APK only with explicit APK-build approval. Keep widget launches paused until the native fix is installed and tested.
+
+---
+
 # Web Update 549 — My Memories saved-box text dark black and bold — 2026-12-01
 
 - Made text inside **My Memories saved-entry boxes** dark black and bold. Styling is scoped only to saved-memory cards; the My Memories heading, search area, forms, image previews, and other modules are unchanged.
