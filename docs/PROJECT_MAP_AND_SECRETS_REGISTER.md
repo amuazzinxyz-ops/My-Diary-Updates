@@ -1,3 +1,16 @@
+# Web Update 548 — Remove Private Locker “＋ Private Likhai” heading — 2026-12-01
+
+- Removed only the visible **“＋ Private Likhai”** heading from the Private Locker entry form. The form itself remains: name field, writing field, Save, Edit, and Cancel actions are retained.
+- No changes to saved entries, entry encryption/decryption, search, Favourite, PIN verification, Lock ON/OFF, recovery, or other modules.
+- PR #617 merged to `main` as squash commit `c13a162c5f2948822be0074a3fab8469050434a6`. Only `web-source/index.html` and exact mirror `diary-web/index.html` changed; identical Git blob SHA `452a1398c0a9a8b04cf02b69fed927cef0716c53`. Verified UTF-8 Web SHA-256: `09c80a7188a5dc8eb8e9ece444ee0fb07a4ff1a9d02af9a8607152a1e4cdcfa5`.
+- Live `latest.json` advertises **Web Update 548**. SHA-256 metadata was independently corrected and merged in PR #618 (commit `ef17b494b5a9806afb9869d9e45f6d79532a4c24`).
+- Safety backup branch: `backup/pre-private-locker-heading-removal-2026-12-01`. Separate feed-hash correction backup: `backup/pre-web548-feed-sha256-correction-2026-12-01`.
+- APK remains **My Diary 1.0.227 / versionCode 226**, unchanged; no APK build, signing, or release.
+- Static verification PASS: old heading absent; source and mirror byte-identical; form fields and Save/Edit/Cancel actions retained.
+- **Phone Test: Pending user confirmation.**
+
+---
+
 # Web Update 547 — Remove Private Locker encrypted-storage notice — 2026-12-01
 
 - Removed only the opening status text **“Aapki private likhai alag encrypted storage mein rahegi.”** from Private Locker. The status line is left blank.
