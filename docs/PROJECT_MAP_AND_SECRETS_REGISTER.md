@@ -1,3 +1,14 @@
+# Web Update 538 — Private Locker save popup Roman Hindi message — 2026-12-01
+
+- User requested that the Private Locker save-confirmation popup message be shown in **Roman Hindi** instead of Devanagari Hindi. Approved wording: **“🔐 Aapki Private Entry surakshit save ho gayi hai. Aapki likhai Encryption ke saath surakshit rakhi gayi hai.”**
+- Changed only the popup message string in `web-source/index.html` and its exact mirror `diary-web/index.html`. Popup layout, Copy button, × close control, clipboard fallback, save confirmation timing, encrypted storage, saved entries, PIN/lock/recovery, and unrelated modules remain unchanged.
+- Pre-edit safety backup branch: `backup/pre-web537-roman-popup-message-2026-12-01`. Register/feed backup branch: `backup/pre-web538-release-register-2026-12-01`. Register backup branch before this entry: `backup/pre-register-web538-roman-popup-2026-12-01`. Working branch: `fix/private-locker-popup-roman-message-2026-12-01`.
+- PR #600 merged successfully to main as `57139695ddc015f6fcf25e0fc013869efd76cf96`. The web-only publisher workflow run **46557671234** completed successfully. Source and mirror are byte-identical (Git blob SHA `b67a5a8c7191e7f92dd0f467c5b62cda8e1e440b`); published Web SHA-256 is `b0f44d1b7ea64d6709f29fa865b4f801fed3a40dab5fe4079df89a0bdfb407b0`.
+- Live `latest.json` now advertises **Web Update 538** with that SHA-256. APK remains **My Diary 1.0.227 / versionCode 226**, APK SHA-256 unchanged; no APK was built, signed, or modified.
+- Static verification PASS: Roman Hindi message exists in both source and mirror; old Devanagari message is absent; Copy, ×, popup function, and clipboard fallback remain. **Phone Test pending** — user must run Me → Check for Update and verify popup text, Copy, and × on the phone.
+
+---
+
 # Web Update 537 — Private Locker save confirmation popup — 2026-12-01
 
 - User requested that the Private Locker save-success confirmation no longer appear as inline text. It now appears in a centered popup with the message: **“🔐 आपकी Private Entry सुरक्षित सेव हो गई है। आपकी लिखाई Encryption के साथ सुरक्षित रखी गई है।”**
@@ -67,9 +78,9 @@
 
 # 🚦 START HERE — CURRENT LAST PASS & SAFE WORKFLOW (2026-12-01)
 
-> **Aakhiri confirmed Phone Test PASS:** Web Update **532** — Web 527 wala Private Locker name/date gold 3D badge content restore — **PASS, 01-12-2026**. User confirmed the badges appeared after Check for Update. This confirms the requested Private Locker display on the phone; it does not imply unrelated modules were retested.
+> **Aakhiri confirmed Phone Test PASS:** Web Update **536** — Private Locker edit karke save karne par entry ki date current date/time par refresh — **PASS, 01-12-2026**. User confirmed the phone test. User confirmed the badges appeared after Check for Update. This confirms the requested Private Locker display on the phone; it does not imply unrelated modules were retested.
 >
-> **Live versions checked:** My Diary APK **1.0.227** (versionCode **226**); live Web Update **534** (rollback content exactly matches Web 532/Web 527). Confirm these again from live `latest.json` whenever answering a future status question.
+> **Live versions checked:** My Diary APK **1.0.227** (versionCode **226**); live Web Update **538** (Private Locker save popup Roman Hindi message). Confirm these again from live `latest.json` whenever answering a future status question.
 
 ## Before every new task — mandatory order
 
@@ -96,7 +107,7 @@ When asked “last kaam kya tha?”, “last PASS konsa hai?”, or similar: giv
 - Answer in one clear status: **last confirmed PASS (exact Web Update/APK version + work name + date)**, then separately state **what is newer but still pending**, if anything. Never combine a pending update with the last PASS.
 - If the Register and live feed disagree, say so plainly and investigate before giving a definitive answer. Never guess, never promote an old PASS to the latest one, and never make the user correct the same status twice.
 - After every user-confirmed Phone Test PASS, add the dated PASS entry at the top of this Register and preserve a pre-edit backup branch.
-- Current latest user-confirmed Phone Test PASS: **Web Update 534 — rollback restored exact Web 527 content — PASS, user confirmed 2026-12-01.** Web Updates **535** (remove Private Locker Date Filter) and **536** (refresh entry date after edit) are published but Phone Test pending. Live APK remains **1.0.227 / versionCode 226**.
+- Current latest user-confirmed Phone Test PASS: **Web Update 536 — Private Locker edit/save refreshes entry date to current date/time — PASS, user confirmed 2026-12-01.** Web Update **535** (remove Private Locker Date Filter) remains Phone Test pending. Web Update **537** (save popup with Devanagari message) has been superseded by **538** (same popup with Roman Hindi message); Phone Test for the current popup is pending. Live APK remains **1.0.227 / versionCode 226**; live Web Update is **538**.
 
 ---
 
