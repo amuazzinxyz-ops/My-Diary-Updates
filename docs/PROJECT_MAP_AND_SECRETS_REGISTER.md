@@ -1,3 +1,14 @@
+## APK 1.0.228 — widget direct-launch rollback fix phone verification — 2026-12-02
+
+- User installed **My Diary 1.0.228 / versionCode 227** over **My Diary 1.0.227 / versionCode 226** and confirmed **APK update PASS**.
+- User confirmed **Check for Update PASS**.
+- User confirmed **Phone Test PASS**.
+- User opened Diary repeatedly and confirmed **Diary Baar Baar Khol Kar Test PASS**.
+- User opened Diary directly from the Home Screen widget twice and confirmed **Widget Se Do Baar Direct Ja Kar Test PASS**. This verifies the previously reproduced widget-launch rollback issue is no longer observed on the installed APK 1.0.228.
+- The 1.0.228 build contains the native startup recovery fix from PR #622 and the cumulative published Web Update **549** bundle. No further APK build is required for this verification.
+
+---
+
 # Widget direct-launch rollback fix released in APK 1.0.228 — 2026-12-02
 
 - User confirmed **50 consecutive normal Diary openings did not roll back Web Update 549**. Opening Diary directly from a Home Screen widget reproduced a one-Web-Update rollback. Keep widget launches paused until APK 1.0.228 is installed and the widget direct-launch test passes.
