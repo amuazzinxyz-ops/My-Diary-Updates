@@ -5,7 +5,7 @@
 - Existing encrypted entry records and any previously saved `pinned` values are preserved; this is a UI-only removal and does not erase or rewrite saved Private Locker entries.
 - The separate 🔑 **PIN** control in the Private Locker header remains because it opens security PIN/lock settings. The Private Locker PIN gate, recovery, encryption, and security lock are unchanged.
 - Safety backup branch: `backup/pre-private-locker-entry-pin-removal-2026-12-01`. Working branch: `fix/private-locker-remove-entry-pin-button-2026-12-01`.
-- Updated `web-source/index.html` and `diary-web/index.html`; both files are identical. Verified Web SHA-256: `4abc351386ee308663d2360dd903a380a90bc40b6c4e1a2289bb153de08c648b`.
+- Updated `web-source/index.html` and `diary-web/index.html`; both files are identical. Verified Web SHA-256: `2ef1e08224f7d16566c21f228c91abdd628dbefd821b65c66aa046873ff0bf5b`.
 - Live feed staged as **Web Update 543**. APK remains **My Diary 1.0.227 / versionCode 226**, unchanged; no APK build or signing.
 - Static verification: source/mirror identical; redundant entry Pin control and Important Pin filter removed; Favourite action/filter retained; security PIN control and encrypted storage paths retained.
 - **Phone Test pending.**
