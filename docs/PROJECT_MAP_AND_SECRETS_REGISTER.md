@@ -91,7 +91,7 @@
 
 > **Aakhiri confirmed Phone Test PASS:** Web Update **536** — Private Locker edit karke save karne par entry ki date current date/time par refresh — **PASS, 01-12-2026**. User confirmed the date-refresh phone test. This PASS does not imply unrelated modules were retested.
 >
-> **Live versions checked:** My Diary APK **1.0.227** (versionCode **226**); live Web Update **538** (Private Locker save popup Roman Hindi message). Confirm these again from live `latest.json` whenever answering a future status question.
+> **Live versions checked:** My Diary APK **1.0.227** (versionCode **226**); live Web Update **539** (Private Locker popup heading Roman Hindi + Copy full popup). Confirm these again from live `latest.json` whenever answering a future status question.
 
 ## Before every new task — mandatory order
 
@@ -118,7 +118,7 @@ When asked “last kaam kya tha?”, “last PASS konsa hai?”, or similar: giv
 - Answer in one clear status: **last confirmed PASS (exact Web Update/APK version + work name + date)**, then separately state **what is newer but still pending**, if anything. Never combine a pending update with the last PASS.
 - If the Register and live feed disagree, say so plainly and investigate before giving a definitive answer. Never guess, never promote an old PASS to the latest one, and never make the user correct the same status twice.
 - After every user-confirmed Phone Test PASS, add the dated PASS entry at the top of this Register and preserve a pre-edit backup branch.
-- Current latest user-confirmed Phone Test PASS: **Web Update 536 — Private Locker edit/save refreshes entry date to current date/time — PASS, user confirmed 2026-12-01.** Web Update **535** (remove Private Locker Date Filter) remains Phone Test pending. Web Update **537** (save popup with Devanagari message) has been superseded by **538** (same popup with Roman Hindi message); Phone Test for the current popup is pending. Live APK remains **1.0.227 / versionCode 226**; live Web Update is **539**.
+- Current latest user-confirmed Phone Test PASS: **Web Update 536 — Private Locker edit/save refreshes entry date to current date/time — PASS, user confirmed 2026-12-01.** Web Update **535** (remove Private Locker Date Filter) remains Phone Test pending. Web Update **537** (save popup with Devanagari message) has been superseded by **538** (Roman Hindi message), then **539** (Roman Hindi heading and Copy includes the full popup); Phone Test for Web 539 is pending. Live APK remains **1.0.227 / versionCode 226**; live Web Update is **539**.
 
 ---
 
