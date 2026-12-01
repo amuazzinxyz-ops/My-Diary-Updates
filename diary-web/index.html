@@ -2461,7 +2461,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
     var title=name.value.trim(),text=details.value.trim();if(!text){privateLockerMessage('Pehle kuch likhein.',true);return;}
     save.disabled=true;
     var record=editingId?allRecords.find(function(x){return x.id===editingId;}):null;
-    var payload={id:editingId||( 'pl_'+Date.now()+'_'+privateLockerB64(privateLockerRandom(6))),name:title,details:text,created:record?record.created:Date.now(),favourite:record?!!record.favourite:false,pinned:record?!!record.pinned:false};
+    var payload={id:editingId||( 'pl_'+Date.now()+'_'+privateLockerB64(privateLockerRandom(6))),name:title,details:text,created:Date.now(),favourite:record?!!record.favourite:false,pinned:record?!!record.pinned:false};
     privateLockerEncrypt(privateLockerKey,payload).then(function(encrypted){return privateLockerPut('entries',{id:payload.id,iv:encrypted.iv,cipher:encrypted.cipher,created:payload.created});}).then(function(){
      editingId=null;form.reset();cancel.hidden=true;save.textContent='💾 Mehfooz Save Karein';privateLockerMessage('Private likhai encrypted hokar save ho gayi.',false);return render();
     }).catch(function(err){privateLockerMessage(err.message||'Save nahi hua.',true);}).finally(function(){save.disabled=false;});
