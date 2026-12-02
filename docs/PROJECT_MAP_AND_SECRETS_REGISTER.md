@@ -1240,3 +1240,17 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - Source and mirror updated identically. Live Web Update 555 hash is recorded in `latest.json` after verification.
 - **Phone Test pending** — user confirmation required that Favourite saves/unsaves without moving the page and remains correct after leaving and reopening My Memories.
 - APK remains **My Diary 1.0.228 / versionCode 227**; no APK was built, signed, modified, or released. Delivery remains through **Me → Check for Update**.
+
+
+---
+
+## Web Update 556 — My Memories Favourite entries move to top — 2026-12-02
+
+- Corrected the My Memories Favourite behaviour: when an image entry is marked **⭐ Favourite**, its card moves to the top of the current saved-image list immediately after the favourite state is saved.
+- On reopening My Memories or refreshing the list, all Favourite entries remain grouped above non-favourite entries. When an entry is unfavourited, it moves below the Favourite group.
+- Preserved Web Update 555's no-full-list-rerender behaviour: the tap updates only the existing card's position and button state, avoiding the previous page jump. Existing search placement continues to apply; sorting is within the currently displayed result list.
+- Scope is limited to **My Memories**. Image data/blobs, IDs, titles, dates, Edit/Delete, “Kholein”, Download, backup/restore, PIN/lock/recovery, and other modules are unchanged.
+- Safety backup branch: `backup/pre-memories-favourite-top-2026-12-02`. Working branch: `fix/memories-favourite-top-2026-12-02`.
+- Source and mirror are updated identically. UTF-8 SHA-256: `1eaf86d8115ed3eaabece78cf31deeeaef8ee48bce383644ef384f41451be5f5`. latest.json advertises Web Update **556** with this hash.
+- **Phone Test pending** — user confirmation required that favouriting moves the entry to the top, favourite entries remain at the top after reopening, and unfavouriting moves the entry below the favourite group without page jumping.
+- APK remains **My Diary 1.0.228 / versionCode 227**; no APK was built, signed, modified, or released. Delivery remains through **Me → Check for Update**.
