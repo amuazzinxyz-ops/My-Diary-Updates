@@ -1,4 +1,4 @@
-# Web Update 558 — My Memories Search Position + No-Jump Fix — Phone Test Pending — 2026-12-02
+# Web Update 558 — My Memories Search Position + No-Jump Fix — Phone Test PASS — 2026-12-02
 
 - Corrected only **📒 My Memories search layout**. When a search term is entered, matching entries appear directly below the Search Bar; with an empty search, the existing form/status/list order is retained.
 - The list remains in a stable DOM location. Flex visual ordering replaces per-keystroke DOM reparenting, and existing results remain visible until the asynchronous filtered result set is ready. This avoids the prior blank-and-rebuild shift.
@@ -8,7 +8,7 @@
 - Web publisher workflow run [46920211408](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/46920211408) completed **SUCCESS**. It verified the HTML bundle and repaired the checksum; because the mirror had already been synced, the workflow did not increment the version automatically, so `latest.json` was explicitly updated to **Web Update 558**.
 - Live Web SHA-256: `e9b60be20274d4443f0ecf046857afe7cf6a6ca2a001390237f1f2000512d6cb`. Source and mirror are byte-identical (Git blob SHA `5ecee277a344d79ec4d6eae5cb3e68a1295ce936`).
 - APK remains **My Diary 1.0.228 / versionCode 227**; APK SHA-256 remains `611ed009ab75689bbab1ca9ee1ba23f545e1f87c47afb46a02b0b9a75711c347`. No APK build, signing, or release.
-- Static/source/feed verification: PASS. **Phone Test: PENDING** — user must install Web Update 558 through Me → Check for Update and confirm search results appear immediately below the Search Bar without page movement. Do not mark phone test PASS until user confirms.
+- Static/source/feed verification: PASS. **Phone Test: PASS** — user confirmed on 2026-12-02 that matching search entries appear immediately below the Search Bar and the page no longer moves. Existing Favourite and other working features retained.
 
 ---
 
