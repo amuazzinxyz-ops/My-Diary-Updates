@@ -2886,7 +2886,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
    var submit=mfEl('button',{type:'submit',class:'diary-me-feature-save'},mf('add'));
    if(kind==='memories'){
     var memoryEditCancel=mfEl('button',{type:'button',class:'diary-me-feature-edit','aria-label':'Cancel edit'},'×');
-    memoryEditCancel.hidden=true;memoryEditCancel.style.cssText='display:none;width:40px;min-width:40px;height:40px;min-height:40px;padding:0;box-sizing:border-box;text-align:center;font-size:24px;font-weight:900;line-height:36px;border:2px solid #7540b8;border-radius:10px;background:linear-gradient(145deg,#eee3ff,#c9a9f2);color:#241a31;';
+    memoryEditCancel.hidden=true;memoryEditCancel.style.cssText='display:none;width:36px;min-width:36px;height:36px;min-height:36px;padding:0;box-sizing:border-box;align-items:center;justify-content:center;text-align:center;font-size:24px;font-weight:900;line-height:1;border:2px solid #7540b8;border-radius:10px;background:linear-gradient(145deg,#eee3ff,#c9a9f2);color:#241a31;';
     var memoryFormActions=mfEl('div',{class:'diary-me-feature-memory-form-actions'});
     memoryFormActions.style.cssText='display:flex;align-items:stretch;gap:8px;width:100%;';
     submit.style.flex='1';memoryFormActions.append(submit,memoryEditCancel);form.appendChild(memoryFormActions);
