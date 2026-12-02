@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 549,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "1391c7c75e625e955f975beeb162f8629baf5653bfa4328a4a9857b7e3d8781a",
+  "webSha256": "d3ee1f978353db2d7ae01d68732564e88df2a062ed82a7092cddfe5917348566",
   "webReleaseNotes": "My Diary Web Update 549: Text inside My Memories saved-entry boxes is now dark black and bold. The My Memories heading, search area, forms, images, saved records, download/open actions, PIN/security, and all other modules remain unchanged. No APK changes."
 }
