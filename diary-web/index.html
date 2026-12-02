@@ -3149,7 +3149,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
         documentImagePreview=mfEl('img',{class:'diary-me-feature-thumb',alt:record.title||record.fileName||'Document image'});
         documentImagePreview.src=documentImageUrl;documentImagePreview.style.cursor='zoom-in';
        }
-       var openDoc=mfEl('button',{type:'button',class:'diary-me-feature-edit diary-me-feature-open-document'},'📄 '+mf('open')+' · '+(record.title||record.fileName||mf('file')));
+       var openDoc=mfEl('button',{type:'button',class:'diary-me-feature-open-document'},'📄 '+mf('open')+' · '+(record.title||record.fileName||mf('file')));
        openDoc.style.display='flex';openDoc.style.width='100%';openDoc.style.minHeight='48px';openDoc.style.alignItems='center';openDoc.style.justifyContent='center';openDoc.style.position='relative';openDoc.style.zIndex='2';openDoc.style.pointerEvents='auto';openDoc.style.touchAction='manipulation';
        openDoc.addEventListener('click',function(e){
         if(e){e.preventDefault();e.stopPropagation();}
