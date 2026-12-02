@@ -1,3 +1,15 @@
+# Web Update 561 — My Memories Cancel × Exact Centering — Phone Test Pending — 2026-12-02
+
+- Corrected only the **📒 My Memories edit-mode × cancel button** after the prior 40×40px adjustment did not visually center the × glyph. The button is now **36×36px** and uses `display:inline-flex` with `align-items:center` and `justify-content:center` plus `line-height:1` so the × is centered horizontally and vertically inside its own button.
+- **Save button remains untouched**: no changes to its size, flex sizing, position, or the row layout. Cancel action, saved entries, Favourite behaviour, other modules, PINs/locks, and native APK code are unchanged.
+- Safety backup branch: `backup/pre-memories-x-glyph-flex-center-2026-12-02`. Feature branch: `fix/memories-x-glyph-flex-center-2026-12-02`.
+- Feature PR [#643](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/643) merged to Main as `dcf6fce9926815a19e745eafa646176d9f6ecd70`.
+- Source and mirror are byte-identical (Git blob SHA `0ea2267a82e7dcccca4e4bda704b8a5d1c14bedc`). Live `latest.json` advertises **Web Update 561** with Web SHA-256 `5f2e8be8a097ba77d008ebe405c99cda51fd0575280922f5d0f0aa6aded72899`.
+- APK remains **My Diary 1.0.228 / versionCode 227**. No APK build, signing, or release.
+- Source/mirror/feed verification: PASS. **Phone Test: PENDING** — after Check for Update, verify the × is centered inside its smaller button and Save remains unchanged.
+
+---
+
 # Web Update 560 — My Memories Cancel × button size and centering — Phone Test Pending — 2026-12-02
 
 - Corrected only the **📒 My Memories edit-mode × cancel button**: reduced its fixed size from 48×44px to 40×40px, removed internal padding, centered the × text, and adjusted its line-height so the glyph sits in the middle of its own button.
