@@ -7,8 +7,8 @@
   "sha256": "611ed009ab75689bbab1ca9ee1ba23f545e1f87c47afb46a02b0b9a75711c347",
   "releaseNotes": "My Diary 1.0.228: cumulative rebuild over the installed My Diary 1.0.227 / Web 549 state, embedding the exact published Web Update 549 bundle. Corrected native startup recovery no longer re-arms rollback on ordinary cold starts; newly downloaded Web bundles still receive startup health verification and one-time rollback protection. Existing app identity, notes, photos, PINs, locks, widgets, reminders, and saved data are preserved.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 551,
+  "webVersion": 549,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "3ecae129a8ed873458a9b58e46487197615114b341bc0ff801660a43faad7754",
-  "webReleaseNotes": "My Diary Web Update 551: My Documents saved-file Kholein button no longer uses the generic Edit-button class that can be hidden by bulk-edit styling. Dedicated button styling retained; preview and Download unchanged. No APK or saved-data changes."
+  "webSha256": "1391c7c75e625e955f975beeb162f8629baf5653bfa4328a4a9857b7e3d8781a",
+  "webReleaseNotes": "My Diary Web Update 549 restored: return to the verified Web 549 bundle. Web Updates 550 and 551 have been rolled back. APK 1.0.228 / versionCode 227 remains unchanged."
 }
