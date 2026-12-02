@@ -1201,3 +1201,16 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - Web source and mirror were updated identically. UTF-8 SHA-256: `c0a5578bc25bb5a97dde14d4cd300cb17fb6d9da6d0ba962b534765d10c118aa`. `latest.json` advertises Web Update **544** with this hash.
 - **Phone Test pending** — user confirmation required that searching by name and by words inside the entry shows the matching entry directly below the search bar, and clearing search restores the original layout.
 - APK remains **My Diary 1.0.227 / versionCode 226**; no APK was built, signed, modified, or released. Delivery remains through **Me → Check for Update**.
+
+
+---
+
+## Web Update 553 — My Memories Favourite button and search-result placement — 2026-12-02
+
+- Added a per-image **Favourite** toggle immediately beside **Edit** in 📒 My Memories. The selected state is stored as an additional `isFavourite` field on that existing memory record; existing image blobs, IDs, titles, dates, and other saved content are retained.
+- While a search term is entered, matching saved images move directly beneath the My Memories search box. Clearing the search restores the original layout and returns the full saved-image list to its original position below the form.
+- Scope is limited to **My Memories**. My Documents and other modules, image opening (“Kholein”), Download, save/edit/delete, backup/restore, PIN/lock/recovery, and existing stored images are unchanged.
+- Safety backup branch: `backup/pre-memories-favourite-search-2026-12-02`. Working branch: `fix/memories-favourite-search-2026-12-02`.
+- Web source and mirror are updated identically. UTF-8 SHA-256: `3892e9c4d742b12eb49b8b2871d8be3288446e234ec3b23a19ad6b832fc26b31`. `latest.json` advertises Web Update **553** with this hash.
+- **Phone Test pending** — user confirmation required that Favourite toggles and remains saved, search results appear directly below the search box, and clearing search restores the original list position.
+- APK remains **My Diary 1.0.228 / versionCode 227**; no APK was built, signed, modified, or released. Delivery remains through **Me → Check for Update**.
