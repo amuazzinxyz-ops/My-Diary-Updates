@@ -1214,3 +1214,16 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - Web source and mirror are updated identically. UTF-8 SHA-256: `3892e9c4d742b12eb49b8b2871d8be3288446e234ec3b23a19ad6b832fc26b31`. `latest.json` advertises Web Update **553** with this hash.
 - **Phone Test pending** — user confirmation required that Favourite toggles and remains saved, search results appear directly below the search box, and clearing search restores the original list position.
 - APK remains **My Diary 1.0.228 / versionCode 227**; no APK was built, signed, modified, or released. Delivery remains through **Me → Check for Update**.
+
+
+---
+
+## Web Update 554 — My Memories Favourite label and text-fit action buttons — 2026-12-02
+
+- Simplified the My Memories Favourite control label to **⭐ Favourite** (the saved on/off state remains indicated by its pressed state).
+- The three My Memories action buttons — **Edit**, **Favourite**, and **Delete** — now use content-based width, so each button fits its own text rather than stretching to a fixed/full width. The rule is scoped to My Memories only; Documents and Kharcha action layouts are not changed.
+- Web Update 553 Favourite persistence, search-result placement, image opening (“Kholein”), Download, existing saved images/data, and other modules remain unchanged.
+- Safety backup branch: `backup/pre-memories-button-sizing-2026-12-02`. Working branch: `fix/memories-button-sizing-2026-12-02`.
+- Source and mirror are identical. UTF-8 SHA-256: `7202829498c7087d84b07b453c1eb1b82a8002d77dfd12c1a77e2d7f06211590`. `latest.json` advertises Web Update **554** with this hash.
+- **Phone Test pending** — user confirmation required for the short Favourite label and the three text-fitted buttons.
+- APK remains **My Diary 1.0.228 / versionCode 227**; no APK was built, signed, modified, or released. Delivery remains through **Me → Check for Update**.
