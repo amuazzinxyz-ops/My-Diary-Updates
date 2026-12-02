@@ -7,8 +7,8 @@
   "sha256": "611ed009ab75689bbab1ca9ee1ba23f545e1f87c47afb46a02b0b9a75711c347",
   "releaseNotes": "My Diary 1.0.228: cumulative rebuild over the installed My Diary 1.0.227 / Web 549 state, embedding the exact published Web Update 549 bundle. Corrected native startup recovery no longer re-arms rollback on ordinary cold starts; newly downloaded Web bundles still receive startup health verification and one-time rollback protection. Existing app identity, notes, photos, PINs, locks, widgets, reminders, and saved data are preserved.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 558,
+  "webVersion": 559,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "c39ea38405e74da96f4b5ca644d55c2ded2a49be2e7956c7e96eac279df3690a",
-  "webReleaseNotes": "Web Update 558: My Memories search results appear directly below the Search Bar without moving the list in the DOM or clearing existing results during filtering. Existing records and other features are preserved."
+  "webSha256": "4dcffb4946951afa9cc111f88517ff5379a49077b5b7a4ee53cb42d885478ec8",
+  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
 }
