@@ -3076,11 +3076,13 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
     }
     var query=(meFeatureSearchInput&&meFeatureSearchInput.value||'').trim().toLowerCase(),categoryChoice=meFeatureCategoryFilter&&meFeatureCategoryFilter.value||'',queryWords=query.split(/\s+/).filter(Boolean);
     records=allRecords.filter(function(x){var hay=[x.title,x.category,x.details,x.date,x.time,x.fileName,x.type,x.amount,x.incomeAmount,x.expenseAmount].join(' ').toLowerCase();var queryMatches=!query||((kind==='memories'||kind==='documents')?queryWords.every(function(word){return hay.indexOf(word)>=0;}):hay.indexOf(query)>=0);return queryMatches&&(!categoryChoice||String(x.category||'')===categoryChoice);});
+    if(kind==='memories')records.sort(function(a,b){return Number(!!b.isFavourite)-Number(!!a.isFavourite);});
     if(kind==='calendar'||kind==='reminders')records.sort(function(a,b){return Number(!!b.pinned)-Number(!!a.pinned)||String(b.date||'').localeCompare(String(a.date||''))||((b.created||0)-(a.created||0));});
     if(kind==='documents'&&query){records.sort(function(a,b){function rank(x){var title=String(x.title||'').toLowerCase(),file=String(x.fileName||'').toLowerCase();if(queryWords.every(function(w){return title.indexOf(w)>=0;}))return 0;if(queryWords.every(function(w){return file.indexOf(w)>=0;}))return 1;if(queryWords.every(function(w){return (title+' '+file).indexOf(w)>=0;}))return 2;return 3;}return rank(a)-rank(b);});}
     if(!records.length)meFeatureList.appendChild(mfEl('p',{class:'diary-me-feature-empty'},mf('empty')));
     records.forEach(function(record){
      var card=mfEl('article',{class:'diary-me-feature-card'});
+      if(kind==='memories')card.setAttribute('data-diary-memory-favourite',record.isFavourite?'true':'false');
      var recordEditButton=null;
      if(meFeatureBulkEdit&&(kind==='calendar'||kind==='reminders')){
       var selectLabel=mfEl('label',{class:'diary-me-feature-select'});
@@ -3215,7 +3217,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
       if(kind==='kharcha')recordActions.append(kharchaEdit,del);
       else if(kind==='memories'){
        var favouriteButton=mfEl('button',{type:'button',class:'diary-me-feature-edit diary-me-feature-memory-favourite','aria-pressed':record.isFavourite?'true':'false'},'⭐ Favourite');
-       favouriteButton.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(favouriteButton.disabled)return;favouriteButton.disabled=true;var previousFavourite=!!record.isFavourite;record.isFavourite=!previousFavourite;meFeaturePut(record).then(function(){favouriteButton.setAttribute('aria-pressed',record.isFavourite?'true':'false');favouriteButton.disabled=false;}).catch(function(){record.isFavourite=previousFavourite;favouriteButton.setAttribute('aria-pressed',previousFavourite?'true':'false');favouriteButton.disabled=false;meFeatureStatus.textContent=mf('failed');});});
+       favouriteButton.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(favouriteButton.disabled)return;favouriteButton.disabled=true;var previousFavourite=!!record.isFavourite;record.isFavourite=!previousFavourite;meFeaturePut(record).then(function(){card.setAttribute('data-diary-memory-favourite',record.isFavourite?'true':'false');favouriteButton.setAttribute('aria-pressed',record.isFavourite?'true':'false');favouriteButton.disabled=false;var memoryCards=Array.prototype.filter.call(meFeatureList.children,function(item){return item.classList&&item.classList.contains('diary-me-feature-card');});if(record.isFavourite){var firstMemoryCard=memoryCards[0];if(firstMemoryCard&&firstMemoryCard!==card)meFeatureList.insertBefore(card,firstMemoryCard);}else{var firstNonFavourite=memoryCards.find(function(item){return item!==card&&item.getAttribute('data-diary-memory-favourite')!=='true';});if(firstNonFavourite)meFeatureList.insertBefore(card,firstNonFavourite);else meFeatureList.appendChild(card);}}).catch(function(){record.isFavourite=previousFavourite;favouriteButton.setAttribute('aria-pressed',previousFavourite?'true':'false');favouriteButton.disabled=false;meFeatureStatus.textContent=mf('failed');});});
        recordActions.append(entryNameEdit,favouriteButton,del);
       }else recordActions.append(entryNameEdit,del);
       card.appendChild(recordActions);
