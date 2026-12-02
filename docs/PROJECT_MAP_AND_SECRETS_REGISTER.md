@@ -1,3 +1,16 @@
+# Web Update 551 — Correct My Documents “Kholein” button class collision — 2026-12-02
+
+- Corrected only **My Documents → saved file → 📄 Kholein**. The button had both its dedicated `diary-me-feature-open-document` class and the generic `diary-me-feature-edit` class. The generic class is explicitly hidden by the bulk-edit CSS rule; removing that conflicting class prevents the Open button from inheriting Edit-button hiding behavior.
+- Kept the dedicated 48px full-width button styling and existing open handler/native bridge. The image-preview action and Download button are unchanged. No document blobs, filenames, MIME values, saved data, other modules, PINs, locks, or security logic were changed.
+- Feature PR [#628](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/628) merged to Main as `70302042ece65ff04948bd4b057e69c4c62387d3`. Only `web-source/index.html` and `diary-web/index.html` changed for the feature; both are byte-identical.
+- Web-only publication marker PR [#629](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/629) and publisher-trigger PR [#630](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/630) merged. Live `latest.json` advertises **Web Update 551**, SHA-256 `e6146dd6dcc72f234f60c0e1295827a78fe3e4a4`; source and mirror are byte-identical.
+- APK remains **My Diary 1.0.228 / versionCode 227**, unchanged. No APK build, signing, or release.
+- Static verification PASS: conflicting generic class absent; dedicated class and CSS present; original click handler, image-preview action, and Download handler remain.
+- **Phone Test pending** — user must install Web Update 551 through **Me → Check for Update** and confirm the 📄 Kholein button opens the saved document. Do not mark Phone Test PASS until the user confirms.
+- Safety backup branch: `backup/pre-web551-register-update-2026-12-02`. Register working branch: `docs/web551-register-update-2026-12-02`.
+
+---
+
 # Web Update 550 — My Documents “Kholein” button fix — 2026-12-02
 
 - Fixed only the **My Documents → saved file → 📄 Kholein** button.
