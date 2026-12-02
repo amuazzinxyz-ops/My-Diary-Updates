@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 554,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "7202829498c7087d84b07b453c1eb1b82a8002d77dfd12c1a77e2d7f06211590",
+  "webSha256": "ad5f1ab72667081746f6c18b86741172dbaf33d18c403021910d71b58c90004e",
   "webReleaseNotes": "My Diary Web Update 554: In My Memories, the action button label is simplified to “Favourite”. The Edit, Favourite, and Delete buttons now size themselves to their text instead of stretching to a fixed width. Existing Favourite state, search placement, image open/download, saved data, and APK 1.0.228 remain unchanged."
 }
