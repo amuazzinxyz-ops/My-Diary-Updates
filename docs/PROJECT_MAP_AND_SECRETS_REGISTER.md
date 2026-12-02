@@ -1,3 +1,12 @@
+# Web Update 556 — My Memories Favourite sorting — Phone Test PASS — 2026-12-02
+
+- Live `latest.json` advertises **Web Update 556** with Web SHA-256 `1eaf86d8115ed3eaabece78cf31deeeaef8ee48bce383644ef384f41451be5f5`.
+- In My Memories, Favourite entries move to the top immediately when favourited and remain above non-favourites after reopening; unfavourited entries return below the Favourite group. The no-page-jump save behaviour from Web 555 is preserved.
+- **Phone Test: PASS — user confirmed 2026-12-02.**
+- APK remains **My Diary 1.0.228 / versionCode 227** according to live `latest.json`; this was a Web Update only. No APK build, signing, or release is recorded here.
+
+---
+
 # My Memories “Kholein” image-open link fix — 2026-12-02
 
 - Corrected only **📒 My Memories → saved image → “Kholein” text link**. Tapping the text now prevents the default blob-URL tab navigation and calls the same `openMemoryImage()` handler already used by the image thumbnail.
