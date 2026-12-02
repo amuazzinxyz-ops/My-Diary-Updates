@@ -1,3 +1,15 @@
+# Web Update 559 — My Memories Cancel Edit (×) — Phone Test Pending — 2026-12-02
+
+- Added one **×** control beside Save in **📒 My Memories**. It appears only after tapping Edit. Tapping × clears the edit form, exits edit mode, and restores Add mode; it does not save, alter, or delete the original entry. The × hides again after a successful save.
+- Scope limited to My Memories edit-form controls. No changes to other modules, Favourite behaviour, saved-record format, PINs/locks, native APK code, or existing data.
+- Safety backup branch: `backup/memories-cancel-edit-x-2026-12-02`.
+- Feature PR [#640](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/640) merged as `809a590472f66d871af83e9c0a06276e2a30653d`. Publisher-trigger PR [#641](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/641) merged as `fa5bd8b0bb25c51f70336d41c40572d98d3f856c`.
+- Web publisher workflow [46923142011](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/46923142011) completed **SUCCESS**. Live `latest.json` advertises **Web Update 559** with SHA-256 `4dcffb4946951afa9cc111f88517ff5379a49077b5b7a4ee53cb42d885478ec8`. Source and published mirror are byte-identical (Git blob SHA `9c852596ac00fe1ccb97871dd277b3abdef6a9ae`).
+- APK remains **1.0.228 / versionCode 227**. No APK build, signing, or release.
+- Static/feed verification: PASS. **Phone Test: PENDING** — test Edit → × and confirm the form clears, Add mode returns, and the original saved entry remains unchanged.
+
+---
+
 # Web Update 558 — My Memories Search Position + No-Jump Fix — Phone Test PASS — 2026-12-02
 
 - Corrected only **📒 My Memories search layout**. When a search term is entered, matching entries appear directly below the Search Bar; with an empty search, the existing form/status/list order is retained.
