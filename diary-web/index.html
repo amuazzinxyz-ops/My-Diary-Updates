@@ -3149,24 +3149,26 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
         documentImagePreview=mfEl('img',{class:'diary-me-feature-thumb',alt:record.title||record.fileName||'Document image'});
         documentImagePreview.src=documentImageUrl;documentImagePreview.style.cursor='zoom-in';
        }
-       var openDoc=mfEl('button',{type:'button',class:'diary-me-feature-edit'},'📄 '+mf('open')+' · '+(record.title||record.fileName||mf('file')));
-       openDoc.addEventListener('click',function(){
-        var bridge=window.DiaryAppActions;
-        if((!bridge||typeof bridge.openDocument!=='function')&&(!window.DiaryNativeDocuments||typeof window.DiaryNativeDocuments.postMessage!=='function')){meFeatureStatus.textContent=mf('failed');return;}
+       var openDoc=mfEl('button',{type:'button',class:'diary-me-feature-edit diary-me-feature-open-document'},'📄 '+mf('open')+' · '+(record.title||record.fileName||mf('file')));
+       openDoc.style.display='flex';openDoc.style.width='100%';openDoc.style.minHeight='48px';openDoc.style.alignItems='center';openDoc.style.justifyContent='center';openDoc.style.position='relative';openDoc.style.zIndex='2';openDoc.style.pointerEvents='auto';openDoc.style.touchAction='manipulation';
+       openDoc.addEventListener('click',function(e){
+        if(e){e.preventDefault();e.stopPropagation();}
+        var bridge=window.DiaryAppActions,messageBridge=window.DiaryNativeDocuments;
+        if((!bridge||typeof bridge.openDocument!=='function')&&(!messageBridge||typeof messageBridge.postMessage!=='function')){meFeatureStatus.textContent=mf('failed');return;}
         openDoc.disabled=true;meFeatureStatus.textContent='…';
         var reader=new FileReader();
         reader.onload=function(){
          try{
-          var dataUrl=String(reader.result||''),base64=dataUrl.indexOf(',')>=0?dataUrl.substring(dataUrl.indexOf(',')+1):'';
+          var dataUrl=String(reader.result||''),comma=dataUrl.indexOf(','),base64=comma>=0?dataUrl.slice(comma+1):'';
           if(!base64)throw new Error('Empty document');
           var documentName=String(record.fileName||'document'),documentType=String(record.fileType||'application/octet-stream');
-          var messageBridge=window.DiaryNativeDocuments;
-          if(messageBridge&&typeof messageBridge.postMessage==='function'){
-           messageBridge.postMessage(JSON.stringify({base64:base64,fileName:documentName,mimeType:documentType}));
+          if(bridge&&typeof bridge.openDocument==='function'){
+           var accepted=bridge.openDocument(base64,documentName,documentType);
+           if(!accepted)throw new Error('Native document open rejected');
            meFeatureStatus.textContent='';
           }else{
-           var accepted=bridge.openDocument(base64,documentName,documentType);
-           meFeatureStatus.textContent=accepted?'':mf('failed');
+           messageBridge.postMessage(JSON.stringify({base64:base64,fileName:documentName,mimeType:documentType}));
+           meFeatureStatus.textContent='';
           }
          }catch(error){meFeatureStatus.textContent=mf('failed');}
          openDoc.disabled=false;
@@ -5554,6 +5556,7 @@ input[name="diary-note-lock-pin"]::placeholder,#diaryMyNotesList input[name="dia
 .diary-me-feature-card p{margin:0!important;font-size:13px!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important}
 .diary-me-feature-card a{color:#56308b!important;font-weight:800!important}
 .diary-me-feature-thumb{display:block!important;max-width:100%!important;max-height:190px!important;object-fit:contain!important;border-radius:8px!important}
+.diary-me-feature-card .diary-me-feature-open-document{display:flex!important;align-self:stretch!important;width:100%!important;min-height:48px!important;box-sizing:border-box!important;align-items:center!important;justify-content:center!important;position:relative!important;z-index:2!important;pointer-events:auto!important;touch-action:manipulation!important;white-space:normal!important;text-align:center!important;overflow-wrap:anywhere!important}
  .diary-me-feature-delete{align-self:flex-end!important;min-height:34px!important;padding:6px 10px!important;background:linear-gradient(145deg,#fff,#f6e8e8)!important;border-color:#c77!important;color:#7d2424!important}
 .diary-me-feature-record-actions{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-end!important;gap:8px!important;width:100%!important;margin-top:4px!important}
 .diary-me-feature-record-actions .diary-me-feature-edit,.diary-me-feature-record-actions .diary-me-feature-delete{display:inline-flex!important;align-items:center!important;justify-content:center!important;align-self:auto!important;min-height:36px!important;padding:6px 11px!important;margin:0!important;border:1px solid #c77!important;border-radius:9px!important;background:linear-gradient(145deg,#fff,#f6e8e8)!important;color:#7d2424!important;font-size:13px!important;font-weight:900!important;white-space:nowrap!important}
