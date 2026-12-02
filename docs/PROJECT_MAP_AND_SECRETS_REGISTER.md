@@ -1227,3 +1227,16 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - Source and mirror are identical. UTF-8 SHA-256: `7202829498c7087d84b07b453c1eb1b82a8002d77dfd12c1a77e2d7f06211590`. `latest.json` advertises Web Update **554** with this hash.
 - **Phone Test pending** — user confirmation required for the short Favourite label and the three text-fitted buttons.
 - APK remains **My Diary 1.0.228 / versionCode 227**; no APK was built, signed, modified, or released. Delivery remains through **Me → Check for Update**.
+
+
+---
+
+## Web Update 555 — My Memories Favourite tap without page jump — 2026-12-02
+
+- Corrected the My Memories Favourite action so it saves the existing record and updates only that button's `aria-pressed` state; it no longer rebuilds the complete saved-image list after every tap. This prevents the list/page from jumping and preserves the user's current scroll position.
+- Added a visible selected-state style to the Favourite button. The label remains **⭐ Favourite** and the text-fitted Edit/Favourite/Delete buttons remain unchanged.
+- On a storage failure, the previous Favourite state is restored and the existing failure message is shown. Existing image blobs, IDs, titles, dates, search placement, image opening (“Kholein”), Download, save/edit/delete, backup/restore, PIN/lock/recovery, and other modules remain unchanged.
+- Safety backup branch: `backup/pre-memories-favourite-scroll-fix-2026-12-02`. Working branch: `fix/memories-favourite-no-page-jump-2026-12-02`.
+- Source and mirror updated identically. Live Web Update 555 hash is recorded in `latest.json` after verification.
+- **Phone Test pending** — user confirmation required that Favourite saves/unsaves without moving the page and remains correct after leaving and reopening My Memories.
+- APK remains **My Diary 1.0.228 / versionCode 227**; no APK was built, signed, modified, or released. Delivery remains through **Me → Check for Update**.
