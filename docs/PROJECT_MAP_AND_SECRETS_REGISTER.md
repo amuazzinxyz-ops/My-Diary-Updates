@@ -1,3 +1,15 @@
+# Web Update 560 — My Memories Cancel × button size and centering — Phone Test Pending — 2026-12-02
+
+- Corrected only the **📒 My Memories edit-mode × cancel button**: reduced its fixed size from 48×44px to 40×40px, removed internal padding, centered the × text, and adjusted its line-height so the glyph sits in the middle of its own button.
+- **Save button is unchanged**: its size, flex sizing, position, and the existing button-row layout were not modified. Cancel behaviour, saved records, Favourite behaviour, other modules, PINs/locks, and native APK code are unchanged.
+- Safety backup branch: `backup/pre-memories-cancel-x-centering-2026-12-02`. Feature branch: `fix/memories-cancel-x-size-center-2026-12-02`.
+- Feature PR [#642](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/642) merged to Main as `f1b83cc9dfd07703ff40d3e66467aa6732f7d829`.
+- Source and mirror are byte-identical (Git blob SHA `67ad77acf34a107d3a2d8bace6454391563a5a9a`). Live `latest.json` advertises **Web Update 560** with Web SHA-256 `804a250d13504b534061112b362c489236e0f8c93ca103b8fc636d40c8d59ca9`.
+- APK remains **My Diary 1.0.228 / versionCode 227**. No APK build, signing, or release.
+- Static/source/feed verification: PASS. **Phone Test: PENDING** — after Me → Check for Update, verify × is smaller and centered inside its button; Save remains unchanged.
+
+---
+
 # Web Update 559 — My Memories Cancel Edit (×) — Phone Test Pending — 2026-12-02
 
 - Added one **×** control beside Save in **📒 My Memories**. It appears only after tapping Edit. Tapping × clears the edit form, exits edit mode, and restores Add mode; it does not save, alter, or delete the original entry. The × hides again after a successful save.
