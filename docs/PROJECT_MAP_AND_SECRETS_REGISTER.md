@@ -1,3 +1,15 @@
+# Web Update 557 — My Memories Search Page Jump Fix — Phone Test Pending — 2026-12-02
+
+- Corrected only the **My Memories** search layout. The results list now stays in one fixed position directly below the Search Bar instead of being moved between the search panel and form on each keystroke; this removes the DOM reparenting that caused the page to jump.
+- Existing search input filtering, multi-word matching, Favourite-first sorting, saved records, and other modules remain unchanged.
+- Feature PR [#637](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/637) merged to Main as `6b24ed5822be9593193570d23377c4601938c176`.
+- Safety backup branch: `backup/pre-memories-search-stable-layout-2026-12-02`.
+- Web-only publisher workflow completed **SUCCESS**. Live `latest.json` advertises **Web Update 557** with Web SHA-256 `f2582980075830c7a8efd73cd3cafa421fe746f3df22d5f83e923d6fb8f46dc0`.
+- `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `d847b57b283e3dffe65606dff18d8091a01612a0`). APK metadata remains **My Diary 1.0.228 / versionCode 227**; no APK build, signing, or release was performed.
+- Static verification: PASS. **Phone Test: PENDING** — user must use Me → Check for Update and confirm typing/search no longer moves the page. Do not mark phone test PASS until user confirms.
+
+---
+
 # Web Update 556 — My Memories Favourite sorting — Phone Test PASS — 2026-12-02
 
 - Live `latest.json` advertises **Web Update 556** with Web SHA-256 `1eaf86d8115ed3eaabece78cf31deeeaef8ee48bce383644ef384f41451be5f5`.
