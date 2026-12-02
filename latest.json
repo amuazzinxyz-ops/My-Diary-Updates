@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 549,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "1391c7c75e625e955f975beeb162f8629baf5653bfa4328a4a9857b7e3d8781a",
+  "webSha256": "7d1eed774637d8ee4bb95f408df756fa3c57aa437e42022db1e9854c873fe436",
   "webReleaseNotes": "My Diary Web Update 549 restored: return to the verified Web 549 bundle. Web Updates 550 and 551 have been rolled back. APK 1.0.228 / versionCode 227 remains unchanged."
 }
