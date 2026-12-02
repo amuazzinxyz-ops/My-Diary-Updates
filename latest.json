@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 551,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "e6146dd6dcc72f234f60c0e1295827a78fe3e4a4",
+  "webSha256": "3ecae129a8ed873458a9b58e46487197615114b341bc0ff801660a43faad7754",
   "webReleaseNotes": "My Diary Web Update 551: My Documents saved-file Kholein button no longer uses the generic Edit-button class that can be hidden by bulk-edit styling. Dedicated button styling retained; preview and Download unchanged. No APK or saved-data changes."
 }
