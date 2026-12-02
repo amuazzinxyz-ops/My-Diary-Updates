@@ -1,3 +1,13 @@
+# PENDING — Personal Calendar + Smart Reminder Repeat Limit counting — 2026-12-02
+
+- **Status: PENDING — not implemented, not tested, and not PASS.**
+- In both **Personal Calendar** and **Smart Reminder**, change the Repeat Limit meaning so the selected number is the total number of alarm rings, including the initial ring: **3 = 3 total rings, 5 = 5 total rings, 10 = 10 total rings**. The current native implementation appears to count repeats after the initial ring, so this requires a native-side fix; do not assume a Web-only change is sufficient.
+- Preserve the configured snooze interval and existing alarm behavior. Verify ordinary Calendar reminders, Smart Reminder daily/custom schedules, manual Snooze/Done interactions, persistence, reboot/restore, and both modules for regressions.
+- **Do not change code or build an APK now.** When a separate future task genuinely requires an APK and the user authorizes that APK work, bundle this fix into the same APK.
+- Until then, keep the current **My Diary 1.0.228 / versionCode 227 with Web Update 549** as the known-good baseline. Do not mark this pending fix PASS before implementation and user phone testing.
+
+---
+
 ## APK 1.0.228 — widget direct-launch rollback fix phone verification — 2026-12-02
 
 - User installed **My Diary 1.0.228 / versionCode 227** over **My Diary 1.0.227 / versionCode 226** and confirmed **APK update PASS**.
