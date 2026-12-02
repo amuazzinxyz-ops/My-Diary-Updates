@@ -4,7 +4,7 @@
 - The shared handler preserves the existing Android native image-opening bridge, Web Message fallback, and browser fallback. The image thumbnail click/keyboard action and Download button are unchanged.
 - Scope: only image records in My Memories; non-image links and My Documents are unchanged. No saved blobs, names, MIME values, records, PINs, locks, backup/restore logic, or native APK code changed.
 - Safety backup branch: `backup/pre-memories-open-link-fix-2026-12-02`. Working branch: `fix/memories-open-link-2026-12-02`.
-- Static verification: both Web HTML files receive the same one-line behavior change; source/mirror equality and handler wiring to be verified before PR.
+- Static verification PASS: `web-source/index.html` and `diary-web/index.html` are byte-identical (same Git blob SHA); the “Kholein” image link calls the existing `openMemoryImage()` handler; thumbnail click/keyboard handler and `saveMemoryImage` Download handler remain present.
 - **Phone Test: PENDING** — user must tap “Kholein” on a saved My Memories image after Check for Update. Do not mark PASS until user confirms.
 - APK remains **My Diary 1.0.228 / versionCode 227**; no APK build, signing, or release.
 
