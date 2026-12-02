@@ -1,4 +1,4 @@
-# Web Update 561 — My Memories Cancel × Exact Centering — Phone Test Pending — 2026-12-02
+# Web Update 561 — My Memories Cancel × Exact Centering — Phone Test PASS — 2026-12-02
 
 - Corrected only the **📒 My Memories edit-mode × cancel button** after the prior 40×40px adjustment did not visually center the × glyph. The button is now **36×36px** and uses `display:inline-flex` with `align-items:center` and `justify-content:center` plus `line-height:1` so the × is centered horizontally and vertically inside its own button.
 - **Save button remains untouched**: no changes to its size, flex sizing, position, or the row layout. Cancel action, saved entries, Favourite behaviour, other modules, PINs/locks, and native APK code are unchanged.
