@@ -1,3 +1,14 @@
+# Web Update 549 restored — Phone Test PASS — 2026-12-02
+
+- User confirmed **Phone Test PASS** after restoring the live Web 549 bundle through **Me → Check for Update**.
+- Restored baseline remains **My Diary 1.0.228 / versionCode 227 + Web Update 549**.
+- Web source and mirror remain byte-identical; `latest.json` advertises Web 549 with SHA-256 `1391c7c75e625e955f975beeb162f8629baf5653bfa4328a4a9857b7e3d8781a`.
+- APK SHA-256 remains unchanged: `611ed009ab75689bbab1ca9ee1ba23f545e1f87c47afb46a02b0b9a75711c347`. No APK build, signing, or release.
+- Web Updates 550 and 551 remain rolled back from live source; their GitHub history is preserved. Safety backup: `backup/pre-rollback-web549-2026-12-02`.
+- **Phone Test: PASS — user confirmed 2026-12-02.**
+
+---
+
 # Rollback to Web Update 549 — 2026-12-02
 
 - User approved restoring the exact known-good **Web Update 549** state. Web Updates 550 and 551 have been rolled back from the live Web source and mirror.
