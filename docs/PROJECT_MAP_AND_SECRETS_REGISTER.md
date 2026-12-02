@@ -1,3 +1,14 @@
+# Rollback to Web Update 549 — 2026-12-02
+
+- User approved restoring the exact known-good **Web Update 549** state. Web Updates 550 and 551 have been rolled back from the live Web source and mirror.
+- Restored `web-source/index.html` and `diary-web/index.html` from the verified Web 549 commit `7d87e40654d05b63af75b519c957ca1389549333`. Both files are byte-identical; previously verified SHA-256: `1391c7c75e625e955f975beeb162f8629baf5653bfa4328a4a9857b7e3d8781a`.
+- `latest.json` now advertises Web Update **549** and the matching SHA-256. APK metadata remains **My Diary 1.0.228 / versionCode 227** with its existing APK URL and SHA-256 unchanged. No APK build, signing, or release was performed.
+- GitHub history, PRs #625–#630, and their commits are preserved for audit/recovery; they were not erased. Safety backup branch: `backup/pre-rollback-web549-2026-12-02`.
+- Static verification: Web 549 source/mirror equality PASS; feed metadata matches the verified Web 549 SHA-256; APK metadata unchanged.
+- **Phone Test pending** — user must run Me → Check for Update and confirm the Diary works on the restored Web 549 state. Do not mark phone test PASS until confirmed.
+
+---
+
 # Web Update 551 — Correct My Documents “Kholein” button class collision — 2026-12-02
 
 - Corrected only **My Documents → saved file → 📄 Kholein**. The button had both its dedicated `diary-me-feature-open-document` class and the generic `diary-me-feature-edit` class. The generic class is explicitly hidden by the bulk-edit CSS rule; removing that conflicting class prevents the Open button from inheriting Edit-button hiding behavior.
@@ -6,7 +17,7 @@
 - Web-only publication marker PR [#629](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/629) and publisher-trigger PR [#630](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/630) merged. Live `latest.json` advertises **Web Update 551**, SHA-256 `e6146dd6dcc72f234f60c0e1295827a78fe3e4a4`; source and mirror are byte-identical.
 - APK remains **My Diary 1.0.228 / versionCode 227**, unchanged. No APK build, signing, or release.
 - Static verification PASS: conflicting generic class absent; dedicated class and CSS present; original click handler, image-preview action, and Download handler remain.
-- **Phone Test pending** — user must install Web Update 551 through **Me → Check for Update** and confirm the 📄 Kholein button opens the saved document. Do not mark Phone Test PASS until the user confirms.
+- **ROLLED BACK before phone verification** — Web Update 551 is no longer live; its original PR/commit history is retained below.
 - Safety backup branch: `backup/pre-web551-register-update-2026-12-02`. Register working branch: `docs/web551-register-update-2026-12-02`.
 
 ---
@@ -22,7 +33,7 @@
 - Web-only publisher run [#46890477264](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/46890477264) completed **SUCCESS**. Live `latest.json` advertises **Web Update 550**. Source and mirror are byte-identical; verified Web SHA-256: `60afdedba9bcdf8ed3fc128ab828d01a3cdb4d9156adb18ab9ae60e5962071f0`.
 - APK remains **My Diary 1.0.228 / versionCode 227**, unchanged. No APK build, signing, or release.
 - Static verification PASS: dedicated button class and 48px touch target present; click bubbling is stopped; direct native bridge is preferred; image-preview and Download handlers remain; only the two web HTML files changed for the feature.
-- **Phone Test pending** — user must install Web Update 550 through **Me → Check for Update**, then tap the 📄 Kholein button and confirm that the saved document opens. Do not mark Phone Test PASS until the user confirms.
+- **ROLLED BACK before phone verification** — Web Update 550 is no longer live; its original PR/commit history is retained below.
 
 ---
 
