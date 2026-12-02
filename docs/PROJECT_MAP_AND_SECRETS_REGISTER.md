@@ -1,3 +1,18 @@
+# Web Update 550 — My Documents “Kholein” button fix — 2026-12-02
+
+- Fixed only the **My Documents → saved file → 📄 Kholein** button.
+- Added a dedicated full-width 48px minimum touch target, explicit pointer/touch handling, and click default/bubbling prevention.
+- The button now prefers the existing synchronous Android `DiaryAppActions.openDocument` bridge (already injected by `scripts/add_diary_app_actions.py`); the Web Message bridge remains as fallback. This avoids relying first on the asynchronous message route that had no response callback.
+- The existing image-preview click action and Download button are unchanged. No saved file/blob, filename, MIME type, data schema, other module, PIN, lock, or security logic was changed.
+- Safety backup branch: `backup/pre-documents-open-button-fix-2026-12-02`; publication/register backup branch: `backup/pre-web550-register-update-2026-12-02`. Working branches: `fix/documents-open-button-2026-12-02` and `release/web550-documents-open-2026-12-02`.
+- PR [#625](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/625) merged to main as `0654fdd9ba039a3234211c44aed7b381ebfbfbb9`. PR [#626](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/626) merged as `c8f6b49c0254e4fd58999c4d60a509cb3126ccba`.
+- Web-only publisher run [#46890477264](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/46890477264) completed **SUCCESS**. Live `latest.json` advertises **Web Update 550**. Source and mirror are byte-identical; verified Web SHA-256: `60afdedba9bcdf8ed3fc128ab828d01a3cdb4d9156adb18ab9ae60e5962071f0`.
+- APK remains **My Diary 1.0.228 / versionCode 227**, unchanged. No APK build, signing, or release.
+- Static verification PASS: dedicated button class and 48px touch target present; click bubbling is stopped; direct native bridge is preferred; image-preview and Download handlers remain; only the two web HTML files changed for the feature.
+- **Phone Test pending** — user must install Web Update 550 through **Me → Check for Update**, then tap the 📄 Kholein button and confirm that the saved document opens. Do not mark Phone Test PASS until the user confirms.
+
+---
+
 # PENDING — Personal Calendar + Smart Reminder Repeat Limit counting — 2026-12-02
 
 - **Status: PENDING — not implemented, not tested, and not PASS.**

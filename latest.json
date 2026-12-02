@@ -10,5 +10,5 @@
   "webVersion": 550,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "60afdedba9bcdf8ed3fc128ab828d01a3cdb4d9156adb18ab9ae60e5962071f0",
-  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
+  "webReleaseNotes": "My Diary Web Update 550: Fixed the My Documents saved-file 📄 Kholein button with a clear full-width 48px touch target, explicit click handling, and preference for the existing native openDocument bridge. The image preview action and Download button are unchanged. No APK or saved-data changes."
 }
