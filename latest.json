@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 555,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "1b626995ec758945b6ccf923071f58c7c369e0d492849ab39fb5a2f1c4b94551",
+  "webSha256": "9fd5eeadd10b352678a9018a0f65cddbe7b18c45183c3dd0ce5b51518c97ccd1",
   "webReleaseNotes": "My Diary Web Update 555: In My Memories, Favourite now saves and updates its pressed state without rebuilding the full saved-image list, preventing the page from jumping. Existing image data, search placement, image open/download, and other modules remain unchanged."
 }
