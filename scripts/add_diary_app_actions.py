@@ -795,11 +795,11 @@ native = r"""
             return scheduleReminderInternal(id, title, details, atMillis, soundUri, snoozeMinutes, snoozeLimit, ringDurationSeconds, ringVolumePercent, true)
         }
         @JavascriptInterface fun scheduleReminderCustom(id: String, title: String, details: String, atMillis: Long, soundUri: String, snoozeMinutes: Int, snoozeLimit: Int, ringDurationSeconds: Int, ringVolumePercent: Int, customDaysCsv: String): Boolean {
-            if (customDaysCsv.split(",").mapNotNull { it.toIntOrNull() }.filter { it in 1..7 }.distinct().isEmpty()) return false
+            if (customDaysCsv !in setOf("weekly", "monthly", "yearly") && customDaysCsv.split(",").mapNotNull { it.toIntOrNull() }.filter { it in 1..7 }.distinct().isEmpty()) return false
             return scheduleReminderInternal(id, title, details, atMillis, soundUri, snoozeMinutes, snoozeLimit, ringDurationSeconds, ringVolumePercent, false, customDaysCsv)
         }
         private fun scheduleReminderInternal(id: String, title: String, details: String, atMillis: Long, soundUri: String, snoozeMinutes: Int, snoozeLimit: Int, ringDurationSeconds: Int, ringVolumePercent: Int, repeatDaily: Boolean, customDaysCsv: String = ""): Boolean {
-            if (id.isBlank() || title.isBlank() || atMillis <= System.currentTimeMillis() || snoozeMinutes !in setOf(2, 5, 10, 15, 20, 30) || snoozeLimit !in setOf(0, 3, 5, 10) || ringDurationSeconds !in setOf(10, 20, 30, 60, 120, 300) || ringVolumePercent !in 0..100) return false
+            if (id.isBlank() || title.isBlank() || (atMillis <= System.currentTimeMillis() && customDaysCsv.isBlank()) || snoozeMinutes !in setOf(2, 5, 10, 15, 20, 30) || snoozeLimit !in setOf(0, 3, 5, 10) || ringDurationSeconds !in setOf(10, 20, 30, 60, 120, 300) || ringVolumePercent !in 0..100) return false
             if (!hasReminderNotificationPermission()) { requestReminderNotificationPermission(); return false }
             if (!hasExactAlarmPermission()) { requestExactAlarmPermission(); return false }
             // Android 14+ may deny full-screen intents to apps that are not default alarm/calling apps.
@@ -1014,7 +1014,7 @@ private object DiaryReminderScheduler {
     }
 
     fun schedule(context: Context, id: String, title: String, details: String, atMillis: Long, soundUri: String, snoozeMinutes: Int = 10, snoozeLimit: Int = 3, ringDurationSeconds: Int = 30, ringVolumePercent: Int = 80, snoozeUsed: Int = 0, repeatDaily: Boolean = false, dailyAnchorAt: Long = atMillis, customDaysCsv: String = "") {
-        require(id.isNotBlank() && title.isNotBlank() && atMillis > System.currentTimeMillis() && snoozeMinutes in setOf(2, 5, 10, 15, 20, 30) && snoozeLimit in setOf(0, 3, 5, 10) && ringDurationSeconds in setOf(10, 20, 30, 60, 120, 300) && ringVolumePercent in 0..100 && snoozeUsed in 0..snoozeLimit && (customDaysCsv.isBlank() || customDaysCsv.split(",").mapNotNull { it.toIntOrNull() }.filter { it in 1..7 }.isNotEmpty()))
+        require(id.isNotBlank() && title.isNotBlank() && atMillis > System.currentTimeMillis() && snoozeMinutes in setOf(2, 5, 10, 15, 20, 30) && snoozeLimit in setOf(0, 3, 5, 10) && ringDurationSeconds in setOf(10, 20, 30, 60, 120, 300) && ringVolumePercent in 0..100 && snoozeUsed in 0..snoozeLimit && (customDaysCsv.isBlank() || customDaysCsv in setOf("weekly", "monthly", "yearly") || customDaysCsv.split(",").mapNotNull { it.toIntOrNull() }.filter { it in 1..7 }.isNotEmpty()))
         val alarm = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
         val pending = PendingIntent.getBroadcast(context, requestCode(id), alarmIntent(context, id, title, details, soundUri, snoozeMinutes, snoozeLimit, ringDurationSeconds, ringVolumePercent, snoozeUsed, repeatDaily, dailyAnchorAt, customDaysCsv), pendingFlags())
         if (Build.VERSION.SDK_INT >= 31 && !alarm.canScheduleExactAlarms()) {
@@ -1048,10 +1048,37 @@ private object DiaryReminderScheduler {
     }
 
     fun nextCustomAt(anchorAt: Long, customDaysCsv: String, now: Long = System.currentTimeMillis()): Long {
+        val anchor = java.util.Calendar.getInstance().apply { timeInMillis = anchorAt }
+        val calendar = java.util.Calendar.getInstance().apply { timeInMillis = anchorAt }
+        when (customDaysCsv) {
+            "weekly" -> {
+                while (calendar.timeInMillis <= now) calendar.add(java.util.Calendar.WEEK_OF_YEAR, 1)
+                return calendar.timeInMillis
+            }
+            "monthly" -> {
+                val anchorDay = anchor.get(java.util.Calendar.DAY_OF_MONTH)
+                while (calendar.timeInMillis <= now) {
+                    calendar.set(java.util.Calendar.DAY_OF_MONTH, 1)
+                    calendar.add(java.util.Calendar.MONTH, 1)
+                    calendar.set(java.util.Calendar.DAY_OF_MONTH, minOf(anchorDay, calendar.getActualMaximum(java.util.Calendar.DAY_OF_MONTH)))
+                }
+                return calendar.timeInMillis
+            }
+            "yearly" -> {
+                val anchorMonth = anchor.get(java.util.Calendar.MONTH)
+                val anchorDay = anchor.get(java.util.Calendar.DAY_OF_MONTH)
+                while (calendar.timeInMillis <= now) {
+                    calendar.set(java.util.Calendar.DAY_OF_MONTH, 1)
+                    calendar.add(java.util.Calendar.YEAR, 1)
+                    calendar.set(java.util.Calendar.MONTH, anchorMonth)
+                    calendar.set(java.util.Calendar.DAY_OF_MONTH, minOf(anchorDay, calendar.getActualMaximum(java.util.Calendar.DAY_OF_MONTH)))
+                }
+                return calendar.timeInMillis
+            }
+        }
         val selected = customDaysCsv.split(",").mapNotNull { it.toIntOrNull() }.filter { it in 1..7 }.toSet()
         require(selected.isNotEmpty())
-        val anchor = java.util.Calendar.getInstance().apply { timeInMillis = anchorAt }
-        val calendar = java.util.Calendar.getInstance().apply {
+        val next = java.util.Calendar.getInstance().apply {
             timeInMillis = if (anchorAt > now) anchorAt else now
             if (anchorAt <= now) {
                 set(java.util.Calendar.HOUR_OF_DAY, anchor.get(java.util.Calendar.HOUR_OF_DAY))
@@ -1060,10 +1087,10 @@ private object DiaryReminderScheduler {
                 set(java.util.Calendar.MILLISECOND, anchor.get(java.util.Calendar.MILLISECOND))
             }
         }
-        if (calendar.timeInMillis <= now) calendar.add(java.util.Calendar.DAY_OF_YEAR, 1)
+        if (next.timeInMillis <= now) next.add(java.util.Calendar.DAY_OF_YEAR, 1)
         repeat(7) {
-            if (calendar.get(java.util.Calendar.DAY_OF_WEEK) in selected) return calendar.timeInMillis
-            calendar.add(java.util.Calendar.DAY_OF_YEAR, 1)
+            if (next.get(java.util.Calendar.DAY_OF_WEEK) in selected) return next.timeInMillis
+            next.add(java.util.Calendar.DAY_OF_YEAR, 1)
         }
         throw IllegalStateException("No next custom reminder day found")
     }
@@ -1202,7 +1229,7 @@ private object DiaryReminderScheduler {
                 val customDaysCsv = item.optString("customDaysCsv", "")
                 val dailyAnchorAt = item.optLong("dailyAnchorAt", at)
                 val restoreAt = if (at > now) at else if (at > now - 24L * 60L * 60L * 1000L) now + 5000L else 0L
-                if (restoreAt > 0L && snoozeUsed < snoozeLimit) scheduleAutoSnooze(context, id, title, item.optString("details"), soundUri, restoreAt, snoozeMinutes, snoozeLimit, ringDurationSeconds, ringVolumePercent, snoozeUsed, repeatDaily, dailyAnchorAt, customDaysCsv)
+                if (restoreAt > 0L && snoozeUsed + 1 < snoozeLimit) scheduleAutoSnooze(context, id, title, item.optString("details"), soundUri, restoreAt, snoozeMinutes, snoozeLimit, ringDurationSeconds, ringVolumePercent, snoozeUsed, repeatDaily, dailyAnchorAt, customDaysCsv)
                 else cancelAutoSnooze(context, id)
         }
     }
@@ -1289,7 +1316,7 @@ private object DiaryReminderScheduler {
             .setPriority(Notification.PRIORITY_HIGH)
             .setCategory(Notification.CATEGORY_ALARM)
             .setDefaults(Notification.DEFAULT_VIBRATE or Notification.DEFAULT_LIGHTS)
-        if (snoozeUsed < snoozeLimit) {
+        if (snoozeUsed + 1 < snoozeLimit) {
             builder.addAction(android.R.drawable.ic_lock_idle_alarm, "$snoozeMinutes min baad", actionIntent(ACTION_SNOOZE, "snooze"))
         }
         builder.addAction(android.R.drawable.ic_menu_close_clear_cancel, "Done", actionIntent(ACTION_DONE, "done"))
@@ -1318,7 +1345,7 @@ class DiaryReminderReceiver : BroadcastReceiver() {
                 val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
                 manager.cancel((id.hashCode() and 0x3fffffff) + 10)
                 DiaryReminderSoundService.stop(context)
-                if (snoozeUsed < snoozeLimit) DiaryReminderScheduler.schedule(context, id, title, details, System.currentTimeMillis() + snoozeMinutes.toLong() * 60L * 1000L, soundUri, snoozeMinutes, snoozeLimit, ringDurationSeconds, ringVolumePercent, snoozeUsed + 1, repeatDaily, dailyAnchorAt, customDaysCsv)
+                if (snoozeUsed + 1 < snoozeLimit) DiaryReminderScheduler.schedule(context, id, title, details, System.currentTimeMillis() + snoozeMinutes.toLong() * 60L * 1000L, soundUri, snoozeMinutes, snoozeLimit, ringDurationSeconds, ringVolumePercent, snoozeUsed + 1, repeatDaily, dailyAnchorAt, customDaysCsv)
                 return
             }
             DiaryReminderScheduler.ACTION_AUTO_SNOOZE -> {
@@ -1368,7 +1395,7 @@ class DiaryReminderReceiver : BroadcastReceiver() {
         DiaryReminderSoundService.start(context, soundUri, ringDurationSeconds, ringVolumePercent)
         // If the user does not press Done or Snooze, automatically repeat at the saved
         // Snooze interval, but never exceed the same configured repeat limit.
-        if (snoozeUsed < snoozeLimit) {
+        if (snoozeUsed + 1 < snoozeLimit) {
             DiaryReminderScheduler.scheduleAutoSnooze(
                 context, id, title, details, soundUri,
                 System.currentTimeMillis() + snoozeMinutes.toLong() * 60L * 1000L,
@@ -1562,7 +1589,7 @@ class DiaryReminderWakeActivity : android.app.Activity() {
         addLine(card, title, 25f, android.graphics.Color.rgb(20, 35, 52), true)
         if (details.isNotBlank()) addLine(card, details, 17f, android.graphics.Color.rgb(55, 65, 81), true)
         addLine(card, "Reminder is ringing", 14f, android.graphics.Color.rgb(100, 116, 139))
-        if (snoozeUsed < snoozeLimit) actionButton(card, "Snooze  •  ${snoozeMinutes} min", android.graphics.Color.rgb(35, 105, 83), DiaryReminderScheduler.ACTION_SNOOZE)
+        if (snoozeUsed + 1 < snoozeLimit) actionButton(card, "Snooze  •  ${snoozeMinutes} min", android.graphics.Color.rgb(35, 105, 83), DiaryReminderScheduler.ACTION_SNOOZE)
         actionButton(card, "Done  ✓", android.graphics.Color.rgb(155, 45, 52), DiaryReminderScheduler.ACTION_DONE)
         root.addView(card, android.widget.LinearLayout.LayoutParams(android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT))
         setContentView(root)
@@ -1794,6 +1821,40 @@ if "diary-close-glyph-centering" not in html:
     if "</head>" not in html:
         raise SystemExit("Diary HTML head closing tag missing")
     html = html.replace("</head>", close_alignment_style + "\n</head>", 1)
+smart_repeat_replacements = [
+    (
+        "repeatDailySelect.appendChild(mfEl('option',{value:'daily'},t('repeatDaily')));if(window.DiaryAppActions",
+        "repeatDailySelect.appendChild(mfEl('option',{value:'daily'},t('repeatDaily')));repeatDailySelect.appendChild(mfEl('option',{value:'weekly'},t('repeatWeekly')));repeatDailySelect.appendChild(mfEl('option',{value:'monthly'},t('repeatMonthly')));repeatDailySelect.appendChild(mfEl('option',{value:'yearly'},t('repeatYearly')));if(window.DiaryAppActions"
+    ),
+    (
+        "if(!Number.isFinite(at)||at<=Date.now())return false;\n   if(record.repeatDaily&&typeof bridge.scheduleReminderDaily==='function')",
+        "if(!Number.isFinite(at)||(at<=Date.now()&&!record.repeatInterval))return false;\n   if(record.repeatInterval&&typeof bridge.scheduleReminderCustom==='function')return bridge.scheduleReminderCustom(record.id,record.title||'',record.details||'',at,record.soundUri||'',minutes,limit,duration,volume,record.repeatInterval);\n   if(record.repeatDaily&&typeof bridge.scheduleReminderDaily==='function')"
+    ),
+    (
+        "record.repeatDaily=repeatDailySelect.value==='daily';record.repeatCustomDays=repeatDailySelect.value==='custom'?reminderRepeatDays.get():[];",
+        "record.repeatDaily=repeatDailySelect.value==='daily';record.repeatInterval=['weekly','monthly','yearly'].indexOf(repeatDailySelect.value)>=0?repeatDailySelect.value:'';record.repeatCustomDays=repeatDailySelect.value==='custom'?reminderRepeatDays.get():[];"
+    ),
+    (
+        "var scheduled=record.repeatCustomDays.length&&typeof bridge.scheduleReminderCustom==='function'?bridge.scheduleReminderCustom(record.id,record.title,record.details||'',triggerAt,record.soundUri||'',record.snoozeMinutes,record.snoozeLimit,record.ringDurationSeconds,record.ringVolumePercent,record.repeatCustomDays.join(',')):record.repeatDaily&&typeof bridge.scheduleReminderDaily==='function'?",
+        "var scheduled=record.repeatCustomDays.length&&typeof bridge.scheduleReminderCustom==='function'?bridge.scheduleReminderCustom(record.id,record.title,record.details||'',triggerAt,record.soundUri||'',record.snoozeMinutes,record.snoozeLimit,record.ringDurationSeconds,record.ringVolumePercent,record.repeatCustomDays.join(',')):record.repeatInterval&&typeof bridge.scheduleReminderCustom==='function'?bridge.scheduleReminderCustom(record.id,record.title,record.details||'',triggerAt,record.soundUri||'',record.snoozeMinutes,record.snoozeLimit,record.ringDurationSeconds,record.ringVolumePercent,record.repeatInterval):record.repeatDaily&&typeof bridge.scheduleReminderDaily==='function'?"
+    ),
+    (
+        ".value=(record.repeatCustomDays&&record.repeatCustomDays.length)?'custom':(record.repeatDaily?'daily':'none');",
+        ".value=(record.repeatCustomDays&&record.repeatCustomDays.length)?'custom':(record.repeatInterval|| (record.repeatDaily?'daily':'none'));"
+    ),
+    (
+        "if(kind==='reminders'&&record.repeatDaily)card.appendChild(mfEl('small',{},t('calendarRepeat')+': '+t('repeatDaily')));",
+        "if(kind==='reminders'&&record.repeatDaily)card.appendChild(mfEl('small',{},t('calendarRepeat')+': '+t('repeatDaily')));if(kind==='reminders'&&record.repeatInterval)card.appendChild(mfEl('small',{},t('calendarRepeat')+': '+t('repeat'+record.repeatInterval.charAt(0).toUpperCase()+record.repeatInterval.slice(1))));"
+    )
+]
+for old, new in smart_repeat_replacements:
+    count = html.count(old)
+    if count != 1:
+        raise SystemExit("BLOCKED: Smart Reminder interval HTML patch anchor count is " + str(count) + ": " + old[:100])
+    html = html.replace(old, new, 1)
+if html.count("value:'weekly'},t('repeatWeekly')") != 1 or "record.repeatInterval" not in html:
+    raise SystemExit("BLOCKED: Smart Reminder Weekly/Monthly/Yearly options did not patch exactly once")
+
 html_path.write_text(html, encoding="utf-8")
 
 kotlin_path = Path("diary-project/app/src/main/java/com/muazzin/diary/MainActivity.kt")
