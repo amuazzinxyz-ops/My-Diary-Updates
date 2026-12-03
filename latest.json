@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 561,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "5f2e8be8a097ba77d008ebe405c99cda51fd0575280922f5d0f0aa6aded72899",
+  "webSha256": "dbed77e68fd0004c4c5ef7b67ec347f0e6f6251a26198559c904ba67ed52e41d",
   "webReleaseNotes": "My Memories edit-mode cancel × button is smaller (36×36px) and uses flex alignment to center the × glyph horizontally and vertically inside its own button. Save button and form layout remain unchanged."
 }
