@@ -238,7 +238,7 @@ jobs:
               "value:'yearly'},t('repeatYearly')",
               "record.repeatInterval=['weekly','monthly','yearly'].indexOf(repeatDailySelect.value)>=0?repeatDailySelect.value:'';",
               "bridge.scheduleReminderCustom(record.id,record.title,record.details||'',triggerAt,record.soundUri||'',record.snoozeMinutes,record.snoozeLimit,record.ringDurationSeconds,record.ringVolumePercent,record.repeatInterval)",
-              "record.repeatInterval|| (record.repeatDaily?'daily':'none')",
+              "record.repeatInterval||(record.repeatDaily?'daily':'none')",
           )
           missing = [item for item in required if item not in html]
           if missing:
