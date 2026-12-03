@@ -1453,3 +1453,18 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - **Code PRs:** PR #655 (Smart Reminder recurrence and total-ring logic) merged as `4c0ef1c53f55cd5fecd422976140b697fa76f789`; PR #656 (correct current Web 568 My Memories layout build guard) merged as `d5ab242f6ed47ac94acca8cc57031d7153fd03de`. The first build attempt stopped at the obsolete layout assertion before APK publication; the guard was corrected, then run #47122570877 passed.
 - **Safety backup:** `backup/pre-smart-reminder-repeat-limit-week-month-year-web568-2026-12-03` points to the pre-change source baseline.
 - **Phone Test: PENDING — NOT marked PASS.** User must install this APK as an in-place update over the existing My Diary app (do not uninstall), confirm existing PIN/notes/photos/data remain, and test Personal Calendar and Smart Reminder total-ring limits plus Weekly/Monthly/Yearly recurrence. Record PASS only after the user's confirmation.
+
+
+---
+
+## Android APK Update — My Diary 1.0.230 / versionCode 229 — 2026-12-03
+
+- **Release status: SUCCESS.** GitHub Actions run [#47129803742](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47129803742) completed successfully. Build, project verification, signed Release APK creation, publication, and APK upload all passed.
+- **APK:** [My-Diary.apk](https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/My-Diary.apk). Package remains `com.personal.diaryapp`; versionName **1.0.230**, versionCode **229**. Install as an in-place update; do not uninstall the existing app.
+- **Published APK SHA-256:** `e15780c0b9e2be614a99f3aea1275af82af531b6c58a83ba19599a7304d62f75` (from the published `latest.json` feed). The release workflow's signing validation and signed APK publication steps passed.
+- **Embedded web bundle:** Web Update **568**, SHA-256 `0ee9cb08525fb2ec456c7e972b25797283756b0db192a0dead9fefefe024cb3e`. Web source and mirror were not modified in this APK-only correction.
+- **Repeat Limit correction:** Fixed the native automatic-repeat boundary so the configured limit counts the initial ring and does not schedule one additional ring. For a limit of 3, the intended total is 3 rings, not 4. This corrects the native auto-repeat scheduling path used by the reminder receiver.
+- **Smart Reminder recurrence:** The Android build patch inserts Weekly, Monthly, and Yearly choices into the actual Smart Reminder repeat selector, saves `record.repeatInterval`, restores the selected interval when editing, and passes the interval to native scheduling. Native next-occurrence logic supports weekly, monthly, and yearly.
+- **Preservation:** no published Web 568 source/mirror edits, package identity changes, PIN/notes/photos/data migrations, or MUAZZIN project edits were part of this correction.
+- **Safety backup:** `backup/pre-repeat-limit-off-by-one-fix-2026-12-03`. Code PR #657 merged to Main as `41dcfc29a492e516e8b5ac834ffed3a8c7888491`.
+- **Phone Test: PENDING — NOT marked PASS.** Install this release over the existing app without uninstalling. Confirm saved data/PIN remain; verify Repeat Limit 3 produces exactly 3 total rings in both Personal Calendar and Smart Reminder; verify Weekly, Monthly, and Yearly appear, save, reopen, and trigger on the next scheduled date. Only user phone confirmation can establish PASS.
