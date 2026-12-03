@@ -1481,3 +1481,14 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - **Preservation:** no published Web 568 source/mirror edits, package identity changes, PIN/notes/photos/data migrations, or MUAZZIN project edits were part of this correction.
 - **Safety backup:** `backup/pre-repeat-limit-off-by-one-fix-2026-12-03`. Code PR #657 merged to Main as `41dcfc29a492e516e8b5ac834ffed3a8c7888491`.
 - **Phone Test: PENDING — NOT marked PASS.** Install this release over the existing app without uninstalling. Confirm saved data/PIN remain; verify Repeat Limit 3 produces exactly 3 total rings in both Personal Calendar and Smart Reminder; verify Weekly, Monthly, and Yearly appear, save, reopen, and trigger on the next scheduled date. Only user phone confirmation can establish PASS.
+
+
+---
+
+## Android APK Update — My Diary 1.0.231 / versionCode 230 — 2026-12-03 (metadata correction verified)
+
+- GitHub Actions build run [#652](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47138470323) completed successfully. The build guard verified Gradle package `com.personal.diaryapp`, versionName **1.0.231**, and versionCode **230**; signed Release APK build, signing-certificate verification, publication, and upload all passed.
+- Published APK SHA-256: `b7a6c9ae19ea90b0ac4c66bb85b6b51c356c3d60f69b279da6ca85f36f034df8`. Embedded Web Update **569**, SHA-256 `46d8b299af8bb93083ef5287596820e36de8f2cd2068adec4a5d0829c2fc4e86`.
+- Corrected a release-workflow metadata typo: the APK build used versionCode **230**, but the publish step wrote **229** into `latest.json`. The published APK versionCode and update feed are now aligned at **230**. The workflow's release metadata writer is also corrected to write 230 on future builds.
+- Smart Reminder Weekly, Monthly, and Yearly controls passed the APK source guard for display, save, edit, and native scheduling. Web Update 569 is published.
+- **Phone Test: PENDING — NOT marked PASS.** User must install as an in-place update over the existing app (do not uninstall), confirm PIN/notes/photos/data remain, and test Weekly/Monthly/Yearly recurrence and Repeat Limit behavior.
