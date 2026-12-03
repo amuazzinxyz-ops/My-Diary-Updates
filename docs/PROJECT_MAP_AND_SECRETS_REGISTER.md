@@ -1,11 +1,11 @@
-# Web Update 567 — My Documents Search Page No-Jump Fix — Phone Test Pending — 2026-12-03
+# Web Update 567 — My Documents Search Page No-Jump Fix — Phone Test PASS — 2026-12-03
 
 - Corrected only **📁 My Documents search movement**. While a new search read is pending, the existing results remain visible; the list is cleared/rebuilt only after the latest IndexedDB read returns. Stale async results remain blocked by the existing render token.
 - Enabled normal browser scroll anchoring for **My Documents** so list-height changes do not unnecessarily move the page. **My Memories keeps its previous behaviour**. Search Box position, result ordering, Date, Favourite, Edit, Cancel ×, buttons, file selection/save, open, image preview, download, and all other modules remain unchanged.
 - Safety backup branch: `backup/pre-documents-search-no-jump-2026-12-03`. Feature branch: `fix/documents-search-no-jump-2026-12-03`. Feature PR [#652](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/652) merged as `96a4aa9f73b1b1d936bdfe366eb7e663e17b4496`. Publishing PR [#653](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/653) merged as `54532b39dd45cbdde1d6d7b065202ad54726c93a`.
 - Web-only publisher workflow run [47026764888](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47026764888) completed **SUCCESS**. Live `latest.json` advertises **Web Update 567** with Web SHA-256 `a22342a1b26451be2a9fa4d8e55982fe47fda1d9643a281c282ae408afa45223`. `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `4d791e8f3855f3a36254faf1e7a314e3a1bb6cf3`).
 - APK remains **My Diary 1.0.228 / versionCode 227**, APK SHA-256 unchanged `611ed009ab75689bbab1ca9ee1ba23f545e1f87c47afb46a02b0b9a75711c347`. No APK build, signing, or release.
-- Static/source/feed verification: PASS. **Phone Test: PENDING** — after Me → Check for Update, type in My Documents Search Box and confirm the page stays still while results update. Confirm Date, Favourite, Edit, Cancel ×, and open/download remain as before. Do not mark PASS until user confirms.
+- Static/source/feed verification: PASS. **Phone Test: PASS** — user confirmed on 2026-12-03. My Documents search no longer makes the page jump while typing; other features remain working as before.
 
 ---
 
