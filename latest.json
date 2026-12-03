@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 562,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "a2a796077e3c5d83116dabbd0bf18b7e93b7339f91bfd9fadf771984c3073664",
+  "webSha256": "dbed77e68fd0004c4c5ef7b67ec347f0e6f6251a26198559c904ba67ed52e41d",
   "webReleaseNotes": "Home Screen Widget Settings: all existing save, validation, failure, and Add Widget messages now appear in a centered popup with an × close control. Closing the popup leaves Widget Settings open. Save and Add Widget actions remain unchanged."
 }
