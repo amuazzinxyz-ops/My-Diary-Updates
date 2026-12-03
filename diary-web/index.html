@@ -3386,7 +3386,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
   var widgetSettingsTitle=el('strong',{},'🏠 Home Screen Widget Settings');
   var widgetSettingsClose=el('button',{type:'button',class:'diary-home-widget-close'},'✕');
   widgetSettingsHead.append(widgetSettingsTitle,widgetSettingsClose);
-  var widgetSettingsHint=el('p',{},'Widget ka actual size Home Screen par long-press karke resize karein. Yahan text size aur dikhne wale shortcuts chunein.');
+  var widgetSettingsHint=el('p',{});
   var widgetSettingsOptions=el('div',{class:'diary-home-widget-options'});
   function makeWidgetOption(id,label,checked){
    var row=el('label',{class:'diary-home-widget-option'});
