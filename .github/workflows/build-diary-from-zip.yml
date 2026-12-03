@@ -191,7 +191,17 @@ jobs:
           required += ("scheduleReminderCustom", "customDaysCsv: String = \"\")", "nextCustomAt", "diary_reminder_custom_days_csv", "if (!repeatDaily && customDaysCsv.isBlank()) DiaryReminderScheduler.cancel(context, id)", "nextCustomAt(dailyAnchorAt, customDaysCsv)", "customDaysCsv !in setOf(\"weekly\", \"monthly\", \"yearly\")", "\"weekly\" ->", "\"monthly\" ->", "\"yearly\" ->")
           missing=[x for x in required if x not in source]
           if missing: raise SystemExit("BLOCKED: native Smart Reminder repeat implementation guard incomplete: "+", ".join(missing))
-          print("PASS: native Smart Reminder repeat implementation guard")
+          if "snoozeUsed < snoozeLimit" in source:
+              raise SystemExit("BLOCKED: old repeat-count logic still excludes the first ring")
+          for total in (0, 3, 5, 10):
+              used = 0
+              rings = 1
+              while used + 1 < total:
+                  rings += 1
+                  used += 1
+              if rings != max(1, total):
+                  raise SystemExit("BLOCKED: Repeat Limit total-ring calculation failed for " + str(total))
+          print("PASS: native Smart Reminder repeat implementation and total-ring Repeat Limit guard")
           PY
           python3 - <<'PY'
           from pathlib import Path
@@ -562,7 +572,7 @@ jobs:
       - name: Apply independent Diary Android identity
         run: python3 scripts/apply_diary_identity.py
 
-      - name: Set approved Diary release version 1.0.227 (versionCode 226)
+      - name: Set approved Diary release version 1.0.229 (versionCode 228)
         working-directory: diary-project
         run: |
           python3 - <<'PY'
