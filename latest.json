@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 568,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "7a3a7de46997b8e4182cec5d883e5cf06ea8ac0dc2b9850e275150776956317e",
+  "webSha256": "0ee9cb08525fb2ec456c7e972b25797283756b0db192a0dead9fefefe024cb3e",
   "webReleaseNotes": "Web Update 568: Removed the explanatory paragraph from Home Screen Widget Settings only. Widget size, text-size controls, and shortcut selection remain unchanged. Web-only; APK unchanged."
 }
