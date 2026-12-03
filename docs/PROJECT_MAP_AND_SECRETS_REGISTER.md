@@ -1,3 +1,13 @@
+# Web Update 568 — Home Screen Widget Settings explanatory text removal — Phone Test PASS — 2026-12-03
+
+- **Phone Test: PASS — user confirmed on 2026-12-03.** After Check for Update, the explanatory paragraph is removed and the remaining Widget Settings functions are confirmed working.
+- Change was limited to removing that paragraph; widget text-size selection, shortcut selection, and launcher resize behaviour remain intact.
+- Safety backup branch: `backup/pre-widget-settings-hint-removal-2026-12-03`. Register backup branch: `backup/register-before-web568-2026-12-03`.
+- PR #654 merged as `3b313b5c305a6141f0dd6ac351bc4ce11b69d09b`. Live Web Update 568 SHA-256: `0ee9cb08525fb2ec456c7e972b25797283756b0db192a0dead9fefefe024cb3e`; source/mirror blob SHA `8a64727869dffaca136b1e3c5b982ead9f8bdbb0`.
+- APK remains My Diary 1.0.228 / versionCode 227; no APK build or release.
+
+---
+
 # Web Update 567 — My Documents Search Page No-Jump Fix — Phone Test PASS — 2026-12-03
 
 - Corrected only **📁 My Documents search movement**. While a new search read is pending, the existing results remain visible; the list is cleared/rebuilt only after the latest IndexedDB read returns. Stale async results remain blocked by the existing render token.
