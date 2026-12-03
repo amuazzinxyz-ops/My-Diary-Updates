@@ -1,4 +1,4 @@
-# Approved release build: publish signed Diary 1.0.228/227 with the exact published Web Update 549 bundle and corrected native startup recovery.
+# Approved release build: publish signed Diary 1.0.229/228 with exact published Web Update 568 and corrected reminder repeat scheduling.
 name: Build Diary APK from uploaded project ZIP
 
 on:
@@ -120,8 +120,8 @@ jobs:
               raise SystemExit(f"BLOCKED: published Diary HTML hash mismatch: expected {expected}, got {actual}")
           meta["webSha256"]=actual
           Path("latest.json").write_text(json.dumps(meta,indent=2)+"\n",encoding="utf-8")
-          if int(meta.get("webVersion", 0)) != 549:
-              raise SystemExit("BLOCKED: APK must include published Web Update 549")
+          if int(meta.get("webVersion", 0)) != 568:
+              raise SystemExit("BLOCKED: APK must include published Web Update 568")
           html=source.read_text(encoding="utf-8")
           required_web_483=("if(kind!=='Photo')actions.append(gradBtn);",)
           missing_web_483=[x for x in required_web_483 if x not in html]
@@ -164,7 +164,7 @@ jobs:
               raise SystemExit("BLOCKED: ringtone volume is not saved by both reminder forms")
           if html.count("ringVolume:") != 10:
               raise SystemExit("BLOCKED: ringtone-volume label is missing from one or more language dictionaries")
-          if "name:'repeatDaily'" not in html or "record.repeatDaily=repeatDailySelect.value==='daily'" not in html or "scheduleReminderDaily" not in html or "record.repeatCustomDays" not in html or "scheduleReminderCustom" not in html or "diary-me-repeat-days-wrap" not in html:
+          if "name:'repeatDaily'" not in html or "record.repeatDaily=repeatDailySelect.value==='daily'" not in html or "scheduleReminderDaily" not in html or "record.repeatCustomDays" not in html or "scheduleReminderCustom" not in html or "diary-me-repeat-days-wrap" not in html or "record.repeatInterval" not in html or "repeatWeekly" not in html or "repeatMonthly" not in html or "repeatYearly" not in html:
               raise SystemExit("BLOCKED: Smart Reminder repeat UI/native bridge is incomplete")
           if '<style id="my-memories-box-text-dark-bold">' not in html or '#diaryMeFeatureModal.diary-me-feature-memories .diary-me-feature-card' not in html or 'font-weight:900!important;' not in html:
               raise SystemExit("BLOCKED: Web Update 549 My Memories saved-card dark bold text styling is missing")
@@ -187,8 +187,8 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           source=Path("scripts/add_diary_app_actions.py").read_text(encoding="utf-8")
-          required=("scheduleReminderDaily","repeatDaily: Boolean = false","dailyAnchorAt: Long = atMillis","nextDailyAt","diary_reminder_repeat_daily","if (!repeatDaily && customDaysCsv.isBlank()) DiaryReminderScheduler.cancel(context, id)","snoozeUsed < snoozeLimit","snoozeUsed + 1, repeatDaily, dailyAnchorAt, customDaysCsv","val nextSnoozeUsed = (snoozeUsed + 1).coerceAtMost(snoozeLimit)","DiaryReminderSoundService.start(context, soundUri, ringDurationSeconds, ringVolumePercent)","DiaryReminderScheduler.scheduleAutoSnooze(","System.currentTimeMillis() + snoozeMinutes.toLong() * 60L * 1000L","if (restoreAt > 0L && snoozeUsed < snoozeLimit)","privateLockerBiometricAlias","BiometricPrompt.CryptoObject(cipher)","enablePrivateLockerFingerprint","authenticatePrivateLockerFingerprint","privateLockerBiometricKey","notifyPrivateLockerFingerprintResult")
-          required += ("scheduleReminderCustom", "customDaysCsv: String = \"\")", "nextCustomAt", "diary_reminder_custom_days_csv", "if (!repeatDaily && customDaysCsv.isBlank()) DiaryReminderScheduler.cancel(context, id)", "nextCustomAt(dailyAnchorAt, customDaysCsv)")
+          required=("scheduleReminderDaily","repeatDaily: Boolean = false","dailyAnchorAt: Long = atMillis","nextDailyAt","diary_reminder_repeat_daily","if (!repeatDaily && customDaysCsv.isBlank()) DiaryReminderScheduler.cancel(context, id)","snoozeUsed + 1 < snoozeLimit","snoozeUsed + 1, repeatDaily, dailyAnchorAt, customDaysCsv","val nextSnoozeUsed = (snoozeUsed + 1).coerceAtMost(snoozeLimit)","DiaryReminderSoundService.start(context, soundUri, ringDurationSeconds, ringVolumePercent)","DiaryReminderScheduler.scheduleAutoSnooze(","System.currentTimeMillis() + snoozeMinutes.toLong() * 60L * 1000L","if (restoreAt > 0L && snoozeUsed + 1 < snoozeLimit)","privateLockerBiometricAlias","BiometricPrompt.CryptoObject(cipher)","enablePrivateLockerFingerprint","authenticatePrivateLockerFingerprint","privateLockerBiometricKey","notifyPrivateLockerFingerprintResult")
+          required += ("scheduleReminderCustom", "customDaysCsv: String = \"\")", "nextCustomAt", "diary_reminder_custom_days_csv", "if (!repeatDaily && customDaysCsv.isBlank()) DiaryReminderScheduler.cancel(context, id)", "nextCustomAt(dailyAnchorAt, customDaysCsv)", "customDaysCsv !in setOf(\"weekly\", \"monthly\", \"yearly\")", "\"weekly\" ->", "\"monthly\" ->", "\"yearly\" ->")
           missing=[x for x in required if x not in source]
           if missing: raise SystemExit("BLOCKED: native Smart Reminder repeat implementation guard incomplete: "+", ".join(missing))
           print("PASS: native Smart Reminder repeat implementation guard")
@@ -445,9 +445,9 @@ jobs:
           bundle_version = Path("diary-project/app/src/main/assets/web-bundle-version.txt").read_text(encoding="utf-8").strip()
           required = ("DIARY_WEB_STARTUP_RECOVERY_V1", "prepareDiaryWebStartupRecovery()", "scheduleDiaryWebStartupHealthCheck(view: WebView)", "restorePreviousDiaryHtml(): Boolean", "handleDiaryWebStartupFailure(reason: String)", "showNativeDiaryRepairDialog(reason: String)", "webStartupPending", "pendingWebVersion", "previousWebVersion", "forceDownloadedWebBundle", "recoveryPinnedBundleVersion", "onReceivedError", "diaryMyNotesOverlay", "current.exists() && !current.delete()", "diaryHomeEntryHost", "APK wala safe Diary kholein", "web-bundle-version.txt")
           missing = [item for item in required if item not in kotlin]
-          if missing or bundle_version != "549":
+          if missing or bundle_version != "568":
               raise SystemExit("BLOCKED: Emergency Recovery or embedded Web 549 version guard missing: " + ", ".join(missing) + "; bundle version=" + bundle_version)
-          print("PASS: native Emergency Recovery, startup health check, previous-bundle rollback, APK-bundled repair path and embedded Web 549 marker verified")
+          print("PASS: native Emergency Recovery, startup health check, previous-bundle rollback, APK-bundled repair path and embedded Web 568 marker verified")
           PY
           python3 - <<'PY'
           from pathlib import Path
@@ -541,12 +541,12 @@ jobs:
           from pathlib import Path
           p = Path("app/build.gradle.kts")
           s = p.read_text(encoding="utf-8")
-          s, code_count = re.subn(r'versionCode\s*=\s*\d+', 'versionCode = 227', s, count=1)
-          s, name_count = re.subn(r'versionName\s*=\s*"[^"]+"', 'versionName = "1.0.228"', s, count=1)
+          s, code_count = re.subn(r'versionCode\s*=\s*\d+', 'versionCode = 228', s, count=1)
+          s, name_count = re.subn(r'versionName\s*=\s*"[^"]+"', 'versionName = "1.0.229"', s, count=1)
           if code_count != 1 or name_count != 1:
               raise SystemExit("Could not safely set exactly one Android versionCode/versionName")
           p.write_text(s, encoding="utf-8")
-          print("Set Diary release versionName=1.0.228, versionCode=227")
+          print("Set Diary release versionName=1.0.229, versionCode=228")
           PY
 
       - name: Fail closed unless source version matches the approved next Diary release
@@ -568,11 +568,11 @@ jobs:
           name = one(r'versionName\s*=\s*"([^"]+)"', "versionName")
           if package != "com.personal.diaryapp" or meta.get("packageName") != package:
               raise SystemExit("BLOCKED: APK package and update metadata do not match")
-          if code != 227 or name != "1.0.228":
-              raise SystemExit(f"BLOCKED: expected approved APK version 1.0.228/227, found {name}/{code}")
+          if code != 228 or name != "1.0.229":
+              raise SystemExit(f"BLOCKED: expected approved APK version 1.0.229/228, found {name}/{code}")
           feed_version = (int(meta.get("versionCode", 0)), meta.get("versionName"))
-          if feed_version != (226, "1.0.227") or int(meta.get("webVersion", 0)) != 549:
-              raise SystemExit(f"BLOCKED: update feed must be My Diary 1.0.227/226 with Web Update 549 before building: {feed_version}")
+          if feed_version != (227, "1.0.228") or int(meta.get("webVersion", 0)) != 568:
+              raise SystemExit(f"BLOCKED: update feed must be My Diary 1.0.228/227 with Web Update 568 before building: {feed_version}")
           print(f"PASS: package={package}, release={name}/{code}; feed state is approved: {feed_version}")
           PY
 
@@ -697,7 +697,7 @@ jobs:
           echo "Release APK certificate matches the previously supplied SHA-256 fingerprint."
           rm -f app/diary-release.jks
 
-      - name: Publish verified Diary update 1.0.228 after release verification PASS
+      - name: Publish verified Diary update 1.0.229 after release verification PASS
         if: env.DIARY_RELEASE_READY == 'true'
         shell: bash
         run: |
@@ -706,7 +706,7 @@ jobs:
           test -s "$APK"
           SHA256="$(sha256sum "$APK" | awk '{print $1}')"
           cp "$APK" /tmp/My-Diary-verified.apk
-          printf '1.0.228\n227\n%s\n' "$SHA256" > /tmp/diary-release-version.txt
+          printf '1.0.229\n228\n%s\n' "$SHA256" > /tmp/diary-release-version.txt
           git fetch origin main
           git checkout -f -B diary-publish-main origin/main
           python3 - <<'PY'
@@ -714,7 +714,7 @@ jobs:
           from pathlib import Path
           meta = json.loads(Path("latest.json").read_text(encoding="utf-8"))
           feed_version = (int(meta.get("versionCode", 0)), meta.get("versionName"))
-          if meta.get("packageName") != "com.personal.diaryapp" or feed_version != (226, "1.0.227") or int(meta.get("webVersion", 0)) != 549:
+          if meta.get("packageName") != "com.personal.diaryapp" or feed_version != (227, "1.0.228") or int(meta.get("webVersion", 0)) != 568:
               raise SystemExit(f"BLOCKED: live main feed is neither the installed baseline nor the approved target release: {feed_version}")
           lines = Path("/tmp/diary-release-version.txt").read_text(encoding="utf-8").splitlines()
           meta["appName"] = "My Diary"
@@ -723,17 +723,17 @@ jobs:
           meta["versionCode"] = int(lines[1])
           meta["apkUrl"] = "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/My-Diary.apk"
           meta["sha256"] = lines[2]
-          meta["releaseNotes"] = "My Diary 1.0.228: cumulative rebuild over the installed My Diary 1.0.227 / Web 549 state, embedding the exact published Web Update 549 bundle. Corrected native startup recovery no longer re-arms rollback on ordinary cold starts; newly downloaded Web bundles still receive startup health verification and one-time rollback protection. Existing app identity, notes, photos, PINs, locks, widgets, reminders, and saved data are preserved."
+          meta["releaseNotes"] = "My Diary 1.0.229: cumulative update over My Diary 1.0.228 / Web Update 568, embedding the exact published Web 568 bundle and cumulative Web Updates 550–568. Personal Calendar and Smart Reminder Repeat Limit now count the first ring in the selected total. Smart Reminder adds native Weekly, Monthly, and Yearly repeats. Existing package identity, signing certificate, PINs, notes, photos, widgets, and saved data are preserved."
           meta["webSha256"] = hashlib.sha256(Path("web-source/index.html").read_bytes()).hexdigest()
           Path("latest.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           PY
           cp /tmp/My-Diary-verified.apk My-Diary.apk
-          cp /tmp/My-Diary-verified.apk My-Diary-1.0.228.apk
+          cp /tmp/My-Diary-verified.apk My-Diary-1.0.229.apk
           python3 -m json.tool latest.json >/dev/null
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add My-Diary.apk My-Diary-1.0.228.apk latest.json
-          git commit -m "Publish My Diary update 1.0.228"
+          git add My-Diary.apk My-Diary-1.0.229.apk latest.json
+          git commit -m "Publish My Diary update 1.0.229"
           git push origin HEAD:main
       - name: Upload unsigned Release APK for private owner-side signing
         if: env.DIARY_RELEASE_READY != 'true'
@@ -748,7 +748,7 @@ jobs:
         if: env.DIARY_RELEASE_READY == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: My-Diary-1.0.228-signed-APK
+          name: My-Diary-1.0.229-signed-APK
           path: diary-project/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 30
@@ -764,7 +764,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: My-Diary-1.0.228-debug-APK
+          name: My-Diary-1.0.229-debug-APK
           path: diary-project/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
