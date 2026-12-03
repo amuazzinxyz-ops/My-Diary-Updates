@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 569,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "c3cc5fe91e509bc9d8895de150b5896f2c20333db6a418cdf9db62f57a438875",
+  "webSha256": "46d8b299af8bb93083ef5287596820e36de8f2cd2068adec4a5d0829c2fc4e86",
   "webReleaseNotes": "Web Update 569: Smart Reminder now offers Weekly, Monthly and Yearly repeat options in the installed Android app. Selected intervals are saved, restored when editing, and scheduled by the native reminder engine."
 }
