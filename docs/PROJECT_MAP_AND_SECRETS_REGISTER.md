@@ -1,3 +1,20 @@
+# Planned Next APK — bundle current Web 568 + requested native repeat changes — 2026-12-03
+
+- **User-authorized scope only; implementation status: NOT STARTED.** This is a scope record, not a claim that code/build changes have been made.
+- Starting release baseline: My Diary **1.0.228 / versionCode 227**, current published Web Update **568**. Existing APK embeds Web 549; next APK must embed the current published Web 568 bundle (not an older web snapshot).
+- Requested work, and only this work:
+  1. Bundle current Web Update 568 into the next APK (thereby including the cumulative live Web changes after the APK's embedded Web 549).
+  2. Fix **Personal Calendar** Repeat Limit semantics so the selected limit counts total alarm rings, including the first ring (e.g. 3 means 3 total).
+  3. Fix **Smart Reminder** Repeat Limit semantics with the same total-ring interpretation.
+  4. Add native recurring schedule option **Weekly (Har hafta)** to Smart Reminder.
+  5. Add native recurring schedule option **Monthly (Har mahina)** to Smart Reminder.
+  6. Add native recurring schedule option **Yearly (Har saal)** to Smart Reminder.
+- Strict preservation constraint: do not modify unrelated modules/functions or redesign existing UI. Preserve existing daily/custom recurrence, ringtone, ring duration/volume, notifications, Snooze/Done, saved reminders, persistence/restore, package identity, signing identity, notes/photos, PIN/locks, widgets, and user data. Touch only code necessary for these six requested items.
+- Safety workflow: inspect the Master Register, latest.json, current source archive and relevant native scheduler/UI paths; create/verify a recoverable source backup before edits; confirm Web source/mirror are byte-identical and match latest.json SHA-256; build only with the established signed release workflow; verify APK package/versionCode/signature/SHA-256 and bundled Web version; run targeted static/build checks and regression checks. Do not publish if signing or validation cannot be confirmed.
+- Phone Test is **not PASS** until the user tests and explicitly confirms it. No source edit, APK build, or release is represented by this planning entry.
+
+---
+
 # Web Update 568 — Home Screen Widget Settings explanatory text removal — Phone Test PASS — 2026-12-03
 
 - **Phone Test: PASS — user confirmed on 2026-12-03.** After Check for Update, the explanatory paragraph is removed and the remaining Widget Settings functions are confirmed working.
