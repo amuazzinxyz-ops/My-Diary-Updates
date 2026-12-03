@@ -1821,43 +1821,21 @@ if "diary-close-glyph-centering" not in html:
     if "</head>" not in html:
         raise SystemExit("Diary HTML head closing tag missing")
     html = html.replace("</head>", close_alignment_style + "\n</head>", 1)
-smart_repeat_replacements = [
-    (
-        "repeatDailySelect.appendChild(mfEl('option',{value:'daily'},t('repeatDaily')));if(window.DiaryAppActions",
-        "repeatDailySelect.appendChild(mfEl('option',{value:'daily'},t('repeatDaily')));repeatDailySelect.appendChild(mfEl('option',{value:'weekly'},t('repeatWeekly')));repeatDailySelect.appendChild(mfEl('option',{value:'monthly'},t('repeatMonthly')));repeatDailySelect.appendChild(mfEl('option',{value:'yearly'},t('repeatYearly')));if(window.DiaryAppActions"
-    ),
-    (
-        "if(!Number.isFinite(at)||at<=Date.now())return false;\n   if(record.repeatDaily&&typeof bridge.scheduleReminderDaily==='function')",
-        "if(!Number.isFinite(at)||(at<=Date.now()&&!record.repeatInterval))return false;\n   if(record.repeatInterval&&typeof bridge.scheduleReminderCustom==='function')return bridge.scheduleReminderCustom(record.id,record.title||'',record.details||'',at,record.soundUri||'',minutes,limit,duration,volume,record.repeatInterval);\n   if(record.repeatDaily&&typeof bridge.scheduleReminderDaily==='function')"
-    ),
-    (
-        "if(!Number.isFinite(triggerAt)||(triggerAt<=Date.now()&&repeatDailySelect.value!=='custom')){meFeatureStatus.textContent=mf('reminderPast');return;}",
-        "if(!Number.isFinite(triggerAt)||(triggerAt<=Date.now()&&['weekly','monthly','yearly','custom'].indexOf(repeatDailySelect.value)<0)){meFeatureStatus.textContent=mf('reminderPast');return;}"
-    ),
-    (
-        "record.repeatDaily=repeatDailySelect.value==='daily';record.repeatCustomDays=repeatDailySelect.value==='custom'?reminderRepeatDays.get():[];",
-        "record.repeatDaily=repeatDailySelect.value==='daily';record.repeatInterval=['weekly','monthly','yearly'].indexOf(repeatDailySelect.value)>=0?repeatDailySelect.value:'';record.repeatCustomDays=repeatDailySelect.value==='custom'?reminderRepeatDays.get():[];"
-    ),
-    (
-        "var scheduled=record.repeatCustomDays.length&&typeof bridge.scheduleReminderCustom==='function'?bridge.scheduleReminderCustom(record.id,record.title,record.details||'',triggerAt,record.soundUri||'',record.snoozeMinutes,record.snoozeLimit,record.ringDurationSeconds,record.ringVolumePercent,record.repeatCustomDays.join(',')):record.repeatDaily&&typeof bridge.scheduleReminderDaily==='function'?",
-        "var scheduled=record.repeatCustomDays.length&&typeof bridge.scheduleReminderCustom==='function'?bridge.scheduleReminderCustom(record.id,record.title,record.details||'',triggerAt,record.soundUri||'',record.snoozeMinutes,record.snoozeLimit,record.ringDurationSeconds,record.ringVolumePercent,record.repeatCustomDays.join(',')):record.repeatInterval&&typeof bridge.scheduleReminderCustom==='function'?bridge.scheduleReminderCustom(record.id,record.title,record.details||'',triggerAt,record.soundUri||'',record.snoozeMinutes,record.snoozeLimit,record.ringDurationSeconds,record.ringVolumePercent,record.repeatInterval):record.repeatDaily&&typeof bridge.scheduleReminderDaily==='function'?"
-    ),
-    (
-        ".value=(record.repeatCustomDays&&record.repeatCustomDays.length)?'custom':(record.repeatDaily?'daily':'none');",
-        ".value=(record.repeatCustomDays&&record.repeatCustomDays.length)?'custom':(record.repeatInterval|| (record.repeatDaily?'daily':'none'));"
-    ),
-    (
-        "if(kind==='reminders'&&record.repeatDaily)card.appendChild(mfEl('small',{},t('calendarRepeat')+': '+t('repeatDaily')));",
-        "if(kind==='reminders'&&record.repeatDaily)card.appendChild(mfEl('small',{},t('calendarRepeat')+': '+t('repeatDaily')));if(kind==='reminders'&&record.repeatInterval)card.appendChild(mfEl('small',{},t('calendarRepeat')+': '+t('repeat'+record.repeatInterval.charAt(0).toUpperCase()+record.repeatInterval.slice(1))));"
-    )
-]
-for old, new in smart_repeat_replacements:
-    count = html.count(old)
-    if count != 1:
-        raise SystemExit("BLOCKED: Smart Reminder interval HTML patch anchor count is " + str(count) + ": " + old[:100])
-    html = html.replace(old, new, 1)
-if html.count("value:'weekly'},t('repeatWeekly')") != 1 or "record.repeatInterval" not in html:
-    raise SystemExit("BLOCKED: Smart Reminder Weekly/Monthly/Yearly options did not patch exactly once")
+smart_repeat_required = (
+    "value:'weekly'},t('repeatWeekly')",
+    "value:'monthly'},t('repeatMonthly')",
+    "value:'yearly'},t('repeatYearly')",
+    "record.repeatInterval=['weekly','monthly','yearly'].indexOf(repeatDailySelect.value)>=0?repeatDailySelect.value:'';",
+    "bridge.scheduleReminderCustom(record.id,record.title,record.details||'',triggerAt,record.soundUri||'',record.snoozeMinutes,record.snoozeLimit,record.ringDurationSeconds,record.ringVolumePercent,record.repeatInterval)",
+    "record.repeatInterval||(record.repeatDaily?'daily':'none')",
+)
+missing_smart_repeat = [marker for marker in smart_repeat_required if marker not in html]
+if missing_smart_repeat:
+    raise SystemExit("BLOCKED: Smart Reminder Weekly/Monthly/Yearly UI, edit, save or native scheduling is missing: " + ", ".join(missing_smart_repeat))
+if html.count("value:'weekly'},t('repeatWeekly')") != 1 or html.count("value:'monthly'},t('repeatMonthly')") != 1 or html.count("value:'yearly'},t('repeatYearly')") != 1:
+    raise SystemExit("BLOCKED: Smart Reminder repeat options are missing or duplicated")
+if "triggerAt<=Date.now()&&['weekly','monthly','yearly','custom'].indexOf(repeatDailySelect.value)<0" not in html:
+    raise SystemExit("BLOCKED: editing an older recurring Smart Reminder cannot retain its original date anchor")
 
 html_path.write_text(html, encoding="utf-8")
 

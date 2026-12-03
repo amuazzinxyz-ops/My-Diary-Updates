@@ -7,8 +7,8 @@
   "sha256": "e15780c0b9e2be614a99f3aea1275af82af531b6c58a83ba19599a7304d62f75",
   "releaseNotes": "My Diary 1.0.230: update over My Diary 1.0.229 / Web Update 568. Corrects Smart Reminder and Personal Calendar Repeat Limit so the initial ring is included and automatic repeats stop at the selected total. Retains native Weekly, Monthly, and Yearly Smart Reminder schedules and existing package identity, signing certificate, PINs, notes, photos, widgets, and saved data.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 568,
+  "webVersion": 569,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "0ee9cb08525fb2ec456c7e972b25797283756b0db192a0dead9fefefe024cb3e",
-  "webReleaseNotes": "Web Update 568: Removed the explanatory paragraph from Home Screen Widget Settings only. Widget size, text-size controls, and shortcut selection remain unchanged. Web-only; APK unchanged."
+  "webSha256": "c3cc5fe91e509bc9d8895de150b5896f2c20333db6a418cdf9db62f57a438875",
+  "webReleaseNotes": "Web Update 569: Smart Reminder now offers Weekly, Monthly and Yearly repeat options in the installed Android app. Selected intervals are saved, restored when editing, and scheduled by the native reminder engine."
 }
