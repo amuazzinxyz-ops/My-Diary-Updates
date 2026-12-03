@@ -7,8 +7,8 @@
   "sha256": "611ed009ab75689bbab1ca9ee1ba23f545e1f87c47afb46a02b0b9a75711c347",
   "releaseNotes": "My Diary 1.0.228: cumulative rebuild over the installed My Diary 1.0.227 / Web 549 state, embedding the exact published Web Update 549 bundle. Corrected native startup recovery no longer re-arms rollback on ordinary cold starts; newly downloaded Web bundles still receive startup health verification and one-time rollback protection. Existing app identity, notes, photos, PINs, locks, widgets, reminders, and saved data are preserved.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 562,
+  "webVersion": 563,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "dbed77e68fd0004c4c5ef7b67ec347f0e6f6251a26198559c904ba67ed52e41d",
-  "webReleaseNotes": "Home Screen Widget Settings: all existing save, validation, failure, and Add Widget messages now appear in a centered popup with an × close control. Closing the popup leaves Widget Settings open. Save and Add Widget actions remain unchanged."
+  "webSha256": "39dd07fe6ff4bd36cf90885e22f685b2bbb8d209083145ad2f609bd4a86ad851",
+  "webReleaseNotes": "Home Screen Widget Settings: existing save, validation, failure, and Add Widget status messages now appear inside the Home Screen Widget Settings panel itself with an × close control. No full-screen or Welcome Screen popup. Save and Add Widget actions remain unchanged."
 }
