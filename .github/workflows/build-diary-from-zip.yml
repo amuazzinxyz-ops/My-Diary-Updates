@@ -231,8 +231,21 @@ jobs:
           missing = [item for item in required if item not in html]
           if missing:
               raise SystemExit("BLOCKED: APK Smart Reminder Weekly/Monthly/Yearly UI, edit, save or native scheduling is missing: " + ", ".join(missing))
+          if "triggerAt<=Date.now()&&['weekly','monthly','yearly','custom'].indexOf(repeatDailySelect.value)<0" not in html:
+              raise SystemExit("BLOCKED: editing an older recurring Smart Reminder cannot retain its original date anchor")
           print("PASS: APK-only Smart Reminder Weekly, Monthly and Yearly choices persist, edit and call native repeat scheduling")
           PY
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path("diary-project/app/src/main/assets/index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script[^>]*>(.*?)</script>", html, re.I | re.S)
+          module = next((item for item in scripts if "function openDiaryPanel" in item), None)
+          if module is None:
+              raise SystemExit("BLOCKED: patched Diary module missing before JavaScript syntax validation")
+          Path("/tmp/diary-module-after-native-patch.js").write_text(module, encoding="utf-8")
+          PY
+          node --check /tmp/diary-module-after-native-patch.js
           python3 - <<'PY'
           from pathlib import Path
           import hashlib
