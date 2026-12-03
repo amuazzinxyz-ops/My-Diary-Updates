@@ -1396,3 +1396,15 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - Source and mirror are updated identically. UTF-8 SHA-256: `1eaf86d8115ed3eaabece78cf31deeeaef8ee48bce383644ef384f41451be5f5`. latest.json advertises Web Update **556** with this hash.
 - **Phone Test pending** — user confirmation required that favouriting moves the entry to the top, favourite entries remain at the top after reopening, and unfavouriting moves the entry below the favourite group without page jumping.
 - APK remains **My Diary 1.0.228 / versionCode 227**; no APK was built, signed, modified, or released. Delivery remains through **Me → Check for Update**.
+
+
+---
+
+## Web Update 568 — Remove Widget Settings explanatory text — 2026-12-03
+
+- Removed only the explanatory paragraph from **Home Screen Widget Settings**: “Widget ka actual size Home Screen par long-press karke resize karein. Yahan text size aur dikhne wale shortcuts chunein.”
+- Widget text-size selection, shortcut selection, launcher-managed home-screen resizing, widget behavior, and all other settings remain unchanged.
+- Safety backup branch: `backup/pre-widget-settings-hint-removal-2026-12-03`. Register backup branch: `backup/register-before-web568-2026-12-03`.
+- PR #654 merged to Main as `3b313b5c305a6141f0dd6ac351bc4ce11b69d09b`. Source and mirror are byte-identical (Git blob SHA `8a64727869dffaca136b1e3c5b982ead9f8bdbb0`). Live `latest.json` advertises Web Update **568**, SHA-256 `0ee9cb08525fb2ec456c7e972b25797283756b0db192a0dead9fefefe024cb3e`.
+- **Phone Test pending** — user confirmation required that the paragraph is gone and widget size/text-size/shortcut options still work.
+- APK remains **My Diary 1.0.228 / versionCode 227**; no APK was built, signed, modified, or released. Delivery is through **Me → Check for Update**.
