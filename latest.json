@@ -10,5 +10,5 @@
   "webVersion": 567,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "a22342a1b26451be2a9fa4d8e55982fe47fda1d9643a281c282ae408afa45223",
-  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
+  "webReleaseNotes": "Web Update 567: My Documents search page-jump fix. Existing results stay visible while the latest search read completes; normal scroll anchoring is enabled for My Documents. My Memories and all other modules remain unchanged. Web-only update; APK unchanged."
 }
