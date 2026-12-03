@@ -1435,3 +1435,21 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - PR #654 merged to Main as `3b313b5c305a6141f0dd6ac351bc4ce11b69d09b`. Source and mirror are byte-identical (Git blob SHA `8a64727869dffaca136b1e3c5b982ead9f8bdbb0`). Live `latest.json` advertises Web Update **568**, SHA-256 `0ee9cb08525fb2ec456c7e972b25797283756b0db192a0dead9fefefe024cb3e`.
 - **Phone Test pending** — user confirmation required that the paragraph is gone and widget size/text-size/shortcut options still work.
 - APK remains **My Diary 1.0.228 / versionCode 227**; no APK was built, signed, modified, or released. Delivery is through **Me → Check for Update**.
+
+
+---
+
+## Android APK Update — My Diary 1.0.229 / versionCode 228 — 2026-12-03
+
+- **Release status: SUCCESS.** GitHub Actions build run [#47122570877](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47122570877) completed successfully. The signed Release APK was built, signature-verified, and published to Main.
+- **APK:** [My-Diary.apk](https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/My-Diary.apk) — versioned copy: [My-Diary-1.0.229.apk](https://github.com/amuazzinxyz-ops/My-Diary-Updates/blob/main/My-Diary-1.0.229.apk).
+- **Identity/update compatibility:** package remains `com.personal.diaryapp`; versionName **1.0.229**, versionCode **228**, upgrading from the prior feed baseline **1.0.228 / 227**. The existing release signing certificate was retained and verified, so the APK remains signed with the same update identity.
+- **APK SHA-256:** `bc01e6041d36c83456430e6bd939f23aacd1b4e1d0167d118e227cda5a6c8125`. The signed APK artifact was downloaded and independently hashed in the build workspace; it exactly matches the live `latest.json` SHA-256.
+- **Signing certificate SHA-256 fingerprint:** `23A4E93F3C7911DCE18389EA583548700C6AD6A3759707F1CD222D07E2408B5A`. CI verified APK v1 and v2 signatures and confirmed the certificate matches the previously accepted fingerprint.
+- **Embedded Web bundle:** exact published **Web Update 568**, UTF-8 SHA-256 `0ee9cb08525fb2ec456c7e972b25797283756b0db192a0dead9fefefe024cb3e`; the APK includes the cumulative published Web Updates **550–568**. Live web source and mirror were not changed by this APK task.
+- **Personal Calendar Repeat Limit:** selected values now count the initial ring as part of the total. `0` means no additional repeat (the first ring still occurs); `3`, `5`, and `10` mean that many total rings, including the first.
+- **Smart Reminder:** the same total-ring Repeat Limit behavior is applied. Added native **Weekly**, **Monthly**, and **Yearly** recurrence. Existing Daily and Custom weekday recurrence storage and existing saved reminders are preserved.
+- **Preservation scope:** no PIN, notes, photos, saved diary records, app package identity, or MUAZZIN project was modified. APK-only Smart Reminder UI patch is applied after copying the exact Web 568 source into the Android asset, leaving published Web 568 source/mirror untouched.
+- **Code PRs:** PR #655 (Smart Reminder recurrence and total-ring logic) merged as `4c0ef1c53f55cd5fecd422976140b697fa76f789`; PR #656 (correct current Web 568 My Memories layout build guard) merged as `d5ab242f6ed47ac94acca8cc57031d7153fd03de`. The first build attempt stopped at the obsolete layout assertion before APK publication; the guard was corrected, then run #47122570877 passed.
+- **Safety backup:** `backup/pre-smart-reminder-repeat-limit-week-month-year-web568-2026-12-03` points to the pre-change source baseline.
+- **Phone Test: PENDING — NOT marked PASS.** User must install this APK as an in-place update over the existing My Diary app (do not uninstall), confirm existing PIN/notes/photos/data remain, and test Personal Calendar and Smart Reminder total-ring limits plus Weekly/Monthly/Yearly recurrence. Record PASS only after the user's confirmation.
