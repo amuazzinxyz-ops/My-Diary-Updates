@@ -1,15 +1,13 @@
-# Smart Reminder Weekly / Monthly / Yearly — Web 569 + APK 1.0.231 preparation — 2026-12-03
+# Smart Reminder Weekly / Monthly / Yearly — Web 569 + APK 1.0.231 — Phone Test PASS — 2026-12-03
 
-- **Scope:** Add the missing Smart Reminder repeat choices **Weekly, Monthly, Yearly**. Personal Calendar recurrence options are not changed. Repeat Limit/ringtone behaviour is not changed.
-- Safety backup branch: `backup/pre-smart-reminder-repeat-options-2026-12-03`.
-- Feature branch: `fix/smart-reminder-weekly-monthly-yearly-2026-12-03`.
-- Updated `web-source/index.html` and byte-identical `diary-web/index.html` so the three options appear only when the installed Android native reminder bridge is available. Saved repeat interval is persisted, shown on reminder cards, restored in edit mode, and rescheduled after restore/restart through the native `scheduleReminderCustom` bridge.
-- Native scheduler already supports `weekly`, `monthly`, and `yearly` recurrence tokens. Existing daily and Custom weekday recurrence are retained.
-- Updated Android build patch validation to verify the source-level implementation rather than attempting to insert duplicate controls.
-- `latest.json` on feature branch advertises **Web Update 569**, SHA-256 `c3cc5fe91e509bc9d8895de150b5896f2c20333db6a418cdf9db62f57a438875`, with current APK baseline **1.0.230 / versionCode 229**.
-- Build workflow prepared to create **1.0.231 / versionCode 230**, embedding Web 569. **Not yet merged, built, published, or phone-tested.** Do not install or claim success until PR checks and signed APK build pass.
+- **Phone Test: PASS — user confirmed on 2026-12-03.** Record the installed My Diary 1.0.231 / versionCode 230 phone test as PASS.
+- Scope: Smart Reminder Weekly, Monthly, and Yearly recurrence options, saved/edit-restored scheduling, Repeat Limit total-ring counting, and preservation of existing app data as confirmed by the user. No ringtone behaviour change was requested or made in this task.
+- Feature PR #658 merged to `main` as `48f6af783be0a66f4df6858f0e58b81a81e5ff07`. Source and mirror changes include Weekly, Monthly, and Yearly choices for the installed Android app, persisted `repeatInterval`, edit restoration, native scheduling, and recurring reminder restore/reschedule.
+- Build run [#47138470323](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47138470323) completed successfully. APK: [My-Diary.apk](https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/My-Diary.apk). Package `com.personal.diaryapp`, versionName **1.0.231**, versionCode **230**, embedded Web Update **569**.
+- APK SHA-256: `b7a6c9ae19ea90b0ac4c66bb85b6b51c356c3d60f69b279da6ca85f36f034df8`. Live `latest.json` records the same versionCode, versionName, APK SHA-256, Web 569 and Web SHA-256.
+- Backup branch: `backup/pre-smart-reminder-repeat-options-2026-12-03`. Feature branch: `fix/smart-reminder-weekly-monthly-yearly-2026-12-03`.
+- No MUAZZIN project changes. Preserve all unrelated Diary features and user data.
 
----
 
 # Planned Next APK — bundle current Web 568 + requested native repeat changes — 2026-12-03
 
