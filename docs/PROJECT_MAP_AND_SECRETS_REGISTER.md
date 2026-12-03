@@ -5,7 +5,7 @@
 - Safety backup branch: `backup/pre-documents-memories-save-popup-2026-12-03`. Feature branch: `fix/documents-memories-save-popup-2026-12-03`.
 - Source and mirror are byte-identical (Git blob SHA: `dacf7cd33e9f0568ec8367685bdea6007c1c5699`). Publisher workflow [47019083403](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47019083403) completed **SUCCESS**. Live `latest.json` advertises **Web Update 564** with matching Web SHA-256 `fe5a6d0678e5a042edac467ac62ba44bfe3295d5f393b99f16d21445570b79a`.
 - APK remains **My Diary 1.0.228 / versionCode 227**. No APK build, signing, or release.
-- Static verification: save-success routing for both modules points to the existing popup helper; all other message branches are retained. **Phone Test: PENDING** — use Check for Update and test one successful Save in each module; confirm both show the same popup and the entry is saved.
+- Static verification: save-success routing for both modules points to the existing popup helper; all other message branches are retained. **Phone Test: PASS** — user confirmed on 2026-12-03 that both My Documents and My Memories show the same Save success popup after Check for Update.
 
 ---
 
