@@ -1,3 +1,14 @@
+# Web Update 564 — My Documents + My Memories Save Success Popup — Phone Test Pending — 2026-12-03
+
+- In **📁 My Documents** and **📒 My Memories**, a successful Save now uses the same existing centered success popup used by Personal Calendar. The displayed message remains language-dependent exactly as before (Roman Hindi: **Save ho gaya.**); only its presentation changes from inline status text to the existing popup.
+- Change limited to the successful Save feedback routing for `documents` and `memories`. Existing save handlers, record format, form reset/edit flow, validation and failure messages, Favourite behaviour, other modules, PINs/locks, saved data, and native APK code are unchanged.
+- Safety backup branch: `backup/pre-documents-memories-save-popup-2026-12-03`. Feature branch: `fix/documents-memories-save-popup-2026-12-03`.
+- Source and mirror were byte-identical before the change; both are updated with the same one-condition change. Web Update feed/checksum publication is left to the repository's normal publisher workflow after merge.
+- APK remains **My Diary 1.0.228 / versionCode 227**. No APK build, signing, or release.
+- Static verification: save-success routing for both modules points to the existing popup helper; all other message branches are retained. **Phone Test: PENDING** — use Check for Update and test one successful Save in each module; confirm both show the same popup and the entry is saved.
+
+---
+
 # Web Update 563 — Home Screen Widget Settings Popup Inside Settings Panel — Phone Test Pending — 2026-12-03
 
 - Corrected the popup placement from Web Update 562. Existing save, validation, failure, and Add Widget messages now appear **inside the 🏠 Home Screen Widget Settings panel itself**; no full-screen overlay and no Welcome Screen popup. The × closes only the message popup and leaves Settings open.
