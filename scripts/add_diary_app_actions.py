@@ -1365,7 +1365,7 @@ class DiaryReminderReceiver : BroadcastReceiver() {
                 }
                 DiaryReminderScheduler.showNotification(context, id, title, details, soundUri, snoozeMinutes, snoozeLimit, nextSnoozeUsed, ringDurationSeconds, ringVolumePercent, repeatDaily, dailyAnchorAt, customDaysCsv)
                 DiaryReminderSoundService.start(context, soundUri, ringDurationSeconds, ringVolumePercent)
-                if (nextSnoozeUsed < snoozeLimit) {
+                if (nextSnoozeUsed + 1 < snoozeLimit) {
                     DiaryReminderScheduler.scheduleAutoSnooze(
                         context, id, title, details, soundUri,
                         System.currentTimeMillis() + snoozeMinutes.toLong() * 60L * 1000L,
