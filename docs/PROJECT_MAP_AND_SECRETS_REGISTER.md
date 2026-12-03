@@ -6,7 +6,7 @@
 - Source and mirror are synchronized byte-for-byte. Web SHA-256: `39dd07fe6ff4bd36cf90885e22f685b2bbb8d209083145ad2f609bd4a86ad851`. Live `latest.json` advertises **Web Update 563** with this exact SHA-256.
 - APK remains **My Diary 1.0.228 / versionCode 227**; APK SHA-256 unchanged. No APK build, signing, or release.
 - Static verification: old fixed full-screen overlay removed; popup is appended within `diaryHomeWidgetSettingsModal`; × removes only that popup; original Save/Add Widget handlers remain.
-- **Phone Test: PENDING** — after Me → Check for Update, open 🏠 Home Screen Widget Settings and test Save success, validation, and Add Widget messages. Confirm each appears inside that Settings panel, × closes it, and Settings stays open.
+- **Phone Test: PASS — user confirmed 2026-12-03.** User tested after Check for Update: status popup appears inside 🏠 Home Screen Widget Settings, × closes only the popup, and the Settings panel remains open. Save/Add Widget actions remain working.
 
 ---
 
