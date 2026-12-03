@@ -2879,7 +2879,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
     expenseAmount=mfField(form,mf('expenseAmount'),'number','expenseAmount',true);expenseAmount.min='0';expenseAmount.step='0.01';expenseAmount.placeholder=mf('expenseAmountPlaceholder');expenseAmount.inputMode='decimal';expenseAmount.setAttribute('aria-label',mf('expenseAmount'));expenseAmount.classList.add('diary-me-feature-amount-input');
     category=mfField(form,mf('category'),'text','category',false);category.setAttribute('list','diaryMeKharchaCategories');var categoryList=mfEl('datalist',{id:'diaryMeKharchaCategories'});meKharchaCategories.forEach(function(item){categoryList.appendChild(mfEl('option',{value:mf(item.key)}));});form.appendChild(categoryList);details=mfField(form,mf('details'),'text','details',false);
    }else if(kind==='documents'){
-    title=mfField(form,mf('title'),'text','title',true);date=mfField(form,mf('date'),'date','date',true);file=mfField(form,mf('file'),'file','file',true);file.accept='*/*';
+    title=mfField(form,mf('title'),'text','title',true);file=mfField(form,mf('file'),'file','file',true);file.accept='*/*';
    }else{
     title=mfField(form,mf('title'),'text','title',true);date=mfField(form,mf('date'),'date','date',true);details=mfField(form,mf('details'),'text','details',false);file=mfField(form,mf('photo'),'file','photo',false);
    }
@@ -3084,13 +3084,13 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
     }
     var query=(meFeatureSearchInput&&meFeatureSearchInput.value||'').trim().toLowerCase(),categoryChoice=meFeatureCategoryFilter&&meFeatureCategoryFilter.value||'',queryWords=query.split(/\s+/).filter(Boolean);
     records=allRecords.filter(function(x){var hay=[x.title,x.category,x.details,x.date,x.time,x.fileName,x.type,x.amount,x.incomeAmount,x.expenseAmount].join(' ').toLowerCase();var queryMatches=!query||((kind==='memories'||kind==='documents')?queryWords.every(function(word){return hay.indexOf(word)>=0;}):hay.indexOf(query)>=0);return queryMatches&&(!categoryChoice||String(x.category||'')===categoryChoice);});
-    if(kind==='memories'||kind==='documents')records.sort(function(a,b){return Number(!!b.isFavourite)-Number(!!a.isFavourite);});
+    if(kind==='memories')records.sort(function(a,b){return Number(!!b.isFavourite)-Number(!!a.isFavourite);});
     if(kind==='calendar'||kind==='reminders')records.sort(function(a,b){return Number(!!b.pinned)-Number(!!a.pinned)||String(b.date||'').localeCompare(String(a.date||''))||((b.created||0)-(a.created||0));});
-    if(kind==='documents'&&query){records.sort(function(a,b){function rank(x){var title=String(x.title||'').toLowerCase(),file=String(x.fileName||'').toLowerCase();if(queryWords.every(function(w){return title.indexOf(w)>=0;}))return 0;if(queryWords.every(function(w){return file.indexOf(w)>=0;}))return 1;if(queryWords.every(function(w){return (title+' '+file).indexOf(w)>=0;}))return 2;return 3;}return Number(!!b.isFavourite)-Number(!!a.isFavourite)||rank(a)-rank(b);});}
+    if(kind==='documents'&&query){records.sort(function(a,b){function rank(x){var title=String(x.title||'').toLowerCase(),file=String(x.fileName||'').toLowerCase();if(queryWords.every(function(w){return title.indexOf(w)>=0;}))return 0;if(queryWords.every(function(w){return file.indexOf(w)>=0;}))return 1;if(queryWords.every(function(w){return (title+' '+file).indexOf(w)>=0;}))return 2;return 3;}return rank(a)-rank(b);});}
     if(!records.length)meFeatureList.appendChild(mfEl('p',{class:'diary-me-feature-empty'},mf('empty')));
     records.forEach(function(record){
      var card=mfEl('article',{class:'diary-me-feature-card'});
-      if(kind==='memories'||kind==='documents')card.setAttribute('data-diary-memory-favourite',record.isFavourite?'true':'false');
+      if(kind==='memories')card.setAttribute('data-diary-memory-favourite',record.isFavourite?'true':'false');
      var recordEditButton=null;
      if(meFeatureBulkEdit&&(kind==='calendar'||kind==='reminders')){
       var selectLabel=mfEl('label',{class:'diary-me-feature-select'});
@@ -3110,7 +3110,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
        var editForm=meFeatureContent.querySelector('.diary-me-feature-form');if(!editForm)return;
        var nameInput=editForm.querySelector('[name="title"]');if(!nameInput)return;
        editForm._editingRecord=record;nameInput.value=record.title||record.fileName||'';
-       if(kind==='documents'){var documentDateInput=editForm.querySelector('[name="date"]');if(documentDateInput)documentDateInput.value=record.date||meFeatureToday();var documentFileInput=editForm.querySelector('[name="file"]');if(documentFileInput)documentFileInput.required=false;}
+       if(kind==='documents'){var documentFileInput=editForm.querySelector('[name="file"]');if(documentFileInput)documentFileInput.required=false;}
        if(kind==='memories'){
         var memoryDateInput=editForm.querySelector('[name="date"]');if(memoryDateInput)memoryDateInput.value=record.date||meFeatureToday();
         var memoryDetailsInput=editForm.querySelector('[name="details"]');if(memoryDetailsInput)memoryDetailsInput.value=record.details||'';
@@ -3222,9 +3222,9 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
      var del=mfEl('button',{type:'button',class:'diary-me-feature-delete'},'🗑️ '+mf('remove'));
      del.addEventListener('click',function(){if(!window.confirm(mf('confirmDelete')))return;meFeatureDelete(record.id).then(function(){if(kind==='reminders'&&window.DiaryAppActions&&typeof window.DiaryAppActions.cancelReminder==='function')window.DiaryAppActions.cancelReminder(record.id);if(kind==='calendar')calendarCancelAlarms(record);renderMeFeatureList(kind);}).catch(function(){meFeatureStatus.textContent=mf('failed');});});
      if(kind==='documents'||kind==='memories'||kind==='kharcha'){
-      var recordActions=mfEl('div',{class:'diary-me-feature-record-actions'+((kind==='memories'||kind==='documents')?' diary-me-feature-auto-actions':'')+(kind==='memories'?' diary-me-feature-memory-actions':'')});
+      var recordActions=mfEl('div',{class:'diary-me-feature-record-actions'+(kind==='memories'?' diary-me-feature-memory-actions':'')});
       if(kind==='kharcha')recordActions.append(kharchaEdit,del);
-      else if(kind==='memories'||kind==='documents'){
+      else if(kind==='memories'){
        var favouriteButton=mfEl('button',{type:'button',class:'diary-me-feature-edit diary-me-feature-memory-favourite','aria-pressed':record.isFavourite?'true':'false'},'⭐ Favourite');
        favouriteButton.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(favouriteButton.disabled)return;favouriteButton.disabled=true;var previousFavourite=!!record.isFavourite;record.isFavourite=!previousFavourite;meFeaturePut(record).then(function(){card.setAttribute('data-diary-memory-favourite',record.isFavourite?'true':'false');favouriteButton.setAttribute('aria-pressed',record.isFavourite?'true':'false');favouriteButton.disabled=false;var memoryCards=Array.prototype.filter.call(meFeatureList.children,function(item){return item.classList&&item.classList.contains('diary-me-feature-card');});if(record.isFavourite){var firstMemoryCard=memoryCards[0];if(firstMemoryCard&&firstMemoryCard!==card)meFeatureList.insertBefore(card,firstMemoryCard);}else{var firstNonFavourite=memoryCards.find(function(item){return item!==card&&item.getAttribute('data-diary-memory-favourite')!=='true';});if(firstNonFavourite)meFeatureList.insertBefore(card,firstNonFavourite);else meFeatureList.appendChild(card);}}).catch(function(){record.isFavourite=previousFavourite;favouriteButton.setAttribute('aria-pressed',previousFavourite?'true':'false');favouriteButton.disabled=false;meFeatureStatus.textContent=mf('failed');});});
        recordActions.append(entryNameEdit,favouriteButton,del);
@@ -5593,7 +5593,7 @@ input[name="diary-note-lock-pin"]::placeholder,#diaryMyNotesList input[name="dia
  .diary-me-feature-delete{align-self:flex-end!important;min-height:34px!important;padding:6px 10px!important;background:linear-gradient(145deg,#fff,#f6e8e8)!important;border-color:#c77!important;color:#7d2424!important}
 .diary-me-feature-record-actions{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-end!important;gap:8px!important;width:100%!important;margin-top:4px!important}
 .diary-me-feature-record-actions .diary-me-feature-edit,.diary-me-feature-record-actions .diary-me-feature-delete{display:inline-flex!important;align-items:center!important;justify-content:center!important;align-self:auto!important;min-height:36px!important;padding:6px 11px!important;margin:0!important;border:1px solid #c77!important;border-radius:9px!important;background:linear-gradient(145deg,#fff,#f6e8e8)!important;color:#7d2424!important;font-size:13px!important;font-weight:900!important;white-space:nowrap!important}
-.diary-me-feature-auto-actions .diary-me-feature-edit,.diary-me-feature-auto-actions .diary-me-feature-delete{width:auto!important;min-width:0!important;max-width:100%!important;flex:0 1 auto!important;white-space:nowrap!important}.diary-me-feature-memory-actions .diary-me-feature-edit,.diary-me-feature-memory-actions .diary-me-feature-delete{flex:0 0 auto!important}
+.diary-me-feature-memory-actions .diary-me-feature-edit,.diary-me-feature-memory-actions .diary-me-feature-delete{width:auto!important;min-width:0!important;max-width:100%!important;flex:0 0 auto!important}
 .diary-me-feature-memory-favourite[aria-pressed="true"]{background:linear-gradient(145deg,#f7e8a8,#d1a33a)!important;border-color:#b58a24!important;color:#382700!important;box-shadow:0 2px 0 #b58a24!important}
 .diary-me-feature-tools{display:flex!important;flex-direction:column!important;gap:8px!important;padding:10px!important;border:1px solid #d4af37!important;border-radius:12px!important;background:#fff!important}
 .diary-me-feature-search,.diary-me-feature-category-filter{width:100%!important;min-height:42px!important;padding:9px!important;border:2px solid #7540b8!important;border-radius:9px!important;background:#fff!important;color:#241a31!important;font-size:16px!important}
