@@ -1,3 +1,16 @@
+# Smart Reminder Weekly / Monthly / Yearly — Web 569 + APK 1.0.231 preparation — 2026-12-03
+
+- **Scope:** Add the missing Smart Reminder repeat choices **Weekly, Monthly, Yearly**. Personal Calendar recurrence options are not changed. Repeat Limit/ringtone behaviour is not changed.
+- Safety backup branch: `backup/pre-smart-reminder-repeat-options-2026-12-03`.
+- Feature branch: `fix/smart-reminder-weekly-monthly-yearly-2026-12-03`.
+- Updated `web-source/index.html` and byte-identical `diary-web/index.html` so the three options appear only when the installed Android native reminder bridge is available. Saved repeat interval is persisted, shown on reminder cards, restored in edit mode, and rescheduled after restore/restart through the native `scheduleReminderCustom` bridge.
+- Native scheduler already supports `weekly`, `monthly`, and `yearly` recurrence tokens. Existing daily and Custom weekday recurrence are retained.
+- Updated Android build patch validation to verify the source-level implementation rather than attempting to insert duplicate controls.
+- `latest.json` on feature branch advertises **Web Update 569**, SHA-256 `c3cc5fe91e509bc9d8895de150b5896f2c20333db6a418cdf9db62f57a438875`, with current APK baseline **1.0.230 / versionCode 229**.
+- Build workflow prepared to create **1.0.231 / versionCode 230**, embedding Web 569. **Not yet merged, built, published, or phone-tested.** Do not install or claim success until PR checks and signed APK build pass.
+
+---
+
 # Planned Next APK — bundle current Web 568 + requested native repeat changes — 2026-12-03
 
 - **User-authorized scope only; implementation status: NOT STARTED.** This is a scope record, not a claim that code/build changes have been made.
