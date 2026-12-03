@@ -3070,11 +3070,11 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
   function clearMeFeatureUrls(){meFeatureObjectUrls.forEach(function(u){URL.revokeObjectURL(u);});meFeatureObjectUrls=[];}
   function renderMeFeatureList(kind){
    var renderToken=++meFeatureRenderToken;
-   if(kind!=='memories'&&kind!=='documents'){clearMeFeatureUrls();meFeatureList.replaceChildren();}
+   if(kind!=='memories'){clearMeFeatureUrls();meFeatureList.replaceChildren();}
    if((kind==='calendar'||kind==='reminders')&&meFeatureSearchPanel){if((meFeatureSearchInput&&meFeatureSearchInput.value||'').trim())meFeatureSearchPanel.parentNode.insertBefore(meFeatureList,meFeatureSearchPanel.nextSibling);else meFeatureContent.append(meFeatureStatus,meFeatureList);}
    meFeatureAll(kind).then(function(records){
     if(renderToken!==meFeatureRenderToken)return;
-    if(kind==='memories'||kind==='documents'){clearMeFeatureUrls();meFeatureList.replaceChildren();}
+    if(kind==='memories'){clearMeFeatureUrls();meFeatureList.replaceChildren();}
     var allRecords=records;
     if(kind==='kharcha'){
      var income=allRecords.reduce(function(a,x){return a+(x.incomeAmount!==undefined?(Number(x.incomeAmount)||0):(x.flow==='income'?(Number(x.amount)||0):0));},0);
@@ -3272,7 +3272,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
    meFeatureBulkEdit=false;meFeatureSelectedIds.clear();meFeatureMenu.hidden=true;meFeatureMenuButton.setAttribute('aria-expanded','false');
    meFeatureBack.textContent=mf('back');meFeatureLock.hidden=true;meFeatureManage.hidden=!meFeatureProtected(kind);meFeatureContent.replaceChildren();meFeatureStatus.textContent='';
    meFeatureSearchInput=null;meFeatureCategoryFilter=null;meFeatureSearchPanel=null;
-   if(kind==='memories'||kind==='documents'){var memoryTools=meFeatureTools(kind),memoryForm=meFeatureForm(kind);meFeatureContent.style.display='flex';meFeatureContent.style.flexDirection='column';meFeatureContent.style.overflowAnchor=kind==='documents'?'auto':'none';memoryTools.style.order='1';meFeatureList.style.order=meFeatureSearchInput&&meFeatureSearchInput.value.trim()?'2':'5';memoryForm.style.order='3';meFeatureStatus.style.order='4';meFeatureContent.append(memoryTools,meFeatureList,memoryForm,meFeatureStatus);}else if(kind==='calendar'||kind==='reminders'){var featureForm=meFeatureForm(kind),featureTools=meFeatureTools(kind),searchPanel=mfEl('div',{class:'diary-me-feature-tools'});if(meFeatureSearchInput){searchPanel.appendChild(meFeatureSearchInput);featureForm.insertBefore(searchPanel,featureForm.firstChild);meFeatureSearchPanel=searchPanel;}meFeatureContent.appendChild(featureForm);}else{meFeatureContent.appendChild(meFeatureForm(kind));meFeatureContent.appendChild(meFeatureTools(kind));}if(kind==='memories'||kind==='documents')meFeatureContent.appendChild(meFeatureStatus);else meFeatureContent.append(meFeatureStatus,meFeatureList);updateMeFeatureBulkUI();
+   if(kind==='memories'||kind==='documents'){var memoryTools=meFeatureTools(kind),memoryForm=meFeatureForm(kind);meFeatureContent.style.display='flex';meFeatureContent.style.flexDirection='column';meFeatureContent.style.overflowAnchor='none';memoryTools.style.order='1';meFeatureList.style.order=meFeatureSearchInput&&meFeatureSearchInput.value.trim()?'2':'5';memoryForm.style.order='3';meFeatureStatus.style.order='4';meFeatureContent.append(memoryTools,meFeatureList,memoryForm,meFeatureStatus);}else if(kind==='calendar'||kind==='reminders'){var featureForm=meFeatureForm(kind),featureTools=meFeatureTools(kind),searchPanel=mfEl('div',{class:'diary-me-feature-tools'});if(meFeatureSearchInput){searchPanel.appendChild(meFeatureSearchInput);featureForm.insertBefore(searchPanel,featureForm.firstChild);meFeatureSearchPanel=searchPanel;}meFeatureContent.appendChild(featureForm);}else{meFeatureContent.appendChild(meFeatureForm(kind));meFeatureContent.appendChild(meFeatureTools(kind));}if(kind==='memories'||kind==='documents')meFeatureContent.appendChild(meFeatureStatus);else meFeatureContent.append(meFeatureStatus,meFeatureList);updateMeFeatureBulkUI();
    meFeatureModal.hidden=false;meFeatureModal.scrollTop=0;meFeatureContent.scrollTop=0;if(panel.__diaryResetHeaderButtonMoveMode)panel.__diaryResetHeaderButtonMoveMode();mePanel.hidden=true;meBtn.setAttribute('aria-expanded','false');panel.classList.remove('diary-me-menu-open');window.requestAnimationFrame(function(){meFeatureModal.scrollTop=0;meFeatureContent.scrollTop=0;});
    renderMeFeatureList(kind);
   }
