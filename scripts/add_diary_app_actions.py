@@ -1831,6 +1831,10 @@ smart_repeat_replacements = [
         "if(!Number.isFinite(at)||(at<=Date.now()&&!record.repeatInterval))return false;\n   if(record.repeatInterval&&typeof bridge.scheduleReminderCustom==='function')return bridge.scheduleReminderCustom(record.id,record.title||'',record.details||'',at,record.soundUri||'',minutes,limit,duration,volume,record.repeatInterval);\n   if(record.repeatDaily&&typeof bridge.scheduleReminderDaily==='function')"
     ),
     (
+        "if(!Number.isFinite(triggerAt)||(triggerAt<=Date.now()&&repeatDailySelect.value!=='custom')){meFeatureStatus.textContent=mf('reminderPast');return;}",
+        "if(!Number.isFinite(triggerAt)||(triggerAt<=Date.now()&&['weekly','monthly','yearly','custom'].indexOf(repeatDailySelect.value)<0)){meFeatureStatus.textContent=mf('reminderPast');return;}"
+    ),
+    (
         "record.repeatDaily=repeatDailySelect.value==='daily';record.repeatCustomDays=repeatDailySelect.value==='custom'?reminderRepeatDays.get():[];",
         "record.repeatDaily=repeatDailySelect.value==='daily';record.repeatInterval=['weekly','monthly','yearly'].indexOf(repeatDailySelect.value)>=0?repeatDailySelect.value:'';record.repeatCustomDays=repeatDailySelect.value==='custom'?reminderRepeatDays.get():[];"
     ),
