@@ -1,3 +1,15 @@
+# Web Update 562 — Home Screen Widget Settings Status Popup — Phone Test Pending — 2026-12-03
+
+- Changed only **🏠 Home Screen Widget Settings status messages**: all existing save, validation, failure, and Add Widget messages now appear in a centered popup with an **×** close control. Closing × dismisses only the popup and leaves Widget Settings open.
+- Existing message text and Save/Add Widget actions are preserved. The inline status element is hidden; messages are routed through the popup. No other widget settings, shortcuts, modules, saved data, PINs/locks, or native APK code were changed.
+- Safety backup branch: `backup/pre-widget-settings-popup-2026-12-03`. Feature branch: `fix/widget-settings-status-popup-2026-12-03`. Feature PR [#644](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/644) merged to Main as `5d9354f8262e37c03176656b8de91cbb93e90188`.
+- Source and mirror are byte-identical (Git blob SHA `0acb8c80c81aca237061cda32c93e9d00ac20200`). Verified UTF-8 Web SHA-256: `dbed77e68fd0004c4c5ef7b67ec347f0e6f6251a26198559c904ba67ed52e41d`.
+- Feed PR [#645](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/645) merged as `5874f948025b1688a3046fcc715e45f0b3a88736`. Live `latest.json` advertises **Web Update 562** with the matching Web SHA-256. APK remains **My Diary 1.0.228 / versionCode 227**, APK SHA-256 unchanged; no APK build, signing, or release.
+- Static verification: popup uses `role=alertdialog`, × click removes the popup, every former status message path now calls the popup, Save button handler and Add Widget handler remain, and source/mirror/feed metadata match.
+- **Phone Test: PENDING** — after Me → Check for Update, test a successful Settings Save, the validation message (no shortcut selected), and an Add Widget status; verify each appears in the popup, × closes it, and Widget Settings remains open. Do not mark PASS until user confirms.
+
+---
+
 # Web Update 561 — My Memories Cancel × Exact Centering — Phone Test PASS — 2026-12-02
 
 - Corrected only the **📒 My Memories edit-mode × cancel button** after the prior 40×40px adjustment did not visually center the × glyph. The button is now **36×36px** and uses `display:inline-flex` with `align-items:center` and `justify-content:center` plus `line-height:1` so the × is centered horizontally and vertically inside its own button.
