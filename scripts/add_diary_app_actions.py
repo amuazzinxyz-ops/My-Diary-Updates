@@ -1821,6 +1821,7 @@ if "diary-close-glyph-centering" not in html:
     if "</head>" not in html:
         raise SystemExit("Diary HTML head closing tag missing")
     html = html.replace("</head>", close_alignment_style + "\n</head>", 1)
+# Web Update 569 owns the Smart Reminder interval controls; validate rather than injecting duplicate controls here.
 smart_repeat_required = (
     "value:'weekly'},t('repeatWeekly')",
     "value:'monthly'},t('repeatMonthly')",
