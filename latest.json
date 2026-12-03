@@ -7,8 +7,8 @@
   "sha256": "611ed009ab75689bbab1ca9ee1ba23f545e1f87c47afb46a02b0b9a75711c347",
   "releaseNotes": "My Diary 1.0.228: cumulative rebuild over the installed My Diary 1.0.227 / Web 549 state, embedding the exact published Web Update 549 bundle. Corrected native startup recovery no longer re-arms rollback on ordinary cold starts; newly downloaded Web bundles still receive startup health verification and one-time rollback protection. Existing app identity, notes, photos, PINs, locks, widgets, reminders, and saved data are preserved.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 564,
+  "webVersion": 565,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "fe5a6d0678e5a042edac467ac62ba44bfe3295d5f393b99f16d21445570b79a5",
-  "webReleaseNotes": "My Documents and My Memories: successful saves now show the same centered Save ho gaya popup already used by Personal Calendar. Existing save text, save handlers, validation/error messages, other modules, and app data remain unchanged."
+  "webSha256": "70c96d7a7a52d95eaf0d9590698b767b417e997a109a7ae19d6d0b43729232cf",
+  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
 }
