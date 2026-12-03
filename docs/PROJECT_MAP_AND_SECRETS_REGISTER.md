@@ -7,7 +7,7 @@
 - Safety backup branch: `backup/pre-documents-date-favourite-buttons-2026-12-03`. Feature branch: `feat/documents-date-favourite-buttons-2026-12-03`.
 - Feature PR [#650](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/650) merged to Main as `48bca129164ad6c746ffd228216d29cd6a47b921`. Web-only publisher workflow [47021377896](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47021377896) completed **SUCCESS**. `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `a046162f0c98294663e722a398f52bbba982b7ec`). Live `latest.json` advertises **Web Update 565** with Web SHA-256 `70c96d7a7a52d95eaf0d9590698b767b417e997a109a7ae19d6d0b43729232cf`. APK remains **My Diary 1.0.228 / versionCode 227**, APK SHA-256 unchanged `611ed009ab75689bbab1ca9ee1ba23f545e1f87c47afb46a02b0b9a75711c347`; no APK build, signing, or release.
 - Static checks: Date field and edit-date wiring present; Favourite persistence and top sorting present (including search); text-fit CSS applied to the three My Documents action buttons; existing document open/download handlers and successful-save popup retained.
-- **Phone Test: PENDING** — after Me → Check for Update, verify date selection/edit, Favourite toggle and top ordering, button widths, and existing document open/download/save still work.
+- **Phone Test: PASS** — user confirmed on 2026-12-03. Date selection/edit, Favourite toggle and top ordering, text-fit buttons, and existing document open/download/save tested successfully.
 
 ---
 
