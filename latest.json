@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 566,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "2869409281b4258021322095be51db6928129d88c8f1e81831d0fb0bfc61a534",
+  "webSha256": "3b996adbd11cd35a45958c79c18e3877f9792528525476ff7d259ed8d73b6287",
   "webReleaseNotes": "Web Update 566: My Documents edit-mode Cancel × button and stable search results directly below the Search Box. Existing document data, date, Favourite, file open/download, and My Memories behaviour preserved. Web-only update; APK unchanged."
 }
