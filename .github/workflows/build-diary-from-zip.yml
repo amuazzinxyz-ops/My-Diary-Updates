@@ -1,4 +1,4 @@
-# Approved release build: publish signed Diary 1.0.229/228 with exact published Web Update 568 and corrected reminder repeat scheduling.
+# Approved release build: publish signed Diary 1.0.230/229 with exact published Web Update 568 and corrected total-ring repeat scheduling.
 name: Build Diary APK from uploaded project ZIP
 
 on:
@@ -187,12 +187,14 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           source=Path("scripts/add_diary_app_actions.py").read_text(encoding="utf-8")
-          required=("scheduleReminderDaily","repeatDaily: Boolean = false","dailyAnchorAt: Long = atMillis","nextDailyAt","diary_reminder_repeat_daily","if (!repeatDaily && customDaysCsv.isBlank()) DiaryReminderScheduler.cancel(context, id)","snoozeUsed + 1 < snoozeLimit","snoozeUsed + 1, repeatDaily, dailyAnchorAt, customDaysCsv","val nextSnoozeUsed = (snoozeUsed + 1).coerceAtMost(snoozeLimit)","DiaryReminderSoundService.start(context, soundUri, ringDurationSeconds, ringVolumePercent)","DiaryReminderScheduler.scheduleAutoSnooze(","System.currentTimeMillis() + snoozeMinutes.toLong() * 60L * 1000L","if (restoreAt > 0L && snoozeUsed + 1 < snoozeLimit)","privateLockerBiometricAlias","BiometricPrompt.CryptoObject(cipher)","enablePrivateLockerFingerprint","authenticatePrivateLockerFingerprint","privateLockerBiometricKey","notifyPrivateLockerFingerprintResult")
+          required=("scheduleReminderDaily","repeatDaily: Boolean = false","dailyAnchorAt: Long = atMillis","nextDailyAt","diary_reminder_repeat_daily","if (!repeatDaily && customDaysCsv.isBlank()) DiaryReminderScheduler.cancel(context, id)","snoozeUsed + 1 < snoozeLimit","snoozeUsed + 1, repeatDaily, dailyAnchorAt, customDaysCsv","val nextSnoozeUsed = (snoozeUsed + 1).coerceAtMost(snoozeLimit)","if (nextSnoozeUsed + 1 < snoozeLimit)","DiaryReminderSoundService.start(context, soundUri, ringDurationSeconds, ringVolumePercent)","DiaryReminderScheduler.scheduleAutoSnooze(","System.currentTimeMillis() + snoozeMinutes.toLong() * 60L * 1000L","if (restoreAt > 0L && snoozeUsed + 1 < snoozeLimit)","privateLockerBiometricAlias","BiometricPrompt.CryptoObject(cipher)","enablePrivateLockerFingerprint","authenticatePrivateLockerFingerprint","privateLockerBiometricKey","notifyPrivateLockerFingerprintResult")
           required += ("scheduleReminderCustom", "customDaysCsv: String = \"\")", "nextCustomAt", "diary_reminder_custom_days_csv", "if (!repeatDaily && customDaysCsv.isBlank()) DiaryReminderScheduler.cancel(context, id)", "nextCustomAt(dailyAnchorAt, customDaysCsv)", "customDaysCsv !in setOf(\"weekly\", \"monthly\", \"yearly\")", "\"weekly\" ->", "\"monthly\" ->", "\"yearly\" ->")
           missing=[x for x in required if x not in source]
           if missing: raise SystemExit("BLOCKED: native Smart Reminder repeat implementation guard incomplete: "+", ".join(missing))
           if "snoozeUsed < snoozeLimit" in source:
               raise SystemExit("BLOCKED: old repeat-count logic still excludes the first ring")
+          if "if (nextSnoozeUsed < snoozeLimit)" in source:
+              raise SystemExit("BLOCKED: auto-repeat schedules one extra ring beyond the selected total")
           for total in (0, 3, 5, 10):
               used = 0
               rings = 1
@@ -572,7 +574,7 @@ jobs:
       - name: Apply independent Diary Android identity
         run: python3 scripts/apply_diary_identity.py
 
-      - name: Set approved Diary release version 1.0.229 (versionCode 228)
+      - name: Set approved Diary release version 1.0.230 (versionCode 229)
         working-directory: diary-project
         run: |
           python3 - <<'PY'
@@ -580,12 +582,12 @@ jobs:
           from pathlib import Path
           p = Path("app/build.gradle.kts")
           s = p.read_text(encoding="utf-8")
-          s, code_count = re.subn(r'versionCode\s*=\s*\d+', 'versionCode = 228', s, count=1)
-          s, name_count = re.subn(r'versionName\s*=\s*"[^"]+"', 'versionName = "1.0.229"', s, count=1)
+          s, code_count = re.subn(r'versionCode\s*=\s*\d+', 'versionCode = 229', s, count=1)
+          s, name_count = re.subn(r'versionName\s*=\s*"[^"]+"', 'versionName = "1.0.230"', s, count=1)
           if code_count != 1 or name_count != 1:
               raise SystemExit("Could not safely set exactly one Android versionCode/versionName")
           p.write_text(s, encoding="utf-8")
-          print("Set Diary release versionName=1.0.229, versionCode=228")
+          print("Set Diary release versionName=1.0.230, versionCode=229")
           PY
 
       - name: Fail closed unless source version matches the approved next Diary release
@@ -607,11 +609,11 @@ jobs:
           name = one(r'versionName\s*=\s*"([^"]+)"', "versionName")
           if package != "com.personal.diaryapp" or meta.get("packageName") != package:
               raise SystemExit("BLOCKED: APK package and update metadata do not match")
-          if code != 228 or name != "1.0.229":
-              raise SystemExit(f"BLOCKED: expected approved APK version 1.0.229/228, found {name}/{code}")
+          if code != 229 or name != "1.0.230":
+              raise SystemExit(f"BLOCKED: expected approved APK version 1.0.230/229, found {name}/{code}")
           feed_version = (int(meta.get("versionCode", 0)), meta.get("versionName"))
-          if feed_version != (227, "1.0.228") or int(meta.get("webVersion", 0)) != 568:
-              raise SystemExit(f"BLOCKED: update feed must be My Diary 1.0.228/227 with Web Update 568 before building: {feed_version}")
+          if feed_version != (228, "1.0.229") or int(meta.get("webVersion", 0)) != 568:
+              raise SystemExit(f"BLOCKED: update feed must be My Diary 1.0.229/228 with Web Update 568 before building: {feed_version}")
           print(f"PASS: package={package}, release={name}/{code}; feed state is approved: {feed_version}")
           PY
 
@@ -736,7 +738,7 @@ jobs:
           echo "Release APK certificate matches the previously supplied SHA-256 fingerprint."
           rm -f app/diary-release.jks
 
-      - name: Publish verified Diary update 1.0.229 after release verification PASS
+      - name: Publish verified Diary update 1.0.230 after release verification PASS
         if: env.DIARY_RELEASE_READY == 'true'
         shell: bash
         run: |
@@ -745,7 +747,7 @@ jobs:
           test -s "$APK"
           SHA256="$(sha256sum "$APK" | awk '{print $1}')"
           cp "$APK" /tmp/My-Diary-verified.apk
-          printf '1.0.229\n228\n%s\n' "$SHA256" > /tmp/diary-release-version.txt
+          printf '1.0.230\n229\n%s\n' "$SHA256" > /tmp/diary-release-version.txt
           git fetch origin main
           git checkout -f -B diary-publish-main origin/main
           python3 - <<'PY'
@@ -753,7 +755,7 @@ jobs:
           from pathlib import Path
           meta = json.loads(Path("latest.json").read_text(encoding="utf-8"))
           feed_version = (int(meta.get("versionCode", 0)), meta.get("versionName"))
-          if meta.get("packageName") != "com.personal.diaryapp" or feed_version != (227, "1.0.228") or int(meta.get("webVersion", 0)) != 568:
+          if meta.get("packageName") != "com.personal.diaryapp" or feed_version != (228, "1.0.229") or int(meta.get("webVersion", 0)) != 568:
               raise SystemExit(f"BLOCKED: live main feed is neither the installed baseline nor the approved target release: {feed_version}")
           lines = Path("/tmp/diary-release-version.txt").read_text(encoding="utf-8").splitlines()
           meta["appName"] = "My Diary"
@@ -762,17 +764,17 @@ jobs:
           meta["versionCode"] = int(lines[1])
           meta["apkUrl"] = "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/My-Diary.apk"
           meta["sha256"] = lines[2]
-          meta["releaseNotes"] = "My Diary 1.0.229: cumulative update over My Diary 1.0.228 / Web Update 568, embedding the exact published Web 568 bundle and cumulative Web Updates 550–568. Personal Calendar and Smart Reminder Repeat Limit now count the first ring in the selected total. Smart Reminder adds native Weekly, Monthly, and Yearly repeats. Existing package identity, signing certificate, PINs, notes, photos, widgets, and saved data are preserved."
+          meta["releaseNotes"] = "My Diary 1.0.230: update over My Diary 1.0.229 / Web Update 568. Corrects Smart Reminder and Personal Calendar Repeat Limit so the initial ring is included and automatic repeats stop at the selected total. Retains native Weekly, Monthly, and Yearly Smart Reminder schedules and existing package identity, signing certificate, PINs, notes, photos, widgets, and saved data."
           meta["webSha256"] = hashlib.sha256(Path("web-source/index.html").read_bytes()).hexdigest()
           Path("latest.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           PY
           cp /tmp/My-Diary-verified.apk My-Diary.apk
-          cp /tmp/My-Diary-verified.apk My-Diary-1.0.229.apk
+          cp /tmp/My-Diary-verified.apk My-Diary-1.0.230.apk
           python3 -m json.tool latest.json >/dev/null
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add My-Diary.apk My-Diary-1.0.229.apk latest.json
-          git commit -m "Publish My Diary update 1.0.229"
+          git add My-Diary.apk My-Diary-1.0.230.apk latest.json
+          git commit -m "Publish My Diary update 1.0.230"
           git push origin HEAD:main
       - name: Upload unsigned Release APK for private owner-side signing
         if: env.DIARY_RELEASE_READY != 'true'
@@ -787,7 +789,7 @@ jobs:
         if: env.DIARY_RELEASE_READY == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: My-Diary-1.0.229-signed-APK
+          name: My-Diary-1.0.230-signed-APK
           path: diary-project/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 30
@@ -803,7 +805,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: My-Diary-1.0.229-debug-APK
+          name: My-Diary-1.0.230-debug-APK
           path: diary-project/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
