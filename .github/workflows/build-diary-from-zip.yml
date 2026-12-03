@@ -164,7 +164,7 @@ jobs:
               raise SystemExit("BLOCKED: ringtone volume is not saved by both reminder forms")
           if html.count("ringVolume:") != 10:
               raise SystemExit("BLOCKED: ringtone-volume label is missing from one or more language dictionaries")
-          if "name:'repeatDaily'" not in html or "record.repeatDaily=repeatDailySelect.value==='daily'" not in html or "scheduleReminderDaily" not in html or "record.repeatCustomDays" not in html or "scheduleReminderCustom" not in html or "diary-me-repeat-days-wrap" not in html or "record.repeatInterval" not in html or "repeatWeekly" not in html or "repeatMonthly" not in html or "repeatYearly" not in html:
+          if "name:'repeatDaily'" not in html or "record.repeatDaily=repeatDailySelect.value==='daily'" not in html or "scheduleReminderDaily" not in html or "record.repeatCustomDays" not in html or "scheduleReminderCustom" not in html or "diary-me-repeat-days-wrap" not in html:
               raise SystemExit("BLOCKED: Smart Reminder repeat UI/native bridge is incomplete")
           if '<style id="my-memories-box-text-dark-bold">' not in html or '#diaryMeFeatureModal.diary-me-feature-memories .diary-me-feature-card' not in html or 'font-weight:900!important;' not in html:
               raise SystemExit("BLOCKED: Web Update 549 My Memories saved-card dark bold text styling is missing")
@@ -217,6 +217,22 @@ jobs:
           print("PASS: optional Pattern Lock setup, 3x3 grid, PIN fallback and recovery preservation markers verified")
           PY
           python3 scripts/add_diary_app_actions.py
+          python3 - <<'PY'
+          from pathlib import Path
+          html = Path("diary-project/app/src/main/assets/index.html").read_text(encoding="utf-8")
+          required = (
+              "value:'weekly'},t('repeatWeekly')",
+              "value:'monthly'},t('repeatMonthly')",
+              "value:'yearly'},t('repeatYearly')",
+              "record.repeatInterval=['weekly','monthly','yearly'].indexOf(repeatDailySelect.value)>=0?repeatDailySelect.value:'';",
+              "bridge.scheduleReminderCustom(record.id,record.title,record.details||'',triggerAt,record.soundUri||'',record.snoozeMinutes,record.snoozeLimit,record.ringDurationSeconds,record.ringVolumePercent,record.repeatInterval)",
+              "record.repeatInterval|| (record.repeatDaily?'daily':'none')",
+          )
+          missing = [item for item in required if item not in html]
+          if missing:
+              raise SystemExit("BLOCKED: APK Smart Reminder Weekly/Monthly/Yearly UI, edit, save or native scheduling is missing: " + ", ".join(missing))
+          print("PASS: APK-only Smart Reminder Weekly, Monthly and Yearly choices persist, edit and call native repeat scheduling")
+          PY
           python3 - <<'PY'
           from pathlib import Path
           import hashlib
@@ -446,7 +462,7 @@ jobs:
           required = ("DIARY_WEB_STARTUP_RECOVERY_V1", "prepareDiaryWebStartupRecovery()", "scheduleDiaryWebStartupHealthCheck(view: WebView)", "restorePreviousDiaryHtml(): Boolean", "handleDiaryWebStartupFailure(reason: String)", "showNativeDiaryRepairDialog(reason: String)", "webStartupPending", "pendingWebVersion", "previousWebVersion", "forceDownloadedWebBundle", "recoveryPinnedBundleVersion", "onReceivedError", "diaryMyNotesOverlay", "current.exists() && !current.delete()", "diaryHomeEntryHost", "APK wala safe Diary kholein", "web-bundle-version.txt")
           missing = [item for item in required if item not in kotlin]
           if missing or bundle_version != "568":
-              raise SystemExit("BLOCKED: Emergency Recovery or embedded Web 549 version guard missing: " + ", ".join(missing) + "; bundle version=" + bundle_version)
+              raise SystemExit("BLOCKED: Emergency Recovery or embedded Web 568 version guard missing: " + ", ".join(missing) + "; bundle version=" + bundle_version)
           print("PASS: native Emergency Recovery, startup health check, previous-bundle rollback, APK-bundled repair path and embedded Web 568 marker verified")
           PY
           python3 - <<'PY'
