@@ -1,3 +1,16 @@
+# Web Update 565 — My Documents Date + Favourite + Text-Fit Buttons — Phone Test Pending — 2026-12-03
+
+- In **📁 My Documents**, added a selectable **Date** field matching My Memories. Existing documents can be edited to change their date; existing records without a date continue to fall back to today's date.
+- Added **⭐ Favourite** to each My Documents record. Favourite status is saved on the existing record, favourited documents move to the top, and remain first while search results are shown. Existing My Memories Favourite behaviour is retained.
+- My Documents record-action row now uses the same content-sized button layout as My Memories: **Edit, Favourite, Delete** widths follow their text. No forced equal-width buttons.
+- Scope is limited to My Documents date input/editing, Favourite state/sorting, and record-action sizing. Existing file selection/save, open, image preview, download, search, save popup, file blobs and other record fields remain intact. No changes to My Memories, other modules, PINs/locks, native APK code, or saved file data.
+- Safety backup branch: `backup/pre-documents-date-favourite-buttons-2026-12-03`. Feature branch: `feat/documents-date-favourite-buttons-2026-12-03`.
+- Source/mirror publication is left to the existing web-only publisher workflow so it increments the web version and updates `latest.json`; no APK build, signing, or release.
+- Static checks: Date field and edit-date wiring present; Favourite persistence and top sorting present (including search); text-fit CSS applied to the three My Documents action buttons; existing document open/download handlers and successful-save popup retained.
+- **Phone Test: PENDING** — after Me → Check for Update, verify date selection/edit, Favourite toggle and top ordering, button widths, and existing document open/download/save still work.
+
+---
+
 # Web Update 564 — My Documents + My Memories Save Success Popup — Phone Test Pending — 2026-12-03
 
 - In **📁 My Documents** and **📒 My Memories**, a successful Save now uses the same existing centered success popup used by Personal Calendar. The displayed message remains language-dependent exactly as before (Roman Hindi: **Save ho gaya.**); only its presentation changes from inline status text to the existing popup.
