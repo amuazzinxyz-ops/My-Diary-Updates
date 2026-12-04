@@ -1,4 +1,4 @@
-# Private Locker — Center Save Button — Web 572 — Phone Test Pending — 2026-12-04
+# Private Locker — Center Save Button — Web 572 — Phone Test PASS — 2026-12-04
 
 - User requested the `💾 Mehfooz Save Karein` button be horizontally centered instead of left-aligned.
 - Changed only the Private Locker save/edit button alignment: added `margin-inline:auto` and `justify-self:center`. Kept content-fit width, max-width, safe wrapping, height, padding, colors, border, shadow, and both button labels unchanged. The same style applies in normal save and edit-save mode.
@@ -8,7 +8,7 @@
 - No APK build or release. APK remains 1.0.231 / versionCode 230.
 - Live `latest.json` advertises **Web Update 572**, SHA-256 `e706f2a4ad9d40d489c9648a7bbf1cc78139b4510fab7f90b138f65256fede89`. Source and mirror are byte-identical (Git blob SHA `309dcc01c14ccb82308cfea842a6dab34450785c`). Web-only publisher workflow [#831](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47249999363) completed **SUCCESS**.
 - APK remains **1.0.231 / versionCode 230**, SHA-256 unchanged `b7a6c9ae19ea90b0ac4c66bb85b6b51c356c3d60f69b279da6ca85f36f034df8`; no APK build or release.
-- **Phone Test: PENDING.** After Me → Check for Update, visually confirm the save button is centered on the phone in both normal save and edit mode, with no text clipping. Do not mark PASS until user confirms.
+- **Phone Test: PASS — user-confirmed on 2026-12-04.** User confirmed the centered save button works after updating through Me → Check for Update.
 
 ---
 
