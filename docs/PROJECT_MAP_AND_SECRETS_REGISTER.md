@@ -1609,3 +1609,13 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - **Phone Test: PASS — user-confirmed on 2026-12-04.** User confirmed that the My Documents-style Edit Cancel × behavior works on the phone in all three sections: ⏰ Smart Reminder, 📅 Personal Calendar, and 💰 My Kharcha.
 - This confirms the published Web Update 576 implementation only. The × placement/appearance and cancel behavior were tested by the user; tapping × cancels the edit and clears the unsaved changes while preserving the saved record.
 - No additional source change, web version increment, APK build, signing, or release was performed for this phone-test confirmation. APK remains My Diary 1.0.231 / versionCode 230.
+
+
+# Personal Calendar + Smart Reminder Search Stability — Web 577 — Phone Test Pending — 2026-12-04
+
+- User reported that saved entries shift position while searching in 📅 Personal Calendar and ⏰ Smart Reminder. Inspection of Web Update 576 identified two causes: the results list was moved between positions depending on whether the search query was empty, and each keystroke rebuilt the full results list.
+- Corrective change: keep the Calendar and Reminder results list in its fixed content position. Add search haystack metadata to their existing result cards and filter those cards in place by toggling visibility, rather than rebuilding or relocating the list on each keystroke. Search continues to cover the existing title, category, details, date, time, type, and amount fields.
+- The existing Calendar/Reminder sort order, entry actions, edit/delete behavior, reminder scheduling, and saved records are not intentionally changed. No data-write operation is added to search.
+- Source and mirror are updated together in this branch and must be verified byte-identical before merge. Safety backup branch: `backup/pre-calendar-reminder-search-stability-web576-2026-12-04`. Feature branch: `fix/calendar-reminder-search-stability-web577`.
+- Web Update 576 was the starting baseline. APK remains My Diary 1.0.231 / versionCode 230; no APK change or build is part of this web-only correction.
+- **Phone Test: PENDING.** After Web Update 577 is published, user must test search in both sections and confirm the Search Bar and entries remain in place while typing, clearing the query, and viewing results. Do not mark PASS before explicit user confirmation.
