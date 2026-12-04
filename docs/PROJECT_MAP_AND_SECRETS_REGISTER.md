@@ -1588,3 +1588,17 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - Web-only publisher workflow [#47362600311](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47362600311) completed **SUCCESS**. `latest.json` advertises Web Update **575**, SHA-256 `03a4e3a4ab4421e609b1eeee321fb7edc76b6e45a1f2412634e4c44ee4e41e86`. `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `e7637c02451416c9ffd5911cebca4cc2427b4753`).
 - APK remains **My Diary 1.0.231 / versionCode 230**, SHA-256 `b7a6c9ae19ea90b0ac4c66bb85b6b51c356c3d60f69b279da6ca85f36f034df8`; no APK build, signing, modification, or release was performed.
 - **Phone Test: PENDING — NOT marked PASS.** User confirmation is required that Note Save shows the popup, displays the diagnostic counts and Copy button, and stays open until `×` is tapped.
+
+---
+
+# My Documents-style Edit Cancel × — Smart Reminder, Personal Calendar, My Kharcha — Web 576 — Phone Test Pending — 2026-12-04
+
+- User instruction: first remove the incorrect implementation, then make the three sections match 📁 My Documents exactly in button design, size, and placement, with unsaved edited values cleared on ×.
+- Reverted the earlier incorrect attempt completely to the exact Web Update 575 baseline before beginning this corrected implementation. The pre-correct baseline is preserved on branch backup/pre-correct-edit-cancel-x-web575-2026-12-04.
+- Inspected the existing My Documents implementation and the edit handlers for Smart Reminder, Personal Calendar, and My Kharcha. Corrected the earlier scope mistake: each edit handler now finds the × inside its own edit form with querySelector, rather than referencing a form-builder-local variable from the list-rendering scope.
+- Reused the exact My Documents Cancel × button markup, inline CSS, shared Save action-row wrapper, dimensions, and side-by-side placement. The × appears only while editing. Tapping × resets unsaved form values, clears _editingRecord, restores Add text, hides ×, and resets each section's transient controls/defaults. The cancellation path does not call the storage write function; the saved record remains unchanged.
+- Existing My Documents and My Memories cancel behavior retained. No other feature or unrelated section changed.
+- PR #668 merged as 029e47b5e7c90e1ab9a31a4a4d9e943852775810. Only web-source/index.html and diary-web/index.html changed; source and mirror are byte-identical (Git blob SHA 05249e1355136595db90da7269a6df96dcb82f6c).
+- Web-only publisher workflow #839 (https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47371736069) completed SUCCESS. latest.json advanced from Web Update 575 to Web Update 576. Source SHA-256: 0a5fdf588fe8c86e9e12b1c2e72680c4f882385a0968b7e48e3294246d6892b3.
+- APK remains My Diary 1.0.231 / versionCode 230, SHA-256 unchanged b7a6c9ae19ea90b0ac4c66bb85b6b51c356c3d60f69b279da6ca85f36f034df8. No APK build, signing, or release.
+- Phone Test: PENDING. User must install Web Update 576 through Me → Check for Update, then test all three sections: enter Edit, change several fields, tap ×, confirm the form returns to Add and edited values are cleared, then reopen the original entry and confirm all previously saved values remain intact. Also confirm the × is in the same position and has the same appearance as My Documents. Do not mark PASS until user confirmation.
