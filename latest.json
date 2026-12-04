@@ -7,8 +7,8 @@
   "sha256": "b7a6c9ae19ea90b0ac4c66bb85b6b51c356c3d60f69b279da6ca85f36f034df8",
   "releaseNotes": "My Diary 1.0.231: update over My Diary 1.0.230 / Web Update 569. Corrects Smart Reminder and Personal Calendar Repeat Limit so the initial ring is included and automatic repeats stop at the selected total. Retains native Weekly, Monthly, and Yearly Smart Reminder schedules and existing package identity, signing certificate, PINs, notes, photos, widgets, and saved data.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 577,
+  "webVersion": 578,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "d6a8f89fa55d9a4d3d297d50f98d6110d7f7f10eace8dc4bd843e1445106d111",
-  "webReleaseNotes": "My Diary Web Update 577: Personal Calendar and Smart Reminder search results now stay in a fixed position. Typing filters existing entries in place instead of rebuilding and moving the list. Multi-word search remains supported. Web-only update; APK unchanged."
+  "webReleaseNotes": "My Diary Web Update 578: Personal Calendar and Smart Reminder saved entries remain directly below the search bar at all times. Search filters existing entries in place without moving the list while typing or clearing. Web-only update; APK unchanged."
 }
