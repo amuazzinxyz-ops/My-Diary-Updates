@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 572,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "e706f2a4ad9d40d489c9648a7bbf1cc78139b4510fab7f90b138f65256fede89",
+  "webSha256": "479b90aa765f7b60ab65c936fb4da5df76ef6a4bdf9e303724fc114bba4a2b5d",
   "webReleaseNotes": "Web Update 572: Centers the Private Locker “💾 Mehfooz Save Karein” button horizontally. The edit-save button is centered too. Button text, content-fit width, wrapping, colors, border, shadow, and save behavior remain unchanged. No PIN, popup, encryption, validation, or saved-entry logic changes."
 }
