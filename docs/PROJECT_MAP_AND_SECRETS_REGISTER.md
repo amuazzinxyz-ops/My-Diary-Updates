@@ -1,3 +1,17 @@
+# My Documents + My Memories — Search Image Stability — Web 573 — Phone Test Pending — 2026-12-04
+
+- User reported that searching in My Documents and My Memories correctly brings the matching entry into view, but the image inside the entry shifts/reloads on each typed character.
+- Root cause confirmed in `renderMeFeatureList`: every search input rebuilt the complete card list, revoked image object URLs, and recreated image elements.
+- Changed search behavior for only `documents` and `memories`: after initial card render, subsequent typing filters existing cards in place using precomputed searchable text. The image DOM nodes remain mounted, so typing does not recreate/reload their images. My Documents relevance ordering and original order when clearing search are retained; Favourite-first ordering and multi-word matching remain.
+- No entry records, image blobs, IndexedDB storage, upload/download, save/edit/delete, or other Diary sections changed.
+- Backup branch: `backup/documents-memories-search-image-stability-before-web573-2026-12-04`. Feature branch: `fix/documents-memories-search-image-stability-web573-2026-12-04`.
+- Source: `web-source/index.html`; mirror synchronized to `diary-web/index.html`.
+- Static verification: search-ready filter path, card search metadata, multi-word matching, document relevance ordering, and reset-to-original ordering checked. Phone visual test pending.
+- No APK build or release. APK remains **1.0.231 / versionCode 230**.
+- **Phone Test: PENDING.** User should update via Me → Check for Update and test repeated typing in both My Documents and My Memories; confirm that the same matched entry stays correctly placed and its image no longer jumps/reloads.
+
+---
+
 # Private Locker — Center Save Button — Web 572 — Phone Test PASS — 2026-12-04
 
 - User requested the `💾 Mehfooz Save Karein` button be horizontally centered instead of left-aligned.
