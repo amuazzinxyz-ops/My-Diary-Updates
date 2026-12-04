@@ -3094,11 +3094,11 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
   function clearMeFeatureUrls(){meFeatureObjectUrls.forEach(function(u){URL.revokeObjectURL(u);});meFeatureObjectUrls=[];}
   function applyMeFeatureSearch(kind){
    if(kind!=='memories'&&kind!=='documents')return;
-   var query=(meFeatureSearchInput&&meFeatureSearchInput.value||'').trim().toLowerCase(),words=query.split(/\\s+/).filter(Boolean);
+   var query=(meFeatureSearchInput&&meFeatureSearchInput.value||'').trim().toLowerCase(),words=query.split(/\s+/).filter(Boolean);
    var cards=Array.prototype.slice.call(meFeatureList.querySelectorAll('.diary-me-feature-card'));
    cards.forEach(function(card){var hay=card.getAttribute('data-search-haystack')||'';card.hidden=!!(words.length&&!words.every(function(word){return hay.indexOf(word)>=0;}));});
    var visible=cards.filter(function(card){return !card.hidden;});
-   if(kind==='documents'&&words.length){function rank(card){var title=card.getAttribute('data-search-title')||'',file=card.getAttribute('data-search-file')||'';if(words.every(function(word){return title.indexOf(word)>=0;}))return 0;if(words.every(function(word){return file.indexOf(word)>=0;}))return 1;if(words.every(function(word){return (title+' '+file).indexOf(word)>=0;}))return 2;return 3;}visible.sort(function(a,b){return Number(b.getAttribute('data-search-favourite')==='true')-Number(a.getAttribute('data-search-favourite')==='true')||rank(a)-rank(b);});visible.forEach(function(card){meFeatureList.appendChild(card);});}
+   if(kind==='documents'){if(words.length){function rank(card){var title=card.getAttribute('data-search-title')||'',file=card.getAttribute('data-search-file')||'';if(words.every(function(word){return title.indexOf(word)>=0;}))return 0;if(words.every(function(word){return file.indexOf(word)>=0;}))return 1;if(words.every(function(word){return (title+' '+file).indexOf(word)>=0;}))return 2;return 3;}visible.sort(function(a,b){return Number(b.getAttribute('data-search-favourite')==='true')-Number(a.getAttribute('data-search-favourite')==='true')||rank(a)-rank(b);});}else{visible.sort(function(a,b){return Number(a.getAttribute('data-search-order')||0)-Number(b.getAttribute('data-search-order')||0);});}visible.forEach(function(card){meFeatureList.appendChild(card);});}
    var empty=meFeatureList.querySelector('.diary-me-feature-empty');
    if(!visible.length){if(!empty){empty=mfEl('p',{class:'diary-me-feature-empty'},mf('empty'));meFeatureList.appendChild(empty);}empty.hidden=false;}else if(empty){empty.hidden=true;}
   }
@@ -3124,7 +3124,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
     if(kind==='calendar'||kind==='reminders')records.sort(function(a,b){return Number(!!b.pinned)-Number(!!a.pinned)||String(b.date||'').localeCompare(String(a.date||''))||((b.created||0)-(a.created||0));});
     if(kind==='documents'&&query){records.sort(function(a,b){function rank(x){var title=String(x.title||'').toLowerCase(),file=String(x.fileName||'').toLowerCase();if(queryWords.every(function(w){return title.indexOf(w)>=0;}))return 0;if(queryWords.every(function(w){return file.indexOf(w)>=0;}))return 1;if(queryWords.every(function(w){return (title+' '+file).indexOf(w)>=0;}))return 2;return 3;}return Number(!!b.isFavourite)-Number(!!a.isFavourite)||rank(a)-rank(b);});}
     if(!records.length)meFeatureList.appendChild(mfEl('p',{class:'diary-me-feature-empty'},mf('empty')));
-    records.forEach(function(record){
+    records.forEach(function(record,recordIndex){
      var card=mfEl('article',{class:'diary-me-feature-card'});
       if(kind==='memories'||kind==='documents'){
        card.setAttribute('data-diary-memory-favourite',record.isFavourite?'true':'false');
@@ -3132,6 +3132,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
        card.setAttribute('data-search-title',String(record.title||'').toLowerCase());
        card.setAttribute('data-search-file',String(record.fileName||'').toLowerCase());
        card.setAttribute('data-search-favourite',record.isFavourite?'true':'false');
+       card.setAttribute('data-search-order',String(recordIndex));
       }
      var recordEditButton=null;
      if(meFeatureBulkEdit&&(kind==='calendar'||kind==='reminders')){
