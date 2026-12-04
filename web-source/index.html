@@ -3119,6 +3119,19 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
    var cards=Array.prototype.slice.call(meFeatureList.querySelectorAll('.diary-me-feature-card'));
    cards.forEach(function(card){var hay=card.getAttribute('data-search-haystack')||'',hide=!!(words.length&&!words.every(function(word){return hay.indexOf(word)>=0;}));card.style.setProperty('display',hide?'none':'flex','important');});
    var visible=cards.filter(function(card){return card.style.display!=='none';});
+   if(kind==='calendar'||kind==='reminders'){
+    function matchRank(card){
+     if(!words.length)return 0;
+     var title=card.getAttribute('data-search-title')||'',hay=card.getAttribute('data-search-haystack')||'';
+     if(words.every(function(word){return title===word;}))return 0;
+     if(words.every(function(word){return title.indexOf(word)===0;}))return 1;
+     if(words.every(function(word){return title.indexOf(word)>=0;}))return 2;
+     if(words.every(function(word){return hay.indexOf(word)>=0;}))return 3;
+     return 4;
+    }
+    visible.sort(function(a,b){return matchRank(a)-matchRank(b)||Number(a.getAttribute('data-search-order')||0)-Number(b.getAttribute('data-search-order')||0);});
+    visible.forEach(function(card){meFeatureList.appendChild(card);});
+   }
    if(kind==='documents'){if(words.length){function rank(card){var title=card.getAttribute('data-search-title')||'',file=card.getAttribute('data-search-file')||'';if(words.every(function(word){return title.indexOf(word)>=0;}))return 0;if(words.every(function(word){return file.indexOf(word)>=0;}))return 1;if(words.every(function(word){return (title+' '+file).indexOf(word)>=0;}))return 2;return 3;}visible.sort(function(a,b){return Number(b.getAttribute('data-search-favourite')==='true')-Number(a.getAttribute('data-search-favourite')==='true')||rank(a)-rank(b);});}else{visible.sort(function(a,b){return Number(a.getAttribute('data-search-order')||0)-Number(b.getAttribute('data-search-order')||0);});}visible.forEach(function(card){meFeatureList.appendChild(card);});}
    var empty=meFeatureList.querySelector('.diary-me-feature-empty');
    if(!visible.length){if(!empty){empty=mfEl('p',{class:'diary-me-feature-empty'},mf('empty'));meFeatureList.appendChild(empty);}empty.style.removeProperty('display');}else if(empty){empty.style.setProperty('display','none','important');}
@@ -3149,7 +3162,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
     records.forEach(function(record,recordIndex){
      var card=mfEl('article',{class:'diary-me-feature-card'});
       if(kind==='memories'||kind==='documents'||kind==='calendar'||kind==='reminders'){
-      card.setAttribute('data-search-haystack',[record.title,record.category,record.details,record.date,record.time,record.fileName,record.type,record.amount,record.incomeAmount,record.expenseAmount].join(' ').toLowerCase());
+      card.setAttribute('data-search-haystack',[record.title,record.category,record.details,record.date,record.time,record.fileName,record.type,record.amount,record.incomeAmount,record.expenseAmount].join(' ').toLowerCase());card.setAttribute('data-search-title',String(record.title||'').toLowerCase());card.setAttribute('data-search-order',String(recordIndex));
      }
      if(kind==='memories'||kind==='documents'){
        card.setAttribute('data-diary-memory-favourite',record.isFavourite?'true':'false');
