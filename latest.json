@@ -10,5 +10,5 @@
   "webVersion": 574,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "342401ee93c4fb6dab34e2159c4b6b828c916b2112e1e11b428ee79783de646d",
-  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
+  "webReleaseNotes": "Web Update 574: Restores visible progress, completion, and error popups for My Diary Backup and Backup Restore. Existing status-popup observer is used; Private Locker popup behavior and all backup data, native save bridge, restore logic, and saved data remain unchanged."
 }
