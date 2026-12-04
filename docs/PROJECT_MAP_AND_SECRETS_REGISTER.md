@@ -1,3 +1,16 @@
+# Private Locker — All Messages Popup — Web 570 — Phone Test Pending — 2026-12-04
+
+- Scope: In **🔐 Private Locker**, all status/message text is now shown in a centered, dismissible popup instead of inline status text. This includes entry save/edit success and errors; PIN setup/change/mismatch/invalid PIN; Favourite Name missing/incorrect/verification and recovery messages; lock ON/OFF; Pattern setup/validation; Fingerprint; and storage/backup/restore and other error/status messages.
+- Existing message wording, validation flow, PIN/recovery logic, encryption/decryption, saved-entry format, IndexedDB data, and dedicated successful-entry-save popup are retained. The change is confined to Private Locker message presentation in `web-source/index.html`; no other Diary module or MUAZZIN project was changed.
+- Safety backup branch: `backup/pre-private-locker-all-messages-popup-2026-12-04`. Register backup branch: `backup/register-before-private-locker-web570-2026-12-04`. Feature branch: `fix/private-locker-all-messages-popup-2026-12-04`.
+- Feature PR [#659](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/659) merged to Main as `1dedaf245ea978cafb22ca3ee7ecef62d0d7c12f`. Web-only publisher workflow run [#47247720731](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47247720731) completed **SUCCESS**.
+- Live `latest.json` advertises **Web Update 570** with Web SHA-256 `f521e045ff2e393769b2a7a0cc1f72d13247a98973414e0b69d3f40a69208d47`. `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `b0fbfc2d54fc5b3618eff1a92e8076594c37a46e`).
+- APK remains **My Diary 1.0.231 / versionCode 230**; APK SHA-256 unchanged `b7a6c9ae19ea90b0ac4c66bb85b6b51c356c3d60f69b279da6ca85f36f034df8`. **No APK build, signing, or release.**
+- Static source checks: all non-empty `status` and `patternStatus` text assignments in the Private Locker message flow route through the popup helper; the wrong-PIN message uses the same popup; the dedicated save-success popup and encryption/decryption functions remain present.
+- **Phone Test: PENDING.** After **Me → Check for Update**, test successful new entry save, edit-save, wrong PIN, wrong Favourite Name, PIN change, Pattern/Fingerprint if enabled, and error feedback. Confirm every message appears in a popup and the underlying Locker operations/data still work. Do not mark PASS until the user confirms.
+
+---
+
 # Smart Reminder Weekly / Monthly / Yearly — Web 569 + APK 1.0.231 — Phone Test PASS — 2026-12-03
 
 - **Phone Test: PASS — user confirmed on 2026-12-03.** Record the installed My Diary 1.0.231 / versionCode 230 phone test as PASS.
