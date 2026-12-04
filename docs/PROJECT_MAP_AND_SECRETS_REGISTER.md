@@ -1,3 +1,14 @@
+# Private Locker — Remove Unnecessary Success Popups + Text-Fit Save Button — Web 571 — Phone Test Pending — 2026-12-04
+
+- Scope: Corrected the Web 570 over-triggering of Private Locker popups. A successful PIN unlock now opens the Locker without the extra “Private Locker khul gaya” popup. Status/progress text routed through `privateLockerSetStatus` now opens a popup only for error-colored messages; successful/neutral progress text (including a correct Favourite Name verification step) does not interrupt the user. Wrong PIN / wrong Favourite Name and other error messages remain popups. The dedicated successful entry-save popup remains.
+- Save button now sizes to its text using content-fit width, remains within the available screen width, and wraps safely on narrow screens. Edit mode label is `💾 Tabdeeli Mehfooz Karein`; normal mode remains `💾 Mehfooz Save Karein`.
+- Only `web-source/index.html` and its required identical mirror `diary-web/index.html` are changed. Encryption/decryption, validation, saved-entry structure, and data logic are unchanged. No APK build or release; APK remains 1.0.231 / versionCode 230.
+- Safety backup branch: `backup/pre-locker-popup-no-success-and-save-button-fit-2026-12-04`. Feature branch: `fix/locker-popup-no-extra-success-button-fit-2026-12-04`.
+- Static source checks: unlock-success popup removed; neutral/success status text no longer triggers popups through the status helper; error status still routes to popup; save-success popup remains; encryption/decryption functions remain; text-fit save button and edit label present.
+- **Phone Test: PENDING.** After Me → Check for Update, verify correct PIN opens without popup, correct Favourite Name proceeds without popup, wrong PIN/name still show popup, saving a new entry still shows its success popup, and save/edit buttons fit their text without clipping. Do not mark PASS until user confirms.
+
+---
+
 # Private Locker — All Messages Popup — Web 570 — Phone Test Pending — 2026-12-04
 
 - Scope: In **🔐 Private Locker**, all status/message text is now shown in a centered, dismissible popup instead of inline status text. This includes entry save/edit success and errors; PIN setup/change/mismatch/invalid PIN; Favourite Name missing/incorrect/verification and recovery messages; lock ON/OFF; Pattern setup/validation; Fingerprint; and storage/backup/restore and other error/status messages.
