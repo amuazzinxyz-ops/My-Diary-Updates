@@ -9,21 +9,6 @@
 - A new feature is **not complete** merely because the new part works; it is complete only when the requested change works and the relevant old functionality is verified to remain intact. Phone Test remains pending until the user explicitly confirms it.
 - This permanent rule does not authorize unrelated edits. Preserve all existing work and user data; never make assumptions about acceptable breakage.
 
-
----
-
-# My Documents-style Edit Cancel × — Smart Reminder, Personal Calendar, My Kharcha — Web 576 — Phone Test Pending — 2026-12-04
-
-- User requested that the existing 📁 My Documents Edit Cancel × behavior be checked first and then matched in ⏰ Smart Reminder, 📅 Personal Calendar, and 💰 My Kharcha.
-- Inspected the existing My Documents implementation in web-source/index.html: the × is hidden outside edit mode; on edit it appears beside Save; tapping it resets the form, clears _editingRecord, restores the Add label, hides ×, and does not write or alter the saved entry. The existing My Memories cancel behavior is retained too.
-- Added the same Edit Cancel × control to Smart Reminder, Personal Calendar, and My Kharcha. Cancel resets the unsaved form values and clears edit state without saving. Reminder/calendar-specific transient controls are reset too: recurrence selectors and custom-day selections, sound label, snooze/ring settings, and date/time defaults. Existing reminder scheduling and calendar alarm changes remain confined to the existing Save flow.
-- Only web-source/index.html and its required identical mirror diary-web/index.html changed. PR #667 merged as 272f43dadb65c2c84a3ed766a32e80a1c4641b19. Diff: 27 additions / 6 deletions in each of the two files. Source and mirror are byte-identical (Git blob SHA 4916440e1207d9829863c81876edcf23d34b6761).
-- Safety backup branch: backup/pre-edit-cancel-x-all-me-sections-web575-2026-12-04. Feature branch: fix/edit-cancel-x-calendar-reminders-kharcha-2026-12-04.
-- Static checks confirm the shared × control, reset and edit-state clearing, visibility in all three requested sections, section-specific control resets, hiding × after Save, and restoration of the My Documents document-file required state. No interactive phone/browser test was performed here.
-- Web-only publisher workflow #838 (https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47370004636) completed SUCCESS. The workflow repaired the feed checksum but did not increment the version because the source/mirror were already identical; latest.json was then explicitly advanced from Web Update 575 to Web Update 576 with source SHA-256 dcf386324bd0271e6c4e37675b5b732490f217524eb1555cf2a68f07cef84f74.
-- APK remains My Diary 1.0.231 / versionCode 230, SHA-256 unchanged b7a6c9ae19ea90b0ac4c66bb85b6b51c356c3d60f69b279da6ca85f36f034df8. No APK build, signing, or release.
-- Phone Test: PENDING. After Me → Check for Update, edit one entry in each of Smart Reminder, Personal Calendar, and My Kharcha; change several fields, tap ×, confirm Add mode returns, then reopen the original entry and verify every saved value is unchanged. Also verify × remains hidden when not editing and is hidden after a successful Save. Do not mark PASS until the user confirms.
-
 ---
 
 # My Diary Backup Button — Restore Visible Backup / Restore Status — Web 574 — Phone Test PASS — 2026-12-04
