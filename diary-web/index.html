@@ -5059,7 +5059,7 @@ if(patternPanel)box.appendChild(patternPanel);
   return restoreFeatureRecords().then(function(){return window.diaryPrivateLockerBackupAPI.restore(privateLocker);}).then(function(lockerResult){added.privateLocker=lockerResult;return added;});
  }
  function exportNotes(){
-  var status=document.getElementById('diaryMyNotesStatus');function show(message){if(status)status.textContent=String(message||'');}
+  var status=document.getElementById('diaryMyNotesStatus');function show(message){if(status)privateLockerSetStatus(status,String(message||''));}
   show('My Diary backup ki taiyaari ho rahi hai…');
   if(typeof diaryMeFeatureAllForBackup!=='function'){show('Backup nahi bana: Diary storage abhi initialize nahi hui. My Documents kholkar dobara koshish karein.');return;}
   diaryMeFeatureAllForBackup('documents').then(function(documents){show('My Documents ka backup taiyaar ho raha hai…');return diaryPrepareFeatureBackup(documents,function(i,total){show('My Documents: '+i+'/'+total+' files taiyaar ho rahi hain…');});})
@@ -5072,7 +5072,7 @@ if(patternPanel)box.appendChild(patternPanel);
  }
  function importNotes(e){
   var file=e.target.files&&e.target.files[0];if(!file)return;var reader=new FileReader();
-  reader.onload=function(){var status=document.getElementById('diaryMyNotesStatus'),previousRaw=localStorage.getItem(KEY);function show(message){if(status)status.textContent=String(message||'');}show('Backup restore ki taiyaari ho rahi hai…');
+  reader.onload=function(){var status=document.getElementById('diaryMyNotesStatus'),previousRaw=localStorage.getItem(KEY);function show(message){if(status)privateLockerSetStatus(status,String(message||''));}show('Backup restore ki taiyaari ho rahi hai…');
    try{
     var obj=JSON.parse(String(reader.result||'')),incoming=Array.isArray(obj)?obj:obj.notes;
     var documents=Array.isArray(obj.myDocuments)?obj.myDocuments:[],memories=Array.isArray(obj.myMemories)?obj.myMemories:[],calendar=Array.isArray(obj.myCalendar)?obj.myCalendar:[],reminders=Array.isArray(obj.myReminders)?obj.myReminders:[],kharcha=Array.isArray(obj.myKharcha)?obj.myKharcha:[],privateLocker=obj.privateLocker||null;
