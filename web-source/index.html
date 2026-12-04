@@ -2163,7 +2163,29 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
   function privateLockerUnwrapMaster(passphrase,wrapped){return privateLockerDerive(passphrase,privateLockerUnB64(wrapped.salt)).then(function(key){return crypto.subtle.decrypt({name:'AES-GCM',iv:privateLockerUnB64(wrapped.iv)},key,privateLockerUnB64(wrapped.cipher)).then(function(raw){return new Uint8Array(raw);});});}
   function privateLockerEncrypt(key,value){var iv=privateLockerRandom(12),data=new TextEncoder().encode(JSON.stringify(value));return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},key,data).then(function(cipher){return {iv:privateLockerB64(iv),cipher:privateLockerB64(new Uint8Array(cipher))};});}
   function privateLockerDecrypt(key,record){return crypto.subtle.decrypt({name:'AES-GCM',iv:privateLockerUnB64(record.iv)},key,privateLockerUnB64(record.cipher)).then(function(data){return JSON.parse(new TextDecoder().decode(data));});}
-  function privateLockerMessage(msg,bad){privateLockerStatus.hidden=false;privateLockerStatus.textContent=msg;privateLockerStatus.style.color=bad?'#a11':'#17633c';}
+  function privateLockerShowMessagePopup(msg,bad){
+   if(msg===undefined||msg===null||String(msg)==='')return;
+   var existing=privateLockerModal.querySelector('[data-private-locker-message-popup]');
+   if(existing)existing.remove();
+   privateLockerStatus.textContent='';privateLockerStatus.hidden=true;
+   var overlay=el('div',{'data-private-locker-message-popup':'true','role':'presentation',style:'position:fixed;inset:0;z-index:100011;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(20,12,32,.48);box-sizing:border-box;'});
+   var card=el('section',{role:'alertdialog','aria-modal':'true','aria-label':'Private Locker message',style:'position:relative;width:min(100%,380px);box-sizing:border-box;padding:24px 18px 20px;border:2px solid '+(bad?'#c77':'#d4af37')+';border-radius:20px;background:linear-gradient(145deg,#fffdf5,#f4eaff);color:#2f174b;text-align:center;box-shadow:inset 0 2px 0 #fff,0 5px 0 #9b7415,0 14px 30px rgba(0,0,0,.28);'});
+   var close=el('button',{type:'button','aria-label':'Popup band karein',style:'position:absolute;top:7px;right:9px;width:36px;height:36px;border:1px solid #b9a4d0;border-radius:10px;background:linear-gradient(145deg,#fff,#eee3fa);color:#392052;font-size:27px;font-weight:900;line-height:1;box-shadow:0 2px 0 #b9a4d0;'},'×');
+   var heading=el('strong',{style:'display:block;margin:4px 34px 12px;font-size:18px;font-weight:1000;color:'+(bad?'#8f2424':'#3b2059')+';'},bad?'⚠️ Private Locker':'🔐 Private Locker');
+   var body=el('p',{style:'margin:0 2px 4px;font-size:15px;line-height:1.55;font-weight:800;color:#2f174b;'},String(msg));
+   function dismiss(){overlay.remove();}
+   close.addEventListener('click',dismiss);
+   overlay.addEventListener('click',function(event){if(event.target===overlay)dismiss();});
+   card.append(close,heading,body);overlay.appendChild(card);privateLockerModal.appendChild(overlay);close.focus();
+  }
+  function privateLockerMessage(msg,bad){privateLockerShowMessagePopup(msg,bad);}
+  function privateLockerSetStatus(status,msg){
+   status.textContent='';
+   if(msg!==undefined&&msg!==null&&String(msg)!==''){
+    var color=String(status.style.color||'').toLowerCase();
+    privateLockerMessage(msg,color==='#a11'||color==='rgb(170, 17, 17)');
+   }
+  }
   function privateLockerShowSavedPopup(){
    var message='🔐 Aapki Private Entry surakshit save ho gayi hai. Aapki likhai Encryption ke saath surakshit rakhi gayi hai.';
    privateLockerStatus.textContent='';privateLockerStatus.hidden=true;
@@ -2251,12 +2273,12 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
    var status=el('div',{style:'min-height:22px;color:#a11;font-weight:800;'});
    var save=el('button',{type:'button',style:'min-height:44px;border:2px solid #b18b32;border-radius:10px;background:linear-gradient(145deg,#fff4bd,#e5c76c);font-weight:900;'},'Naya PIN Save Karein');
    save.addEventListener('click',function(){
-    if(!/^[0-9]{4}$/.test(a.value)||a.value!==b.value){status.textContent='Dono 4 digit PIN ek jaise daalein.';return;}
+    if(!/^[0-9]{4}$/.test(a.value)||a.value!==b.value){privateLockerSetStatus(status,'Dono 4 digit PIN ek jaise daalein.');return;}
     save.disabled=true;
     privateLockerWrapMaster(raw,a.value).then(function(pinWrap){
      var next=Object.assign({},config,{pin:pinWrap,pinDigits:4,updated:Date.now()});
      return privateLockerPut('meta',next).then(function(){return privateLockerFinishUnlock(raw);});
-    }).catch(function(e){status.textContent=e.message||'Naya PIN save nahi hua.';}).finally(function(){save.disabled=false;});
+    }).catch(function(e){privateLockerSetStatus(status,e.message||'Naya PIN save nahi hua.');}).finally(function(){save.disabled=false;});
    });
    wrap.append(a,b,status,save);privateLockerGate.appendChild(wrap);a.focus();
   }
@@ -2271,14 +2293,14 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
    function submitPin(){
     if(busy||(pin.value.length!==4&&pin.value.length!==6))return;
     busy=true;var value=pin.value;pin.disabled=true;verifyAction.disabled=true;
-    var pinInvalid=false;privateLockerUnwrapMaster(value,config.pin).then(function(raw){return privateLockerFinishUnlock(raw);},function(){pinInvalid=true;status.textContent='';pin.value='';showDiaryErrorMessage('PIN galat hai.');}).catch(function(e){status.textContent=e&&e.message?e.message:'Locker nahi khul saka.';}).finally(function(){busy=false;pin.disabled=false;verifyAction.disabled=false;if(pinInvalid)pin.focus();});
+    var pinInvalid=false;privateLockerUnwrapMaster(value,config.pin).then(function(raw){return privateLockerFinishUnlock(raw);},function(){pinInvalid=true;status.textContent='';pin.value='';privateLockerMessage('PIN galat hai.',true);}).catch(function(e){privateLockerSetStatus(status,e&&e.message?e.message:'Locker nahi khul saka.');}).finally(function(){busy=false;pin.disabled=false;verifyAction.disabled=false;if(pinInvalid)pin.focus();});
    }
    verifyAction.addEventListener('click',submitPin);
    pin.addEventListener('input',function(){pin.value=String(pin.value||'').replace(/[^0-9]/g,'').slice(0,6);var expectedDigits=Number(config.pinDigits)===6?6:4;if(pin.value.length===expectedDigits&&!explicitPinConfirmation)submitPin();});wrap.appendChild(status);
    if(config.pattern){
     var patternTitle=el('strong',{},'Ya Pattern se kholein');
     var patternStatus=el('div',{style:'min-height:20px;color:#a11;font-weight:800;'});
-    var grid=makeDiaryPatternGrid(function(value){privateLockerUnwrapMaster(value,config.pattern).then(privateLockerFinishUnlock).catch(function(){patternStatus.textContent='Pattern galat hai. Dobara banayein.';});},function(){patternStatus.textContent='Kam se kam 4 dots chunein.';});
+    var grid=makeDiaryPatternGrid(function(value){privateLockerUnwrapMaster(value,config.pattern).then(privateLockerFinishUnlock).catch(function(){privateLockerSetStatus(patternStatus,'Pattern galat hai. Dobara banayein.');});},function(){privateLockerSetStatus(patternStatus,'Kam se kam 4 dots chunein.');});
     wrap.append(patternTitle,grid,patternStatus);
    }
    if(config.fingerprint&&((config.fingerprintMode==='webauthn-prf'&&config.fingerprintCredentialId)|| (window.DiaryAppActions&&typeof DiaryAppActions.authenticatePrivateLockerFingerprint==='function'))){
@@ -2329,25 +2351,25 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
     if(stage===0)return;
     if(stage===1||stage===2){entry.value=String(entry.value||'').replace(/[^0-9]/g,'').slice(0,4);if(entry.value.length!==4)return;
      if(stage===1){pinValue=entry.value;showStage(2);return;}
-     if(entry.value!==pinValue){status.style.color='#a11';status.textContent='Dono PIN ek jaise nahi hain. Dobara PIN likhein.';entry.value='';entry.focus();return;}
+     if(entry.value!==pinValue){status.style.color='#a11';privateLockerSetStatus(status,'Dono PIN ek jaise nahi hain. Dobara PIN likhein.');entry.value='';entry.focus();return;}
      showStage(3);
     }
    });
    advance.addEventListener('click',function(){
     if(busy||stage!==0)return;
-    var recovery=privateLockerNormalizeRecovery(entry.value);if(!recovery){status.textContent='Purana Favourite Name likhein.';entry.focus();return;}
-    busy=true;advance.disabled=true;status.style.color='#604b78';status.textContent='Favourite Name verify ho raha hai…';
-    privateLockerUnwrapMaster(recovery,config.recovery).then(function(unwrapped){raw=unwrapped;showStage(1);}).catch(function(){status.style.color='#a11';status.textContent='Favourite Name galat hai. Dobara likhein.';entry.value='';entry.focus();}).finally(function(){busy=false;advance.disabled=false;});
+    var recovery=privateLockerNormalizeRecovery(entry.value);if(!recovery){privateLockerSetStatus(status,'Purana Favourite Name likhein.');entry.focus();return;}
+    busy=true;advance.disabled=true;status.style.color='#604b78';privateLockerSetStatus(status,'Favourite Name verify ho raha hai…');
+    privateLockerUnwrapMaster(recovery,config.recovery).then(function(unwrapped){raw=unwrapped;showStage(1);}).catch(function(){status.style.color='#a11';privateLockerSetStatus(status,'Favourite Name galat hai. Dobara likhein.');entry.value='';entry.focus();}).finally(function(){busy=false;advance.disabled=false;});
    });
    go.addEventListener('click',function(){
     if(busy)return;
     var newRecovery=privateLockerNormalizeRecovery(entry.value);
-    if(!newRecovery){status.textContent='Naya Favourite Name likhein.';entry.focus();return;}
-    busy=true;go.disabled=true;status.style.color='#17633c';status.textContent='Naya PIN aur Favourite Name mehfooz kiya ja raha hai…';
+    if(!newRecovery){privateLockerSetStatus(status,'Naya Favourite Name likhein.');entry.focus();return;}
+    busy=true;go.disabled=true;status.style.color='#17633c';privateLockerSetStatus(status,'Naya PIN aur Favourite Name mehfooz kiya ja raha hai…');
     Promise.all([privateLockerWrapMaster(raw,pinValue),privateLockerWrapMaster(raw,newRecovery)]).then(function(wrapped){
      var next=Object.assign({},config,{pin:wrapped[0],recovery:wrapped[1],pinDigits:4,updated:Date.now()});
      return privateLockerPut('meta',next).then(function(){return privateLockerFinishUnlock(raw);});
-    }).catch(function(e){status.style.color='#a11';status.textContent=e&&e.message?e.message:'Naya PIN aur Favourite Name save nahi hua. Purana data surakshit hai.';busy=false;go.disabled=false;});
+    }).catch(function(e){status.style.color='#a11';privateLockerSetStatus(status,e&&e.message?e.message:'Naya PIN aur Favourite Name save nahi hua. Purana data surakshit hai.');busy=false;go.disabled=false;});
    });
    wrap.append(heading,entry,status,advance,go);privateLockerGate.appendChild(wrap);entry.focus();
   }
@@ -2358,7 +2380,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
    var heading=el('strong',{},'Diary Lock jaisa Pattern banayein');
    var status=el('div',{style:'min-height:22px;color:#a11;font-weight:800;'});
    var first='';
-   var grid=makeDiaryPatternGrid(function(value){if(!first){first=value;heading.textContent='Wahi Pattern dobara banayein';status.textContent='';return;}if(value!==first){first='';heading.textContent='Naya Pattern banayein';status.textContent='Pattern match nahi hua. Dobara banayein.';return;}privateLockerWrapMaster(privateLockerRawKey,value).then(function(pattern){return privateLockerGet('meta','config').then(function(config){config.pattern=pattern;return privateLockerPut('meta',config);});}).then(function(){privateLockerMessage('Pattern set ho gaya. Ab Locker PIN ya Pattern se khulega.',false);if(!privateLockerCompleteExternalAction())privateLockerShowEntries();}).catch(function(e){status.textContent=e.message||'Pattern save nahi hua.';});},function(){status.textContent='Kam se kam 4 dots chunein.';});
+   var grid=makeDiaryPatternGrid(function(value){if(!first){first=value;heading.textContent='Wahi Pattern dobara banayein';status.textContent='';return;}if(value!==first){first='';heading.textContent='Naya Pattern banayein';privateLockerSetStatus(status,'Pattern match nahi hua. Dobara banayein.');return;}privateLockerWrapMaster(privateLockerRawKey,value).then(function(pattern){return privateLockerGet('meta','config').then(function(config){config.pattern=pattern;return privateLockerPut('meta',config);});}).then(function(){privateLockerMessage('Pattern set ho gaya. Ab Locker PIN ya Pattern se khulega.',false);if(!privateLockerCompleteExternalAction())privateLockerShowEntries();}).catch(function(e){privateLockerSetStatus(status,e.message||'Pattern save nahi hua.');});},function(){privateLockerSetStatus(status,'Kam se kam 4 dots chunein.');});
    var cancel=el('button',{type:'button'},'Radd Karein');cancel.addEventListener('click',privateLockerCancelExternalAction);
    wrap.append(heading,grid,status,cancel);privateLockerContent.replaceChildren(wrap);wrap.scrollIntoView({behavior:'smooth',block:'start'});
   }
@@ -2386,7 +2408,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
    var cancel=el('button',{type:'button',style:'min-height:42px;padding:8px 13px;border:1px solid #b9a4d0;border-radius:10px;background:#f2eafb;font-weight:800;color:#43245f;'},'Radd Karein');
    cancel.addEventListener('click',privateLockerCancelExternalAction);
    confirmOff.addEventListener('click',function(){
-    if(!privateLockerRawKey){status.textContent='PIN verify dobara karein.';return;}
+    if(!privateLockerRawKey){privateLockerSetStatus(status,'PIN verify dobara karein.');return;}
     confirmOff.disabled=true;
     privateLockerGet('meta','config').then(function(current){
      if(!current||!privateLockerConfigValid(current))throw new Error('Locker PIN setting nahi mili.');
@@ -2396,7 +2418,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
     }).then(function(){
      privateLockerMessage('Private Locker Lock OFF ho gaya. Ab Locker bina PIN khulega.',false);
      privateLockerCompleteExternalAction();
-    }).catch(function(e){status.textContent=e&&e.message?e.message:'Lock OFF nahi ho saka.';}).finally(function(){confirmOff.disabled=false;});
+    }).catch(function(e){privateLockerSetStatus(status,e&&e.message?e.message:'Lock OFF nahi ho saka.');}).finally(function(){confirmOff.disabled=false;});
    });
    actions.append(confirmOff,cancel);wrap.append(status,actions);privateLockerGate.appendChild(wrap);
   }
@@ -2426,14 +2448,14 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
     entry.value=String(entry.value||'').replace(/[^0-9]/g,'').slice(0,4);
     if(entry.value.length!==4)return;
     if(stage===0){pinValue=entry.value;showStage(1);return;}
-    if(entry.value!==pinValue){status.textContent='Dono PIN ek jaise nahi hain. Dobara PIN likhein.';entry.value='';entry.focus();return;}
+    if(entry.value!==pinValue){privateLockerSetStatus(status,'Dono PIN ek jaise nahi hain. Dobara PIN likhein.');entry.value='';entry.focus();return;}
     showStage(2);
    });
    save.addEventListener('click',function(){
     if(busy||stage!==2)return;
     var name=privateLockerNormalizeRecovery(entry.value);
-    if(!name){status.textContent='PIN recovery ke liye Favourite Name likhein.';entry.focus();return;}
-    busy=true;save.disabled=true;status.style.color='#17633c';status.textContent='Naya PIN aur Favourite Name mehfooz kiya ja raha hai…';
+    if(!name){privateLockerSetStatus(status,'PIN recovery ke liye Favourite Name likhein.');entry.focus();return;}
+    busy=true;save.disabled=true;status.style.color='#17633c';privateLockerSetStatus(status,'Naya PIN aur Favourite Name mehfooz kiya ja raha hai…');
     Promise.all([privateLockerWrapMaster(raw,pinValue),privateLockerWrapMaster(raw,name)]).then(function(w){
      var next=Object.assign({},config);next.pin=w[0];next.pinDigits=4;next.recovery=w[1];next.lockDisabled=false;delete next.unlockedKey;
      return privateLockerPut('meta',next).then(function(){
@@ -2441,7 +2463,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
       privateLockerGate.replaceChildren(privateLockerPinForm(next));
       privateLockerMessage('Naya PIN aur Favourite Name save ho gaya. Private Locker ka Lock ON hai.',false);
      });
-    }).catch(function(e){status.style.color='#a11';status.textContent=e&&e.message?e.message:'Naya PIN save nahi ho saka. Purana Locker data surakshit hai.';busy=false;save.disabled=false;});
+    }).catch(function(e){status.style.color='#a11';privateLockerSetStatus(status,e&&e.message?e.message:'Naya PIN save nahi ho saka. Purana Locker data surakshit hai.');busy=false;save.disabled=false;});
    });
    wrap.append(heading,entry,status,save);privateLockerGate.appendChild(wrap);entry.focus();
    return Promise.resolve(true);
@@ -3370,8 +3392,8 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
     var copyLabel=document.createElement('span');copyLabel.textContent='Copy Link';copyLabel.style.cssText='font-size:11px;line-height:1.1;font-weight:800;color:#174a30;white-space:nowrap;';
     var copy=document.createElement('button');copy.type='button';copy.textContent='📋';copy.setAttribute('aria-label','Copy app link');copy.title='Copy link';copy.style.cssText='flex:0 0 42px;width:42px;height:42px;border:1px solid #b99a42;border-radius:9px;background:linear-gradient(145deg,#fff8dc,#f0d98b);font-size:22px;cursor:pointer;';
     var status=document.createElement('div');status.setAttribute('aria-live','polite');status.style.cssText='min-height:19px;margin:8px 0 12px;font-size:12px;font-weight:700;color:#17633c;';
-    function fallbackCopy(){var temp=document.createElement('textarea');temp.value=shareMessage;temp.setAttribute('readonly','');temp.style.cssText='position:fixed;left:-9999px;top:0;opacity:0;';document.body.appendChild(temp);temp.select();var ok=false;try{ok=!!document.execCommand('copy');}catch(err){}if(temp.parentNode)temp.parentNode.removeChild(temp);status.textContent=ok?'✓ Link copied':'Copy nahi ho saka';}
-    copy.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(shareMessage).then(function(){status.textContent='✓ Link copied';}).catch(fallbackCopy);}else fallbackCopy();});
+    function fallbackCopy(){var temp=document.createElement('textarea');temp.value=shareMessage;temp.setAttribute('readonly','');temp.style.cssText='position:fixed;left:-9999px;top:0;opacity:0;';document.body.appendChild(temp);temp.select();var ok=false;try{ok=!!document.execCommand('copy');}catch(err){}if(temp.parentNode)temp.parentNode.removeChild(temp);privateLockerSetStatus(status,ok?'✓ Link copied':'Copy nahi ho saka');}
+    copy.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(shareMessage).then(function(){privateLockerSetStatus(status,'✓ Link copied');}).catch(fallbackCopy);}else fallbackCopy();});
     var actions=document.createElement('div');actions.style.cssText='display:flex;justify-content:flex-end;gap:9px;margin-top:2px;';
     var close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label','Close');close.style.cssText='min-width:46px;padding:10px 15px;border:1px solid #9eaaa0;border-radius:9px;background:#fff;color:#34513e;font-size:22px;font-weight:900;';
     close.addEventListener('click',function(){shade.remove();});
@@ -3529,8 +3551,8 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
     var copy=document.createElement('button');copy.type='button';copy.textContent='📋 Copy';copy.style.cssText='min-width:104px;min-height:42px;padding:8px 16px;border:2px solid #7540b8;border-radius:10px;background:linear-gradient(145deg,#fff,#e9dcf8);color:#45216f;font-size:15px;font-weight:900;box-shadow:0 3px 0 #7540b8;';
     copy.addEventListener('click',function(ev){
      ev.preventDefault();ev.stopPropagation();
-     function fallbackCopy(){var ta=document.createElement('textarea');ta.value=reportText;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;left:-9999px;top:0;';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy');}catch(_){ok=false;}ta.remove();status.textContent=ok?'✓ Copied':'Copy nahi ho saka';}
-     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(reportText).then(function(){status.textContent='✓ Copied';}).catch(fallbackCopy);}else fallbackCopy();
+     function fallbackCopy(){var ta=document.createElement('textarea');ta.value=reportText;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;left:-9999px;top:0;';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy');}catch(_){ok=false;}ta.remove();privateLockerSetStatus(status,ok?'✓ Copied':'Copy nahi ho saka');}
+     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(reportText).then(function(){privateLockerSetStatus(status,'✓ Copied');}).catch(fallbackCopy);}else fallbackCopy();
     });
     footer.append(status,copy);report.append(header,body,footer);meHost.appendChild(report);
    }else{body=report.querySelector('#diaryUpdateReportText');status=report.querySelector('#diaryUpdateReportStatus');}
@@ -3869,10 +3891,10 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
   var first='',stage='first';
   var grid=makeDiaryPatternGrid(function(value){
    if(stage==='first'){first=value;stage='confirm';heading.textContent=t('patternConfirm');status.textContent='';return;}
-   if(value!==first){first='';stage='first';heading.textContent=t('patternSet');status.textContent=t('patternMismatch');return;}
+   if(value!==first){first='';stage='first';heading.textContent=t('patternSet');privateLockerSetStatus(status,t('patternMismatch'));return;}
    try{localStorage.setItem(DIARY_MASTER_PATTERN_KEY,value);if(shade.parentNode)shade.parentNode.removeChild(shade);var toggle=document.getElementById('diaryPatternSettingToggle');if(toggle)toggle.checked=true;var settingsStatus=document.getElementById('diaryLockSettingsStatus');if(settingsStatus)settingsStatus.textContent=t('lockSettingsSaved');}
-   catch(e){first='';stage='first';heading.textContent=t('patternSet');status.textContent=t('storageUnavailable');}
-  },function(){status.textContent=t('patternNeedDots');});
+   catch(e){first='';stage='first';heading.textContent=t('patternSet');privateLockerSetStatus(status,t('storageUnavailable'));}
+  },function(){privateLockerSetStatus(status,t('patternNeedDots'));});
   var cancel=el('button',{type:'button'},t('closeLabel'));cancel.style.cssText='width:100%;padding:10px;margin-top:8px;border:1px solid #8b5acb;border-radius:10px;background:#eee5ff;color:#4b287e;font-weight:900;';
   cancel.addEventListener('click',function(){if(shade.parentNode)shade.parentNode.removeChild(shade);var toggle=document.getElementById('diaryPatternSettingToggle');if(toggle)toggle.checked=!!localStorage.getItem(DIARY_MASTER_PATTERN_KEY);});
   card.appendChild(heading);card.appendChild(hint);card.appendChild(grid);card.appendChild(status);card.appendChild(cancel);shade.appendChild(card);document.body.appendChild(shade);
@@ -3912,26 +3934,26 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
   });
   fingerprintRow.toggle.addEventListener('change',function(){
    if(fingerprintRow.toggle.checked){
-    if(!hasPin()){fingerprintRow.toggle.checked=false;status.textContent=t('fingerprintNeedLock');return;}
+    if(!hasPin()){fingerprintRow.toggle.checked=false;privateLockerSetStatus(status,t('fingerprintNeedLock'));return;}
     var bridge=window.DiaryAppActions,available=false;
     try{available=!!(bridge&&typeof bridge.canUseFingerprint==='function'&&bridge.canUseFingerprint());}catch(e){}
-    if(!available){fingerprintRow.toggle.checked=false;status.textContent=t('fingerprintUnavailable');return;}
-    try{localStorage.setItem(DIARY_FINGERPRINT_ENABLED_KEY,'1');status.textContent=t('lockSettingsSaved');}
-    catch(e){fingerprintRow.toggle.checked=false;status.textContent=t('storageUnavailable');}
+    if(!available){fingerprintRow.toggle.checked=false;privateLockerSetStatus(status,t('fingerprintUnavailable'));return;}
+    try{localStorage.setItem(DIARY_FINGERPRINT_ENABLED_KEY,'1');privateLockerSetStatus(status,t('lockSettingsSaved'));}
+    catch(e){fingerprintRow.toggle.checked=false;privateLockerSetStatus(status,t('storageUnavailable'));}
    }else{
-    try{localStorage.removeItem(DIARY_FINGERPRINT_ENABLED_KEY);status.textContent=t('lockSettingsSaved');}
-    catch(e){status.textContent=t('storageUnavailable');}
+    try{localStorage.removeItem(DIARY_FINGERPRINT_ENABLED_KEY);privateLockerSetStatus(status,t('lockSettingsSaved'));}
+    catch(e){privateLockerSetStatus(status,t('storageUnavailable'));}
    }
    sync();
   });
   patternRow.toggle.addEventListener('change',function(){
    if(patternRow.toggle.checked){
-    if(!hasPin()){patternRow.toggle.checked=false;status.textContent=t('patternNeedLock');return;}
+    if(!hasPin()){patternRow.toggle.checked=false;privateLockerSetStatus(status,t('patternNeedLock'));return;}
     if(!localStorage.getItem(DIARY_MASTER_PATTERN_KEY))configureDiaryPattern();
     else sync();
    }else{
-    try{localStorage.removeItem(DIARY_MASTER_PATTERN_KEY);status.textContent=t('lockSettingsSaved');}
-    catch(e){status.textContent=t('storageUnavailable');}
+    try{localStorage.removeItem(DIARY_MASTER_PATTERN_KEY);privateLockerSetStatus(status,t('lockSettingsSaved'));}
+    catch(e){privateLockerSetStatus(status,t('storageUnavailable'));}
     sync();
    }
   });
@@ -4100,7 +4122,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
   var shade=document.getElementById('diaryDiaryUnlockShade');
   if(success){if(shade&&shade.parentNode)shade.parentNode.removeChild(shade);openDiaryPanel();diaryFinishPendingWidgetTarget();return;}
   var status=shade&&shade.querySelector('#diaryDiaryUnlockFingerprintStatus');
-  if(status)status.textContent=message==='cancelled'?t('fingerprintCancelled'):t('fingerprintFailed');
+  if(status)privateLockerSetStatus(status,message==='cancelled'?t('fingerprintCancelled'):t('fingerprintFailed'));
  };
  function showDiaryUnlock(){
   var old=document.getElementById('diaryDiaryUnlockShade');if(old&&old.parentNode)old.parentNode.removeChild(old);
@@ -4153,7 +4175,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
    patternPanel=el('div',{class:'diary-pattern-panel'});
    patternPanel.appendChild(el('div',{class:'diary-pattern-hint'},t('patternHint')));
    patternStatus=el('div',{class:'diary-pattern-status','aria-live':'polite'});
-   var patternGrid=makeDiaryPatternGrid(function(value){if(value===patternSaved){if(shade.parentNode)shade.parentNode.removeChild(shade);openDiaryPanel();diaryFinishPendingWidgetTarget();}else patternStatus.textContent=t('patternWrong');},function(){patternStatus.textContent=t('patternNeedDots');});
+   var patternGrid=makeDiaryPatternGrid(function(value){if(value===patternSaved){if(shade.parentNode)shade.parentNode.removeChild(shade);openDiaryPanel();diaryFinishPendingWidgetTarget();}else privateLockerSetStatus(patternStatus,t('patternWrong'));},function(){privateLockerSetStatus(patternStatus,t('patternNeedDots'));});
    patternPanel.appendChild(patternGrid);patternPanel.appendChild(patternStatus);
    pinArea.appendChild(el('div',{class:'diary-pattern-hint'},t('diaryPinEnter')));
   }
@@ -4176,7 +4198,7 @@ if(patternPanel)box.appendChild(patternPanel);
   var cacheKey=String(n.id||'')+':'+String(n.updated||0)+':'+language();
   var ready=diaryShareImageCache[cacheKey];
   var status=document.getElementById('diaryMyNotesStatus');
-  function setStatus(message){if(status)status.textContent=message;}
+  function setStatus(message){if(status)privateLockerSetStatus(status,message);}
   function shareWithDiaryNativeBridge(file){
    var bridge=window.DiaryNativeShare;
    if(!bridge||typeof bridge.postMessage!=='function'||typeof bridge.addEventListener!=='function')return false;
@@ -4434,7 +4456,7 @@ if(patternPanel)box.appendChild(patternPanel);
   try{var cards=document.querySelectorAll('#diaryMyNotesList article.diary-my-note[data-diary-note-id]');for(var i=0;i<cards.length;i++)renderedIds.push(cards[i].getAttribute('data-diary-note-id'));}catch(e){}
   var report={at:new Date().toISOString(),writeOk:!!writeOk,beforeIds:beforeIds.slice(),storageIds:rawIds,renderedIds:renderedIds};
   try{localStorage.setItem(NOTE_SAVE_DIAGNOSTIC_KEY,JSON.stringify(report));}catch(e){}
-  if(status){status.textContent=(writeOk?t('saved'):t('storageSaveError'))+' | Jaanch: pehle '+beforeIds.length+', storage '+rawIds.length+', screen '+renderedIds.length;
+  if(status){privateLockerSetStatus(status,(writeOk?t('saved'):t('storageSaveError'))+' | Jaanch: pehle '+beforeIds.length+', storage '+rawIds.length+', screen '+renderedIds.length);
    var copy=el('button',{type:'button',class:'secondary'},'Jaanch Report Copy');copy.style.margin='6px 0 0 6px';copy.addEventListener('click',function(){var value='';try{value=localStorage.getItem(NOTE_SAVE_DIAGNOSTIC_KEY)||JSON.stringify(report);}catch(e){value=JSON.stringify(report);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(value).then(function(){status.setAttribute('data-diagnostic-copy','copied');},function(){window.prompt('Jaanch report copy karein',value);});}else{window.prompt('Jaanch report copy karein',value);}});status.appendChild(copy);
   }
  }
@@ -4562,7 +4584,7 @@ if(patternPanel)box.appendChild(patternPanel);
   if(!input||!input.parentNode)return;
   var status=input.parentNode.querySelector('[data-note-pin-error]');
   if(!status){status=document.createElement('div');status.setAttribute('data-note-pin-error','');status.setAttribute('role','alert');status.style.cssText='display:block;margin:7px 0 2px;padding:9px 11px;border:1px solid #c65b5b;border-radius:9px;background:#fff0f0;color:#8b2020;font-size:14px;font-weight:900;text-align:center;';input.insertAdjacentElement('afterend',status);}
-  status.textContent=String(message||'');
+  privateLockerSetStatus(status,String(message||''));
  }
  function unlockWithEnteredPin(n,input){
   var pin=String(input.value||'').trim();if(!validPin(pin)){window.alert(t('pinNeed'));input.dataset.autoSubmitted='0';input.focus();return;}
@@ -4780,7 +4802,7 @@ if(patternPanel)box.appendChild(patternPanel);
    addAction(n.favourite?t('removeFavourite'):t('makeFavourite'),function(){
     var saved=read(),target=saved.find(function(x){return x.id===n.id});if(!target)return;
     target.favourite=!target.favourite;
-    if(!write(saved)){var status=document.getElementById('diaryMyNotesStatus');if(status)status.textContent=t('storageUnavailable');return;}renderList();
+    if(!write(saved)){var status=document.getElementById('diaryMyNotesStatus');if(status)privateLockerSetStatus(status,t('storageUnavailable'));return;}renderList();
    });
    addAction(t('editAction'),function(){openNote(n.id);});
    addAction(t('shareNote'),function(){shareNote(n);});
@@ -5016,7 +5038,7 @@ if(patternPanel)box.appendChild(patternPanel);
   return restoreFeatureRecords().then(function(){return window.diaryPrivateLockerBackupAPI.restore(privateLocker);}).then(function(lockerResult){added.privateLocker=lockerResult;return added;});
  }
  function exportNotes(){
-  var status=document.getElementById('diaryMyNotesStatus');function show(message){if(status)status.textContent=String(message||'');}
+  var status=document.getElementById('diaryMyNotesStatus');function show(message){if(status)privateLockerSetStatus(status,String(message||''));}
   show('My Diary backup ki taiyaari ho rahi hai…');
   if(typeof diaryMeFeatureAllForBackup!=='function'){show('Backup nahi bana: Diary storage abhi initialize nahi hui. My Documents kholkar dobara koshish karein.');return;}
   diaryMeFeatureAllForBackup('documents').then(function(documents){show('My Documents ka backup taiyaar ho raha hai…');return diaryPrepareFeatureBackup(documents,function(i,total){show('My Documents: '+i+'/'+total+' files taiyaar ho rahi hain…');});})
@@ -5029,7 +5051,7 @@ if(patternPanel)box.appendChild(patternPanel);
  }
  function importNotes(e){
   var file=e.target.files&&e.target.files[0];if(!file)return;var reader=new FileReader();
-  reader.onload=function(){var status=document.getElementById('diaryMyNotesStatus'),previousRaw=localStorage.getItem(KEY);function show(message){if(status)status.textContent=String(message||'');}show('Backup restore ki taiyaari ho rahi hai…');
+  reader.onload=function(){var status=document.getElementById('diaryMyNotesStatus'),previousRaw=localStorage.getItem(KEY);function show(message){if(status)privateLockerSetStatus(status,String(message||''));}show('Backup restore ki taiyaari ho rahi hai…');
    try{
     var obj=JSON.parse(String(reader.result||'')),incoming=Array.isArray(obj)?obj:obj.notes;
     var documents=Array.isArray(obj.myDocuments)?obj.myDocuments:[],memories=Array.isArray(obj.myMemories)?obj.myMemories:[],calendar=Array.isArray(obj.myCalendar)?obj.myCalendar:[],reminders=Array.isArray(obj.myReminders)?obj.myReminders:[],kharcha=Array.isArray(obj.myKharcha)?obj.myKharcha:[],privateLocker=obj.privateLocker||null;
