@@ -7,8 +7,8 @@
   "sha256": "b7a6c9ae19ea90b0ac4c66bb85b6b51c356c3d60f69b279da6ca85f36f034df8",
   "releaseNotes": "My Diary 1.0.231: update over My Diary 1.0.230 / Web Update 569. Corrects Smart Reminder and Personal Calendar Repeat Limit so the initial ring is included and automatic repeats stop at the selected total. Retains native Weekly, Monthly, and Yearly Smart Reminder schedules and existing package identity, signing certificate, PINs, notes, photos, widgets, and saved data.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 572,
+  "webVersion": 573,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "479b90aa765f7b60ab65c936fb4da5df76ef6a4bdf9e303724fc114bba4a2b5d",
-  "webReleaseNotes": "Web Update 572: Centers the Private Locker “💾 Mehfooz Save Karein” button horizontally. The edit-save button is centered too. Button text, content-fit width, wrapping, colors, border, shadow, and save behavior remain unchanged. No PIN, popup, encryption, validation, or saved-entry logic changes."
+  "webReleaseNotes": "Web Update 573: Fixes image movement while searching in My Documents and My Memories. Search now filters existing entry cards in place, keeping their images mounted instead of rebuilding/reloading them on each typed character. Multi-word search, Favourite-first order, My Documents relevance ranking, and original order after clearing search are retained. Saved entries and image data are unchanged."
 }
