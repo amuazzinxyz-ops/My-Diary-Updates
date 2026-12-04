@@ -1654,3 +1654,13 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - `latest.json` manually advanced from Web Update 576 to **Web Update 577** after the publisher refreshed the source SHA but did not increment the version. Published web SHA-256: `09ada24865f44ef72831e6f847693351df11005846f18afad640dff111d3caaa`.
 - APK remains My Diary **1.0.231 / versionCode 230**. No APK rebuild, signing, or release was performed.
 - **Phone Test: PENDING.** User must update to Web 577 and test both Personal Calendar and Smart Reminder searches, including typing multiple words and clearing the search. Confirm that the Search Bar and entries do not jump or move. Do not mark PASS until the user explicitly confirms.
+
+
+# Personal Calendar + Smart Reminder Search — Rollback Web 577–579 — Web 580 — Phone Test Pending — 2026-12-04
+
+- User authorized rollback of Web Updates 577, 578, and 579 after rejecting those changes.
+- Restored `web-source/index.html` and `diary-web/index.html` byte-for-byte from verified pre-Web-577 backup branch `backup/pre-calendar-reminder-search-stability-web576-2026-12-04`, the exact Web Update 576 baseline. Both restored files have Git blob SHA `05249e1355136595db90da7269a6df96dcb82f6c` and are byte-identical.
+- Published as **Web Update 580**, not a feed downgrade, so devices already on Web 579 can receive the restored Web 576 behavior through **Me → Check for Update**. Feed web SHA-256: `0a5fdf588fe8c86e9e12b1c2e72680c4f882385a0968b7e48e3294246d6892b3`.
+- Only the two web HTML files, `latest.json`, and this Master Register entry are in scope. APK remains **My Diary 1.0.231 / versionCode 230**; no APK build, signing, or release.
+- Web Updates 577–579 remain in Git history for recovery/audit; their changes are reverted from active web source rather than deleting historical commits.
+- **Phone Test: PENDING.** User must install Web Update 580 and test Personal Calendar and Smart Reminder search behavior. Do not mark PASS until user confirms.
