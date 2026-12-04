@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 576,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "0a5fdf588fe8c86e9e12b1c2e72680c4f882385a0968b7e48e3294246d6892b3",
+  "webSha256": "09ada24865f44ef72831e6f847693351df11005846f18afad640dff111d3caaa",
   "webReleaseNotes": "My Diary Web Update 576: Smart Reminder, Personal Calendar, and My Kharcha now use the same Edit Cancel × button design, size, and Save-row placement as My Documents. Tapping × clears unsaved edits and returns the form to Add mode without changing the saved entry."
 }
