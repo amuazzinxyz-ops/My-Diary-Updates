@@ -1,3 +1,15 @@
+# Private Locker — Center Save Button — Web 572 — Phone Test Pending — 2026-12-04
+
+- User requested the `💾 Mehfooz Save Karein` button be horizontally centered instead of left-aligned.
+- Changed only the Private Locker save/edit button alignment: added `margin-inline:auto` and `justify-self:center`. Kept content-fit width, max-width, safe wrapping, height, padding, colors, border, shadow, and both button labels unchanged. The same style applies in normal save and edit-save mode.
+- Changed `web-source/index.html` and synchronized `diary-web/index.html` from the feature branch. No PIN, popup, encryption, validation, storage, or saved-entry logic changed.
+- Backup branch: `backup/private-locker-center-save-button-before-web572-2026-12-04`. Feature branch: `fix/private-locker-center-save-button-web572-2026-12-04`.
+- Static checks confirm centered alignment declarations are present and prior left-alignment declaration for this button is removed. Text-fit and both labels are preserved.
+- No APK build or release. APK remains 1.0.231 / versionCode 230.
+- **Phone Test: PENDING.** After Me → Check for Update, visually confirm the save button is centered on the phone in both normal save and edit mode, with no text clipping. Do not mark PASS until user confirms.
+
+---
+
 # Private Locker — Remove Unnecessary Success Popups + Text-Fit Save Button — Web 571 — Phone Test Pending — 2026-12-04
 
 - Scope: Corrected the Web 570 over-triggering of Private Locker popups. A successful PIN unlock now opens the Locker without the extra “Private Locker khul gaya” popup. Status/progress text routed through `privateLockerSetStatus` now opens a popup only for error-colored messages; successful/neutral progress text (including a correct Favourite Name verification step) does not interrupt the user. Wrong PIN / wrong Favourite Name and other error messages remain popups. The dedicated successful entry-save popup remains.
