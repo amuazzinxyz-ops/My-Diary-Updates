@@ -1602,3 +1602,10 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - Web-only publisher workflow #839 (https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47371736069) completed SUCCESS. latest.json advanced from Web Update 575 to Web Update 576. Source SHA-256: 0a5fdf588fe8c86e9e12b1c2e72680c4f882385a0968b7e48e3294246d6892b3.
 - APK remains My Diary 1.0.231 / versionCode 230, SHA-256 unchanged b7a6c9ae19ea90b0ac4c66bb85b6b51c356c3d60f69b279da6ca85f36f034df8. No APK build, signing, or release.
 - Phone Test: PENDING. User must install Web Update 576 through Me → Check for Update, then test all three sections: enter Edit, change several fields, tap ×, confirm the form returns to Add and edited values are cleared, then reopen the original entry and confirm all previously saved values remain intact. Also confirm the × is in the same position and has the same appearance as My Documents. Do not mark PASS until user confirmation.
+
+
+## Web Update 576 — Edit Cancel × — Phone Test PASS — 2026-12-04
+
+- **Phone Test: PASS — user-confirmed on 2026-12-04.** User confirmed that the My Documents-style Edit Cancel × behavior works on the phone in all three sections: ⏰ Smart Reminder, 📅 Personal Calendar, and 💰 My Kharcha.
+- This confirms the published Web Update 576 implementation only. The × placement/appearance and cancel behavior were tested by the user; tapping × cancels the edit and clears the unsaved changes while preserving the saved record.
+- No additional source change, web version increment, APK build, signing, or release was performed for this phone-test confirmation. APK remains My Diary 1.0.231 / versionCode 230.
