@@ -11,6 +11,19 @@
 
 ---
 
+# Personal Calendar + Smart Reminder — Restore Entries Directly Below Search Bar — Web 578 — Phone Test Pending — 2026-12-04
+
+- Root cause: Web 577 removed the old conditional list relocation but did not replace it with a fixed placement below the search panel. As a result, Calendar and Reminder entries remained after the form instead of directly below the search bar.
+- Minimal correction: place the existing results list immediately after the search panel inside the Calendar/Reminder form, and keep it there whether the search query is empty or non-empty. The status message remains outside the form/list.
+- Web 577's in-place filtering remains intact: typing and clearing search toggle existing cards without rebuilding or moving the list. Search metadata, multi-word matching, existing sort order, entry actions, edit/delete, reminder scheduling, and saved records are unchanged.
+- Only `web-source/index.html` and `diary-web/index.html` changed. Each file has exactly one insertion and one deletion; source and mirror are byte-identical (Git blob SHA `d5fb88bf05f5bba11aac407f446324708f8776e3`).
+- Safety backup branch: `backup/pre-calendar-reminder-search-results-below-search-web577-2026-12-04`. Feature branch: `fix/calendar-reminder-results-below-search-web578`.
+- PR [#670](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/670) merged to Main as `4f2a3285aee01da1613975894ab03a832cf70eed`.
+- `latest.json` now advertises **Web Update 578**, SHA-256 `d6a8f89fa55d9a4d3d297d50f98d6110d7f7f10eace8dc4bd843e1445106d111`. This is web-only; APK remains **My Diary 1.0.231 / versionCode 230**, unchanged. No APK build, signing, or release.
+- **Phone Test: PENDING.** User must update through Me → Check for Update and confirm in both Calendar and Smart Reminder that saved entries are directly below the search bar before typing, remain there while searching, and stay there after clearing the search. Do not mark PASS until the user confirms.
+
+---
+
 # My Diary Backup Button — Restore Visible Backup / Restore Status — Web 574 — Phone Test PASS — 2026-12-04
 
 - Root cause: Web 571 changed `privateLockerSetStatus()` so it intentionally suppresses neutral/success messages. The Backup and Backup Restore flows were still routing their progress/success messages through that helper. Because the shared status element is visually hidden and observed by the Diary status-popup component, clearing it without writing a new message made the Backup button appear to do nothing.
