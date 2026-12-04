@@ -3096,11 +3096,11 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
    if(kind!=='memories'&&kind!=='documents')return;
    var query=(meFeatureSearchInput&&meFeatureSearchInput.value||'').trim().toLowerCase(),words=query.split(/\s+/).filter(Boolean);
    var cards=Array.prototype.slice.call(meFeatureList.querySelectorAll('.diary-me-feature-card'));
-   cards.forEach(function(card){var hay=card.getAttribute('data-search-haystack')||'';card.hidden=!!(words.length&&!words.every(function(word){return hay.indexOf(word)>=0;}));});
-   var visible=cards.filter(function(card){return !card.hidden;});
+   cards.forEach(function(card){var hay=card.getAttribute('data-search-haystack')||'',hide=!!(words.length&&!words.every(function(word){return hay.indexOf(word)>=0;}));card.style.setProperty('display',hide?'none':'flex','important');});
+   var visible=cards.filter(function(card){return card.style.display!=='none';});
    if(kind==='documents'){if(words.length){function rank(card){var title=card.getAttribute('data-search-title')||'',file=card.getAttribute('data-search-file')||'';if(words.every(function(word){return title.indexOf(word)>=0;}))return 0;if(words.every(function(word){return file.indexOf(word)>=0;}))return 1;if(words.every(function(word){return (title+' '+file).indexOf(word)>=0;}))return 2;return 3;}visible.sort(function(a,b){return Number(b.getAttribute('data-search-favourite')==='true')-Number(a.getAttribute('data-search-favourite')==='true')||rank(a)-rank(b);});}else{visible.sort(function(a,b){return Number(a.getAttribute('data-search-order')||0)-Number(b.getAttribute('data-search-order')||0);});}visible.forEach(function(card){meFeatureList.appendChild(card);});}
    var empty=meFeatureList.querySelector('.diary-me-feature-empty');
-   if(!visible.length){if(!empty){empty=mfEl('p',{class:'diary-me-feature-empty'},mf('empty'));meFeatureList.appendChild(empty);}empty.hidden=false;}else if(empty){empty.hidden=true;}
+   if(!visible.length){if(!empty){empty=mfEl('p',{class:'diary-me-feature-empty'},mf('empty'));meFeatureList.appendChild(empty);}empty.style.removeProperty('display');}else if(empty){empty.style.setProperty('display','none','important');}
   }
   function renderMeFeatureList(kind){
    var renderToken=++meFeatureRenderToken;
