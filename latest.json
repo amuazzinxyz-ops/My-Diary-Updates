@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 577,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "09ada24865f44ef72831e6f847693351df11005846f18afad640dff111d3caaa",
+  "webSha256": "d6a8f89fa55d9a4d3d297d50f98d6110d7f7f10eace8dc4bd843e1445106d111",
   "webReleaseNotes": "My Diary Web Update 577: Personal Calendar and Smart Reminder search results now stay in a fixed position. Typing filters existing entries in place instead of rebuilding and moving the list. Multi-word search remains supported. Web-only update; APK unchanged."
 }
