@@ -24,6 +24,18 @@
 
 ---
 
+# Personal Calendar + Smart Reminder — Matching Search Results at Top — Web 579 — Phone Test Pending — 2026-12-04
+
+- Correct intended behaviour: when search is empty, all entries remain in their normal/original order. When a query is entered, matching entries move to the top of the existing list, with title matches ranked before matches found only in other fields. Clearing the query restores the original order.
+- Search input/form remains fixed. The existing cards are filtered and reordered in place after the list is ready; no repeated list rebuild while typing.
+- Only `web-source/index.html` and `diary-web/index.html` changed. Source and mirror are byte-identical, Git blob SHA `d4523ef8b43900be57dd6f86140a2b3928f47548`. Diff: 14 insertions and 1 deletion per file.
+- Backup branch: `backup/pre-calendar-reminder-search-result-top-web578-2026-12-04`. Feature branch: `fix/calendar-reminder-search-match-to-top-web579`.
+- PR [#671](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/671) merged to Main as `cd929464fa4b36d1a618ec0c2523e24c4d36b26f`.
+- `latest.json` advertises **Web Update 579**, SHA-256 `3484e029a6695ad4a1bc77560d5053c6e5bb4378dcb8c3f05df918a27fd3abdb`. Web-only; APK remains **1.0.231 / versionCode 230**, unchanged.
+- **Phone Test: PENDING.** User must update via Me → Check for Update and confirm Calendar and Smart Reminder both put the searched matching entry at the top, keep the search bar steady, and restore original order when search is cleared. Do not mark PASS until user confirms.
+
+---
+
 # My Diary Backup Button — Restore Visible Backup / Restore Status — Web 574 — Phone Test PASS — 2026-12-04
 
 - Root cause: Web 571 changed `privateLockerSetStatus()` so it intentionally suppresses neutral/success messages. The Backup and Backup Restore flows were still routing their progress/success messages through that helper. Because the shared status element is visually hidden and observed by the Diary status-popup component, clearing it without writing a new message made the Backup button appear to do nothing.
