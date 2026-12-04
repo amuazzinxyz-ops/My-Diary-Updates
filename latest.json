@@ -7,8 +7,8 @@
   "sha256": "b7a6c9ae19ea90b0ac4c66bb85b6b51c356c3d60f69b279da6ca85f36f034df8",
   "releaseNotes": "My Diary 1.0.231: update over My Diary 1.0.230 / Web Update 569. Corrects Smart Reminder and Personal Calendar Repeat Limit so the initial ring is included and automatic repeats stop at the selected total. Retains native Weekly, Monthly, and Yearly Smart Reminder schedules and existing package identity, signing certificate, PINs, notes, photos, widgets, and saved data.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 571,
+  "webVersion": 572,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "e706f2a4ad9d40d489c9648a7bbf1cc78139b4510fab7f90b138f65256fede89",
-  "webReleaseNotes": "Web Update 571: Removes unnecessary Private Locker popups after a correct PIN unlock and during successful/neutral Favourite Name verification progress. Wrong PIN, wrong Favourite Name, and other error messages remain popups; the successful entry-save popup remains. Save and edit buttons now size to their text and wrap safely on narrow screens. Encryption, saved entries, and security logic are preserved."
+  "webReleaseNotes": "Web Update 572: Centers the Private Locker “💾 Mehfooz Save Karein” button horizontally. The edit-save button is centered too. Button text, content-fit width, wrapping, colors, border, shadow, and save behavior remain unchanged. No PIN, popup, encryption, validation, or saved-entry logic changes."
 }
