@@ -10,5 +10,5 @@
   "webVersion": 570,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "f521e045ff2e393769b2a7a0cc1f72d13247a98973414e0b69d3f40a69208d47",
-  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
+  "webReleaseNotes": "Web Update 570: All Private Locker status messages now appear in dismissible popups, including save/edit, PIN and Favourite Name validation, lock/unlock, Pattern, Fingerprint, backup/restore, and error messages. Existing message text, encryption, saved entries, and security logic are preserved."
 }
