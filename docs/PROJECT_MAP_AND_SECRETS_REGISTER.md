@@ -1,3 +1,14 @@
+# My Diary Backup Button — Restore Visible Backup / Restore Status — Web 574 — Phone Test Pending — 2026-12-04
+
+- Root cause: Web 571 changed `privateLockerSetStatus()` so it intentionally suppresses neutral/success messages. The Backup and Backup Restore flows were still routing their progress/success messages through that helper. Because the shared status element is visually hidden and observed by the Diary status-popup component, clearing it without writing a new message made the Backup button appear to do nothing.
+- Minimal fix: in the local `show(message)` functions inside only `exportNotes()` and `importNotes()`, write the message directly to `diaryMyNotesStatus.textContent`. The existing status-popup observer then displays progress, completion, and error messages again. The Private Locker helper and its popup behavior remain unchanged.
+- Only `web-source/index.html` and its identical mirror `diary-web/index.html` are changed. Backup JSON format, included data groups (notes, Documents, Memories, Calendar, Smart Reminder, My Kharcha, Private Locker), IndexedDB reads, image preparation, native `DiaryAppActions.saveBackup` bridge, restore logic, PIN, encryption, saved entries, and photos are unchanged.
+- Safety backup branch: `backup/backup-button-status-before-web574-2026-12-04`. Feature branch: `fix/backup-button-status-visible-web574-2026-12-04`.
+- Static checks: exactly two local status helpers changed (export + import); export button and click listener remain; native save bridge and browser download fallback remain; backup payload and all data groups remain; source and mirror are synchronized. No APK build, signing, or release; APK remains 1.0.231 / versionCode 230.
+- Web-only publisher workflow will increment the live web update number and checksum after merge. **Phone Test: PENDING** — after Me → Check for Update, tap `⬇ Backup Banayein`, confirm progress popup appears, choose a save location in the Android document picker, and verify the JSON file is saved and includes the expected data. Also verify Backup Restore status messages. Do not mark PASS until user confirms.
+
+---
+
 # My Documents + My Memories — Search Image Stability — Web 573 — Phone Test PASS — 2026-12-04
 
 - User reported that searching in My Documents and My Memories correctly brings the matching entry into view, but the image inside the entry shifts/reloads on each typed character.
