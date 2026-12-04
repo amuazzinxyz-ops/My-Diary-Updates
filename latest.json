@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 573,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "479b90aa765f7b60ab65c936fb4da5df76ef6a4bdf9e303724fc114bba4a2b5d",
+  "webSha256": "59720dd920c019ab7661e274b8fcb76521821b4308ae36241977483cc5c4a502",
   "webReleaseNotes": "Web Update 573: Fixes image movement while searching in My Documents and My Memories. Search now filters existing entry cards in place, keeping their images mounted instead of rebuilding/reloading them on each typed character. Multi-word search, Favourite-first order, My Documents relevance ranking, and original order after clearing search are retained. Saved entries and image data are unchanged."
 }
