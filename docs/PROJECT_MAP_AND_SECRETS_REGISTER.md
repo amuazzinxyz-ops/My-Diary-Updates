@@ -1576,6 +1576,8 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 ---
 
 ## Web Update 575 — Restore Note Save popup and manual close — 2026-12-04
+- **Phone Test: PASS — user-confirmed on 2026-12-04.** User confirmed the Web Update 575 Note Save popup works on the phone. The restored localized success/error message, diagnostic counts, and Jaanch Report Copy button are visible; the popup remains open until the user taps **×**. This is the user's phone-test confirmation only; no source/code change, APK build, signing, or release was performed for this confirmation.
+
 
 - Restored the visible Note Save status popup by changing only `updateNoteSaveDiagnostic()` to write the localized saved/error message directly to `diaryMyNotesStatus`, instead of routing it through `privateLockerSetStatus()` (which intentionally suppresses neutral/success status messages).
 - Restored the previous popup content: localized save success/error text, diagnostic counts (`pehle`, `storage`, `screen`), and the existing **Jaanch Report Copy** button.
