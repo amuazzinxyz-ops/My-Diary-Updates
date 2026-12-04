@@ -1572,3 +1572,17 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - Corrected a release-workflow metadata typo: the APK build used versionCode **230**, but the publish step wrote **229** into `latest.json`. The published APK versionCode and update feed are now aligned at **230**. The workflow's release metadata writer is also corrected to write 230 on future builds.
 - Smart Reminder Weekly, Monthly, and Yearly controls passed the APK source guard for display, save, edit, and native scheduling. Web Update 569 is published.
 - **Phone Test: PENDING — NOT marked PASS.** User must install as an in-place update over the existing app (do not uninstall), confirm PIN/notes/photos/data remain, and test Weekly/Monthly/Yearly recurrence and Repeat Limit behavior.
+
+---
+
+## Web Update 575 — Restore Note Save popup and manual close — 2026-12-04
+
+- Restored the visible Note Save status popup by changing only `updateNoteSaveDiagnostic()` to write the localized saved/error message directly to `diaryMyNotesStatus`, instead of routing it through `privateLockerSetStatus()` (which intentionally suppresses neutral/success status messages).
+- Restored the previous popup content: localized save success/error text, diagnostic counts (`pehle`, `storage`, `screen`), and the existing **Jaanch Report Copy** button.
+- Existing status popup `×` close button is retained. The popup has no auto-dismiss timer; it remains visible until the user taps `×`. The existing copy-feedback timer only resets the Copy button label and does not close the popup.
+- Scope: one-line change in `web-source/index.html` only. `privateLockerSetStatus()`, Private Locker, PIN, notes, photos, backup/restore data, other Diary modules, and native Android code were not changed.
+- Safety backup branch: `backup/pre-note-save-popup-fix-2026-12-04`. Feature branch: `fix/note-save-popup-persistent-close-web575-2026-12-04`. PR #664 merged to Main as `89ce6956aa19bc8eb31e090b7e82cea97f6f66da`.
+- Static verification passed: direct localized status assignment, diagnostic counts, Jaanch Report Copy, `×` close handler, and absence of popup auto-dismiss timer. PR diff contained exactly one file with one insertion and one deletion.
+- Web-only publisher workflow [#47362600311](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47362600311) completed **SUCCESS**. `latest.json` advertises Web Update **575**, SHA-256 `03a4e3a4ab4421e609b1eeee321fb7edc76b6e45a1f2412634e4c44ee4e41e86`. `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `e7637c02451416c9ffd5911cebca4cc2427b4753`).
+- APK remains **My Diary 1.0.231 / versionCode 230**, SHA-256 `b7a6c9ae19ea90b0ac4c66bb85b6b51c356c3d60f69b279da6ca85f36f034df8`; no APK build, signing, modification, or release was performed.
+- **Phone Test: PENDING — NOT marked PASS.** User confirmation is required that Note Save shows the popup, displays the diagnostic counts and Copy button, and stays open until `×` is tapped.
