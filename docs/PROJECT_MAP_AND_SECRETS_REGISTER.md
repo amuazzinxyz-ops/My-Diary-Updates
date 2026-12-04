@@ -1619,3 +1619,13 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - Source and mirror are updated together in this branch and must be verified byte-identical before merge. Safety backup branch: `backup/pre-calendar-reminder-search-stability-web576-2026-12-04`. Feature branch: `fix/calendar-reminder-search-stability-web577`.
 - Web Update 576 was the starting baseline. APK remains My Diary 1.0.231 / versionCode 230; no APK change or build is part of this web-only correction.
 - **Phone Test: PENDING.** After Web Update 577 is published, user must test search in both sections and confirm the Search Bar and entries remain in place while typing, clearing the query, and viewing results. Do not mark PASS before explicit user confirmation.
+
+
+## Web Update 577 — Search Stability Published — Phone Test Pending — 2026-12-04
+
+- PR #669 merged to Main: https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/669. Merge commit: `b470533e590bf6931ba6a5979448f4af01b5f440`.
+- Web-only publisher workflow #844, run ID `47394049722`, completed successfully: https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47394049722.
+- `web-source/index.html` and `diary-web/index.html` are byte-identical; Git blob SHA `121fa5ea73829a2c5a045a6779fe05d9738f0697`.
+- `latest.json` manually advanced from Web Update 576 to **Web Update 577** after the publisher refreshed the source SHA but did not increment the version. Published web SHA-256: `09ada24865f44ef72831e6f847693351df11005846f18afad640dff111d3caaa`.
+- APK remains My Diary **1.0.231 / versionCode 230**. No APK rebuild, signing, or release was performed.
+- **Phone Test: PENDING.** User must update to Web 577 and test both Personal Calendar and Smart Reminder searches, including typing multiple words and clearing the search. Confirm that the Search Bar and entries do not jump or move. Do not mark PASS until the user explicitly confirms.
