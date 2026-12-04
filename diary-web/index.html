@@ -4477,7 +4477,7 @@ if(patternPanel)box.appendChild(patternPanel);
   try{var cards=document.querySelectorAll('#diaryMyNotesList article.diary-my-note[data-diary-note-id]');for(var i=0;i<cards.length;i++)renderedIds.push(cards[i].getAttribute('data-diary-note-id'));}catch(e){}
   var report={at:new Date().toISOString(),writeOk:!!writeOk,beforeIds:beforeIds.slice(),storageIds:rawIds,renderedIds:renderedIds};
   try{localStorage.setItem(NOTE_SAVE_DIAGNOSTIC_KEY,JSON.stringify(report));}catch(e){}
-  if(status){privateLockerSetStatus(status,(writeOk?t('saved'):t('storageSaveError'))+' | Jaanch: pehle '+beforeIds.length+', storage '+rawIds.length+', screen '+renderedIds.length);
+  if(status){status.textContent=(writeOk?t('saved'):t('storageSaveError'))+' | Jaanch: pehle '+beforeIds.length+', storage '+rawIds.length+', screen '+renderedIds.length;
    var copy=el('button',{type:'button',class:'secondary'},'Jaanch Report Copy');copy.style.margin='6px 0 0 6px';copy.addEventListener('click',function(){var value='';try{value=localStorage.getItem(NOTE_SAVE_DIAGNOSTIC_KEY)||JSON.stringify(report);}catch(e){value=JSON.stringify(report);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(value).then(function(){status.setAttribute('data-diagnostic-copy','copied');},function(){window.prompt('Jaanch report copy karein',value);});}else{window.prompt('Jaanch report copy karein',value);}});status.appendChild(copy);
   }
  }
