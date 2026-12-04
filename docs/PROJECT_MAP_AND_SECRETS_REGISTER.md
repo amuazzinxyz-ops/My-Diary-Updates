@@ -1,4 +1,4 @@
-# My Diary Backup Button — Restore Visible Backup / Restore Status — Web 574 — Phone Test Pending — 2026-12-04
+# My Diary Backup Button — Restore Visible Backup / Restore Status — Web 574 — Phone Test PASS — 2026-12-04
 
 - Root cause: Web 571 changed `privateLockerSetStatus()` so it intentionally suppresses neutral/success messages. The Backup and Backup Restore flows were still routing their progress/success messages through that helper. Because the shared status element is visually hidden and observed by the Diary status-popup component, clearing it without writing a new message made the Backup button appear to do nothing.
 - Minimal fix: in the local `show(message)` functions inside only `exportNotes()` and `importNotes()`, write the message directly to `diaryMyNotesStatus.textContent`. The existing status-popup observer then displays progress, completion, and error messages again. The Private Locker helper and its popup behavior remain unchanged.
@@ -8,7 +8,7 @@
 - Web-only publisher workflow [#835](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47355770885) completed **SUCCESS**. `latest.json` now advertises **Web Update 574**, SHA-256 `342401ee93c4fb6dab34e2159c4b6b828c916b2112e1e11b428ee79783de646d`.
 - `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `90eaa43f07805656aad984faf52d64abcf9c8fd7`). The publisher updated the mirror and incremented Web Update 573 → 574.
 - APK remains **My Diary 1.0.231 / versionCode 230**, SHA-256 unchanged `b7a6c9ae19ea90b0ac4c66bb85b6b51c356c3d60f69b279da6ca85f36f034df8`; no APK build, signing, or release.
-- **Phone Test: PENDING.** After Me → Check for Update, test `⬇ Backup Banayein`, save the JSON through the Android document picker, and verify the backup file and status popups. Also verify Backup Restore status messages. Do not mark PASS until user confirms. **Phone Test: PENDING** — after Me → Check for Update, tap `⬇ Backup Banayein`, confirm progress popup appears, choose a save location in the Android document picker, and verify the JSON file is saved and includes the expected data. Also verify Backup Restore status messages. Do not mark PASS until user confirms.
+- **Phone Test: PASS — user-confirmed on 2026-12-04.** User confirmed the Web Update 574 Backup Button fix works on the phone. The Backup action now visibly responds as expected. Record this as the user's phone-test confirmation; no additional code change, APK build, signing, or release was performed for this confirmation.
 
 ---
 
