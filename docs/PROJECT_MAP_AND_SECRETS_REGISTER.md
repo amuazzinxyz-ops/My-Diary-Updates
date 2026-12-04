@@ -6,6 +6,8 @@
 - Backup branch: `backup/private-locker-center-save-button-before-web572-2026-12-04`. Feature branch: `fix/private-locker-center-save-button-web572-2026-12-04`.
 - Static checks confirm centered alignment declarations are present and prior left-alignment declaration for this button is removed. Text-fit and both labels are preserved.
 - No APK build or release. APK remains 1.0.231 / versionCode 230.
+- Live `latest.json` advertises **Web Update 572**, SHA-256 `e706f2a4ad9d40d489c9648a7bbf1cc78139b4510fab7f90b138f65256fede89`. Source and mirror are byte-identical (Git blob SHA `309dcc01c14ccb82308cfea842a6dab34450785c`). Web-only publisher workflow [#831](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47249999363) completed **SUCCESS**.
+- APK remains **1.0.231 / versionCode 230**, SHA-256 unchanged `b7a6c9ae19ea90b0ac4c66bb85b6b51c356c3d60f69b279da6ca85f36f034df8`; no APK build or release.
 - **Phone Test: PENDING.** After Me → Check for Update, visually confirm the save button is centered on the phone in both normal save and edit mode, with no text clipping. Do not mark PASS until user confirms.
 
 ---
