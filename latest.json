@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 571,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "d656183baec6da7b4e369eb2c073b2522aee884090a2d3f819dfeb1d4b50cdcb",
+  "webSha256": "e706f2a4ad9d40d489c9648a7bbf1cc78139b4510fab7f90b138f65256fede89",
   "webReleaseNotes": "Web Update 571: Removes unnecessary Private Locker popups after a correct PIN unlock and during successful/neutral Favourite Name verification progress. Wrong PIN, wrong Favourite Name, and other error messages remain popups; the successful entry-save popup remains. Save and edit buttons now size to their text and wrap safely on narrow screens. Encryption, saved entries, and security logic are preserved."
 }
