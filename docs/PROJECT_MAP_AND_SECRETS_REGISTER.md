@@ -1,4 +1,4 @@
-# My Documents + My Memories — Search Image Stability — Web 573 — Published, Phone Test Pending — 2026-12-04
+# My Documents + My Memories — Search Image Stability — Web 573 — Phone Test PASS — 2026-12-04
 
 - User reported that searching in My Documents and My Memories correctly brings the matching entry into view, but the image inside the entry shifts/reloads on each typed character.
 - Root cause confirmed in `renderMeFeatureList`: every search input rebuilt the complete card list, revoked image object URLs, and recreated image elements.
@@ -9,7 +9,7 @@
 - Static verification: search-ready filter path, card search metadata, multi-word matching, document relevance ordering, and reset-to-original ordering checked. Source and mirror are byte-identical (Git blob SHA `2ad3f3db85b29268c40467b135346c7ef9b6e30e`).
 - Web-only publisher workflow [#832](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47251598831) completed **SUCCESS**. `latest.json` now advertises **Web Update 573**, SHA-256 `479b90aa765f7b60ab65c936fb4da5df76ef6a4bdf9e303724fc114bba4a2b5d`.
 - No APK build or release. APK remains **1.0.231 / versionCode 230**.
-- **Phone Test: PENDING.** User should update via Me → Check for Update and test repeated typing in both My Documents and My Memories; confirm that the same matched entry stays correctly placed and its image no longer jumps/reloads. Do not mark PASS until user confirms.
+- **Phone Test: PASS — user-confirmed on 2026-12-04.** User confirmed the fix works after updating: searching in both My Documents and My Memories no longer makes the image inside the matching entry jump/reload.
 
 ---
 
