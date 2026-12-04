@@ -1,3 +1,16 @@
+# PERMANENT SAFETY RULE — CHECK FOR REGRESSIONS BEFORE AND AFTER EVERY CHANGE
+
+- This rule applies to **every new feature, correction, improvement, refactor, and update** in My Diary.
+- **Before editing:** inspect the exact existing code and trace the affected feature's dependencies, shared functions, UI elements, storage/data paths, native bridges, and related workflows. Identify what already works and record the expected behaviour that must remain unchanged.
+- **Before making the change:** create and verify a recoverable backup of the current working baseline. Make only the smallest change required for the user's request.
+- **Regression check is mandatory:** explicitly compare the before/after behaviour and inspect whether the new code or change has damaged, hidden, disabled, overwritten, or altered any previously working feature, button, setting, layout, notification, ringtone, saved data, PIN/lock, image, backup/restore flow, or other unrelated function. Check shared code paths and interactions—not just the newly requested feature.
+- **After editing:** run targeted checks for the requested change **and regression checks for the existing features that could be affected**. Verify source/mirror consistency, version/feed metadata, and build/release artifacts where applicable. Do not claim a check passed unless it was actually performed and its result was verified.
+- **If any old feature fails, changes unexpectedly, or cannot be checked reliably:** do not publish or release. Stop, investigate, and restore/fix from the verified backup before proceeding. Report clearly what was checked, what passed, and anything still pending.
+- A new feature is **not complete** merely because the new part works; it is complete only when the requested change works and the relevant old functionality is verified to remain intact. Phone Test remains pending until the user explicitly confirms it.
+- This permanent rule does not authorize unrelated edits. Preserve all existing work and user data; never make assumptions about acceptable breakage.
+
+---
+
 # My Diary Backup Button — Restore Visible Backup / Restore Status — Web 574 — Phone Test PASS — 2026-12-04
 
 - Root cause: Web 571 changed `privateLockerSetStatus()` so it intentionally suppresses neutral/success messages. The Backup and Backup Restore flows were still routing their progress/success messages through that helper. Because the shared status element is visually hidden and observed by the Diary status-popup component, clearing it without writing a new message made the Backup button appear to do nothing.
