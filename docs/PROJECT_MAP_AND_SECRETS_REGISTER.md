@@ -5,6 +5,8 @@
 - Only `web-source/index.html` and its required identical mirror `diary-web/index.html` are changed. Encryption/decryption, validation, saved-entry structure, and data logic are unchanged. No APK build or release; APK remains 1.0.231 / versionCode 230.
 - Safety backup branch: `backup/pre-locker-popup-no-success-and-save-button-fit-2026-12-04`. Feature branch: `fix/locker-popup-no-extra-success-button-fit-2026-12-04`.
 - Static source checks: unlock-success popup removed; neutral/success status text no longer triggers popups through the status helper; error status still routes to popup; save-success popup remains; encryption/decryption functions remain; text-fit save button and edit label present.
+- Live `latest.json` now advertises **Web Update 571** with Web SHA-256 `d656183baec6da7b4e369eb2c073b2522aee884090a2d3f819dfeb1d4b50cdcb`. Source and mirror are byte-identical (Git blob SHA `94300907b967de82b8b82e4d3f95311ee94a502d`). Web-only publisher workflow [#829](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47249256978) completed **SUCCESS**; preceding source/mirror sync run #828 also completed SUCCESS.
+- APK remains **My Diary 1.0.231 / versionCode 230**, APK SHA-256 unchanged `b7a6c9ae19ea90b0ac4c66bb85b6b51c356c3d60f69b279da6ca85f36f034df8`; no APK build, signing, or release.
 - **Phone Test: PENDING.** After Me → Check for Update, verify correct PIN opens without popup, correct Favourite Name proceeds without popup, wrong PIN/name still show popup, saving a new entry still shows its success popup, and save/edit buttons fit their text without clipping. Do not mark PASS until user confirms.
 
 ---
