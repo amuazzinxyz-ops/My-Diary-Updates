@@ -10,5 +10,5 @@
   "webVersion": 587,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "3fd8ca949c402070d9dadbc2d88504c11abd8cbf908ca5d50df76e5d68842938",
-  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
+  "webReleaseNotes": "My Kharcha report correction: keeps the existing 3D preview unchanged, opens it inside My Kharcha (not Welcome Screen), and fixes DD/MM/YYYY report-date formatting. Print layout is corrected; Save PDF still depends on Android/browser print support and needs phone confirmation. APK unchanged."
 }
