@@ -1,4 +1,4 @@
-# My Kharcha — Search Bar + Stable Entry Filtering — Web 585 — Phone Test Pending — 2026-12-05
+# My Kharcha — Search Bar + Stable Entry Filtering — Web 585 — Phone Test PASS — 2026-12-05
 
 - User requested a search bar in **💰 My Kharcha**, matching the search experience in My Memories and My Documents. Before editing, inspected the Master Register, live `latest.json`, current Web 584 source, and source/mirror baseline.
 - Confirmed current Web 584 already created the search input inside My Kharcha tools, but the tools panel was below the entry form and the input handler rebuilt the full list on every keystroke. The requested fix makes the search panel visible at the top and uses stable in-place filtering instead.
@@ -8,7 +8,7 @@
 - Diff review: exactly one file changed, `web-source/index.html`, with 9 insertions / 9 deletions. Both executable inline JavaScript blocks passed syntax parsing. No other Diary module or native APK code changed.
 - Web-only publisher workflow [#859](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47506638033) completed **SUCCESS**. Published **Web Update 585**. `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `88f2ee0bbdad84001eb6c3f97d15b91b1a907e0f`). Live `latest.json` web SHA-256: `38776b2db93abe8b762ca098dcb1ef25f7ae27aafd1880cde88aa32b286a7910`.
 - APK remains **My Diary 1.0.231 / versionCode 230**, SHA-256 unchanged `b7a6c9ae19ea90b0ac4c66bb85b6b51c356c3d60f69b279da6ca85f36f034df8`. Web-only update; no APK build, signing, or release.
-- **Phone Test: PENDING.** User must apply Web Update 585 through Me → Check for Update and test My Kharcha search: type multiple words, check matching entries appear above the form without cards jumping/reloading, clear the search and confirm the full list returns to its normal position. Also verify category filter, totals, report, edit, and delete still work. Do not mark PASS until the user explicitly confirms.
+- **Phone Test: PASS — user explicitly confirmed on 2026-12-05.** Web Update 585 is phone-tested and passed. No APK changes were made.
 
 ---
 
