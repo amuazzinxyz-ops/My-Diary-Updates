@@ -1,4 +1,4 @@
-# Personal Calendar + Smart Reminder — Search Entry No-Jump Fix — Web 584 — Phone Test Pending — 2026-12-05
+# Personal Calendar + Smart Reminder — Search Entry No-Jump Fix — Web 584 — Phone Test PASS — 2026-12-05
 
 - User authorized correcting only the entry movement while searching in **📅 Personal Calendar** and **⏰ Smart Reminder**, using the stable-card approach already working in My Documents and My Memories. Work started from the verified Web 583 / Web 581 HTML baseline; no rejected Web 582 behavior was reused.
 - Root cause: Calendar/Reminder input previously called `renderMeFeatureList(kind)` for every character, rebuilding cards. The existing renderer also relocated the list repeatedly. My Documents/My Memories instead retain the rendered cards and filter them in place.
@@ -7,7 +7,7 @@
 - Diff review: exactly one file changed, 8 insertions / 6 deletions. Both executable inline JavaScript blocks passed V8 syntax parsing. No record schema, IndexedDB/storage path, saved data, edit/delete handlers, alarm scheduling, ringtone, other Diary sections, or native APK code changed.
 - Web-only publisher workflow [#858](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47505545875) completed **SUCCESS**. It published **Web Update 584**; `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `baa30eddd5dee32ee53613a124ed3b6ab2fee365`). Live `latest.json` web SHA-256: `e98b4f4ff4668e3b5831af66aa4daa12b4fca2821a2e7683ba5867c52d19d327`.
 - APK remains **My Diary 1.0.231 / versionCode 230**, SHA-256 unchanged `b7a6c9ae19ea90b0ac4c66bb85b6b51c356c3d60f69b279da6ca85f36f034df8`. Web-only update; no APK build, signing, or release.
-- **Phone Test: PENDING.** User must apply Web Update 584 through Me → Check for Update and test both Calendar and Smart Reminder: enter a saved entry search, type additional characters, delete/clear the query, and verify entries do not jump/reload while the search field remains steady. Also confirm matching entries appear as expected and edit/delete plus reminder actions still work. Do not mark PASS until user explicitly confirms.
+- **Phone Test: PASS — user explicitly confirmed on 2026-12-05** after applying/testing Web Update 584. Calendar and Smart Reminder search no-jump fix confirmed by the user. This is the user's phone-test confirmation; no claim of independently observing the device.
 
 ---
 
