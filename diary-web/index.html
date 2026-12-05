@@ -2973,9 +2973,23 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
     if(f){record.fileBlob=f;record.fileName=f.name;record.fileType=f.type||'application/octet-stream';}
     if(kind==='kharcha'&&(!Number.isFinite(record.incomeAmount)||record.incomeAmount<=0||!Number.isFinite(record.expenseAmount)||record.expenseAmount<0)){meFeatureStatus.textContent=mf('failed');return;}
     meFeatureStatus.textContent='…';
-    meFeaturePut(record).then(function(){var successMessage=(kind==='reminders'||(kind==='calendar'&&record.remind))?mf('reminderSet'):mf('saved');if(kind==='calendar'||kind==='reminders'||kind==='documents'||kind==='memories'){meFeatureStatus.textContent='';meFeatureShowSavedToast(successMessage);}else meFeatureStatus.textContent=successMessage;form._editingRecord=null;submit.textContent=mf('add');if(featureEditCancel){featureEditCancel.hidden=true;featureEditCancel.style.display='none';}if(file&&kind==='documents')file.required=true;renderMeFeatureList(kind);form.reset();if(kind==='reminders'){date.value=meFeatureToday();time.value=meFeatureCurrentTime();snoozeControls.interval.value='10';snoozeControls.limit.value='3';snoozeControls.duration.value='30';snoozeControls.volume.value='80';snoozeControls.volume.dispatchEvent(new Event('input'));reminderRepeatDays.set([]);reminderRepeatDays.show(false);repeatDailySelect.value='none';soundLabel.textContent=mf('reminderSoundDefault');window.__diaryActiveReminderForm=null;}else{var dateInput=form.querySelector('input[type="date"]');if(dateInput)dateInput.value=meFeatureToday();if(kind==='calendar'){var calendarTimeInput=form.querySelector('[name="time"]');if(calendarTimeInput)calendarTimeInput.value=meFeatureCurrentTime();snoozeControls.interval.value='10';snoozeControls.limit.value='3';snoozeControls.duration.value='30';snoozeControls.volume.value='80';snoozeControls.volume.dispatchEvent(new Event('input'));calendarRepeatDays.set([]);calendarRepeatDays.show(false);repeatSelect.value='none';}}}).catch(function(){if(kind==='reminders'&&window.DiaryAppActions){if(previous){if(!mfScheduleSavedReminder(previous))window.DiaryAppActions.cancelReminder(record.id);}else window.DiaryAppActions.cancelReminder(record.id);}if(kind==='calendar'&&window.DiaryAppActions){calendarCancelAlarms(record);if(previous&&previous.remind)calendarScheduleAlarms(previous);}meFeatureStatus.textContent=mf('failed');});
+    meFeaturePut(record).then(function(){var successMessage=(kind==='reminders'||(kind==='calendar'&&record.remind))?mf('reminderSet'):mf('saved');if(kind==='calendar'||kind==='reminders'||kind==='documents'||kind==='memories'){meFeatureStatus.textContent='';meFeatureShowSavedToast(successMessage);}else if(kind==='kharcha'){meFeatureStatus.textContent='';meFeatureShowKharchaSavedPopup(successMessage);}else meFeatureStatus.textContent=successMessage;form._editingRecord=null;submit.textContent=mf('add');if(featureEditCancel){featureEditCancel.hidden=true;featureEditCancel.style.display='none';}if(file&&kind==='documents')file.required=true;renderMeFeatureList(kind);form.reset();if(kind==='reminders'){date.value=meFeatureToday();time.value=meFeatureCurrentTime();snoozeControls.interval.value='10';snoozeControls.limit.value='3';snoozeControls.duration.value='30';snoozeControls.volume.value='80';snoozeControls.volume.dispatchEvent(new Event('input'));reminderRepeatDays.set([]);reminderRepeatDays.show(false);repeatDailySelect.value='none';soundLabel.textContent=mf('reminderSoundDefault');window.__diaryActiveReminderForm=null;}else{var dateInput=form.querySelector('input[type="date"]');if(dateInput)dateInput.value=meFeatureToday();if(kind==='calendar'){var calendarTimeInput=form.querySelector('[name="time"]');if(calendarTimeInput)calendarTimeInput.value=meFeatureCurrentTime();snoozeControls.interval.value='10';snoozeControls.limit.value='3';snoozeControls.duration.value='30';snoozeControls.volume.value='80';snoozeControls.volume.dispatchEvent(new Event('input'));calendarRepeatDays.set([]);calendarRepeatDays.show(false);repeatSelect.value='none';}}}).catch(function(){if(kind==='reminders'&&window.DiaryAppActions){if(previous){if(!mfScheduleSavedReminder(previous))window.DiaryAppActions.cancelReminder(record.id);}else window.DiaryAppActions.cancelReminder(record.id);}if(kind==='calendar'&&window.DiaryAppActions){calendarCancelAlarms(record);if(previous&&previous.remind)calendarScheduleAlarms(previous);}meFeatureStatus.textContent=mf('failed');});
    });
    return form;
+  }
+  function meFeatureShowKharchaSavedPopup(message){
+   var old=document.getElementById('diaryMeFeatureKharchaSavedPopup');if(old)old.remove();
+   var shade=mfEl('div',{id:'diaryMeFeatureKharchaSavedPopup','role':'dialog','aria-modal':'true','aria-label':'Entry saved'});
+   shade.style.cssText='position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;background:rgba(20,12,32,.62);backdrop-filter:blur(5px);';
+   var card=mfEl('section',{});card.style.cssText='width:min(420px,100%);padding:20px;border:2px solid #b9dfc7;border-radius:16px;background:linear-gradient(145deg,#fff,#e8f7ed);color:#123b25;box-shadow:0 5px 0 #0b7040,0 14px 32px rgba(0,0,0,.3);';
+   var head=mfEl('div',{});head.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:12px;';
+   head.appendChild(mfEl('strong',{},'✓ Entry Save Ho Gayi'));
+   var close=mfEl('button',{type:'button','aria-label':'Close'},'×');close.style.cssText='width:42px;min-width:42px;height:42px;font-size:26px;border:1px solid #268452;border-radius:10px;background:#e2f5e9;color:#123b25;font-weight:900;';
+   close.addEventListener('click',function(){shade.remove();});head.appendChild(close);card.appendChild(head);
+   var messageNode=mfEl('p',{},message);messageNode.style.cssText='font-size:17px;font-weight:900;text-align:center;margin:18px 0;';card.appendChild(messageNode);
+   var copy=mfEl('button',{type:'button'},'📋 Copy');copy.style.cssText='width:100%;min-height:44px;border:1px solid #268452;border-radius:10px;background:linear-gradient(145deg,#e9fff0,#c7ecd4);color:#123b25;font-weight:900;';
+   copy.addEventListener('click',function(){var value=messageNode.textContent;function fallback(){var area=mfEl('textarea');area.value=value;card.appendChild(area);area.select();try{document.execCommand('copy');}catch(e){}area.remove();}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(value).catch(fallback);else fallback();copy.textContent='✓ Copy';});
+   card.appendChild(copy);shade.appendChild(card);document.body.appendChild(shade);
   }
   var meFeatureToastTimer=null;
   function meFeatureShowSavedToast(message){
@@ -3114,6 +3128,30 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
    return match?match[3]+'/'+match[2]+'/'+match[1]:String(value||'');
   }
   function exportMeFeatureReport(kind){
+   if(kind!=='kharcha'){renderMeFeatureReport(kind,null);return;}
+   meFeatureAll(kind).then(function(records){
+    var old=document.getElementById('diaryKharchaReportSelect');if(old)old.remove();
+    var shade=mfEl('div',{id:'diaryKharchaReportSelect','role':'dialog','aria-modal':'true','aria-label':'Report entry select'});
+    shade.style.cssText='position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;overflow:auto;padding:16px;background:rgba(20,12,32,.78);backdrop-filter:blur(7px);box-sizing:border-box;';
+    var panel=mfEl('section',{});panel.style.cssText='width:min(620px,100%);max-height:85vh;overflow:auto;padding:18px;box-sizing:border-box;border:2px solid #d8c5f3;border-radius:18px;background:linear-gradient(145deg,#fff,#f4edff);color:#17121f;box-shadow:0 8px 0 #9d83c4,0 22px 55px rgba(0,0,0,.42);';
+    var head=mfEl('div',{});head.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:12px;';
+    head.appendChild(mfEl('h2',{},'📄 Kis entry ka PDF chahiye?'));
+    var close=mfEl('button',{type:'button','aria-label':'Close'},'×');close.style.cssText='min-width:42px;min-height:42px;font-size:25px;border:1px solid #7652a4;border-radius:11px;background:#e9def7;color:#17121f;font-weight:900;';
+    close.addEventListener('click',function(){shade.remove();});head.appendChild(close);panel.appendChild(head);
+    panel.appendChild(mfEl('p',{},'Ek entry chunein. PDF mein sirf usi entry ka hisaab aayega.'));
+    if(!records.length)panel.appendChild(mfEl('p',{},'Abhi koi entry save nahi hai.'));
+    records.forEach(function(record,index){
+     var item=mfEl('button',{type:'button'});item.style.cssText='display:block;width:100%;min-height:54px;margin:8px 0;padding:10px 12px;text-align:left;white-space:normal;border:1px solid #9d83c4;border-radius:12px;background:linear-gradient(145deg,#fff,#eee4fb);color:#17121f;font-weight:800;box-shadow:0 3px 0 #a38ac5;';
+     var income=record.incomeAmount!==undefined?Number(record.incomeAmount)||0:(record.flow==='income'?Number(record.amount)||0:0);
+     var expense=record.expenseAmount!==undefined?Number(record.expenseAmount)||0:(record.flow==='income'?0:Number(record.amount)||0);
+     item.textContent=(index+1)+'. '+meFeatureReportDate(record.date)+' — '+(record.category||'My Kharcha')+' — Aamdani ₹'+income.toFixed(2)+' — Kharcha ₹'+expense.toFixed(2);
+     item.addEventListener('click',function(){shade.remove();renderMeFeatureReport('kharcha',[record]);});
+     panel.appendChild(item);
+    });
+    shade.appendChild(panel);shade.addEventListener('click',function(e){if(e.target===shade)shade.remove();});document.body.appendChild(shade);
+   }).catch(function(){meFeatureStatus.textContent=mf('failed');});
+  }
+  function renderMeFeatureReport(kind,selectedRecords){
    var existing=document.getElementById('diaryKharchaReportPreview');if(existing)existing.remove();
    var overlay=mfEl('div',{id:'diaryKharchaReportPreview','role':'dialog','aria-modal':'true','aria-label':mf('reportTitle')});
    var style=mfEl('style');style.textContent='#diaryKharchaReportPreview{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:18px 12px 28px;box-sizing:border-box;background:rgba(20,12,32,.76);backdrop-filter:blur(7px)}#diaryKharchaReportPreview .kharcha-report-card{width:min(920px,100%);margin:auto;padding:20px;box-sizing:border-box;border:1px solid #d8c5f3;border-radius:20px;background:linear-gradient(145deg,#fff,#f4edff);color:#17121f;box-shadow:0 8px 0 #9d83c4,0 22px 55px rgba(0,0,0,.42),inset 0 2px 0 #fff;transform:perspective(1200px) rotateX(1deg)}#diaryKharchaReportPreview .kharcha-report-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}#diaryKharchaReportPreview h2{margin:0;font-size:21px}#diaryKharchaReportPreview .kharcha-report-actions{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}#diaryKharchaReportPreview button{min-height:42px;padding:9px 15px;border:1px solid #7652a4;border-radius:11px;background:linear-gradient(145deg,#f5edff,#d9c5f2);color:#17121f;font-weight:800;box-shadow:0 3px 0 #a38ac5}#diaryKharchaReportPreview .kharcha-report-close{width:42px;min-width:42px;padding:0;font-size:25px}#diaryKharchaReportPreview .kharcha-report-table-wrap{overflow:auto}#diaryKharchaReportPreview table{border-collapse:collapse;width:100%;font-size:13px}#diaryKharchaReportPreview th,#diaryKharchaReportPreview td{border:1px solid #b7a9c8;padding:8px;text-align:left;overflow-wrap:anywhere}#diaryKharchaReportPreview th{background:#e9def7}#diaryKharchaReportPreview .totals{font-weight:900;margin:12px 0}#diaryKharchaReportPreview .kharcha-report-status{min-height:20px;font-weight:700}@media(max-width:520px){#diaryKharchaReportPreview{padding:10px 7px 20px}#diaryKharchaReportPreview .kharcha-report-card{padding:14px;border-radius:15px;transform:none}#diaryKharchaReportPreview h2{font-size:18px}}@media print{body>*{visibility:hidden!important}#diaryKharchaReportPreview,#diaryKharchaReportPreview *{visibility:visible!important}#diaryKharchaReportPreview{position:fixed!important;inset:0!important;display:block!important;overflow:visible!important;padding:0!important;background:#fff!important;backdrop-filter:none!important}#diaryKharchaReportPreview .kharcha-report-card{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important}#diaryKharchaReportPreview .kharcha-report-actions,#diaryKharchaReportPreview .kharcha-report-close,#diaryKharchaReportPreview .kharcha-report-status{display:none!important}#diaryKharchaReportPreview table{font-size:10px!important}}';
@@ -3142,7 +3180,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
     else{var area=mfEl('textarea');area.value=copyText;overlay.appendChild(area);area.select();try{document.execCommand('copy')?copied():failed();}catch(e){failed();}area.remove();}
    });
    save.addEventListener('click',function(){status.textContent='Print menu mein “Save as PDF” chunein.';window.print();});
-   meFeatureAll(kind).then(function(records){
+   (selectedRecords?Promise.resolve(selectedRecords):meFeatureAll(kind)).then(function(records){
     var rows='',totals='',lines=[mf('reportTitle')+' — '+mf(kind==='kharcha'?'kharcha':'personalCalendar'),new Date().toLocaleString('en-GB'),''];
     if(kind==='kharcha'){
      var income=0,expense=0,by={};
@@ -6077,3 +6115,5 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
 <!-- Web Update 559: My Memories edit cancel control -->
 <!-- Web Update 581: Private Locker edit cancel uses the My Documents × control. -->
 <!-- Web 590: force verified rollback bundle to be re-downloaded by installed app; no UI or feature change. -->
+
+<!-- My Kharcha Web 591 publish trigger: per-entry PDF selection and persistent save popup. -->
