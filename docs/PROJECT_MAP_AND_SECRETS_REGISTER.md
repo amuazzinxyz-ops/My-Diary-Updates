@@ -1,3 +1,16 @@
+# My Kharcha — 3D Report Preview, Copy, Mobile PDF Save + DD/MM Date — Web 586 — Phone Test Pending — 2026-12-05
+
+- User requested a more visual (3D-style) My Kharcha PDF report, a close × control, a Copy option, a mobile-friendly PDF save path, and dates displayed as DD/MM/YYYY (example: 5/12/2026 rather than 12/5/2026).
+- Inspected the live Web 585 source and confirmed the old report opened a separate popup with window.print(). This could be blocked or unsupported in the mobile/PWA context. Replaced only the My Kharcha report function with an in-app raised 3D-style preview, close control, Copy Report action, and Save PDF action using the current page's print-to-PDF flow (choose "Save as PDF" in the Android/browser print menu).
+- Set only the My Kharcha date input language to en-GB and formatted report dates as DD/MM/YYYY. Existing saved dates remain in their original ISO format; no record data migration or storage changes.
+- Safety backup branch: `backup/kharcha-pdf-report-before-web586-2026-12-05`. Feature branch: `fix/kharcha-pdf-preview-mobile-date-web586`. PR [#680](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/680) merged to Main as `540f4a8211da69420f5b35c5febe11f6c0845ce8`.
+- Diff review: only `web-source/index.html` changed in the PR (50 insertions / 5 deletions); comparison confirmed the only source changes are the My Kharcha report function and the My Kharcha date input locale. Both inline JavaScript blocks and the report function passed syntax parsing.
+- Published **Web Update 586** by syncing `diary-web/index.html` to the source and updating `latest.json`. Source and mirror are byte-identical (Git blob SHA `9f4afb914835b64561dbcbefaa0f7c0018ac8696`). Live `latest.json` web SHA-256: `02ab8c0579212908c92c35f5f8a780bf3c18f407bc808b779b56b0f1bb2757a4`.
+- APK remains **My Diary 1.0.231 / versionCode 230**, unchanged. No APK build, signing, or release.
+- **Phone Test: PENDING.** Apply Web Update 586 through Me → Check for Update. Test report preview, × close, Copy, Save PDF on mobile (choose "Save as PDF" in the print menu), and confirm the date appears DD/MM/YYYY. Do not mark PASS until the user explicitly confirms.
+
+---
+
 # My Kharcha — Search Bar + Stable Entry Filtering — Web 585 — Phone Test PASS — 2026-12-05
 
 - User requested a search bar in **💰 My Kharcha**, matching the search experience in My Memories and My Documents. Before editing, inspected the Master Register, live `latest.json`, current Web 584 source, and source/mirror baseline.
