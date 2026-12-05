@@ -10,5 +10,5 @@
   "webVersion": 581,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "1334a7caf689e9179811098f6f2418697076ecc34ab23d2c93fd36e162bd0718",
-  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
+  "webReleaseNotes": "My Diary Web Update 581: Private Locker edit mode now uses the same 36×36 px × cancel control as My Documents. Tapping × cancels unsaved edits and restores add mode without changing the saved entry. Private Locker PIN, encryption, and stored data remain unchanged. APK remains 1.0.231 / versionCode 230; web-only."
 }
