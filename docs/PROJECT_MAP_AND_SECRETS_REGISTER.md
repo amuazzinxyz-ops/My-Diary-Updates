@@ -1,3 +1,14 @@
+# My Kharcha — Force Re-apply Web 591 as Web 592 — Published — Phone Test Pending — 2026-12-05
+
+- User reported that Check for Update said the Diary was already updated, but the latest visible work was not appearing on the phone. Rechecked the live updater behavior: when the installed HTML SHA-256 equals the manifest SHA-256, APK 1.0.231 intentionally skips downloading and only clears WebView cache/reloads. Web 591 was advertised with SHA-256 `3355c6ce2f037994a5583e92eb266948444746eab134b9571ec3a3eb58ef58e0`.
+- To force a fresh verified download without changing any visible feature or native code, created safety branch `backup/pre-force-web592-reapply-2026-12-05` and feature branch `fix/force-web592-reapply-web591-bundle`. Added only one trailing harmless HTML comment to `web-source/index.html`; the existing Web 591 HTML/JavaScript/features/data logic are otherwise unchanged.
+- PR [#686](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/686) merged to main as `dbc3dbf99f502ff0f76812ad37a1ebd21a479ef7`. The PR diff changed only `web-source/index.html`, adding the marker comment (no deletions).
+- Web-only publisher workflow [#869](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47536988786) completed **SUCCESS**. Published **Web Update 592** with SHA-256 `4e47bccae6c5ccf9dc5779b6c293dfb702a8739fea65713d19c6229143ef3a4d`. Verified `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `8598f0c27e40e287f111f07da725f87230258ec2`).
+- **APK unchanged:** My Diary 1.0.231 / versionCode 230; feed APK SHA-256 remains `b7a6c9ae19ea90b0ac4c66bb85b6b51c356c3d60f69b279da6ca85f36f034df8`. No APK build, native source edit, signing, or release was run.
+- **Phone Test: PENDING.** On the phone, use Me → Check for Update. Because Web 592 has a different SHA-256 from Web 591, the existing updater should download and verify the bundle instead of taking the equal-hash refresh-only path. Then test the two saved My Kharcha entries separately in Save PDF and verify the save popup Copy and × controls. Do not mark PASS until the user confirms.
+
+---
+
 # My Kharcha — Individual Entry PDF Selection + Save Popup — Web 591 Published — Phone Test Pending — 2026-12-05
 
 - User requested two changes limited to **My Kharcha**: Save PDF should list saved entries and generate a report only for the selected entry; after saving an entry, show a popup with the save confirmation text, Copy, and × (stays open until × is tapped).
