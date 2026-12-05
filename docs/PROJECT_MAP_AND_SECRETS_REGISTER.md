@@ -1,3 +1,15 @@
+# My Kharcha — Report Row Label Only — Web 588 — Phone Test Pending — 2026-12-05
+
+- User clarified that the complete My Kharcha report, calculations, amounts, category totals, 3D preview, dates, print layout, Copy/Save controls, and saved records are already correct. The only requested change was to remove the word `Aamdani` from the report table row heading.
+- Changed exactly one text occurrence in `web-source/index.html`: the report table header `<th>Aamdani</th>` is now `<th>Raqam</th>`. No row values, calculations, totals, record schema, stored data, or other UI/features were changed.
+- Safety backup branch: `backup/kharcha-row-label-before-web588-2026-12-05`. Feature branch: `fix/kharcha-report-row-label-web588`. PR [#682](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/682) merged to Main as `39f3c07aa2cc7aae1922a165ad07e89ca710bd35`.
+- Diff verification: PR changed only `web-source/index.html`, exactly 1 insertion / 1 deletion. Compared with the pre-change source, the only difference is the single report-header text replacement.
+- Web-only publisher workflow [#864](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47519000137) completed **SUCCESS**. Published **Web Update 588**. Verified `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `c9328b886930290862480b1bd20f601b9fcaa16d`). Advertised web SHA-256: `2e0f33131f5efbca435d671d3b6946bf98344433692c32e7a5c193ad05d26830`.
+- APK remains **My Diary 1.0.231 / versionCode 230**, APK SHA-256 unchanged `b7a6c9ae19ea90b0ac4c66bb85b6b51c356c3d60f69b279da6ca85f36f034df8`. No APK/native code, build, signing, or release was touched.
+- **Phone Test: PENDING.** Apply Web Update 588 through Me → Check for Update. Confirm only the report row heading now says `Raqam`, and that ₹20,000, ₹1,000 Kharcha, ₹19,000 Baqi, all report totals, dates, 3D preview, × close, Copy, and Save PDF remain correct. Do not mark PASS until the user explicitly confirms.
+
+---
+
 # My Kharcha — Keep 3D Report, Correct Placement + Date — Web 587 — Phone Test Pending — 2026-12-05
 
 - User clarified that the existing **3D report style is already correct** and must remain unchanged. The report must open inside **💰 My Kharcha**, not on the Welcome Screen. Only the requested report placement/date/print-layout correction was made.
