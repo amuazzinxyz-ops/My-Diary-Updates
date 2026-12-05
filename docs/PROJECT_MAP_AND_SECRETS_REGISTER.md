@@ -1,4 +1,4 @@
-# Personal Calendar + Smart Reminder — Roll Back Web 582 to Verified Web 581 Baseline — Web 583 — Phone Test Pending — 2026-12-05
+# Personal Calendar + Smart Reminder — Roll Back Web 582 to Verified Web 581 Baseline — Web 583 — Phone Test PASS — User Confirmed 2026-12-05
 
 - User approved rolling back the Web 582 search-entry movement because it was not acceptable. The active web bundle now restores the exact verified Web 581 baseline; this is a rollback release, not deletion of GitHub history.
 - Restored only `web-source/index.html` from the safety branch `backup/pre-calendar-reminder-search-jump-web581-2026-12-05`. Verified Git blob SHA: `9a7751d9d08725792136bbe2883a4fdd3c121979`, identical to the Web 581 source/mirror blob. The Web 582 change was 10 insertions / 10 deletions in this one file; no other feature file was changed in the rollback PR.
@@ -7,7 +7,7 @@
 - Web-only publisher workflow [#856](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47492901795) completed **SUCCESS**. It synchronized `diary-web/index.html` with `web-source/index.html` and advanced the feed to **Web Update 583** so clients do not receive a lower web version. Both HTML files are byte-identical (Git blob SHA `9a7751d9d08725792136bbe2883a4fdd3c121979`). Live feed SHA-256: `1334a7caf689e9179811098f6f2418697076ecc34ab23d2c93fd36e162bd0718`.
 - APK remains **My Diary 1.0.231 / versionCode 230**, SHA-256 unchanged `b7a6c9ae19ea90b0ac4c66bb85b6b51c356c3d60f69b279da6ca85f36f034df8`. No APK build, signing, release, or native code change. No saved data or user records were touched.
 - The Web 582 commit and its PR/register history remain in GitHub; only its change is reverted from the active web HTML.
-- **Phone Test: PENDING.** User should update through Me → Check for Update and verify the Calendar and Smart Reminder search behavior. Do not mark PASS until the user explicitly confirms.
+- **Phone Test: PASS — user explicitly confirmed on 2026-12-05.** The user applied Web Update 583 through Check for Update and confirmed the phone test passed for Personal Calendar and Smart Reminder search.
 
 ---
 
