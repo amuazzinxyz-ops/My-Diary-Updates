@@ -2073,7 +2073,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
   var meFeatureBack=el('button',{type:'button',class:'diary-me-feature-back'},mf('back'));
   var meFeatureLock=el('button',{type:'button',class:'diary-me-feature-lock'},mf('lock'));
   var meFeatureManage=el('button',{type:'button',class:'diary-me-feature-lock'},mf('pinManage'));meFeatureManage.hidden=true;
-  var meFeatureBulkEdit=false,meFeatureSelectedIds=new Set(),meKharchaPdfSelectedIds=new Set();
+  var meFeatureBulkEdit=false,meFeatureSelectedIds=new Set(),meKharchaPdfSelectedIds=new Set(),meKharchaPdfSelectionMode=false;
   var meFeatureMenuButton=el('button',{type:'button',class:'diary-me-feature-menu-button','aria-label':'More options','aria-expanded':'false'},'⋮');
   var meFeatureMenu=el('div',{class:'diary-me-feature-menu',hidden:'hidden'});
   var meFeatureMenuEdit=el('button',{type:'button',class:'diary-me-feature-menu-edit'},mf('edit'));
@@ -3119,7 +3119,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
    meFeatureSearchInput=search;if(kind==='memories'||kind==='kharcha')meFeatureSearchPanel=wrap;search.addEventListener('input',function(){if(kind==='memories'||kind==='documents'){meFeatureList.style.order=search.value.trim()?'2':'5';if(meFeatureList.getAttribute('data-search-ready')==='true'){applyMeFeatureSearch(kind);return;}}else if(kind==='calendar'||kind==='reminders'){if(meFeatureList.getAttribute('data-search-ready')!=='true')return;var searching=!!search.value.trim();if(!meFeatureBulkEdit&&meFeatureSearchPanel){if(searching){if(meFeatureList.parentNode!==meFeatureSearchPanel.parentNode||meFeatureList.previousElementSibling!==meFeatureSearchPanel)meFeatureSearchPanel.parentNode.insertBefore(meFeatureList,meFeatureSearchPanel.nextSibling);}else if(meFeatureList.parentNode!==meFeatureContent){meFeatureContent.append(meFeatureStatus,meFeatureList);}}applyMeFeatureSearch(kind);return;}else if(kind==='kharcha'){meFeatureList.style.order=search.value.trim()?'2':'5';if(meFeatureList.getAttribute('data-search-ready')!=='true')return;applyMeFeatureSearch(kind);return;}renderMeFeatureList(kind);});if(kind==='memories'||kind==='documents'){wrap.style.display='block';wrap.style.width='100%';wrap.style.margin='0 0 12px';wrap.style.position='sticky';wrap.style.top='56px';wrap.style.zIndex='20';wrap.style.boxSizing='border-box';var searchHeading=mfEl('strong',{class:'diary-memories-search-heading'},kind==='documents'?'🔎 My Documents — Search Documents':'🔎 My Memories — Search Saved Images');searchHeading.style.display='block';searchHeading.style.margin='0 0 7px';searchHeading.style.fontSize='15px';searchHeading.style.fontWeight='900';searchHeading.style.color='#35145f';search.style.display='block';search.style.width='100%';search.style.minHeight='52px';search.style.boxSizing='border-box';search.style.margin='0';search.style.fontSize='16px';search.placeholder=kind==='documents'?(language()==='hindi'?'दस्तावेज़ का नाम लिखें — 2–3 शब्द भी चलेंगे':language()==='english'?'Search document name — 2–3 words work':'Document ka naam likhein — 2–3 words bhi chalega'):(language()==='hindi'?'तस्वीर का नाम लिखें — 2–3 शब्द भी चलेंगे':language()==='english'?'Search saved image name — 2–3 words work':'Image ka naam likhein — 2–3 words bhi chalega');search.setAttribute('aria-label',kind==='documents'?'My Documents Search':'My Memories Search');wrap.appendChild(searchHeading);}else if(kind==='kharcha'){var kharchaSearchHeading=mfEl('strong',{class:'diary-memories-search-heading'},'🔎 My Kharcha — Search Entries');kharchaSearchHeading.style.display='block';kharchaSearchHeading.style.margin='0 0 7px';kharchaSearchHeading.style.fontSize='15px';kharchaSearchHeading.style.fontWeight='900';kharchaSearchHeading.style.color='#35145f';search.style.display='block';search.style.width='100%';search.style.minHeight='52px';search.style.boxSizing='border-box';search.style.margin='0';search.style.fontSize='16px';search.placeholder=language()==='hindi'?'खर्च की एंट्री खोजें — नाम, श्रेणी, तारीख या रकम':language()==='english'?'Search expense entries — name, category, date or amount':'Kharcha entry khojein — naam, category, date ya amount';search.setAttribute('aria-label','My Kharcha Search');wrap.appendChild(kharchaSearchHeading);}wrap.appendChild(search);
    meFeatureCategoryFilter=null;
    if(kind==='kharcha'){var filter=mfEl('select',{class:'diary-me-feature-category-filter','aria-label':mf('allCategories')});filter.appendChild(mfEl('option',{value:''},mf('allCategories')));meKharchaCategories.forEach(function(item){filter.appendChild(mfEl('option',{value:mf(item.key)},mf(item.key)));});meFeatureCategoryFilter=filter;filter.addEventListener('change',function(){renderMeFeatureList(kind);});wrap.appendChild(filter);}
-   if(kind==='kharcha'){var report=mfEl('button',{type:'button',class:'diary-me-feature-report'},mf('report'));report.addEventListener('click',function(){exportMeFeatureReport(kind);});wrap.appendChild(report);}
+   if(kind==='kharcha'){var report=mfEl('button',{type:'button',class:'diary-me-feature-report'},mf('report'));report.addEventListener('click',function(){if(!meKharchaPdfSelectionMode){meKharchaPdfSelectionMode=true;meKharchaPdfSelectedIds.clear();report.textContent='PDF banayein';meFeatureStatus.textContent='PDF ke liye entries par tick lagayein, phir PDF banayein dabayein.';renderMeFeatureList(kind);return;}exportMeFeatureReport(kind);});wrap.appendChild(report);}
    return wrap;
   }
   function meFeatureEscape(value){return String(value==null?'':value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
@@ -3242,7 +3242,8 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
      card.appendChild(heading);
      if(kind==='kharcha'){
       var pdfSelectLabel=mfEl('label',{class:'diary-me-feature-pdf-select'});
-      pdfSelectLabel.style.cssText='display:flex;align-items:center;gap:9px;margin:8px 0;padding:7px 10px;border:1px solid #b9a5d2;border-radius:10px;background:#fff;font-weight:800;';
+      pdfSelectLabel.hidden=!meKharchaPdfSelectionMode;
+      pdfSelectLabel.style.cssText='display:'+(meKharchaPdfSelectionMode?'flex':'none')+';align-items:center;gap:9px;margin:8px 0;padding:7px 10px;border:1px solid #b9a5d2;border-radius:10px;background:#fff;font-weight:800;';
       var pdfSelectBox=mfEl('input',{type:'checkbox','aria-label':'Select this entry for PDF'});
       pdfSelectBox.checked=meKharchaPdfSelectedIds.has(String(record.id));
       pdfSelectBox.style.cssText='width:22px;height:22px;flex:0 0 auto;accent-color:#7540b8;';
@@ -3409,7 +3410,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
   var currentMeFeatureKind=null;
   function showMeFeaturePage(kind){
    currentMeFeatureKind=kind;
-   if(kind==='kharcha')meKharchaPdfSelectedIds.clear();
+   if(kind==='kharcha'){meKharchaPdfSelectedIds.clear();meKharchaPdfSelectionMode=false;}
    meFeatureModal.classList.toggle('diary-me-feature-calendar',kind==='calendar');
    meFeatureModal.classList.toggle('diary-me-feature-kharcha',kind==='kharcha');
    meFeatureModal.classList.toggle('diary-me-feature-memories',kind==='memories');
