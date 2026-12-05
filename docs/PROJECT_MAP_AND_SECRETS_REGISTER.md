@@ -10,6 +10,21 @@
 - This permanent rule does not authorize unrelated edits. Preserve all existing work and user data; never make assumptions about acceptable breakage.
 
 
+# Personal Calendar + Smart Reminder — Search Entry No-Jump Fix — Web 582 — Phone Test Pending — 2026-12-05
+
+- User requested only the search-time entry movement be corrected in **📅 Personal Calendar** and **⏰ Smart Reminder**. No unrelated changes were authorized.
+- Root cause in Web 581: every search keystroke called `renderMeFeatureList(kind)`, rebuilding the cards; the same render path also moved the list depending on whether the query was empty. Both caused visible movement.
+- Minimal web-only correction: the existing list is placed once directly after the search field; all records are rendered once in their original order, then existing cards are filtered in place as the query changes. No card reordering or per-keystroke rebuild. Clearing search shows all cards again.
+- Search retains the prior full-substring matching fields (title, category, details, date, time, file name, type and amounts). Existing pinned/date/created sorting is unchanged. Bulk-edit mode still moves the list into its established bulk area and returns it below the search field when closed.
+- No record schema, IndexedDB/storage path, saved data, entry form, edit/delete handlers, calendar alarm logic, reminder scheduling, ringtone, UI styling, other Diary modules, or native APK code changed.
+- Safety backup branch: `backup/pre-calendar-reminder-search-jump-web581-2026-12-05`. Feature branch: `fix/calendar-reminder-search-no-jump-web582`. Feature PR [#675](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/675) merged to Main as `34063d31f1e81c1ee84169cc6b65cd6073ec7fce`.
+- Static checks: JavaScript syntax parsing passed for both executable inline script blocks; the only changed feature file in PR #675 was `web-source/index.html` (10 insertions, 10 deletions). Existing Calendar/Reminder pinned/date/created sort, `mfScheduleSavedReminder`, `calendarScheduleAlarms`, and IndexedDB read helpers were verified unchanged.
+- Web-only publisher workflow [#854](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47492111731) completed **SUCCESS**. `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `bed3ae9e6d90abd9edd0e67205ea735026c8dc1b`). Live `latest.json` advertises **Web Update 582**, Web SHA-256 `7631d9e76f984978be236bccdd4762b421c2ec1e0328e8e684aa5ab5fa5727b8`.
+- APK remains **My Diary 1.0.231 / versionCode 230**, SHA-256 unchanged `b7a6c9ae19ea90b0ac4c66bb85b6b51c356c3d60f69b279da6ca85f36f034df8`. No APK build, signing, or release.
+- **Phone Test: PENDING.** User must update through Me → Check for Update and test both Calendar and Smart Reminder: search an existing entry, type more characters, clear the query, and confirm the search field/list stay in place, matching entries appear without jumping, original order returns after clearing, and existing edit/delete and reminder actions still work. Do not mark PASS until the user explicitly confirms.
+
+---
+
 # Private Locker — Match My Documents Edit Cancel × — Web 581 — Phone Test Pending — 2026-12-05
 
 - User requested removal of the old `✖ Edit Radd Karein` button and replacement with the same compact `×` control used by **📁 My Documents**, including matching design, 36×36 px size, placement beside the save button, and cancel behavior.
