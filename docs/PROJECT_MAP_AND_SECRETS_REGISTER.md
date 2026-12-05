@@ -18,7 +18,7 @@
 - Safety backup branch: `backup/pre-private-locker-cancel-x-web580-2026-12-05`. Feature branch: `fix/private-locker-edit-cancel-x-web581`. Feature PR [#673](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/673) merged to Main; release marker PR [#674](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/674) merged to Main.
 - Source and mirror: `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `9a7751d9d08725792136bbe2883a4fdd3c121979`). Old label absent; new `×` style and show/hide/reset behavior verified in source. Web-only publisher workflow [#852](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47489811759) completed **SUCCESS**.
 - `latest.json` advertises **Web Update 581**, web SHA-256 `1334a7caf689e9179811098f6f2418697076ecc34ab23d2c93fd36e162bd0718`. APK remains **1.0.231 / versionCode 230**, SHA-256 unchanged `b7a6c9ae19ea90b0ac4c66bb85b6b51c356c3d60f69b279da6ca85f36f034df8`; no APK build, signing, or release.
-- **Phone Test: PENDING.** User must update through **Me → Check for Update**, open Private Locker, edit an entry, verify the `×` button matches My Documents, tap it and confirm unsaved changes are cancelled while the saved entry remains unchanged. Do not mark PASS until the user confirms.
+- **Phone Test: PASS — user-confirmed 2026-12-05.** User confirmed the Private Locker edit-cancel `×` phone test passed.
 
 ---
 ---
