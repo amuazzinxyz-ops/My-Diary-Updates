@@ -1,11 +1,11 @@
-# My Kharcha — Force Re-apply Verified Rollback — Web 590 Published — Phone Test Pending — 2026-12-05
+# My Kharcha — Force Re-apply Verified Rollback — Web 590 Published — Phone Test PASS — 2026-12-05
 
 - User reported that Web Update 589 appeared in the update report but the actual app update was not visibly applying. User explicitly instructed: do not make an APK. Investigated the live updater and confirmed it skips downloading when the installed HTML SHA-256 already equals the manifest hash; that path only refreshes the WebView.
 - To force a real web-bundle download without changing any visible feature or report behavior, PR [#684](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/684) appended exactly one harmless HTML comment to the already-verified rollback HTML. The report heading remains restored to `Aamdani`; all calculations, amounts, dates, 3D layout, controls, saved records, and other modules are unchanged.
 - Safety backup branch: `backup/pre-force-web590-reapply-2026-12-05`. Feature branch: `fix/force-web590-reapply-rollback-bundle`. PR #684 merged to Main as `4ed46c2f7b80e969e53ef94d5cd589332f3cebb7`.
 - Web-only publisher workflow [#866](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47521952592) completed **SUCCESS**. Published **Web Update 590**. `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `ae4af8316f4613d940288aa459fa2bb3f654f0ab`). Live `latest.json` web SHA-256: `29fdd76c7b67d5aefe2f38450efaf16e1a1dcd4c61d44240f39fcf5f2e9b4ddd`.
 - **APK untouched:** My Diary 1.0.231 / versionCode 230 remains unchanged. No Android project ZIP, Kotlin/native source, APK, signing, build, or release was touched. Only the web-only publisher workflow ran.
-- **Phone Test: PENDING.** On the phone, use Me → Check for Update and wait for the web bundle to download and refresh. Then open My Kharcha report and confirm the row heading says `Aamdani`; confirm totals and other report details remain correct. Do not mark PASS until user explicitly confirms.
+- **Phone Test: PASS — user confirmed on 2026-12-05.** The user confirmed the Web 590 phone test passed after the web-only rollback re-application. No APK build or native change was made.
 
 ---
 
