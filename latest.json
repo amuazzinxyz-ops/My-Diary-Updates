@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 580,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "0a5fdf588fe8c86e9e12b1c2e72680c4f882385a0968b7e48e3294246d6892b3",
+  "webSha256": "5863f796ea4a40a7471a45727ac73e0c8a27cbf1154a3a8277f758dc52539d77",
   "webReleaseNotes": "My Diary Web Update 580: Rollback of Web Updates 577, 578, and 579. Restores the verified Web Update 576 Personal Calendar and Smart Reminder search implementation. APK remains 1.0.231 / versionCode 230; web-only."
 }
