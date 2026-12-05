@@ -1,11 +1,11 @@
-# My Kharcha — PDF Entry Ticks Hidden Until Report Is Tapped — Web 594 Published — Phone Test Pending — 2026-12-05
+# My Kharcha — PDF Entry Ticks Hidden Until Report Is Tapped — Web 594 Published — Phone Test PASS — 2026-12-05
 
 - User reported that the per-entry PDF tick controls were always visible. Corrected the flow so the ticks are hidden by default and appear only after the user taps **Report** in My Kharcha. The user then ticks the required entries and taps **PDF banayein** to generate a report containing only the selected entries. Reopening My Kharcha resets selection mode and hides the ticks again.
 - Safety backup branch: `backup/my-kharcha-pdf-ticks-hidden-until-report-2026-12-05`. Feature branch: `fix/my-kharcha-show-ticks-after-report-click-2026-12-05`. PR [#688](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/688) merged to main as `251fee0f25df45e2531e1525e0ad3029ea6adba8`.
 - Only `web-source/index.html` changed (5 additions, 4 deletions in the final PR diff). The existing Entry Save Popup (confirmation + Copy + ×), saved records/schema, calculations, other Diary sections, native Android source, APK, signing, and APK build were not changed.
 - Web-only publisher workflow [#871](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47538603504) completed **SUCCESS**. Published **Web Update 594** with SHA-256 `b2662d1a8af72567a865bcd88dd9cc849d55fd240ae6e719c3bf499065882fa3`. Verified `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `965efa6277f875193840e88b0e61cdfb09f99934`).
 - **APK unchanged:** My Diary 1.0.231 / versionCode 230; APK SHA-256 remains `b7a6c9ae19ea90b0ac4c66bb85b6b51c356c3d60f69b279da6ca85f36f034df8`. No APK build or native release was run.
-- **Phone Test: PENDING.** Use Me → Check for Update to apply Web 594. In My Kharcha, verify ticks are hidden before tapping Report, appear after tapping Report, and the PDF contains only ticked entries after tapping PDF banayein. Also verify the existing Entry Save Popup Copy and × still work. Do not mark PASS until the user confirms.
+- **Phone Test: PASS — user confirmed on 2026-12-05.** Web 594 passed the phone test. The PDF selection flow and the existing Entry Save Popup Copy and × were confirmed working.
 
 ---
 
