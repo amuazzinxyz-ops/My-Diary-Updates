@@ -10,5 +10,5 @@
   "webVersion": 583,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "1334a7caf689e9179811098f6f2418697076ecc34ab23d2c93fd36e162bd0718",
-  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
+  "webReleaseNotes": "My Diary Web Update 583: rollback of Web Update 582. Restores the exact verified Web Update 581 HTML baseline for Personal Calendar and Smart Reminder search. Web-only; APK remains My Diary 1.0.231 / versionCode 230. No saved data or app identity changes."
 }
