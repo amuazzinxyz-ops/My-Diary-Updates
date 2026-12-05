@@ -1,3 +1,15 @@
+# My Kharcha — Individual Entry PDF Selection + Save Popup — Code Merged, Web Publish Pending — 2026-12-05
+
+- User requested two changes limited to **💰 My Kharcha**: (1) Save PDF must first show a list of separately saved entries and generate the report for only the selected entry, not combine all entries; (2) after saving an entry, show a popup with the save confirmation text, a Copy option, and an × button that closes it only when tapped.
+- Inspected live Master Register, latest.json, and Web 590 web-source/index.html. Confirmed the previous PDF report used all records from meFeatureAll(kind) and the Save PDF button immediately called window.print(). The My Kharcha save confirmation was inline status text; other modules used a separate toast.
+- Created safety backup branch: backup/my-kharcha-entry-pdf-popup-before-web591-2026-12-05. Feature branch: fix/my-kharcha-individual-pdf-save-popup-web591.
+- Implemented in only web-source/index.html: Save PDF now opens a selectable list showing each saved entry's date/category/income/expense; choosing one sends only that record into the existing report builder, so its totals and table are for that entry alone. My Kharcha save success now opens a persistent modal with the confirmation text, Copy, and × close. Other modules retain their existing save toast/status behavior.
+- PR [#685](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/685) merged to main as 83dfba5194dc7d4aed53c9ecde82035edb762ae5. PR diff: one file only, 40 insertions / 2 deletions. Both executable inline JavaScript blocks passed V8 syntax parsing. No storage schema, saved data, calculations, APK/native code, or unrelated sections changed.
+- **Publishing is still pending:** no web-only publishing workflow run was available from the connected GitHub actions, and no Web Update number has been assigned. Do not tell the user to test or claim this is live until diary-web/index.html, live latest.json, and release SHA are verified after the web-only publisher succeeds.
+- **Phone Test: PENDING.** After publishing, user must test: two saved Kharcha entries appear separately in the Save PDF selection; selecting either one generates only that entry's report; save confirmation popup stays open until ×; Copy works. No APK build or release.
+
+---
+
 # My Kharcha — Force Re-apply Verified Rollback — Web 590 Published — Phone Test PASS — 2026-12-05
 
 - User reported that Web Update 589 appeared in the update report but the actual app update was not visibly applying. User explicitly instructed: do not make an APK. Investigated the live updater and confirmed it skips downloading when the installed HTML SHA-256 already equals the manifest hash; that path only refreshes the WebView.
