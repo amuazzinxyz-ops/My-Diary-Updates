@@ -2073,7 +2073,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
   var meFeatureBack=el('button',{type:'button',class:'diary-me-feature-back'},mf('back'));
   var meFeatureLock=el('button',{type:'button',class:'diary-me-feature-lock'},mf('lock'));
   var meFeatureManage=el('button',{type:'button',class:'diary-me-feature-lock'},mf('pinManage'));meFeatureManage.hidden=true;
-  var meFeatureBulkEdit=false,meFeatureSelectedIds=new Set();
+  var meFeatureBulkEdit=false,meFeatureSelectedIds=new Set(),meKharchaPdfSelectedIds=new Set();
   var meFeatureMenuButton=el('button',{type:'button',class:'diary-me-feature-menu-button','aria-label':'More options','aria-expanded':'false'},'⋮');
   var meFeatureMenu=el('div',{class:'diary-me-feature-menu',hidden:'hidden'});
   var meFeatureMenuEdit=el('button',{type:'button',class:'diary-me-feature-menu-edit'},mf('edit'));
@@ -3130,25 +3130,9 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
   function exportMeFeatureReport(kind){
    if(kind!=='kharcha'){renderMeFeatureReport(kind,null);return;}
    meFeatureAll(kind).then(function(records){
-    var old=document.getElementById('diaryKharchaReportSelect');if(old)old.remove();
-    var shade=mfEl('div',{id:'diaryKharchaReportSelect','role':'dialog','aria-modal':'true','aria-label':'Report entry select'});
-    shade.style.cssText='position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;overflow:auto;padding:16px;background:rgba(20,12,32,.78);backdrop-filter:blur(7px);box-sizing:border-box;';
-    var panel=mfEl('section',{});panel.style.cssText='width:min(620px,100%);max-height:85vh;overflow:auto;padding:18px;box-sizing:border-box;border:2px solid #d8c5f3;border-radius:18px;background:linear-gradient(145deg,#fff,#f4edff);color:#17121f;box-shadow:0 8px 0 #9d83c4,0 22px 55px rgba(0,0,0,.42);';
-    var head=mfEl('div',{});head.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:12px;';
-    head.appendChild(mfEl('h2',{},'📄 Kis entry ka PDF chahiye?'));
-    var close=mfEl('button',{type:'button','aria-label':'Close'},'×');close.style.cssText='min-width:42px;min-height:42px;font-size:25px;border:1px solid #7652a4;border-radius:11px;background:#e9def7;color:#17121f;font-weight:900;';
-    close.addEventListener('click',function(){shade.remove();});head.appendChild(close);panel.appendChild(head);
-    panel.appendChild(mfEl('p',{},'Ek entry chunein. PDF mein sirf usi entry ka hisaab aayega.'));
-    if(!records.length)panel.appendChild(mfEl('p',{},'Abhi koi entry save nahi hai.'));
-    records.forEach(function(record,index){
-     var item=mfEl('button',{type:'button'});item.style.cssText='display:block;width:100%;min-height:54px;margin:8px 0;padding:10px 12px;text-align:left;white-space:normal;border:1px solid #9d83c4;border-radius:12px;background:linear-gradient(145deg,#fff,#eee4fb);color:#17121f;font-weight:800;box-shadow:0 3px 0 #a38ac5;';
-     var income=record.incomeAmount!==undefined?Number(record.incomeAmount)||0:(record.flow==='income'?Number(record.amount)||0:0);
-     var expense=record.expenseAmount!==undefined?Number(record.expenseAmount)||0:(record.flow==='income'?0:Number(record.amount)||0);
-     item.textContent=(index+1)+'. '+meFeatureReportDate(record.date)+' — '+(record.category||'My Kharcha')+' — Aamdani ₹'+income.toFixed(2)+' — Kharcha ₹'+expense.toFixed(2);
-     item.addEventListener('click',function(){shade.remove();renderMeFeatureReport('kharcha',[record]);});
-     panel.appendChild(item);
-    });
-    shade.appendChild(panel);shade.addEventListener('click',function(e){if(e.target===shade)shade.remove();});document.body.appendChild(shade);
+    var selected=records.filter(function(record){return meKharchaPdfSelectedIds.has(String(record.id));});
+    if(!selected.length){meFeatureStatus.textContent='PDF ke liye pehle entry par tick lagayein.';return;}
+    meFeatureStatus.textContent='';renderMeFeatureReport('kharcha',selected);
    }).catch(function(){meFeatureStatus.textContent=mf('failed');});
   }
   function renderMeFeatureReport(kind,selectedRecords){
@@ -3256,6 +3240,16 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
      var heading=mfEl('span',{class:'diary-calendar-badge diary-calendar-name-badge'},(record.pinned?'📌 ':'')+reminderHeadingText);
      var displayDate=meFeatureDisplayDate(record.date);
      card.appendChild(heading);
+     if(kind==='kharcha'){
+      var pdfSelectLabel=mfEl('label',{class:'diary-me-feature-pdf-select'});
+      pdfSelectLabel.style.cssText='display:flex;align-items:center;gap:9px;margin:8px 0;padding:7px 10px;border:1px solid #b9a5d2;border-radius:10px;background:#fff;font-weight:800;';
+      var pdfSelectBox=mfEl('input',{type:'checkbox','aria-label':'Select this entry for PDF'});
+      pdfSelectBox.checked=meKharchaPdfSelectedIds.has(String(record.id));
+      pdfSelectBox.style.cssText='width:22px;height:22px;flex:0 0 auto;accent-color:#7540b8;';
+      pdfSelectBox.addEventListener('change',function(){if(pdfSelectBox.checked)meKharchaPdfSelectedIds.add(String(record.id));else meKharchaPdfSelectedIds.delete(String(record.id));});
+      pdfSelectLabel.append(pdfSelectBox,mfEl('span',{},'PDF ke liye select karein'));
+      card.appendChild(pdfSelectLabel);
+     }
      var entryNameEdit=null;
      if(kind==='documents'||kind==='memories'){
       entryNameEdit=mfEl('button',{type:'button',class:'diary-me-feature-edit'},'✏️ '+mf('edit'));
@@ -3415,6 +3409,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
   var currentMeFeatureKind=null;
   function showMeFeaturePage(kind){
    currentMeFeatureKind=kind;
+   if(kind==='kharcha')meKharchaPdfSelectedIds.clear();
    meFeatureModal.classList.toggle('diary-me-feature-calendar',kind==='calendar');
    meFeatureModal.classList.toggle('diary-me-feature-kharcha',kind==='kharcha');
    meFeatureModal.classList.toggle('diary-me-feature-memories',kind==='memories');

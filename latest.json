@@ -7,8 +7,8 @@
   "sha256": "b7a6c9ae19ea90b0ac4c66bb85b6b51c356c3d60f69b279da6ca85f36f034df8",
   "releaseNotes": "My Diary 1.0.231: update over My Diary 1.0.230 / Web Update 569. Corrects Smart Reminder and Personal Calendar Repeat Limit so the initial ring is included and automatic repeats stop at the selected total. Retains native Weekly, Monthly, and Yearly Smart Reminder schedules and existing package identity, signing certificate, PINs, notes, photos, widgets, and saved data.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 592,
+  "webVersion": 593,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "4e47bccae6c5ccf9dc5779b6c293dfb702a8739fea65713d19c6229143ef3a4d",
+  "webSha256": "41925d6be51e9970080c6e9599360ae96fd713c889732aedd941ebbf6b2966d5",
   "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
 }
