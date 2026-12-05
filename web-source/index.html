@@ -3243,7 +3243,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
      if(kind==='kharcha'){
       var pdfSelectLabel=mfEl('label',{class:'diary-me-feature-pdf-select'});
       pdfSelectLabel.hidden=!meKharchaPdfSelectionMode;
-      pdfSelectLabel.style.cssText='display:flex;align-items:center;gap:9px;margin:8px 0;padding:7px 10px;border:1px solid #b9a5d2;border-radius:10px;background:#fff;font-weight:800;';
+      pdfSelectLabel.style.cssText='display:'+(meKharchaPdfSelectionMode?'flex':'none')+';align-items:center;gap:9px;margin:8px 0;padding:7px 10px;border:1px solid #b9a5d2;border-radius:10px;background:#fff;font-weight:800;';
       var pdfSelectBox=mfEl('input',{type:'checkbox','aria-label':'Select this entry for PDF'});
       pdfSelectBox.checked=meKharchaPdfSelectedIds.has(String(record.id));
       pdfSelectBox.style.cssText='width:22px;height:22px;flex:0 0 auto;accent-color:#7540b8;';
