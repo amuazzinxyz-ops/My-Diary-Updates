@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 586,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "02ab8c0579212908c92c35f5f8a780bf3c18f407bc808b779b56b0f1bb2757a4",
-  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
+  "webSha256": "47b27478557e7f2f78cc6e6ccf27a95cabfb8b94960f7f9d3709e12a90d85956",
+  "webReleaseNotes": "My Kharcha report update: in-app 3D-style preview, close and copy controls, mobile print-to-PDF flow, and DD/MM/YYYY report dates. APK unchanged."
 }
