@@ -1,4 +1,4 @@
-# My Kharcha — Inline PDF Entry Ticks, No Selection Popup — Web 593 Published — Phone Test Pending — 2026-12-05
+# My Kharcha — Inline PDF Entry Ticks, No Selection Popup — Web 593 Published — Phone Test PASS — 2026-12-05
 
 - User confirmed the Entry Save Popup is now correct, but reported the PDF entry-selection chooser was appearing as a popup over the Welcome screen. User explicitly wants no separate PDF selection popup; only a tick/checkbox directly on each saved My Kharcha entry.
 - Rechecked current Web 592 source and identified the cause: `exportMeFeatureReport('kharcha')` created `#diaryKharchaReportSelect` and appended it to `document.body`, making it a full-screen overlay over the Welcome screen. The report preview itself is separately appended inside the opened My Kharcha content.
@@ -7,7 +7,7 @@
 - The already-correct Entry Save Popup (confirmation + Copy + ×) was not changed. No other Diary sections, saved data/schema, calculations, native Android source, APK, signing, or APK build were changed.
 - Web-only publisher workflow [#870](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47537576419) completed **SUCCESS**. Published **Web Update 593**, SHA-256 `41925d6be51e9970080c6e9599360ae96fd713c889732aedd941ebbf6b2966d5`. Verified `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `00ba4fef613ddca1ff5ddc59e036110ca0406df1`).
 - **APK unchanged:** My Diary 1.0.231 / versionCode 230; APK SHA-256 remains `b7a6c9ae19ea90b0ac4c66bb85b6b51c356c3d60f69b279da6ca85f36f034df8`. No APK build or native release was run.
-- **Phone Test: PENDING.** Use Me → Check for Update to apply Web 593. Then open My Kharcha: each entry should show its own tick, no selection chooser should appear on the Welcome screen, and PDF Report should include only ticked entries. Reconfirm Entry Save Popup Copy and ×. Do not mark PASS until the user confirms.
+- **Phone Test: PASS — user confirmed on 2026-12-05.** User confirmed the Web 593 phone test passed: inline entry ticks and PDF selection work without a separate Welcome Screen chooser; the Entry Save Popup Copy and × remain correct.
 
 ---
 
