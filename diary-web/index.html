@@ -2476,9 +2476,12 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
    var details=el('textarea',{name:'details',required:'required',rows:'5',maxlength:'20000',placeholder:'Yahan apni private baat likhein…',style:'width:100%;min-height:135px;box-sizing:border-box;padding:11px;border:1.5px solid #c7b4dd;border-radius:12px;font-size:15px;line-height:1.55;resize:vertical;box-shadow:inset 0 2px 4px #35145f14,0 3px 0 #e4d8ee;'});
    var save=el('button',{type:'submit',style:'display:block;width:fit-content;max-width:100%;margin-inline:auto;justify-self:center;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;min-height:46px;padding:9px 16px;border:2px solid #b18b32;border-radius:12px;background:linear-gradient(145deg,#fff4bd,#e5c76c);font-weight:900;color:#3d2b08;box-shadow:inset 0 2px 0 #fff9,0 4px 0 #b18b32,0 7px 12px #0002;'},'💾 Mehfooz Save Karein');
    var editingId=null;
-   var cancel=el('button',{type:'button',hidden:'hidden',style:'min-height:42px;border:1px solid #b9a4d0;border-radius:10px;background:#f2eafb;font-weight:800;color:#43245f;'},'✖ Edit Radd Karein');
-   cancel.addEventListener('click',function(){editingId=null;form.reset();cancel.hidden=true;save.textContent='💾 Mehfooz Save Karein';});
-   form.append(name,details,save,cancel);
+   var cancel=el('button',{type:'button',hidden:'hidden','aria-label':'Cancel edit',style:'display:none;width:36px;min-width:36px;height:36px;min-height:36px;padding:0;box-sizing:border-box;align-items:center;justify-content:center;text-align:center;font-size:24px;font-weight:900;line-height:1;border:2px solid #7540b8;border-radius:10px;background:linear-gradient(145deg,#eee3ff,#c9a9f2);color:#241a31;'},'×');
+   var formActions=el('div',{style:'display:flex;align-items:stretch;gap:8px;width:100%;'});
+   save.style.flex='1';save.style.width='auto';save.style.marginInline='0';save.style.justifySelf='auto';
+   formActions.append(save,cancel);
+   cancel.addEventListener('click',function(){editingId=null;form.reset();cancel.hidden=true;cancel.style.display='none';save.textContent='💾 Mehfooz Save Karein';});
+   form.append(name,details,formActions);
    var searchWrap=el('div',{style:'position:sticky;top:0;z-index:5;margin:0 0 12px;padding:8px 0;background:linear-gradient(180deg,#fff 75%,#ffffff00);'});
    var searchHeading=el('strong',{style:'display:block;margin:0 0 7px;font-size:15px;font-weight:900;color:#35145f;'},'🔎 Private Locker — Search');
    var search=el('input',{type:'search',placeholder:'Naam ya likhai ke alfaaz dhoondein…','aria-label':'Private Locker Search',style:'display:block;width:100%;min-height:52px;box-sizing:border-box;padding:12px 14px;border:1.5px solid #c7b4dd;border-radius:15px;background:#fff;font-size:16px;font-weight:700;box-shadow:inset 0 2px 4px #35145f14,0 4px 0 #e4d8ee,0 7px 12px #35145f12;'});
@@ -2511,9 +2514,9 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
       function flagButton(label,field){var active=!!record[field];var b=el('button',{type:'button',style:'min-height:38px;padding:7px 10px;border:1.5px solid #9470bb;border-radius:10px;background:'+(active?'linear-gradient(145deg,#f7e8b0,#e8cf79)':'linear-gradient(145deg,#f4eaff,#ddc8f2)')+';font-weight:900;color:#43245f;box-shadow:0 2px 0 #c4addb;'},(field==='favourite'?(active?'⭐ Favourite':'☆ Favourite'):(active?'📌 Pinned':'📌 Pin Karein')));b.addEventListener('click',function(){b.disabled=true;var updated=Object.assign({},record);updated[field]=!active;privateLockerEncrypt(privateLockerKey,updated).then(function(encrypted){return privateLockerPut('entries',{id:updated.id,iv:encrypted.iv,cipher:encrypted.cipher,created:updated.created});}).then(function(){return render();}).catch(function(err){privateLockerMessage(err.message||'Note update nahi hua.',true);b.disabled=false;});});return b;}
       var favourite=flagButton('Favourite','favourite');
       var edit=el('button',{type:'button',style:'min-height:40px;padding:8px 13px;border:1px solid #9470bb;border-radius:10px;background:linear-gradient(145deg,#f4eaff,#ddc8f2);font-weight:900;color:#43245f;box-shadow:0 3px 0 #c4addb;'},'✏️ Edit Karein');
-      edit.addEventListener('click',function(){editingId=record.id;name.value=record.name||'';details.value=record.details||'';cancel.hidden=false;save.textContent='💾 Tabdeeli Mehfooz Karein';form.scrollIntoView({behavior:'smooth',block:'start'});name.focus();});
+      edit.addEventListener('click',function(){editingId=record.id;name.value=record.name||'';details.value=record.details||'';cancel.hidden=false;cancel.style.display='inline-flex';save.textContent='💾 Tabdeeli Mehfooz Karein';form.scrollIntoView({behavior:'smooth',block:'start'});name.focus();});
       var del=el('button',{type:'button',style:'min-height:40px;padding:8px 13px;border:1px solid #d6a4a4;border-radius:10px;background:linear-gradient(145deg,#fff0f0,#f5dada);font-weight:900;color:#7a2222;'},'🗑️ Hataayein');
-      del.addEventListener('click',function(){if(!confirm('Is private likhai ko hataa dein?'))return;privateLockerDelete(record.id).then(function(){if(editingId===record.id){editingId=null;form.reset();cancel.hidden=true;save.textContent='💾 Mehfooz Save Karein';}return render();}).catch(function(err){privateLockerMessage(err.message,true);});});
+      del.addEventListener('click',function(){if(!confirm('Is private likhai ko hataa dein?'))return;privateLockerDelete(record.id).then(function(){if(editingId===record.id){editingId=null;form.reset();cancel.hidden=true;cancel.style.display='none';save.textContent='💾 Mehfooz Save Karein';}return render();}).catch(function(err){privateLockerMessage(err.message,true);});});
       actions.append(favourite,edit,del);card.append(title,dateBadge,body,actions);targetList.appendChild(card);
      });
     });
@@ -2527,7 +2530,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
     var record=editingId?allRecords.find(function(x){return x.id===editingId;}):null;
     var payload={id:editingId||( 'pl_'+Date.now()+'_'+privateLockerB64(privateLockerRandom(6))),name:title,details:text,created:Date.now(),favourite:record?!!record.favourite:false,pinned:record?!!record.pinned:false};
     privateLockerEncrypt(privateLockerKey,payload).then(function(encrypted){return privateLockerPut('entries',{id:payload.id,iv:encrypted.iv,cipher:encrypted.cipher,created:payload.created});}).then(function(){
-     editingId=null;form.reset();cancel.hidden=true;save.textContent='💾 Mehfooz Save Karein';privateLockerShowSavedPopup();return render();
+     editingId=null;form.reset();cancel.hidden=true;cancel.style.display='none';save.textContent='💾 Mehfooz Save Karein';privateLockerShowSavedPopup();return render();
     }).catch(function(err){privateLockerMessage(err.message||'Save nahi hua.',true);}).finally(function(){save.disabled=false;});
    });
    privateLockerRenderList=render;render().catch(function(err){privateLockerMessage(err.message||'Likhai nahi khul saki.',true);});
