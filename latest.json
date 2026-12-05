@@ -10,5 +10,5 @@
   "webVersion": 582,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "7631d9e76f984978be236bccdd4762b421c2ec1e0328e8e684aa5ab5fa5727b8",
-  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
+  "webReleaseNotes": "My Diary Web Update 582: Personal Calendar and Smart Reminder search now filters the existing entries in place. The result list stays fixed below the search field while typing and clearing search; original pinned/date/created order, saved entries, edit/delete actions, and reminder scheduling are preserved. Web-only; APK remains 1.0.231 / versionCode 230."
 }
