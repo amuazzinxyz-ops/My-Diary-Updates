@@ -1,4 +1,14 @@
-# My Kharcha — Individual Entry PDF Selection + Save Popup — Code Merged, Web Publish Pending — 2026-12-05
+# My Kharcha — Individual Entry PDF Selection + Save Popup — Web 591 Published — Phone Test Pending — 2026-12-05
+
+- User requested two changes limited to **My Kharcha**: Save PDF should list saved entries and generate a report only for the selected entry; after saving an entry, show a popup with the save confirmation text, Copy, and × (stays open until × is tapped).
+- Inspected live Master Register, latest.json, and Web 590 source. The previous report used all records; the save confirmation appeared only as inline status text.
+- Safety backup branch: `backup/my-kharcha-entry-pdf-popup-before-web591-2026-12-05`. Feature branch: `fix/my-kharcha-individual-pdf-save-popup-web591`.
+- Implemented only in `web-source/index.html`: per-entry selection and single-record report; persistent My Kharcha saved popup with Copy and ×. Other Diary sections retain their prior behavior. One HTML-only publish marker was added to trigger the web publisher. JavaScript syntax passed; no saved data/schema, calculations, APK/native files, or unrelated modules changed.
+- PR [#685](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/685) merged as `83dfba5194dc7d4aed53c9ecde82035edb762ae5`. Web-only workflow [#868](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47535663475) completed **SUCCESS** and published **Web Update 591**. `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `ece3938f2cc48790da97c26b1a849909b45faa54`). Live `latest.json` web SHA-256: `3355c6ce2f037994a5583e92eb266948444746eab134b9571ec3a3eb58ef58e0`.
+- **APK unchanged:** My Diary 1.0.231 / versionCode 230; feed APK SHA-256 remains `b7a6c9ae19ea90b0ac4c66bb85b6b51c356c3d60f69b279da6ca85f36f034df8`. No APK build or native release was run.
+- **Phone Test: PENDING.** User should apply Web Update 591 and verify both separate-entry PDF selection and saved popup Copy/× behavior. Do not mark PASS until user confirms.
+
+---
 
 - User requested two changes limited to **💰 My Kharcha**: (1) Save PDF must first show a list of separately saved entries and generate the report for only the selected entry, not combine all entries; (2) after saving an entry, show a popup with the save confirmation text, a Copy option, and an × button that closes it only when tapped.
 - Inspected live Master Register, latest.json, and Web 590 web-source/index.html. Confirmed the previous PDF report used all records from meFeatureAll(kind) and the Save PDF button immediately called window.print(). The My Kharcha save confirmation was inline status text; other modules used a separate toast.
