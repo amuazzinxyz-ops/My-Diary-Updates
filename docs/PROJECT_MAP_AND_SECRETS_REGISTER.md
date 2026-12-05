@@ -1,3 +1,14 @@
+# My Kharcha — Rollback Web 588 — Web 589 Published — Phone Test Pending — 2026-12-05
+
+- User requested rollback of Web Update 588. PR [#683](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/683) restored the previous My Kharcha report row heading `Aamdani`, reversing the only code change from Web 588. The report calculations, values, totals, dates, 3D layout, controls, saved records, and all other modules remain unchanged.
+- Safety backup branch: `backup/before-rollback-web588-2026-12-05`. Rollback branch: `revert/kharcha-row-label-web588-2026-12-05`. Merged to Main as `13afe59c0c1288ac761048e29bc3dada00304427`.
+- Web-only publisher workflow [#865](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47519268414) completed **SUCCESS**. The rollback is published as **Web Update 589**. Verified `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `5de58a55597b3f1c6a7c58521357b538c01fead8`). Advertised web SHA-256 restored to the Web 587 value: `3fd8ca949c402070d9dadbc2d88504c11abd8cbf908ca5d50df76e5d68842938`.
+- `latest.json` now advertises **Web Update 589**. Web 588 remains in repository history for audit purposes, but its code is no longer the current published version; published rollback restores the prior 587 content.
+- APK remains **My Diary 1.0.231 / versionCode 230**, APK SHA-256 unchanged `b7a6c9ae19ea90b0ac4c66bb85b6b51c356c3d60f69b279da6ca85f36f034df8`. No APK/native code, build, signing, or release was touched.
+- **Phone Test: PENDING.** Apply Web Update 589 through Me → Check for Update. Confirm the old report row heading and the unchanged report totals, dates, 3D preview, × close, Copy, and Save PDF. Do not mark PASS until the user explicitly confirms.
+
+---
+
 # My Kharcha — Report Row Label Only — Web 588 — Phone Test Pending — 2026-12-05
 
 - User clarified that the complete My Kharcha report, calculations, amounts, category totals, 3D preview, dates, print layout, Copy/Save controls, and saved records are already correct. The only requested change was to remove the word `Aamdani` from the report table row heading.
