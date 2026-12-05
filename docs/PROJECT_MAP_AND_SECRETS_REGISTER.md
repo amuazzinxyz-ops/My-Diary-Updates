@@ -1,3 +1,15 @@
+# My Kharcha — Keep 3D Report, Correct Placement + Date — Web 587 — Phone Test Pending — 2026-12-05
+
+- User clarified that the existing **3D report style is already correct** and must remain unchanged. The report must open inside **💰 My Kharcha**, not on the Welcome Screen. Only the requested report placement/date/print-layout correction was made.
+- Minimal diff in PR [#681](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/681): exactly one file, `web-source/index.html`, 3 insertions / 3 deletions. It moves the existing report overlay from `document.body` into `meFeatureContent`, fixes the ISO date regex used by the report formatter so dates render DD/MM/YYYY, and updates print visibility rules for the nested report. Existing 3D styles, × close, Copy Report, report data, and saved records were not redesigned or migrated.
+- Safety backup branch: `backup/kharcha-report-before-web587-2026-12-05`. Feature branch: `fix/kharcha-report-location-date-web587`. PR #681 merged to Main as `06b9029000103e1f278c388df0da264e75b74ac1`.
+- Web-only publisher workflow [#862](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47515101062) completed **SUCCESS**. Published **Web Update 587**. Verified `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `5de58a55597b3f1c6a7c58521357b538c01fead8`). Advertised web SHA-256: `3fd8ca949c402070d9dadbc2d88504c11abd8cbf908ca5d50df76e5d68842938`.
+- APK remains **My Diary 1.0.231 / versionCode 230**, APK SHA-256 unchanged `b7a6c9ae19ea90b0ac4c66bb85b6b51c356c3d60f69b279da6ca85f36f034df8`. No APK/native code, build, signing, or release was touched.
+- **PDF Save limitation:** the existing Save PDF button still calls `window.print()`; the print stylesheet was corrected, but a web-only page cannot guarantee that Android WebView exposes a working PDF-save/print handler. No fake PDF download or APK bridge was added. Mobile Save PDF remains unverified and needs a phone test; if the Android host does not expose print/save, a genuine fix would require a supported native bridge, which the user has explicitly forbidden us to change.
+- **Phone Test: PENDING.** Do not mark PASS until the user confirms the report opens in My Kharcha, 3D style remains unchanged, × and Copy work, dates display DD/MM/YYYY, and Save PDF works on the phone.
+
+---
+
 # My Kharcha — 3D Report Preview, Copy, Mobile PDF Save + DD/MM Date — Web 586 — Phone Test Pending — 2026-12-05
 
 - User requested a more visual (3D-style) My Kharcha PDF report, a close × control, a Copy option, a mobile-friendly PDF save path, and dates displayed as DD/MM/YYYY (example: 5/12/2026 rather than 12/5/2026).
