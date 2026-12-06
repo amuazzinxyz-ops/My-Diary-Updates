@@ -1,4 +1,4 @@
-# My Diary — My Documents + My Memories Centered Open/Download Buttons — Web Update 609 — Phone Test Pending — 2026-12-06
+# My Diary — My Documents + My Memories Centered Open/Download Buttons — Web Update 609 — Phone Test PASS — 2026-12-06
 
 - User requested that the existing **Kholein/Open + Download** button pair in both 📁 My Documents and 🧠 My Memories be centered instead of left-aligned.
 - Changed only the shared `.diary-file-action-row` CSS alignment from `justify-content:flex-start` to `justify-content:center`. Existing one-line layout, 3D button styling, sizing, labels, click/download handlers, and status placement are unchanged.
@@ -7,7 +7,7 @@
 - PR [#712](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/712) merged to Main as `e3d025c90f3546646d2bc45297106c2044ae43f0`; compare verified exactly one file changed (`web-source/index.html`), with 1 insertion and 1 deletion.
 - Web-only publisher workflow [#892](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47678114727), run ID `47678114727`, completed **SUCCESS**. Published **Web Update 609**, manifest web SHA-256 `d4ea62b09871b25748747364e89de54ca53251c9774e895fbd9261c0ef0f7b95`. Verified `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `7000e0a4803384599da07e765c5f732f2a7c04b3`).
 - APK remains **My Diary 1.0.232 / versionCode 231**, SHA-256 `df7ae9b434e017883ca448a78434d76d44294614bdcc4ea539835b35912c7a61`; no APK rebuild, signing, or release.
-- **Phone Test: PENDING.** User should apply Web Update 609 through Me → Check for Update and confirm the two button pairs are centered in both sections and both actions still work. Do not mark PASS until user confirms.
+- **Phone Test: PASS — user confirmed on 2026-12-06.** User applied Web Update 609 through Me → Check for Update and confirmed the centered button layout in both My Documents and My Memories. This PASS records the user's confirmation only; no additional device tests are implied.
 
 ---
 # My Diary — My Documents + My Memories Open/Download Buttons Side by Side — Web Update 608 — Phone Test PASS — 2026-12-06
