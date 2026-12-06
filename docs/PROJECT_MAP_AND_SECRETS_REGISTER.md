@@ -1,3 +1,15 @@
+# My Diary — Private Locker Edit, Favourite, Hatayein One Line — Web 600 — Phone Test Pending — 2026-12-06
+
+- User requested the three Private Locker saved-entry buttons — ✏️ Edit Karein, ⭐ Favourite, and 🗑️ Hataayein — to appear on one line, matching Smart Reminder.
+- Root cause: the Private Locker action-row used `flex-wrap:wrap`; each button could also shrink/wrap. Changed only that row to `flex-wrap:nowrap` and made the three buttons label-sized, non-wrapping flex items.
+- Preserved all three existing button handlers and behavior, Private Locker encrypted database/data, favourite state and sorting, search/filter, edit/save/delete flows, all other Diary sections, and native Android/APK. No APK build, signing, or release.
+- Safety backup branch: `backup/pre-private-locker-actions-one-row-web599-2026-12-06`. Feature branch: `fix/private-locker-edit-favourite-delete-one-row-web600-2026-12-06`. PR [#695](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/695) merged to main as `8d258fc8f0762e242e65770f2fb2d907d37593f0`.
+- Only `web-source/index.html` and `diary-web/index.html` changed for the feature; each has the same Git blob SHA `80f381f1cee378ebc60427787773ba50bc259e37`, confirming byte-identical source and mirror. The web-only publisher workflow [#880](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47628230724) completed SUCCESS and refreshed the verified bundle SHA-256 to `3b59474f2ee0174bcc6524b2162046dc48f72c5a792249e12c95525b9c6dc9ca`.
+- Web release manifest advanced to **Web Update 600**. APK remains 1.0.231 / versionCode 230; no native APK build or release.
+- **Phone Test: PENDING.** User must apply Web Update 600 and confirm the three Private Locker buttons appear on one line and each still works.
+
+---
+
 # My Diary — Personal Calendar + Smart Reminder Long-Press Favourite — Web 599 — Phone Test PASS — 2026-12-06
 
 - User requested that pressing/long-pressing an entry in both Personal Calendar and Smart Reminder show ⭐ Favourite instead of 📌 Pin/Unpin. Changed only the shared long-press action menu to toggle the existing `isFavourite` field and save it through `meFeaturePut`; existing inline Edit + Favourite + Hataye buttons remain untouched.
