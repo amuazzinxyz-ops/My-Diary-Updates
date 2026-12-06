@@ -1960,4 +1960,4 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - PR #706 merged to Main as `f82ced51edcca66223eb147331a3d3a40f1754a5`. PR diff was exactly one file: `web-source/index.html` (8 insertions, 1 deletion).
 - Web-only publisher workflow #885 / run ID `47647893791` completed **SUCCESS**. `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `b3d35661c4e785c5bca2741f2dc8178b87201428`). `latest.json` now advertises **Web Update 603**, web SHA-256 `a4275e20039a688ea6d5325d78c2b13dd5f00a063917a53b758eff0e5a9ee214`.
 - APK remains **My Diary 1.0.232 / versionCode 231**, SHA-256 `df7ae9b434e017883ca448a78434d76d44294614bdcc4ea539835b35912c7a61`; no APK build, signing, or release was performed.
-- **Phone Test: PENDING.** User must install Web Update 603 and confirm in My Documents that `← Wapas` stays on one line like My Memories, then verify the Back button still closes the feature correctly. Do not mark PASS until explicit user confirmation.
+- **Phone Test: PASS — user confirmed on 2026-12-06.** My Documents `← Wapas` now displays on one line like My Memories; user confirmed the phone test passed.
