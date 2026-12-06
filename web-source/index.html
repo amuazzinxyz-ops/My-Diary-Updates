@@ -2605,7 +2605,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
   function showMeFeatureRecordActionMenu(record,card,editButton){
    closeMeFeatureRecordActionMenu();if(!card||!card.getBoundingClientRect)return;
    var kind=currentMeFeatureKind;
-   if(kind!=='calendar'&&kind!=='reminders')return;
+   if(kind!=='calendar'&&kind!=='reminders'&&kind!=='kharcha')return;
    var panel=mfEl('div',{id:'diaryMeFeatureRecordActionMenu',role:'menu','aria-label':'Entry actions'});
    panel.style.cssText='position:absolute;z-index:10050;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0;box-sizing:border-box;width:max-content;max-width:calc(100vw - 16px);max-height:45vh;overflow:auto;padding:5px;border:1px solid #d6ad42;border-radius:12px;background:linear-gradient(145deg,#fffdf5,#f1e8ff);box-shadow:0 7px 22px rgba(0,0,0,.28);';
    function addAction(label,run){
@@ -2635,7 +2635,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
     meFeaturePut(updated).then(function(){meFeatureStatus.textContent=mf('saved');renderMeFeatureList(kind);}).catch(function(){meFeatureStatus.textContent=mf('failed');});
    });
    addAction('✏️ '+mf('edit'),function(){if(editButton)editButton.click();});
-   addAction(meFeatureBulkText('select'),function(){
+   if(kind==='calendar'||kind==='reminders')addAction(meFeatureBulkText('select'),function(){
     meFeatureBulkEdit=true;meFeatureSelectedIds.clear();meFeatureSelectedIds.add(String(record.id));
     meFeatureMenu.hidden=true;updateMeFeatureBulkUI();renderMeFeatureList(kind);
    });
@@ -3203,7 +3203,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
     }
     var query=(meFeatureSearchInput&&meFeatureSearchInput.value||'').trim().toLowerCase(),categoryChoice=meFeatureCategoryFilter&&meFeatureCategoryFilter.value||'',queryWords=query.split(/\s+/).filter(Boolean);
     records=allRecords.filter(function(x){var hay=[x.title,x.category,x.details,x.date,x.time,x.fileName,x.type,x.amount,x.incomeAmount,x.expenseAmount].join(' ').toLowerCase();var queryMatches=!query||((kind==='memories'||kind==='documents'||kind==='kharcha')?queryWords.every(function(word){return hay.indexOf(word)>=0;}):hay.indexOf(query)>=0);return queryMatches&&(!categoryChoice||String(x.category||'')===categoryChoice);});
-    if(kind==='memories'||kind==='documents')records.sort(function(a,b){return Number(!!b.isFavourite)-Number(!!a.isFavourite);});
+    if(kind==='memories'||kind==='documents'||kind==='kharcha')records.sort(function(a,b){return Number(!!b.isFavourite)-Number(!!a.isFavourite);});
     var searchOriginalOrder={};if(kind==='documents')records.forEach(function(record,index){searchOriginalOrder[String(record.id)]=index;});
     if(kind==='calendar'||kind==='reminders')records.sort(function(a,b){return Number(!!b.isFavourite)-Number(!!a.isFavourite)||Number(!!b.pinned)-Number(!!a.pinned)||String(b.date||'').localeCompare(String(a.date||''))||((b.created||0)-(a.created||0));});
     if(kind==='documents'&&query){records.sort(function(a,b){function rank(x){var title=String(x.title||'').toLowerCase(),file=String(x.fileName||'').toLowerCase();if(queryWords.every(function(w){return title.indexOf(w)>=0;}))return 0;if(queryWords.every(function(w){return file.indexOf(w)>=0;}))return 1;if(queryWords.every(function(w){return (title+' '+file).indexOf(w)>=0;}))return 2;return 3;}return Number(!!b.isFavourite)-Number(!!a.isFavourite)||rank(a)-rank(b);});}
@@ -3360,8 +3360,12 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
      var del=mfEl('button',{type:'button',class:'diary-me-feature-delete'},'🗑️ '+mf('remove'));
      del.addEventListener('click',function(){if(!window.confirm(mf('confirmDelete')))return;meFeatureDelete(record.id).then(function(){if(kind==='reminders'&&window.DiaryAppActions&&typeof window.DiaryAppActions.cancelReminder==='function')window.DiaryAppActions.cancelReminder(record.id);if(kind==='calendar')calendarCancelAlarms(record);renderMeFeatureList(kind);}).catch(function(){meFeatureStatus.textContent=mf('failed');});});
      if(kind==='documents'||kind==='memories'||kind==='kharcha'||kind==='calendar'||kind==='reminders'){
-      var recordActions=mfEl('div',{class:'diary-me-feature-record-actions'+((kind==='memories'||kind==='documents'||kind==='calendar'||kind==='reminders')?' diary-me-feature-auto-actions':'')+((kind==='calendar'||kind==='reminders')?' diary-me-feature-calendar-actions':'')+(kind==='memories'?' diary-me-feature-memory-actions':'')});
-      if(kind==='kharcha')recordActions.append(kharchaEdit,del);
+      var recordActions=mfEl('div',{class:'diary-me-feature-record-actions'+((kind==='memories'||kind==='documents'||kind==='calendar'||kind==='reminders'||kind==='kharcha')?' diary-me-feature-auto-actions':'')+((kind==='calendar'||kind==='reminders')?' diary-me-feature-calendar-actions':'')+(kind==='memories'?' diary-me-feature-memory-actions':'')});
+      if(kind==='kharcha'){
+       var favouriteButton=mfEl('button',{type:'button',class:'diary-me-feature-edit diary-me-feature-memory-favourite','aria-pressed':record.isFavourite?'true':'false'},'⭐ Favourite');
+       favouriteButton.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(favouriteButton.disabled)return;favouriteButton.disabled=true;var previousFavourite=!!record.isFavourite;record.isFavourite=!previousFavourite;meFeaturePut(record).then(function(){meFeatureStatus.textContent=mf('saved');renderMeFeatureList(kind);}).catch(function(){record.isFavourite=previousFavourite;favouriteButton.setAttribute('aria-pressed',previousFavourite?'true':'false');favouriteButton.disabled=false;meFeatureStatus.textContent=mf('failed');});});
+       recordActions.append(kharchaEdit,favouriteButton,del);
+      }
       else if(kind==='memories'||kind==='documents'){
        var favouriteButton=mfEl('button',{type:'button',class:'diary-me-feature-edit diary-me-feature-memory-favourite','aria-pressed':record.isFavourite?'true':'false'},'⭐ Favourite');
        favouriteButton.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(favouriteButton.disabled)return;favouriteButton.disabled=true;var previousFavourite=!!record.isFavourite;record.isFavourite=!previousFavourite;meFeaturePut(record).then(function(){card.setAttribute('data-diary-memory-favourite',record.isFavourite?'true':'false');card.setAttribute('data-search-favourite',record.isFavourite?'true':'false');favouriteButton.setAttribute('aria-pressed',record.isFavourite?'true':'false');favouriteButton.disabled=false;var memoryCards=Array.prototype.filter.call(meFeatureList.children,function(item){return item.classList&&item.classList.contains('diary-me-feature-card');});if(record.isFavourite){var firstMemoryCard=memoryCards[0];if(firstMemoryCard&&firstMemoryCard!==card)meFeatureList.insertBefore(card,firstMemoryCard);}else{var firstNonFavourite=memoryCards.find(function(item){return item!==card&&item.getAttribute('data-diary-memory-favourite')!=='true';});if(firstNonFavourite)meFeatureList.insertBefore(card,firstNonFavourite);else meFeatureList.appendChild(card);}}).catch(function(){record.isFavourite=previousFavourite;favouriteButton.setAttribute('aria-pressed',previousFavourite?'true':'false');favouriteButton.disabled=false;meFeatureStatus.textContent=mf('failed');});});
@@ -3373,17 +3377,17 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
       }else recordActions.append(entryNameEdit,del);
       card.appendChild(recordActions);
      }else card.appendChild(del);
-     if(kind==='calendar'||kind==='reminders'){
+     if(kind==='calendar'||kind==='reminders'||kind==='kharcha'){
       var recordHoldTimer=null,recordHoldTriggered=false,recordHoldStart=null;
       card.addEventListener('pointerdown',function(e){
        if(e.target&&e.target.closest&&e.target.closest('button,input,textarea,select,a'))return;
        recordHoldTriggered=false;recordHoldStart={x:e.clientX,y:e.clientY};
-       recordHoldTimer=setTimeout(function(){recordHoldTriggered=true;showMeFeatureRecordActionMenu(record,card,recordEditButton);},550);
+       recordHoldTimer=setTimeout(function(){recordHoldTriggered=true;showMeFeatureRecordActionMenu(record,card,kind==='kharcha'?kharchaEdit:recordEditButton);},550);
       });
       function clearRecordHold(){if(recordHoldTimer){clearTimeout(recordHoldTimer);recordHoldTimer=null;}}
       card.addEventListener('pointerup',clearRecordHold);card.addEventListener('pointerleave',clearRecordHold);card.addEventListener('pointercancel',clearRecordHold);
       card.addEventListener('pointermove',function(e){if(recordHoldStart&&Math.abs(e.clientX-recordHoldStart.x)+Math.abs(e.clientY-recordHoldStart.y)>12)clearRecordHold();});
-      card.addEventListener('contextmenu',function(e){e.preventDefault();if(e.target&&e.target.closest&&e.target.closest('button,input,textarea,select,a'))return;if(!recordHoldTriggered){recordHoldTriggered=true;showMeFeatureRecordActionMenu(record,card,recordEditButton);}});
+      card.addEventListener('contextmenu',function(e){e.preventDefault();if(e.target&&e.target.closest&&e.target.closest('button,input,textarea,select,a'))return;if(!recordHoldTriggered){recordHoldTriggered=true;showMeFeatureRecordActionMenu(record,card,kind==='kharcha'?kharchaEdit:recordEditButton);}});
      }
      meFeatureList.appendChild(card);
     });
