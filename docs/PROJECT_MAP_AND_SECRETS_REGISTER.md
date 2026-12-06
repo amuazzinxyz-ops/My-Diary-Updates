@@ -1,3 +1,13 @@
+# My Diary — My Documents + My Memories Open/Download 3D Auto-Fit Buttons — Web Update 607 — Phone Test PASS — 2026-12-06
+
+- User confirmed **Phone Test: PASS** for Web Update 607 on 2026-12-06. Recorded as user-confirmed; no additional device tests are implied.
+- The tested change is the Documents and Memories **Kholein / Download** controls styled as 3D buttons that automatically fit their text.
+- Web Update 607 is published in live `latest.json` (webVersion **607**; web SHA-256: `ac00fdbe95dda95e27c03ac77aa3963e98e4f0c9b2b7228b23c0f92fb8fc2c00`). Verified `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `1e504fdd9a6a527148e7e1e82e410cae2b89aa49`).
+- Feature PR #710 merged as `145c2a9a652c1606bfabf4cbf205e2924938d810`; publisher commits: `b4296f16e0fcc51d6dcf3ebf999c41eaf2dc6b2d` and mirror sync `3c71a0cae8632fd38cf2a8e07c269a3f8c14083b`.
+- APK remains **1.0.232 / versionCode 231**; this was a web-only update, with no APK rebuild or release. No MUAZZIN project was touched.
+
+---
+
 # My Diary — My Kharcha Inline + Long-Press Favourite — Web Update 602 — Phone Test PASS — 2026-12-06
 
 - User requested My Kharcha to match the My Documents Favourite controls and asked for the same Favourite option from the entry press/long-press menu.
