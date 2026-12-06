@@ -7,8 +7,8 @@
   "sha256": "df7ae9b434e017883ca448a78434d76d44294614bdcc4ea539835b35912c7a61",
   "releaseNotes": "My Diary 1.0.232: update over My Diary 1.0.231 / Web Update 601. Includes the complete cumulative published Diary web bundle through Web Update 601, including Web Updates 570–601. Retains existing native Smart Reminder schedules, app package identity, signing certificate, PINs, notes, photos, widgets, and saved data.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 601,
+  "webVersion": 602,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "7629f2249fc71890f6e4aacbef50c2b0c4f9ddd9a05c3b203e898d628f602a26",
-  "webReleaseNotes": "Private Locker saved-entry buttons now flex to fit the available phone width, stay on one line, and wrap their labels inside the buttons instead of clipping at the right edge. Only these three controls' layout changed; all button actions and saved data remain unchanged."
+  "webSha256": "348ef939977636c6889ba700ca4e3d3823362388e73d38074f87cb1e53548b6c",
+  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
 }
