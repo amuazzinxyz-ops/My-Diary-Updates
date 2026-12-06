@@ -1950,3 +1950,14 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - Only the two web HTML files, `latest.json`, and this Master Register entry are in scope. APK remains **My Diary 1.0.231 / versionCode 230**; no APK build, signing, or release.
 - Web Updates 577–579 remain in Git history for recovery/audit; their changes are reverted from active web source rather than deleting historical commits.
 - **Phone Test: PASS — user confirmed on 2026-12-05.** Personal Calendar and Smart Reminder search behavior on Web Update 580 passed the user's phone test.
+
+
+# My Documents Back Button One-Line Fix — Web Update 603 — Phone Test Pending — 2026-12-06
+
+- User requested that the My Documents Back button match My Memories, keeping the `← Wapas` arrow and label together on one line without changing unrelated functions.
+- Read the live Master Register, `latest.json`, and current Web Update 602 source before editing. Created safety backup branch `backup/pre-documents-back-button-wrap-web602-2026-12-06` from the exact Web 602 main commit.
+- Minimal scoped change in `web-source/index.html`: add a Documents-only modal class while that section is open; apply `flex:0 0 auto` and `white-space:nowrap` only to its Back button; remove the class when closing the feature. No shared Memories styles, stored data, PIN, notes, photos, reminders, document actions, or Android code changed.
+- PR #706 merged to Main as `f82ced51edcca66223eb147331a3d3a40f1754a5`. PR diff was exactly one file: `web-source/index.html` (8 insertions, 1 deletion).
+- Web-only publisher workflow #885 / run ID `47647893791` completed **SUCCESS**. `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `b3d35661c4e785c5bca2741f2dc8178b87201428`). `latest.json` now advertises **Web Update 603**, web SHA-256 `a4275e20039a688ea6d5325d78c2b13dd5f00a063917a53b758eff0e5a9ee214`.
+- APK remains **My Diary 1.0.232 / versionCode 231**, SHA-256 `df7ae9b434e017883ca448a78434d76d44294614bdcc4ea539835b35912c7a61`; no APK build, signing, or release was performed.
+- **Phone Test: PENDING.** User must install Web Update 603 and confirm in My Documents that `← Wapas` stays on one line like My Memories, then verify the Back button still closes the feature correctly. Do not mark PASS until explicit user confirmation.
