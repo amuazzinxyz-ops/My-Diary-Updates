@@ -1,3 +1,13 @@
+# My Diary — Personal Calendar + Smart Reminder: Edit, Favourite, Hataye One Line — Web 598 — Phone Test Pending — 2026-12-06
+
+- User compared My Documents (where Edit, Favourite, and Hataye already fit on one row) and asked for the same one-row layout in Personal Calendar and Smart Reminder. Root cause in Web 597 was the Calendar/Reminder-only `flex-wrap:wrap` rule and shrinkable button flex settings.
+- Changed only the Calendar/Reminder action-row CSS: `flex-wrap:nowrap`, text-sized `width:auto`, `flex:0 0 auto`, and no forced max-width. This keeps Edit, Favourite, and Hataye together on one line like My Documents. No JavaScript, event handlers, saved data, favourite sorting, Edit, Pin/Unpin, Delete, reminder scheduling, or other section CSS was changed.
+- Safety backup branch: `backup/pre-calendar-reminder-nowrap-web597-2026-12-06`. Feature branch: `fix/calendar-reminder-all-actions-one-row-web598-2026-12-06`.
+- Web-only change: `web-source/index.html` and its `diary-web/index.html` mirror receive the same CSS-only change. APK/native source, build, signing, and release are not touched; APK remains 1.0.231 / versionCode 230.
+- **Phone Test: PENDING.** Verify Personal Calendar and Smart Reminder each show Edit + Favourite + Hataye on one line, and existing Edit, Favourite persistence/order, Pin/Unpin, Delete, and reminder behavior remain working. Do not mark PASS until user confirms.
+
+---
+
 # My Diary — Personal Calendar + Smart Reminder Edit/Favourite Buttons — Web 597 — Phone Test Pending — 2026-12-06
 
 - User requested the Calendar and Smart Reminder cards to match My Documents: remove the standalone Edit placement and show **✏️ Edit** and **⭐ Favourite** together in one action row. Button widths follow their labels and may wrap on narrow screens without clipping.
