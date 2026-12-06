@@ -1,3 +1,17 @@
+# My Diary — My Memories Smooth Favourite Reordering — Web Update 611 — Phone Test Pending — 2026-12-06
+
+- User reported that after Web Update 610, the whole 📒 My Memories page moved/jumped when toggling Favourite, unlike the smooth 📁 My Documents experience.
+- Cause: Web Update 610 called `renderMeFeatureList('memories')` after Favourite changes, clearing and rebuilding the entire Memories list. This caused scroll/layout movement.
+- Fix: only 📒 My Memories uses the existing targeted DOM reordering approach already used by 📁 My Documents. Capture each record's original order before favourite sorting, then reorder the existing card elements in place when Favourite changes; do not re-render/recreate the list. Enable normal scroll anchoring for Memories as in Documents. Removing Favourite restores the original record position while preserving the existing card and page scroll.
+- Only `web-source/index.html` changed for this feature (5 insertions, 5 deletions). Documents behavior remains unchanged; no other Diary section, saved records/photos, favourite persistence, PIN, reminders, design, or native Android source changed. No APK rebuild/sign/release. No MUAZZIN files touched.
+- Safety backup branch: `backup/pre-memories-smooth-favourite-web610-2026-12-06`. Feature branch: `fix/memories-smooth-favourite-reorder-web611-2026-12-06`.
+- PR [#715](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/715) merged to Main as `10f381cb5399cb33e6efcf640093a721faaa9f13`.
+- Web-only publisher workflow [#894](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47679704180), run ID `47679704180`, completed **SUCCESS**. Published **Web Update 611**, manifest web SHA-256 `10b9eb7a43271b6f39e2cb0dcde5908528c14ccd52327eed49e52063afca592a`. Verified `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `e39ea0736639171d4f2b2caa0986e63fd6135a1a`).
+- APK remains **My Diary 1.0.232 / versionCode 231**, SHA-256 `df7ae9b434e017883ca448a78434d76d44294614bdcc4ea539835b35912c7a61`; unchanged.
+- **Phone Test: PENDING.** Apply Web Update 611 and verify in 📒 My Memories that favouriting moves the entry to the top, removing Favourite restores its normal position immediately, and the page/scroll does not jump. Compare smoothness with 📁 My Documents.
+
+---
+
 # My Diary — My Memories Favourite Removal Restores Original Entry Position — Web Update 610 — Phone Test Pending — 2026-12-06
 
 - User reported that in **📒 My Memories only**, favouriting an image correctly moves it to the top, but removing Favourite leaves it near the top instead of restoring its normal list position until the section is reopened.
@@ -8,7 +22,7 @@
 - PR [#713](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/713) merged to Main as `d0304b4a365be40983f19d577d125e6f515a0d44` (squash merge commit).
 - Web-only publisher workflow [#893](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47679103908), run ID `47679103908`, completed **SUCCESS**. Published **Web Update 610**, manifest web SHA-256 `3eff0e1b1b0b271d3bf05c4035d510ea547dba9a2594b08d350123b55c543130`. Verified `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `002611e47253b0bac4ae62a662b9cef93808df32`).
 - APK remains **My Diary 1.0.232 / versionCode 231**, SHA-256 `df7ae9b434e017883ca448a78434d76d44294614bdcc4ea539835b35912c7a61`; no APK rebuild, signing, or release.
-- **Phone Test: PENDING.** User must apply Web Update 610 and confirm in My Memories that favouriting moves an entry to the top and removing Favourite immediately restores its normal position without closing/reopening the section.
+- **Superseded by Web Update 611 before phone testing.** Web Update 611 replaces the full-list Memories re-render with targeted in-place reordering to prevent page movement; test the latest Web Update 611 instead.
 
 ---
 
