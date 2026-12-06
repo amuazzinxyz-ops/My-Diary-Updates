@@ -2575,7 +2575,53 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
       edit.addEventListener('click',function(){editingId=record.id;name.value=record.name||'';details.value=record.details||'';cancel.hidden=false;cancel.style.display='inline-flex';save.textContent='💾 Tabdeeli Mehfooz Karein';form.scrollIntoView({behavior:'smooth',block:'start'});name.focus();});
       var del=el('button',{type:'button',style:'flex:1 1 0;min-width:0;max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;text-align:center;font-size:clamp(10px,3vw,13px);line-height:1.2;min-height:40px;padding:6px 3px;border:1px solid #d6a4a4;border-radius:10px;background:linear-gradient(145deg,#fff0f0,#f5dada);font-weight:900;color:#7a2222;'},'🗑️ Hataayein');
       del.addEventListener('click',function(){if(!confirm('Is private likhai ko hataa dein?'))return;privateLockerDelete(record.id).then(function(){if(editingId===record.id){editingId=null;form.reset();cancel.hidden=true;cancel.style.display='none';save.textContent='💾 Mehfooz Save Karein';}return render();}).catch(function(err){privateLockerMessage(err.message,true);});});
-      actions.append(favourite,edit,del);card.append(title,dateBadge,body,actions);targetList.appendChild(card);
+      actions.append(favourite,edit,del);
+      /* Match Personal Calendar's long-press entry menu inside Private Locker. */
+      var lockerHoldTimer=null,lockerHoldTriggered=false,lockerHoldStart=null,lockerMenu=null,lockerMenuOutside=null,lockerCardPosition='',lockerCardZIndex='';
+      function closePrivateLockerEntryMenu(){
+       if(lockerMenuOutside){document.removeEventListener('pointerdown',lockerMenuOutside,true);lockerMenuOutside=null;}
+       if(lockerMenu){lockerMenu.remove();lockerMenu=null;}
+       card.style.position=lockerCardPosition;card.style.zIndex=lockerCardZIndex;
+      }
+      function showPrivateLockerEntryMenu(){
+       closePrivateLockerEntryMenu();
+       var menu=el('div',{role:'menu','aria-label':'Entry actions'});
+       menu.style.cssText='position:absolute;z-index:10050;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0;box-sizing:border-box;width:max-content;max-width:calc(100vw - 16px);max-height:45vh;overflow:auto;padding:5px;border:1px solid #d6ad42;border-radius:12px;background:linear-gradient(145deg,#fffdf5,#f1e8ff);box-shadow:0 7px 22px rgba(0,0,0,.28);';
+       function addLockerAction(label,run){
+        if(menu.childNodes.length){var separator=el('span',{},'·');separator.style.cssText='display:inline-flex;align-items:center;padding:0 1px;color:#a28b62;font-size:13px;font-weight:700;';menu.appendChild(separator);}
+        var item=el('span',{role:'menuitem',tabindex:'0'},label);
+        item.style.cssText='display:inline-flex;align-items:center;justify-content:center;min-height:38px;box-sizing:border-box;padding:7px 10px;color:#3e285e;font-size:14px;font-weight:900;line-height:1.2;white-space:nowrap;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;';
+        item.addEventListener('click',function(event){event.preventDefault();event.stopPropagation();closePrivateLockerEntryMenu();run();});
+        item.addEventListener('keydown',function(event){if(event.key==='Enter'||event.key===' '){event.preventDefault();item.click();}});
+        menu.appendChild(item);
+       }
+       addLockerAction('🗑️ Hataayein',function(){del.click();});
+       addLockerAction(language()==='hindi'?'कॉपी करें':language()==='english'?'Copy':'Copy Karein',function(){
+        var duplicate=Object.assign({},record,{id:'pl_'+Date.now()+'_'+privateLockerB64(privateLockerRandom(6)),created:Date.now(),favourite:false,pinned:false});
+        privateLockerEncrypt(privateLockerKey,duplicate).then(function(encrypted){return privateLockerPut('entries',{id:duplicate.id,iv:encrypted.iv,cipher:encrypted.cipher,created:duplicate.created});}).then(function(){return render();}).catch(function(error){privateLockerMessage(error.message||'Entry copy nahi hui.',true);});
+       });
+       addLockerAction('⭐ Favourite',function(){favourite.click();});
+       addLockerAction('✏️ Edit Karein',function(){edit.click();});
+       lockerMenu=menu;lockerCardPosition=card.style.position;lockerCardZIndex=card.style.zIndex;
+       card.style.position='relative';card.style.zIndex='10050';card.appendChild(menu);
+       var rect=card.getBoundingClientRect(),width=menu.offsetWidth||Math.min(window.innerWidth-16,360),height=menu.offsetHeight||52;
+       var leftViewport=Math.max(8,Math.min(rect.left+(rect.width-width)/2,window.innerWidth-width-8));
+       var topViewport=rect.top+Math.min(rect.height,28)-height-8;if(topViewport<8)topViewport=rect.top+Math.min(rect.height,28)+8;
+       topViewport=Math.max(8,Math.min(topViewport,window.innerHeight-height-8));
+       menu.style.left=(leftViewport-rect.left)+'px';menu.style.top=(topViewport-rect.top)+'px';
+       lockerMenuOutside=function(event){if(!menu.contains(event.target))closePrivateLockerEntryMenu();};
+       document.addEventListener('pointerdown',lockerMenuOutside,true);
+      }
+      card.addEventListener('pointerdown',function(event){
+       if(event.target&&event.target.closest&&event.target.closest('button,input,textarea,select,a'))return;
+       lockerHoldTriggered=false;lockerHoldStart={x:event.clientX,y:event.clientY};
+       lockerHoldTimer=setTimeout(function(){lockerHoldTimer=null;lockerHoldTriggered=true;showPrivateLockerEntryMenu();},550);
+      });
+      function clearLockerHold(){if(lockerHoldTimer){clearTimeout(lockerHoldTimer);lockerHoldTimer=null;}}
+      card.addEventListener('pointerup',clearLockerHold);card.addEventListener('pointerleave',clearLockerHold);card.addEventListener('pointercancel',clearLockerHold);
+      card.addEventListener('pointermove',function(event){if(lockerHoldStart&&Math.abs(event.clientX-lockerHoldStart.x)+Math.abs(event.clientY-lockerHoldStart.y)>12)clearLockerHold();});
+      card.addEventListener('contextmenu',function(event){event.preventDefault();if(event.target&&event.target.closest&&event.target.closest('button,input,textarea,select,a'))return;if(!lockerHoldTriggered){lockerHoldTriggered=true;showPrivateLockerEntryMenu();}});
+      card.append(title,dateBadge,body,actions);targetList.appendChild(card);
      });
     });
    }
