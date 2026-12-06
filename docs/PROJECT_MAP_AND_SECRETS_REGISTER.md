@@ -1,11 +1,11 @@
-# My Diary — Personal Calendar + Smart Reminder Long-Press Favourite — Web 599 — Phone Test Pending — 2026-12-06
+# My Diary — Personal Calendar + Smart Reminder Long-Press Favourite — Web 599 — Phone Test PASS — 2026-12-06
 
 - User requested that pressing/long-pressing an entry in both Personal Calendar and Smart Reminder show ⭐ Favourite instead of 📌 Pin/Unpin. Changed only the shared long-press action menu to toggle the existing `isFavourite` field and save it through `meFeaturePut`; existing inline Edit + Favourite + Hataye buttons remain untouched.
 - Preserved long-press menu Delete, Copy, Edit, Select; existing `pinned` data and sorting; reminder/calendar scheduling; saved records; all other sections and features. No APK/native Android source, build, signing, or release was touched.
 - Safety backup branch: `backup/pre-long-press-favourite-menu-web598-2026-12-06`. Feature branch: `fix/calendar-reminder-long-press-favourite-web599-2026-12-06`. PR [#693](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/693) merged to main as `6823b0a2959856e1d61d839947667ff49d967b96`.
 - Verified `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `8084110c7a0287b088668534d008a79475362efd`). The shared long-press menu contains Favourite and no Pin/Unpin action; Delete, Copy, Edit, Select and the existing inline Favourite button are present.
 - Web-only manifest advanced to **Web Update 599** with SHA-256 `6a9bc7207ac20d6624d6cb783b3bf9aab8b4b23d1ce8eef452c571a52b3f7ec4`. APK remains 1.0.231 / versionCode 230; no APK build or native release.
-- **Phone Test: PENDING.** User must update via Me → Check for Update, then long-press entries in both Personal Calendar and Smart Reminder; confirm ⭐ Favourite appears instead of Pin/Unpin, tapping it toggles and saves Favourite, and the existing inline Favourite buttons still work. Also confirm Delete, Copy, Edit, Select remain available. Do not mark PASS until the user confirms.
+- **Phone Test: PASS — user confirmed on 2026-12-06.** User installed Web Update 599 and confirmed the phone test passed for the Personal Calendar and Smart Reminder long-press Favourite change. The previous inline Favourite buttons were retained.
 
 ---
 
