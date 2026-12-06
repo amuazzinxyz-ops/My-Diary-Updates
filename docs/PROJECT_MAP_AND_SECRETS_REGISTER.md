@@ -1,3 +1,15 @@
+# My Diary — My Kharcha Inline + Long-Press Favourite — Web Update 602 — Phone Test Pending — 2026-12-06
+
+- User requested My Kharcha to match the My Documents Favourite controls and asked for the same Favourite option from the entry press/long-press menu.
+- Added the visible **✏️ Edit + ⭐ Favourite + 🗑️ Delete** row to each Kharcha entry. Favourite toggles the existing `isFavourite` field through `meFeaturePut`; favourite entries sort above non-favourites while retaining their relative order.
+- Enabled the existing entry long-press menu for Kharcha with **Delete, Copy, ⭐ Favourite, and Edit**. The Calendar/Reminder-only bulk Select action is intentionally not shown for Kharcha. The long-press Edit action opens the existing Kharcha edit form.
+- Preserved existing Kharcha records and storage, income/expense amounts, totals, category totals, Edit/Delete handlers, search and category filtering, and other Diary sections. Only `web-source/index.html` was changed in feature PR #703; no native Android/APK source, build, signing, or release was changed. No MUAZZIN files were touched.
+- Safety backup branch: `backup/pre-kharcha-favourite-actions-web601-2026-12-06`. Feature branch: `fix/kharcha-inline-and-longpress-favourite-web602-2026-12-06`. Feature PR [#703](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/703) merged as `79ff59cfd1996b50982551a572daaef96b08cfd5`.
+- Web-only publisher workflow [#884](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47639902737) completed **SUCCESS**. It advanced the manifest to **Web Update 602**; `latest.json` advertises web SHA-256 `348ef939977636c6889ba700ca4e3d3823362388e73d38074f87cb1e53548b6c`. Verified `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `2510a4a0cef11a8c7f12b1d7006469b3883cdd7c`). APK remains versionName **1.0.232**, versionCode **231**; no APK rebuild or new APK release.
+- **Phone Test: PENDING.** User must apply Web Update 602 and confirm the inline Favourite button, long-press Favourite menu, persistence/sorting, and existing Edit/Delete actions all work.
+
+---
+
 # Android APK Release — My Diary 1.0.232 / versionCode 231 — Web Update 601 — Phone Test PASS — 2026-12-06
 
 - **Release status: SUCCESS.** GitHub Actions workflow run [#47635306731](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47635306731) completed successfully. Project/source checks, signing-keystore and alias validation, signed Release build, APK signature verification, publication to Main, and artifact upload all passed.
