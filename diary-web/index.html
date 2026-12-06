@@ -417,6 +417,30 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
 }
 #diaryMeFeatureModal .diary-file-action-3d:disabled{opacity:.65!important}
 </style>
+<style id="web608-documents-memories-file-actions-one-row">
+/* Web 608: keep each image Open/Kholein and Download pair together on one row in Documents and Memories. */
+#diaryMeFeatureModal .diary-file-action-row{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:8px!important;
+  width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+#diaryMeFeatureModal .diary-file-action-row .diary-file-action-3d{
+  flex:0 1 auto!important;
+  width:max-content!important;
+  max-width:calc(50% - 4px)!important;
+  min-width:0!important;
+  margin:8px 0 0!important;
+  padding:9px 10px!important;
+  white-space:nowrap!important;
+  overflow-wrap:normal!important;
+}
+</style>
 </head>
 <body>
 <div id="diaryMyNotesOverlay" data-diary-startup-health-placeholder="true" aria-hidden="true" hidden style="display:none!important"></div>
@@ -3368,7 +3392,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
         try{reader.readAsDataURL(record.fileBlob);}catch(error){meFeatureStatus.textContent=mf('failed');openDoc.disabled=false;}
        });
        if(documentImagePreview){documentImagePreview.addEventListener('click',function(){openDoc.click();});card.appendChild(documentImagePreview);}
-       card.appendChild(openDoc);
+       var documentFileActionRow=mfEl('div',{class:'diary-file-action-row'},'');documentFileActionRow.appendChild(openDoc);card.appendChild(documentFileActionRow);
        if(documentImagePreview){
         var documentDownload=mfEl('button',{type:'button',class:'diary-me-feature-edit diary-file-action-3d'},'⬇️ '+(mf('download')||'Download'));
         documentDownload.style.display='inline-flex';documentDownload.style.margin='8px 6px 0 0';documentDownload.style.minHeight='42px';
@@ -3392,12 +3416,12 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
          reader.onerror=function(){documentDownloadStatus.textContent='❌ Photo read nahi ho saki.';documentDownload.disabled=false;};
          try{reader.readAsDataURL(record.fileBlob);}catch(err){documentDownloadStatus.textContent='❌ Photo read nahi ho saki: '+String(err&&err.message||err);documentDownload.disabled=false;}
         });
-        card.append(documentDownload,documentDownloadStatus);
+        documentFileActionRow.appendChild(documentDownload);card.appendChild(documentDownloadStatus);
        }
       }else{
        var url=URL.createObjectURL(record.fileBlob);meFeatureObjectUrls.push(url);
        if(kind==='memories'&&String(record.fileType||'').toLowerCase().indexOf('image/')===0){var img=mfEl('img',{class:'diary-me-feature-thumb',alt:record.title||'Memory'});img.src=url;img.style.cursor='zoom-in';img.setAttribute('role','button');img.setAttribute('tabindex','0');var openMemoryImage=function(){var bridge=window.DiaryAppActions,messageBridge=window.DiaryNativeDocuments;if((!bridge||typeof bridge.openDocument!=='function')&&(!messageBridge||typeof messageBridge.postMessage!=='function')){window.open(url,'_blank','noopener');return;}img.style.opacity='.65';var reader=new FileReader();reader.onload=function(){try{var dataUrl=String(reader.result||''),comma=dataUrl.indexOf(','),base64=comma>=0?dataUrl.slice(comma+1):'';if(!base64)throw new Error('Empty image');var imageName=String(record.fileName||((record.title||'memory')+'.jpg')),imageType=String(record.fileType||'image/jpeg');if(messageBridge&&typeof messageBridge.postMessage==='function'){messageBridge.postMessage(JSON.stringify({base64:base64,fileName:imageName,mimeType:imageType}));}else if(!bridge.openDocument(base64,imageName,imageType)){throw new Error('Image open failed');}}catch(error){meFeatureStatus.textContent=mf('failed');}finally{img.style.opacity='1';}};reader.onerror=function(){img.style.opacity='1';meFeatureStatus.textContent=mf('failed');};try{reader.readAsDataURL(record.fileBlob);}catch(error){img.style.opacity='1';meFeatureStatus.textContent=mf('failed');}};img.addEventListener('click',openMemoryImage);img.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openMemoryImage();}});card.appendChild(img);}
-       var link=mfEl('a',{href:url,target:'_blank',rel:'noopener',class:'diary-file-action-3d'},mf('open'));if(kind==='memories'&&String(record.fileType||'').toLowerCase().indexOf('image/')===0){link.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();openMemoryImage();});}card.appendChild(link);if(kind==='memories'&&String(record.fileType||'').indexOf('image/')===0){var download=mfEl('button',{type:'button',class:'diary-me-feature-edit diary-file-action-3d'},'⬇️ '+(mf('download')||'Download'));download.style.display='inline-flex';download.style.margin='8px 6px 0 0';download.style.minHeight='42px';var downloadStatus=mfEl('small',{class:'diary-memory-download-status'},'');downloadStatus.style.display='block';downloadStatus.style.margin='6px 0 10px';downloadStatus.style.fontWeight='800';downloadStatus.style.color='#35145f';download.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();downloadStatus.textContent='⏳ Download taiyaar ho raha hai…';download.disabled=true;if(!record.fileBlob){downloadStatus.textContent='Download nahi hua: saved image data nahi mila.';download.disabled=false;return;}var reader=new FileReader();reader.onload=function(){try{var dataUrl=String(reader.result||''),comma=dataUrl.indexOf(','),base64=comma>=0?dataUrl.slice(comma+1):'';var bridge=window.DiaryAppActions;if(!base64){downloadStatus.textContent='Download nahi hua: image data khaali hai.';download.disabled=false;return;}if(!bridge||typeof bridge.saveMemoryImage!=='function'){downloadStatus.textContent='Is app mein Downloads support nahi mila. My Diary ka latest APK install karein.';download.disabled=false;return;}var saved=bridge.saveMemoryImage(base64,String(record.fileName||((record.title||'memory')+'.jpg')),String(record.fileType||'image/jpeg'));if(!saved)downloadStatus.textContent='❌ Download fail hua. Dobara koshish karein.';else downloadStatus.textContent='✅ Photo Downloads/My Diary mein save ho gayi.';}catch(err){downloadStatus.textContent='❌ Download error: '+String(err&&err.message||err);}finally{download.disabled=false;}};reader.onerror=function(){downloadStatus.textContent='❌ Photo read nahi ho saki.';download.disabled=false;};try{reader.readAsDataURL(record.fileBlob);}catch(err){downloadStatus.textContent='❌ Photo read nahi ho saki: '+String(err&&err.message||err);download.disabled=false;}});card.append(download,downloadStatus);}
+       var link=mfEl('a',{href:url,target:'_blank',rel:'noopener',class:'diary-file-action-3d'},mf('open'));if(kind==='memories'&&String(record.fileType||'').toLowerCase().indexOf('image/')===0){link.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();openMemoryImage();});}var memoryFileActionRow=mfEl('div',{class:'diary-file-action-row'},'');memoryFileActionRow.appendChild(link);card.appendChild(memoryFileActionRow);if(kind==='memories'&&String(record.fileType||'').indexOf('image/')===0){var download=mfEl('button',{type:'button',class:'diary-me-feature-edit diary-file-action-3d'},'⬇️ '+(mf('download')||'Download'));download.style.display='inline-flex';download.style.margin='8px 6px 0 0';download.style.minHeight='42px';var downloadStatus=mfEl('small',{class:'diary-memory-download-status'},'');downloadStatus.style.display='block';downloadStatus.style.margin='6px 0 10px';downloadStatus.style.fontWeight='800';downloadStatus.style.color='#35145f';download.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();downloadStatus.textContent='⏳ Download taiyaar ho raha hai…';download.disabled=true;if(!record.fileBlob){downloadStatus.textContent='Download nahi hua: saved image data nahi mila.';download.disabled=false;return;}var reader=new FileReader();reader.onload=function(){try{var dataUrl=String(reader.result||''),comma=dataUrl.indexOf(','),base64=comma>=0?dataUrl.slice(comma+1):'';var bridge=window.DiaryAppActions;if(!base64){downloadStatus.textContent='Download nahi hua: image data khaali hai.';download.disabled=false;return;}if(!bridge||typeof bridge.saveMemoryImage!=='function'){downloadStatus.textContent='Is app mein Downloads support nahi mila. My Diary ka latest APK install karein.';download.disabled=false;return;}var saved=bridge.saveMemoryImage(base64,String(record.fileName||((record.title||'memory')+'.jpg')),String(record.fileType||'image/jpeg'));if(!saved)downloadStatus.textContent='❌ Download fail hua. Dobara koshish karein.';else downloadStatus.textContent='✅ Photo Downloads/My Diary mein save ho gayi.';}catch(err){downloadStatus.textContent='❌ Download error: '+String(err&&err.message||err);}finally{download.disabled=false;}};reader.onerror=function(){downloadStatus.textContent='❌ Photo read nahi ho saki.';download.disabled=false;};try{reader.readAsDataURL(record.fileBlob);}catch(err){downloadStatus.textContent='❌ Photo read nahi ho saki: '+String(err&&err.message||err);download.disabled=false;}});memoryFileActionRow.appendChild(download);card.appendChild(downloadStatus);}
       }
      }
      var del=mfEl('button',{type:'button',class:'diary-me-feature-delete'},'🗑️ '+mf('remove'));
