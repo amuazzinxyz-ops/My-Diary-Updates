@@ -1961,3 +1961,15 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - Web-only publisher workflow #885 / run ID `47647893791` completed **SUCCESS**. `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `b3d35661c4e785c5bca2741f2dc8178b87201428`). `latest.json` now advertises **Web Update 603**, web SHA-256 `a4275e20039a688ea6d5325d78c2b13dd5f00a063917a53b758eff0e5a9ee214`.
 - APK remains **My Diary 1.0.232 / versionCode 231**, SHA-256 `df7ae9b434e017883ca448a78434d76d44294614bdcc4ea539835b35912c7a61`; no APK build, signing, or release was performed.
 - **Phone Test: PASS — user confirmed on 2026-12-06.** My Documents `← Wapas` now displays on one line like My Memories; user confirmed the phone test passed.
+
+
+# My Documents Favourite Restore Original Position — Web Update 604 — Phone Test Pending — 2026-12-06
+
+- User reported that favouriting a My Documents entry correctly moves it to the top, but removing Favourite leaves it in the wrong place until the section is closed and reopened. Inspection of the live Web Update 603 source identified the cause: the unfavourite handler inserted the card at the start of the non-favourite group instead of restoring its original list order; the order metadata was also captured after favourite sorting.
+- Created safety backup branch `backup/pre-documents-favourite-restore-order-web603-2026-12-06` from the Web 603 Main baseline. Feature branch: `fix/documents-favourite-restore-original-order-web604`.
+- Minimal scoped fix: capture each Documents record's original list order before favourite sorting/filtering; immediately reapply the existing Documents sorting/search routine after the Favourite toggle; use original order as the tie-breaker when search ranking is active. Favourite entries still move to the top. My Memories' existing reorder branch is retained unchanged.
+- PR #707 merged to Main as `29f3d24e278c15cf27adb7f0e4cd5216ef2018fd`. PR changed only `web-source/index.html` and `diary-web/index.html` (5 insertions and 4 deletions in each file). No data schema, saved records, PIN, notes, photos, or native Android code changed.
+- Verified `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `0c6497d0e37801461c39ddbc988d3b9664bda071`).
+- `latest.json` now advertises **Web Update 604** with web SHA-256 `06c757578d9cbd376faaf5639bb744c0bf9dcf37bd92a4c59a36c4c5f1f66f96`; feed update commit `e7311c62359500fb28e3367e8ddc64e7245abfc2`. Published source and mirror match the advertised web checksum as written by the web publisher workflow.
+- APK remains **My Diary 1.0.232 / versionCode 231**, SHA-256 `df7ae9b434e017883ca448a78434d76d44294614bdcc4ea539835b35912c7a61`; no APK build, signing, or release was performed.
+- **Phone Test: PENDING — NOT marked PASS.** User must update My Diary through Me → Check for Update to Web Update 604, favourite an entry, confirm it moves to the top, then remove Favourite and confirm it immediately returns to its original position without leaving My Documents. Also confirm the original order of other entries remains intact.
