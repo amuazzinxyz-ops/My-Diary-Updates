@@ -1,3 +1,14 @@
+# My Diary — Personal Calendar + Smart Reminder Edit/Favourite Buttons — Web 597 — Phone Test Pending — 2026-12-06
+
+- User requested the Calendar and Smart Reminder cards to match My Documents: remove the standalone Edit placement and show **✏️ Edit** and **⭐ Favourite** together in one action row. Button widths follow their labels and may wrap on narrow screens without clipping.
+- Added persistent isFavourite toggling for Calendar and Smart Reminder. Favourite entries sort before non-favourites; existing Pin/Unpin ordering remains the secondary sort. Existing Edit handlers, Delete, long-press action menu, Pin/Unpin, reminder scheduling, and saved record fields are retained.
+- Safety backup branch: backup/pre-calendar-reminder-favourite-buttons-web596-2026-12-06. Feature branch: fix/calendar-reminder-edit-favourite-row-web597-2026-12-06.
+- Web-only change: web-source/index.html plus this register entry. No APK/native Android source, APK build, signing, or release change. APK remains My Diary 1.0.231 / versionCode 230.
+- **Publishing: PENDING.** Do not tell the user Web 597 is available until the web-only publisher succeeds and source/mirror, latest.json Web Update 597, and release SHA-256 are verified.
+- **Phone Test: PENDING.** User must confirm both sections show Edit + Favourite side by side; favourite toggles persist and move the entry to the top; Edit still opens the existing form; Pin/Unpin and Delete still work. Do not mark PASS until user confirms.
+
+---
+
 # My Diary — Remove Only Private Locker “Locker band hai.” Popup — Web 596 — Phone Test PASS — 2026-12-06
 
 - User requested removal of only the Private Locker `Locker band hai.` popup. Removed only its single `privateLockerMessage('Locker band hai.',false);` call; no other Private Locker popup/message, button, lock behavior, saved data, or Diary feature was changed.
