@@ -1,4 +1,4 @@
-# My Diary — My Memories Smooth Favourite Reordering — Web Update 611 — Phone Test Pending — 2026-12-06
+# My Diary — My Memories Smooth Favourite Reordering — Web Update 611 — Phone Test PASS — 2026-12-06
 
 - User reported that after Web Update 610, the whole 📒 My Memories page moved/jumped when toggling Favourite, unlike the smooth 📁 My Documents experience.
 - Cause: Web Update 610 called `renderMeFeatureList('memories')` after Favourite changes, clearing and rebuilding the entire Memories list. This caused scroll/layout movement.
@@ -8,7 +8,7 @@
 - PR [#715](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/715) merged to Main as `10f381cb5399cb33e6efcf640093a721faaa9f13`.
 - Web-only publisher workflow [#894](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47679704180), run ID `47679704180`, completed **SUCCESS**. Published **Web Update 611**, manifest web SHA-256 `10b9eb7a43271b6f39e2cb0dcde5908528c14ccd52327eed49e52063afca592a`. Verified `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `e39ea0736639171d4f2b2caa0986e63fd6135a1a`).
 - APK remains **My Diary 1.0.232 / versionCode 231**, SHA-256 `df7ae9b434e017883ca448a78434d76d44294614bdcc4ea539835b35912c7a61`; unchanged.
-- **Phone Test: PENDING.** Apply Web Update 611 and verify in 📒 My Memories that favouriting moves the entry to the top, removing Favourite restores its normal position immediately, and the page/scroll does not jump. Compare smoothness with 📁 My Documents.
+- **Phone Test: PASS — user-confirmed on 2026-12-06.** User confirmed Web Update 611 passed on the phone: in 📒 My Memories, Favourite moves the entry to the top, removing Favourite restores its original position, and the page/scroll remains smooth without the whole page jumping, matching the 📁 My Documents experience. This records the user's confirmation only; no additional device tests are implied. No source-code change, web-version increment, APK build, signing, or release was performed for this confirmation.
 
 ---
 
