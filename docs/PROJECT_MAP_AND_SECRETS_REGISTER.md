@@ -4,7 +4,7 @@
 - Added persistent isFavourite toggling for Calendar and Smart Reminder. Favourite entries sort before non-favourites; existing Pin/Unpin ordering remains the secondary sort. Existing Edit handlers, Delete, long-press action menu, Pin/Unpin, reminder scheduling, and saved record fields are retained.
 - Safety backup branch: backup/pre-calendar-reminder-favourite-buttons-web596-2026-12-06. Feature branch: fix/calendar-reminder-edit-favourite-row-web597-2026-12-06.
 - Web-only change: web-source/index.html plus this register entry. No APK/native Android source, APK build, signing, or release change. APK remains My Diary 1.0.231 / versionCode 230.
-- **Publishing: PENDING.** Do not tell the user Web 597 is available until the web-only publisher succeeds and source/mirror, latest.json Web Update 597, and release SHA-256 are verified.
+- PR [#691](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/691) merged to main as `7f8b51f5fb9a0e9219b271cf2f2996dac1469dd1`. Web-only publisher workflow [#875](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47624586817) completed SUCCESS and published **Web Update 597**. Verified source/mirror Git blob SHA `3967f5491c98865d7bc01197b5aea2847842be94` (byte-identical); advertised web SHA-256 `0b656124bd93272f3434189442e8869f6456baa6ea10d51a58a8417c6f1fd972`.
 - **Phone Test: PENDING.** User must confirm both sections show Edit + Favourite side by side; favourite toggles persist and move the entry to the top; Edit still opens the existing form; Pin/Unpin and Delete still work. Do not mark PASS until user confirms.
 
 ---
