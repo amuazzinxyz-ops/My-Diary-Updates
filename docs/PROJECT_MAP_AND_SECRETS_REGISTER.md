@@ -1,4 +1,4 @@
-# Android APK Release — My Diary 1.0.232 / versionCode 231 — Web Update 601 — 2026-12-06
+# Android APK Release — My Diary 1.0.232 / versionCode 231 — Web Update 601 — Phone Test PASS — 2026-12-06
 
 - **Release status: SUCCESS.** GitHub Actions workflow run [#47635306731](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47635306731) completed successfully. Project/source checks, signing-keystore and alias validation, signed Release build, APK signature verification, publication to Main, and artifact upload all passed.
 - **APK:** [My-Diary.apk](https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/My-Diary.apk). Package remains `com.personal.diaryapp`; versionName **1.0.232**, versionCode **231**. Update is from 1.0.231 / versionCode 230. Install as an in-place update; do not uninstall the existing app.
@@ -8,7 +8,7 @@
 - **Preservation:** package identity remains `com.personal.diaryapp`; the workflow validated the existing supplied signing keystore and alias and completed signed Release publication. Release notes retain existing Smart Reminder schedules, PINs, notes, photos, widgets, and saved data. No MUAZZIN project was touched.
 - **Workflow correction:** PR #699 set the approved release target to 1.0.232 / 231 and Web 601; PR #700 corrected the stale Web 568 Memories layout build guard to the current Web 601 shared Memories/Documents/Kharcha layout. Both were merged before the successful run. The old workflow step display label still says 1.0.231/230, but the checked-in script sets and verifies 1.0.232/231; the successful release feed confirms 1.0.232/231.
 - **Artifacts:** signed APK artifact `My-Diary-1.0.232-signed-APK` (2,061,485 bytes), debug APK artifact, original Android source backup, and translation audit were uploaded by the successful workflow.
-- **Phone Test: PENDING — NOT marked PASS.** User must install 1.0.232 over the existing My Diary app without uninstalling, confirm PIN/notes/photos and other saved data remain, and test the app. Record PASS only after explicit user confirmation.
+- **Phone Test: PASS — user-confirmed on 2026-12-06.** User confirmed that **Check for Update** successfully delivered APK **1.0.232** from the installed APK **1.0.231**; APK 1.0.232 and its bundled **Web Update 601** passed the phone test. This confirms the in-app APK update route and the Web 601 bundle. No separate manual APK download was needed. Existing app was updated in place; no uninstall.
 
 ---
 
