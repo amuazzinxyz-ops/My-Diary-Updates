@@ -1975,11 +1975,11 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - **Phone Test: PENDING — NOT marked PASS.** User must update My Diary through Me → Check for Update to Web Update 604, favourite an entry, confirm it moves to the top, then remove Favourite and confirm it immediately returns to its original position without leaving My Documents. Also confirm the original order of other entries remains intact.
 
 
-## My Documents Favourite Sorting Follow-up — Web Update 605 — Phone Test Pending — 2026-12-06
+## My Documents Favourite Sorting Follow-up — Web Update 605 — Phone Test PASS — 2026-12-06
 
 - Follow-up verification found that the no-search branch of the Documents sorter also needed to keep Favourite entries above non-favourites while restoring each group by original order. Corrected that one line so both states are preserved: Favourite entries remain at the top; removing Favourite immediately returns the entry to its original position among non-favourites.
 - PR #708 merged to Main as `c6376d879efe8ef44860e1d3249bc419c26a666e`. PR changed only `web-source/index.html` (1 insertion, 1 deletion). My Memories and other feature logic were not changed.
 - Web-only publisher workflow #888 / run ID `47648834113` completed **SUCCESS**. It synchronized `diary-web/index.html` from the source and published **Web Update 605**. `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `ad28c75e3c81f67a05916e37b92962bea01f551e`).
 - Live `latest.json` advertises Web Update **605**, web SHA-256 `cb99a5ad0e9fdeac9e6420b63417217360d0b27031122c0d9817b00ee35684e2`.
 - APK remains **My Diary 1.0.232 / versionCode 231**, SHA-256 `df7ae9b434e017883ca448a78434d76d44294614bdcc4ea539835b35912c7a61`; no APK build, signing, or release was performed.
-- **Phone Test: PENDING — NOT marked PASS.** User must update via Me → Check for Update and verify: (1) favouriting any document moves it to the top, and (2) removing Favourite immediately restores its original position without leaving My Documents. Confirm other entries retain their original relative order.
+- **Phone Test: PASS — user confirmed on 2026-12-06.** User confirmed the Web Update 605 phone test passed: favouriting a My Documents entry moves it to the top, and removing Favourite immediately restores it to its original position without leaving My Documents.
