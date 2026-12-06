@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 600,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "3b59474f2ee0174bcc6524b2162046dc48f72c5a792249e12c95525b9c6dc9ca",
+  "webSha256": "7629f2249fc71890f6e4aacbef50c2b0c4f9ddd9a05c3b203e898d628f602a26",
   "webReleaseNotes": "Private Locker saved entries: Edit, ⭐ Favourite, and 🗑️ Hatayein now stay together on one line like Smart Reminder. Only action-row layout changed; button functions, encrypted entries, sorting, and all other Diary features are unchanged."
 }
