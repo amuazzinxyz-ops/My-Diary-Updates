@@ -1983,3 +1983,15 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - Live `latest.json` advertises Web Update **605**, web SHA-256 `cb99a5ad0e9fdeac9e6420b63417217360d0b27031122c0d9817b00ee35684e2`.
 - APK remains **My Diary 1.0.232 / versionCode 231**, SHA-256 `df7ae9b434e017883ca448a78434d76d44294614bdcc4ea539835b35912c7a61`; no APK build, signing, or release was performed.
 - **Phone Test: PASS — user confirmed on 2026-12-06.** User confirmed the Web Update 605 phone test passed: favouriting a My Documents entry moves it to the top, and removing Favourite immediately restores it to its original position without leaving My Documents.
+
+
+## My Documents + My Memories Open Button Duplicate Name Removal — Web Update 606 — Phone Test PASS — 2026-12-06
+
+- User reported that the entry name appeared twice in both 📁 My Documents and 🧠 My Memories: once in the top name badge and again inside the Open control. The agreed behavior is to keep the name in the top badge and show only the Open label in the lower control.
+- Minimal web-only change: My Documents Open label is now `📄 Open`; My Memories Open label is now `Open`. Both Open actions/handlers remain unchanged. Edit, Favourite, Delete, previews, downloads, saved data, other Diary sections, Android native source, APK, and MUAZZIN were not changed.
+- Safety backup branch: `backup/pre-remove-duplicate-document-memory-open-name-web605-2026-12-06`. Feature branch: `fix/remove-duplicate-open-name-documents-memories-web606-2026-12-06`.
+- PR #709 merged to Main as `37aa6861524df561b293668614dde7ab650beca0`. PR diff was limited to `web-source/index.html` (2 insertions, 2 deletions).
+- Web-only publisher workflow #889 / run ID `47672420452` completed **SUCCESS**. `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `7656cbf5393f2f90d690dd5b13b9551187241586`). Published labels were verified: the duplicate entry name is absent from both lower Open controls.
+- `latest.json` advertises **Web Update 606**, web SHA-256 `e719e616952ef92c8291a9d4da9fd99346babde322856b6e5dfed3258649b491`.
+- APK remains **My Diary 1.0.232 / versionCode 231**, SHA-256 `df7ae9b434e017883ca448a78434d76d44294614bdcc4ea539835b35912c7a61`. No APK build, signing, or release was performed.
+- **Phone Test: PASS — user confirmed on 2026-12-06.** User confirmed Web Update 606 passed on the phone.
