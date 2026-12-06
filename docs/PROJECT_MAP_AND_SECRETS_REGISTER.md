@@ -1952,7 +1952,7 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - **Phone Test: PASS — user confirmed on 2026-12-05.** Personal Calendar and Smart Reminder search behavior on Web Update 580 passed the user's phone test.
 
 
-# My Documents Back Button One-Line Fix — Web Update 603 — Phone Test Pending — 2026-12-06
+# My Documents Back Button One-Line Fix — Web Update 603 — Phone Test PASS — 2026-12-06
 
 - User requested that the My Documents Back button match My Memories, keeping the `← Wapas` arrow and label together on one line without changing unrelated functions.
 - Read the live Master Register, `latest.json`, and current Web Update 602 source before editing. Created safety backup branch `backup/pre-documents-back-button-wrap-web602-2026-12-06` from the exact Web 602 main commit.
