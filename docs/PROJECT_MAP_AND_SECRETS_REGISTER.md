@@ -1,3 +1,18 @@
+# My Diary — Private Locker Select + Multi-Select Bulk Delete — Web Update 613 — Phone Test Pending — 2026-12-06
+
+- User asked to add the missing **Select** action to the 🔐 Private Locker long-press menu after comparing its behavior with 📅 Personal Calendar.
+- Checked the actual Personal Calendar implementation: long-press **Select** starts bulk-selection mode, the first record is selected immediately, other records can be checked individually, a selected-count bar appears, **Delete Selected** asks for confirmation and removes only selected records, and **Done** exits selection mode.
+- Implemented the same flow in Private Locker: **Select** appears in the long-press menu; entering the mode selects the pressed entry; checkboxes allow selecting/deselecting multiple entries; selected count updates; confirmed bulk delete removes selected encrypted records using the existing Private Locker delete routine; **Ho Gaya** exits and clears selection.
+- Selection is transient UI state only. Existing encrypted storage format, encryption/decryption, PIN/recovery, saved records, single-entry Delete/Copy/Favourite/Edit actions, and inline controls remain unchanged.
+- Only `web-source/index.html` changed (34 insertions, 1 deletion). No other Diary sections, APK/native Android, or MUAZZIN changes. No APK rebuild/sign/release.
+- Safety backup branch: `backup/pre-private-locker-select-web612-2026-12-06`, verified source blob matched Main before editing. Feature branch: `fix/private-locker-select-bulk-delete-web613-2026-12-06`.
+- PR [#719](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/719) merged to Main as `3d7156a6f37a440f682fa635628c00ac64ea8b20`.
+- Web-only publisher workflow [#896](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47684106408), run ID `47684106408`, completed **SUCCESS**. Published **Web Update 613**; live `latest.json` advertises web SHA-256 `811fed92976ebbd0f644eaaa807f1958583349690097cc1adad05ddf8b028e4b`. Verified `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `3de93e97889ce83c0a46c95bc846655d07073d25`).
+- APK remains **My Diary 1.0.232 / versionCode 231**, unchanged.
+- **Phone Test: Pending.** Do not mark PASS until the user confirms testing Web Update 613 on the phone.
+
+---
+
 # My Diary — Private Locker Long-Press Actions Match Personal Calendar — Web Update 612 — Phone Test Pending — 2026-12-06
 
 - User requested that long-pressing an entry in **🔐 Private Locker** show the same kind of action menu as long-pressing an entry in **📅 Personal Calendar**.
