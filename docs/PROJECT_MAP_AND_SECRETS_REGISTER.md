@@ -1,3 +1,17 @@
+# Android APK Release — My Diary 1.0.232 / versionCode 231 — Web Update 601 — 2026-12-06
+
+- **Release status: SUCCESS.** GitHub Actions workflow run [#47635306731](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47635306731) completed successfully. Project/source checks, signing-keystore and alias validation, signed Release build, APK signature verification, publication to Main, and artifact upload all passed.
+- **APK:** [My-Diary.apk](https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/My-Diary.apk). Package remains `com.personal.diaryapp`; versionName **1.0.232**, versionCode **231**. Update is from 1.0.231 / versionCode 230. Install as an in-place update; do not uninstall the existing app.
+- **Published APK SHA-256:** `df7ae9b434e017883ca448a78434d76d44294614bdcc4ea539835b35912c7a61`, matching the value written by the successful release workflow into live `latest.json`.
+- **Embedded web bundle:** exact published **Web Update 601**, SHA-256 `7629f2249fc71890f6e4aacbef50c2b0c4f9ddd9a05c3b203e898d628f602a26`. Includes the complete cumulative published Diary web bundle through Web 601, including Web Updates 570–601.
+- **Source/mirror verification:** `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `bf5515ee274015e3decf50ff8e256dcdede09223`). APK feed reports versionCode 231, versionName 1.0.232, and webVersion 601.
+- **Preservation:** package identity remains `com.personal.diaryapp`; the workflow validated the existing supplied signing keystore and alias and completed signed Release publication. Release notes retain existing Smart Reminder schedules, PINs, notes, photos, widgets, and saved data. No MUAZZIN project was touched.
+- **Workflow correction:** PR #699 set the approved release target to 1.0.232 / 231 and Web 601; PR #700 corrected the stale Web 568 Memories layout build guard to the current Web 601 shared Memories/Documents/Kharcha layout. Both were merged before the successful run. The old workflow step display label still says 1.0.231/230, but the checked-in script sets and verifies 1.0.232/231; the successful release feed confirms 1.0.232/231.
+- **Artifacts:** signed APK artifact `My-Diary-1.0.232-signed-APK` (2,061,485 bytes), debug APK artifact, original Android source backup, and translation audit were uploaded by the successful workflow.
+- **Phone Test: PENDING — NOT marked PASS.** User must install 1.0.232 over the existing My Diary app without uninstalling, confirm PIN/notes/photos and other saved data remain, and test the app. Record PASS only after explicit user confirmation.
+
+---
+
 # My Diary — Private Locker Responsive One-Line Buttons — Web 601 — Phone Test Pending — 2026-12-06
 
 - User reported the Private Locker row's rightmost button was clipped on a phone after Web 600. Root cause: the three buttons used `flex:0 0 auto`, preventing them from shrinking to fit the available card width.
