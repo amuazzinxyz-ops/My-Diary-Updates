@@ -1,3 +1,17 @@
+# My Diary — My Memories Favourite Removal Restores Original Entry Position — Web Update 610 — Phone Test Pending — 2026-12-06
+
+- User reported that in **📒 My Memories only**, favouriting an image correctly moves it to the top, but removing Favourite leaves it near the top instead of restoring its normal list position until the section is reopened.
+- Root cause: the Memories toggle handler manually inserted an un-favourited card at the beginning of the non-favourite group, rather than reapplying the section's canonical list ordering.
+- Changed only the Memories branch of the existing Favourite handler: after the existing favourite state is saved successfully, call `renderMeFeatureList('memories')` to rebuild the Memories list using its existing ordering. The Documents branch retains its existing search behavior; no other section or favourite implementation changed.
+- Preserved Memories records, image blobs, titles/details, favourite persistence, search, existing action controls, Documents, other Diary sections, native Android source, APK, and MUAZZIN. Only `web-source/index.html` changed for the feature (1 insertion, 1 deletion); no native APK build, signing, or release.
+- Safety backup branch: `backup/pre-memories-unfavourite-position-web609-2026-12-06`. Feature branch: `fix/memories-unfavourite-restore-position-web610-2026-12-06`.
+- PR [#713](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/713) merged to Main as `d0304b4a365be40983f19d577d125e6f515a0d44` (squash merge commit).
+- Web-only publisher workflow [#893](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47679103908), run ID `47679103908`, completed **SUCCESS**. Published **Web Update 610**, manifest web SHA-256 `3eff0e1b1b0b271d3bf05c4035d510ea547dba9a2594b08d350123b55c543130`. Verified `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `002611e47253b0bac4ae62a662b9cef93808df32`).
+- APK remains **My Diary 1.0.232 / versionCode 231**, SHA-256 `df7ae9b434e017883ca448a78434d76d44294614bdcc4ea539835b35912c7a61`; no APK rebuild, signing, or release.
+- **Phone Test: PENDING.** User must apply Web Update 610 and confirm in My Memories that favouriting moves an entry to the top and removing Favourite immediately restores its normal position without closing/reopening the section.
+
+---
+
 # My Diary — My Documents + My Memories Centered Open/Download Buttons — Web Update 609 — Phone Test PASS — 2026-12-06
 
 - User requested that the existing **Kholein/Open + Download** button pair in both 📁 My Documents and 🧠 My Memories be centered instead of left-aligned.
