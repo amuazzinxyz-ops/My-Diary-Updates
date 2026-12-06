@@ -7,8 +7,8 @@
   "sha256": "b7a6c9ae19ea90b0ac4c66bb85b6b51c356c3d60f69b279da6ca85f36f034df8",
   "releaseNotes": "My Diary 1.0.231: update over My Diary 1.0.230 / Web Update 569. Corrects Smart Reminder and Personal Calendar Repeat Limit so the initial ring is included and automatic repeats stop at the selected total. Retains native Weekly, Monthly, and Yearly Smart Reminder schedules and existing package identity, signing certificate, PINs, notes, photos, widgets, and saved data.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 595,
+  "webVersion": 596,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "4fbeecd0035a860558af608ecb26518ece2e08269a8cfebca28f8f927316079c",
-  "webReleaseNotes": "Removed the separate Me-menu writing-size control. Diary note text keeps its default 14 px size; note editor formatting controls remain unchanged."
+  "webReleaseNotes": "Removed only the Private Locker “Locker band hai.” popup. All other Private Locker popups, messages, buttons, lock behavior, and Diary features remain unchanged."
 }
