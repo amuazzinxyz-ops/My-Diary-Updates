@@ -2557,7 +2557,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
    if(action==='lockOn'){privateLockerTurnLockOn(config).catch(function(){});return true;}
    return false;
   }
-  function privateLockerCloseNow(){window.__privateLockerFingerprintPending=false;privateLockerExternalAction=null;privateLockerKey=null;privateLockerRawKey=null;privateLockerRecords=[];privateLockerContent.replaceChildren();privateLockerGate.replaceChildren();privateLockerModal.hidden=true;privateLockerMessage('Locker band hai.',false);mePanel.hidden=false;meBtn.setAttribute('aria-expanded','true');panel.classList.add('diary-me-menu-open');}
+  function privateLockerCloseNow(){window.__privateLockerFingerprintPending=false;privateLockerExternalAction=null;privateLockerKey=null;privateLockerRawKey=null;privateLockerRecords=[];privateLockerContent.replaceChildren();privateLockerGate.replaceChildren();privateLockerModal.hidden=true;mePanel.hidden=false;meBtn.setAttribute('aria-expanded','true');panel.classList.add('diary-me-menu-open');}
   privateLockerBack.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();privateLockerCloseNow();});
   privateLockerPin.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();privateLockerGet('meta','config').then(function(config){if(privateLockerConfigValid(config)&&config.lockDisabled&&config.unlockedKey){privateLockerTurnLockOn(config);return;}privateLockerOpen();}).catch(function(err){privateLockerMessage(err.message||'PIN settings nahi khul sakin.',true);});});
   privateLockerButton.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();privateLockerOpen();});
