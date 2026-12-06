@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 595,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "10ea92e3fc2e5496614db014ffa42484be19b21df7058a20c79d9123e2a4dfbe",
+  "webSha256": "4fbeecd0035a860558af608ecb26518ece2e08269a8cfebca28f8f927316079c",
   "webReleaseNotes": "Removed the separate Me-menu writing-size control. Diary note text keeps its default 14 px size; note editor formatting controls remain unchanged."
 }
