@@ -1,3 +1,16 @@
+# My Diary — My Documents + My Memories Open/Download Buttons Side by Side — Web Update 608 — Phone Test Pending — 2026-12-06
+
+- User requested that the existing 3D **Kholein/Open** and **Download** buttons in both 📁 My Documents and 🧠 My Memories appear side by side on one line instead of vertically stacked.
+- Added a small action-row wrapper only around the existing image Open/Kholein and Download controls in each section. Both controls retain their existing 3D appearance, intrinsic text sizing, and original click/download handlers. Download status messages remain below the button row.
+- Preserved saved files and records, previews, Edit/Favourite/Delete controls, all other Diary sections, native Android source, APK, and MUAZZIN. Web-only change; no APK build, signing, or release.
+- Safety backup branch: `backup/pre-documents-memories-buttons-one-row-web607-2026-12-06` (verified source blob matches the Web 607 main source before editing). Feature branch: `fix/documents-memories-open-download-one-row-web608-2026-12-06`.
+- PR [#711](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/711) merged to Main as `e4e3c1aae9455caa46535ccbcc921763d8cdabf3`; only `web-source/index.html` changed (27 insertions, 3 deletions).
+- Web-only publisher workflow [#891](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47677167290), run ID `47677167290`, completed **SUCCESS**. Published **Web Update 608**, manifest web SHA-256 `c4afc7ad25eb6fca3fadda54a61f718a49f860b12ec5f27a35960d140c24cf52`. Verified `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `dd5e2c004d9e311b3b44c76b099ad3dc0d565975`).
+- APK remains **My Diary 1.0.232 / versionCode 231**, SHA-256 `df7ae9b434e017883ca448a78434d76d44294614bdcc4ea539835b35912c7a61`; no APK rebuild, signing, or release.
+- **Phone Test: PENDING.** User should apply Web Update 608 through Me → Check for Update and confirm both sections show the two buttons side by side and both Open/Download actions still work. Do not mark PASS until user confirms.
+
+---
+
 # My Diary — My Documents + My Memories Open/Download 3D Auto-Fit Buttons — Web Update 607 — Phone Test PASS — 2026-12-06
 
 - User confirmed **Phone Test: PASS** for Web Update 607 on 2026-12-06. Recorded as user-confirmed; no additional device tests are implied.
