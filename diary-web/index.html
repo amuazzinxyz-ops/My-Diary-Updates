@@ -1490,7 +1490,6 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
  function escapeText(v){return String(v||'')}
  var activeId=null, expandedNoteId=null, unlockedNotes={}, unlockTimers={};
  var selectedNoteIds=Object.create(null),noteSelectionMode=false;
- var DIARY_FONT_KEY='diary_diary_note_font_v1';
  var activePhotoData=null,activeCoverPhotoData=null,activeCoverText='',activeDetailPhotoData=null,activeDetailText='';
  var activeCoverColour={mode:'none',first:'#f4e6a8',second:'#8e63c6'},activeDetailColour={mode:'none',first:'#f4e6a8',second:'#8e63c6'},activePhotoColour={mode:'none',first:'#f4e6a8',second:'#8e63c6'};var diaryFingerAdjustKind=null;
  var DIARY_TEXT_FONT_OPTIONS=[["Arial, sans-serif","Arial"],["Georgia, serif","Georgia"],["Verdana, sans-serif","Verdana"],["Trebuchet MS, sans-serif","Trebuchet"],["serif","Serif"],["sans-serif","Sans"],["monospace","Mono"],["'Roboto', sans-serif","Roboto"],["'Open Sans', sans-serif","Open Sans"],["'Lato', sans-serif","Lato"],["'Montserrat', sans-serif","Montserrat"],["'Poppins', sans-serif","Poppins"],["'Inter', sans-serif","Inter"],["'Nunito', sans-serif","Nunito"],["'Raleway', sans-serif","Raleway"],["'Ubuntu', sans-serif","Ubuntu"],["'Rubik', sans-serif","Rubik"],["'Work Sans', sans-serif","Work Sans"],["'DM Sans', sans-serif","DM Sans"],["'Manrope', sans-serif","Manrope"],["'Plus Jakarta Sans', sans-serif","Plus Jakarta Sans"],["'Outfit', sans-serif","Outfit"],["'Figtree', sans-serif","Figtree"],["'Mulish', sans-serif","Mulish"],["'Source Sans 3', sans-serif","Source Sans 3"],["'Noto Sans', sans-serif","Noto Sans"],["'Noto Serif', serif","Noto Serif"],["'Merriweather', serif","Merriweather"],["'Playfair Display', serif","Playfair Display"],["'Lora', serif","Lora"],["'Libre Baskerville', serif","Libre Baskerville"],["'Cormorant Garamond', serif","Cormorant Garamond"],["'PT Sans', sans-serif","PT Sans"],["'PT Serif', serif","PT Serif"],["'Oswald', sans-serif","Oswald"],["'Bebas Neue', sans-serif","Bebas Neue"],["'Anton', sans-serif","Anton"],["'Karla', sans-serif","Karla"],["'Quicksand', sans-serif","Quicksand"],["'Comfortaa', sans-serif","Comfortaa"],["'Josefin Sans', sans-serif","Josefin Sans"],["'Abril Fatface', serif","Abril Fatface"],["'Dancing Script', cursive","Dancing Script"],["'Pacifico', cursive","Pacifico"],["'Caveat', cursive","Caveat"],["'Great Vibes', cursive","Great Vibes"],["'Noto Sans Devanagari', sans-serif","Noto Sans Devanagari"],["'Noto Serif Devanagari', serif","Noto Serif Devanagari"],["'Noto Nastaliq Urdu', serif","Noto Nastaliq Urdu"],["'Noto Sans Arabic', sans-serif","Noto Sans Arabic"]];
@@ -1526,7 +1525,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
   [[bold,'bold'],[italic,'italic'],[underline,'underline']].forEach(function(x){x[0].addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var f=getDiaryTextFormat(kind);f[x[1]]=!f[x[1]];setDiaryTextFormat(kind,f);sync();});});
   sync();return {element:wrap,refresh:sync};
  }
- function getDiaryFont(){var n=parseInt(localStorage.getItem(DIARY_FONT_KEY)||'14',10);return isFinite(n)?Math.max(12,Math.min(24,n)):14;}
+ function getDiaryFont(){return 14;}
  function applyDiaryFont(){var n=getDiaryFont();var panel=document.getElementById('diaryMyNotesPanel');if(panel){panel.style.setProperty('--diary-diary-font-size',n+'px');var scale=n/14;panel.querySelectorAll('*').forEach(function(node){if(node.id==='diaryDiaryFontSlider'||node.id==='diaryMyNotesTitle'||node.id==='diaryMyNotesText'||(node.closest&&node.closest('.diary-diary-format-tools')))return;var base=node.getAttribute('data-diary-font-base');if(!base){var computed=window.getComputedStyle(node).fontSize;base=computed&&parseFloat(computed);if(!base||!isFinite(base))base=14;node.setAttribute('data-diary-font-base',String(base));}node.style.setProperty('font-size',(parseFloat(base)*scale).toFixed(2)+'px','important');});}var value=document.getElementById('diaryDiaryFontValue');if(value&&value.textContent!==n+'px')value.textContent=n+'px';var slider=document.getElementById('diaryDiaryFontSlider');if(slider){if(slider.value!==String(n))slider.value=String(n);var pct=((n-12)/(24-12))*100;slider.style.setProperty('--diary-font-track','linear-gradient(90deg,#087653 0%,#087653 '+pct+'%,#d9e6dc '+pct+'%,#d9e6dc 100%)');}}
 
  function cleanDiaryColour(v){v=v&&typeof v==='object'?v:{};var ok=function(x,d){return /^#[0-9a-fA-F]{6}$/.test(String(x||''))?String(x):d;},num=function(x,d,min,max){x=Number(x);return isFinite(x)?Math.max(min,Math.min(max,x)):d;};var allowed=['cover-floral','cover-islamic','cover-classic','cover-nature','detail-paper','detail-lined','detail-islamic','detail-nature','photo-polaroid','photo-royal','photo-floral','photo-modern'];return {mode:v.mode==='solid'||v.mode==='gradient'?v.mode:'none',first:ok(v.first,'#f4e6a8'),second:ok(v.second,'#8e63c6'),template:allowed.indexOf(v.template)>=0?v.template:'',posX:num(v.posX,50,-300,300),posY:num(v.posY,50,-300,300),zoom:num(v.zoom,0.8,0.8,4)};}
@@ -1728,13 +1727,6 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
   document.documentElement.removeAttribute('data-diary-theme');
   /* Reuse the one existing language selector inside Me; do not create a duplicate control. */
   var languageControl=document.querySelector('.diary-language');if(languageControl)mePanel.appendChild(languageControl);
-  var settingsRow=el('div',{id:'diaryDiaryMeSettingsRow'});
-  var fontGroup=el('div',{id:'diaryDiaryFontGroup'});
-  var fontLabel=el('button',{id:'diaryDiaryFontLabel',type:'button','aria-expanded':'false','aria-controls':'diaryDiaryFontSlider'},t('fontSize'));
-  var fontSliderBox=el('div',{id:'diaryDiaryFontSliderBox',hidden:'hidden'});
-  var fontSlider=el('input',{id:'diaryDiaryFontSlider',type:'range',min:'12',max:'24',step:'1',value:String(getDiaryFont()),'aria-label':t('fontSize')});
-  var fontValue=null;
-  fontSliderBox.appendChild(fontSlider);fontGroup.appendChild(fontLabel);fontGroup.appendChild(fontSliderBox);settingsRow.appendChild(fontGroup);mePanel.appendChild(settingsRow);
   var checkUpdatesBtn=el('button',{id:'diaryCheckUpdatesBtn',type:'button'},t('checkUpdates'));
   mePanel.appendChild(checkUpdatesBtn);
   var refreshDiaryBtn=el('button',{id:'diaryDiaryRefreshBtn',type:'button'},t('refresh'));
@@ -3742,13 +3734,9 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
   diaryPinBtn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();configureDiaryPin(true);});
   unlockDiaryBtn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();turnDiaryLockOff();});
   diaryLockSettingsBtn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();openDiaryLockSettings();});
-  fontLabel.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var opening=fontSliderBox.hidden;fontSliderBox.hidden=!opening;fontLabel.setAttribute('aria-expanded',opening?'true':'false');});
   meWrap.appendChild(meBtn);meWrap.appendChild(mePanel);head.appendChild(meWrap);
   meBtn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var opening=mePanel.hidden;mePanel.hidden=!opening;meBtn.setAttribute('aria-expanded',opening?'true':'false');panel.classList.toggle('diary-me-menu-open',opening);if(opening){mePanel.scrollTop=0;privateLockerRenderExternalControls();}});
   try{if(sessionStorage.getItem('diaryKeepMeOpenAfterUpdate')==='1'){sessionStorage.removeItem('diaryKeepMeOpenAfterUpdate');keepDiaryMeMenuOpen();if(sessionStorage.getItem('diaryShowUpdateReportAfterCheck')==='1'){sessionStorage.removeItem('diaryShowUpdateReportAfterCheck');window.setTimeout(function(){openDiaryUpdateReport();},180);}}}catch(_){ }
-  function updateDiaryFontFromSlider(e){if(e)e.stopPropagation();var chosen=Math.max(12,Math.min(24,parseInt(fontSlider.value,10)||14));localStorage.setItem(DIARY_FONT_KEY,String(chosen));applyDiaryFont();}
-  fontSlider.addEventListener('input',updateDiaryFontFromSlider);
-  fontSlider.addEventListener('change',updateDiaryFontFromSlider);
   head.appendChild(el('h2',{id:'diaryMyNotesHeading'},t('title')));
   var diaryClockWrap=el('div',{id:'diaryMyNotesDigitalClock'});
   var diaryClockTime=el('div',{id:'diaryMyNotesClockTime'});
