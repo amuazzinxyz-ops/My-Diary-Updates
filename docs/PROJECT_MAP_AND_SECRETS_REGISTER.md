@@ -1,3 +1,15 @@
+# PENDING — My Kharcha Save PDF Native File Picker — Next APK Build — 2026-12-07
+
+- User asked to defer the **💰 My Kharcha → 📄 PDF Report → 📄 Save PDF** native Save As improvement until the next time an APK build is required. Do **not** create a separate APK build just for this pending task.
+- Current behavior was checked in the live Main source: the Save PDF button still updates the report status and calls `window.print()`, so the user must choose the browser/Android print menu's “Save as PDF” option. The report popup, selected-entry report content, Copy action, and close control are already working and must remain unchanged.
+- The Android native integration script already adds the `DiaryAppActions` JavaScript bridge and has a native `ACTION_CREATE_DOCUMENT` picker flow for JSON backups (`saveBackup`), but no corresponding PDF-save bridge/function was found. Existing `openDocument` and `saveMemoryImage` functions serve different purposes and must not be repurposed.
+- **Pending implementation for the next APK build:** add a dedicated native PDF save method using Android Storage Access Framework `ACTION_CREATE_DOCUMENT` with MIME type `application/pdf`, a sensible suggested filename, and the selected destination URI; write the generated PDF bytes to that URI and report success/cancel/failure back to the web UI. Connect only the My Kharcha Save PDF button to this native method when available, retaining the existing print-to-PDF fallback for web/browser use.
+- Preserve the existing report popup, entry selection, report rows/totals/date formatting, Copy, close control, all saved Kharcha data, other Diary features, PIN/security, native identity/signing, and MUAZZIN. Make no unrelated changes. Verify the native save picker on the phone after the APK is built; do not mark Phone Test PASS before the user confirms.
+- **Status: PENDING — deferred until the next otherwise-needed APK build.** Current APK remains **My Diary 1.0.232 / versionCode 231**; no APK build, signing, or release was performed for this deferred request.
+- Register-only safety backup branch: `backup/pre-kharcha-pdf-native-save-pending-register-2026-12-07` (created from Main commit `654c8372320f5dc2455cb3360c4be558df28d67e`; register blob SHA verified identical to Main before editing). Working branch: `docs/record-kharcha-pdf-native-save-apk-pending-2026-12-07`.
+
+---
+
 # My Diary — Private Locker Select + Multi-Select Bulk Delete — Web Update 613 — Phone Test PASS — 2026-12-06
 
 - User asked to add the missing **Select** action to the 🔐 Private Locker long-press menu after comparing its behavior with 📅 Personal Calendar.
