@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 599,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "6a9bc7207ac20d6624d6cb783b3bf9aab8b4b23d1ce8eef452c571a52b3f7ec4",
+  "webSha256": "3b59474f2ee0174bcc6524b2162046dc48f72c5a792249e12c95525b9c6dc9ca",
   "webReleaseNotes": "Personal Calendar and Smart Reminder: long-press an entry to use ⭐ Favourite instead of 📌 Pin/Unpin. Existing inline Favourite buttons and all other entry actions remain unchanged."
 }
