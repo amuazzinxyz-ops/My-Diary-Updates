@@ -1,3 +1,18 @@
+# My Diary — Private Locker Long-Press Actions Match Personal Calendar — Web Update 612 — Phone Test Pending — 2026-12-06
+
+- User requested that long-pressing an entry in **🔐 Private Locker** show the same kind of action menu as long-pressing an entry in **📅 Personal Calendar**.
+- Added a 550 ms long-press/context-menu action menu to each Private Locker entry with **🗑️ Hataayein, Copy Karein, ⭐ Favourite, and ✏️ Edit Karein**, using the same compact floating menu presentation and placement behavior as Personal Calendar.
+- Copy creates a separate encrypted Private Locker record with a fresh ID and timestamp; Favourite updates the existing encrypted record; Edit and Delete reuse the existing entry actions. Existing inline Favourite/Edit/Delete buttons remain unchanged.
+- The Calendar/Reminder-only **Select** bulk action is not included because Private Locker has no existing bulk-selection flow; no new bulk-delete feature was added.
+- Only `web-source/index.html` changed for this feature (47 insertions, 1 deletion). Private Locker encryption, IndexedDB schema, PIN/recovery, saved entries, all other Diary sections, native Android/APK, and MUAZZIN remain untouched. No APK rebuild, signing, or release.
+- Safety backup branch: `backup/pre-private-locker-longpress-menu-web611-2026-12-06` (verified its source blob exactly matched Main before editing). Feature branch: `fix/private-locker-calendar-style-longpress-menu-web612-2026-12-06`.
+- PR [#718](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/718) merged to Main as `f2d0e14baebfbe6a8c76b515af78819ce72912be`.
+- Web-only publisher workflow [#895](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47683460208), run ID `47683460208`, completed **SUCCESS**. Published **Web Update 612**; live `latest.json` advertises web SHA-256 `e3e587c6a0bc2283d7aac4d16d7868e3c8ce3f052e54aa64de6e92e80ba60e1b`. Verified `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `7b62815557b666e5d61fc091c65fdff59ec41c01`).
+- APK remains **My Diary 1.0.232 / versionCode 231**; unchanged.
+- **Phone Test: Pending.** Do not mark PASS until the user confirms the latest Web Update 612 has been tested on the phone.
+
+---
+
 # My Diary — My Memories Smooth Favourite Reordering — Web Update 611 — Phone Test PASS — 2026-12-06
 
 - User reported that after Web Update 610, the whole 📒 My Memories page moved/jumped when toggling Favourite, unlike the smooth 📁 My Documents experience.
