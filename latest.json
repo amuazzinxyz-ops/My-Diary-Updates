@@ -7,8 +7,8 @@
   "sha256": "df7ae9b434e017883ca448a78434d76d44294614bdcc4ea539835b35912c7a61",
   "releaseNotes": "My Diary 1.0.232: update over My Diary 1.0.231 / Web Update 601. Includes the complete cumulative published Diary web bundle through Web Update 601, including Web Updates 570–601. Retains existing native Smart Reminder schedules, app package identity, signing certificate, PINs, notes, photos, widgets, and saved data.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 604,
+  "webVersion": 605,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "06c757578d9cbd376faaf5639bb744c0bf9dcf37bd92a4c59a36c4c5f1f66f96",
-  "webReleaseNotes": "My Documents favourite entries now return immediately to their original position when unfavourited. Existing saved data and app identity are preserved."
+  "webSha256": "cb99a5ad0e9fdeac9e6420b63417217360d0b27031122c0d9817b00ee35684e2",
+  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
 }
