@@ -7,8 +7,8 @@
   "sha256": "b7a6c9ae19ea90b0ac4c66bb85b6b51c356c3d60f69b279da6ca85f36f034df8",
   "releaseNotes": "My Diary 1.0.231: update over My Diary 1.0.230 / Web Update 569. Corrects Smart Reminder and Personal Calendar Repeat Limit so the initial ring is included and automatic repeats stop at the selected total. Retains native Weekly, Monthly, and Yearly Smart Reminder schedules and existing package identity, signing certificate, PINs, notes, photos, widgets, and saved data.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 600,
+  "webVersion": 601,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "7629f2249fc71890f6e4aacbef50c2b0c4f9ddd9a05c3b203e898d628f602a26",
-  "webReleaseNotes": "Private Locker saved entries: Edit, ⭐ Favourite, and 🗑️ Hatayein now stay together on one line like Smart Reminder. Only action-row layout changed; button functions, encrypted entries, sorting, and all other Diary features are unchanged."
+  "webReleaseNotes": "Private Locker saved-entry buttons now flex to fit the available phone width, stay on one line, and wrap their labels inside the buttons instead of clipping at the right edge. Only these three controls' layout changed; all button actions and saved data remain unchanged."
 }

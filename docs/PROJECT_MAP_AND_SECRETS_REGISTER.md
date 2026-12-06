@@ -1,3 +1,15 @@
+# My Diary — Private Locker Responsive One-Line Buttons — Web 601 — Phone Test Pending — 2026-12-06
+
+- User reported the Private Locker row's rightmost button was clipped on a phone after Web 600. Root cause: the three buttons used `flex:0 0 auto`, preventing them from shrinking to fit the available card width.
+- Updated only the Private Locker action row: reduced the gap, set each of the three buttons to `flex:1 1 0` with `min-width:0`, border-box sizing, responsive font sizing, and internal text wrapping. This keeps Favourite, Edit Karein, and Hataayein on one line while allowing each label to fit within its button instead of overflowing off-screen.
+- Preserved all button event handlers and actions, encrypted entries/data, favourite state, sorting, search/filter, edit/save/delete flows, all other Diary sections, and native Android/APK. No APK build, signing, or release.
+- Safety backup branch: `backup/pre-private-locker-responsive-actions-web600-2026-12-06`. Feature branch: `fix/private-locker-responsive-action-buttons-web601-2026-12-06`. PR [#697](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/697) merged to main as `93a65857e6bb3f54dab060fff5283ff58ee86c40`.
+- Source and mirror are byte-identical (Git blob SHA `bf5515ee274015e3decf50ff8e256dcdede09223`). Web bundle SHA-256: `7629f2249fc71890f6e4aacbef50c2b0c4f9ddd9a05c3b203e898d628f602a26`.
+- Web release manifest advanced to **Web Update 601**. APK remains 1.0.231 / versionCode 230.
+- **Phone Test: PENDING.** User must install Web Update 601 and confirm all three buttons remain visible on one line and their text/functions work.
+
+---
+
 # My Diary — Private Locker Edit, Favourite, Hatayein One Line — Web 600 — Phone Test Pending — 2026-12-06
 
 - User requested the three Private Locker saved-entry buttons — ✏️ Edit Karein, ⭐ Favourite, and 🗑️ Hataayein — to appear on one line, matching Smart Reminder.
