@@ -1,11 +1,11 @@
-# My Diary — Remove Me Menu Writing Size Control, Keep Note Formatting — Web 595 — Phone Test Pending — 2026-12-06
+# My Diary — Remove Me Menu Writing Size Control, Keep Note Formatting — Web 595 — Phone Test PASS — 2026-12-06
 
 - User authorized removal of only the **Me → Likhai ka size** button and slider. Removed that Me-menu control and its slider event handlers from `web-source/index.html`; set the shared note-list font-size getter to a fixed **14 px** default so old saved Me-slider values cannot keep enlarging/shrinking the notes.
 - Preserved the shared `applyDiaryFont()` function and its other callers. Preserved the independent note-editor formatting controls created by `makeDiaryTextFormatControls()` for the title and note body (the size/font/style controls beside the note editor). No note content, saved data, PIN, photos, calculations, or other Diary features were intentionally changed.
 - Source and mirror were updated with identical content. Verified source/mirror Git blob SHA: `59801ffb4bb29b1a56b585bfbc39087b00f35954`; UTF-8 SHA-256: `10ea92e3fc2e5496614db014ffa42484be19b21df7058a20c79d9123e2a4dfbe`.
 - Safety backup branch: `backup/pre-remove-me-font-size-control-web594-2026-12-06`. Feature branch: `fix/remove-me-font-size-control-keep-note-format-web595-2026-12-06`.
 - APK remains My Diary 1.0.231 / versionCode 230; APK SHA-256 remains `b7a6c9ae19ea90b0ac4c66bb85b6b51c356c3d60f69b279da6ca85f36f034df8`. No APK/native source/build/signing/release changes.
-- **Phone Test: PENDING.** User must apply Web 595 through Me → Check for Update and confirm the Me size button is gone, notes remain at the normal size, and the note-editor size controls still work.
+- **Phone Test: PASS — user-confirmed on 2026-12-06.** User confirmed Web 595 passed on the phone.
 
 ---
 
