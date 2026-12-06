@@ -1995,3 +1995,15 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - `latest.json` advertises **Web Update 606**, web SHA-256 `e719e616952ef92c8291a9d4da9fd99346babde322856b6e5dfed3258649b491`.
 - APK remains **My Diary 1.0.232 / versionCode 231**, SHA-256 `df7ae9b434e017883ca448a78434d76d44294614bdcc4ea539835b35912c7a61`. No APK build, signing, or release was performed.
 - **Phone Test: PASS — user confirmed on 2026-12-06.** User confirmed Web Update 606 passed on the phone.
+
+
+## My Documents + My Memories 3D Auto-Fit Open/Download Buttons — Web Update 607 — Phone Test Pending — 2026-12-06
+
+- User requested the existing Kholein/Open and Download controls in both 📁 My Documents and 🧠 My Memories to have a raised 3D button appearance and to size themselves to their own text without clipping.
+- Added a scoped style class to the existing My Documents Open button, My Documents image Download button, My Memories Open link, and My Memories image Download button. The controls use a 3D gradient/shadow, intrinsic text-based width, a 100% maximum width, and wrapping on narrow cards so labels remain visible.
+- Existing click handlers, open/download logic, file availability conditions, saved records, Edit/Favourite/Delete actions, other Diary sections, native Android source, APK, and MUAZZIN were not changed.
+- Safety backup branch: `backup/pre-3d-open-download-buttons-web606-2026-12-06`. Feature branch: `fix/3d-auto-fit-open-download-documents-memories-web607`.
+- PR #710 merged to Main as `145c2a9a652c1606bfabf4cbf205e2924938d810`. PR changed only `web-source/index.html` (39 insertions, 3 deletions).
+- Published `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `1e504fdd9a6a527148e7e1e82e410cae2b89aa49`). Live `latest.json` advertises **Web Update 607**, web SHA-256 `ac00fdbe95dda95e27c03ac77aa3963e98e4f0c9b2b7228b23c0f92fb8fc2c00`.
+- APK remains **My Diary 1.0.232 / versionCode 231**, SHA-256 `df7ae9b434e017883ca448a78434d76d44294614bdcc4ea539835b35912c7a61`; no APK build, signing, or release was performed.
+- **Phone Test: PENDING.** User should use Me → Check for Update to receive Web Update 607 and check the Open/Kholein and Download buttons in both sections. Do not mark PASS until user confirms.
