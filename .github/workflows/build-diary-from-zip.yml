@@ -414,8 +414,8 @@ jobs:
               raise SystemExit("BLOCKED: My Memories native Downloads-folder save bridge is missing")
           if "bridge.saveMemoryImage(base64" not in generated_html or "kind==='memories'" not in generated_html or "reader.readAsDataURL(record.fileBlob)" not in generated_html:
               raise SystemExit("BLOCKED: My Memories Download button is not connected to the native Downloads save bridge")
-          if "if(kind==='memories'||kind==='documents'){var memoryTools=meFeatureTools(kind),memoryForm=meFeatureForm(kind);" not in generated_html or "memoryTools.style.order='1'" not in generated_html or "meFeatureContent.append(memoryTools,meFeatureList,memoryForm,meFeatureStatus)" not in generated_html:
-              raise SystemExit("BLOCKED: My Memories search tools must appear before the entry form in the current Web 568 layout")
+          if "if(kind==='memories'||kind==='documents'||kind==='kharcha'){var memoryTools=meFeatureTools(kind),memoryForm=meFeatureForm(kind);" not in generated_html or "memoryTools.style.order='1'" not in generated_html or "meFeatureContent.append(memoryTools,meFeatureList,memoryForm,meFeatureStatus)" not in generated_html:
+              raise SystemExit("BLOCKED: My Memories search tools must appear before the entry form in the current Web 601 layout")
           if "diary-memories-search-download-repair" not in generated_html or "My Memories — Search Saved Images" not in generated_html or "diary-memory-download-status" not in generated_html:
               raise SystemExit("BLOCKED: My Memories search visibility and per-image download feedback repair is missing")
           if "val chooser = Intent.createChooser(viewIntent, \"Open document\")" not in kotlin or kotlin.count("clipData = grantClip") < 2 or "val extensionType = android.webkit.MimeTypeMap.getSingleton()" not in kotlin:
