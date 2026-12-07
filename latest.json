@@ -7,8 +7,8 @@
   "sha256": "df7ae9b434e017883ca448a78434d76d44294614bdcc4ea539835b35912c7a61",
   "releaseNotes": "My Diary 1.0.232: update over My Diary 1.0.231 / Web Update 601. Includes the complete cumulative published Diary web bundle through Web Update 601, including Web Updates 570–601. Retains existing native Smart Reminder schedules, app package identity, signing certificate, PINs, notes, photos, widgets, and saved data.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 626,
+  "webVersion": 627,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "00e708835afda5fa03e17f66d1ce549ecbe8bb20e4c393c39bf4186a0ff6b1f5",
-  "webReleaseNotes": "Web Update 626: Fix World Clock initialization error by declaring the existing 194-country data list before building the country-capital search options. This prevents the app from triggering safe rollback during startup. No feature, data, design, native Android, or APK changes."
+  "webSha256": "fe0dc325d93a1d5508c01764925103c05291934214ce5ea8d9e745c8985be6f7",
+  "webReleaseNotes": "Web Update 627: Roll back the rejected World Clock search changes from Web Updates 625 and 626. Restore the verified Web Update 624 web files, including the Country Time Difference feature. Web 625–626 changes are no longer active in the published web bundle. No APK, native Android, saved data, PIN, notes, photos, or MUAZZIN changes."
 }
