@@ -1832,8 +1832,8 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
   var worldClockZones=[];
   try{worldClockZones=Intl.supportedValuesOf('timeZone').filter(function(zone){return zone.indexOf('Etc/')!==0&&zone!=='UTC'&&zone!=='GMT';});}catch(err){worldClockZones=worldClockFallbackZones.slice();}
   if(!worldClockZones.length)worldClockZones=worldClockFallbackZones.slice();
-  var worldClockOptions=worldClockZones.map(function(zone){var parts=zone.split('/');var city=parts[parts.length-1].replace(/_/g,' ');return {name:city+' · '+zone,zone:zone};});
-  var worldClockCountryCityOptions=worldClockCountryData.map(function(country){return {name:country.capital+' · '+country.name,zone:country.zone,aliases:country.name+'|'+country.aliases+'|'+country.code};});
+  var worldClockOptions=worldClockZones.map(function(zone){var parts=zone.split('/');var city=parts[parts.length-1].replace(/_/g,' ');return {name:city+' · '+zone,searchName:city,zone:zone};});
+  var worldClockCountryCityOptions=worldClockCountryData.map(function(country){return {name:country.capital+' · '+country.name,searchName:country.capital,zone:country.zone,aliases:country.name+'|'+country.aliases+'|'+country.code,countryName:country.name,capital:country.capital,code:country.code};});
   var worldClockTimer=null;
   var worldClockModal=el('section',{id:'diaryWorldClockModal',hidden:'hidden','aria-modal':'true','role':'dialog','aria-label':'World Clock'});
   var worldClockDarkTextStyle=el('style',{},'#diaryWorldClockModal, #diaryWorldClockModal * { color:#000000 !important; }\n#diaryWorldClockModal input::placeholder { color:#000000 !important; opacity:1 !important; }\n#diaryWorldClockModal input { caret-color:#000000 !important; }');
@@ -1867,7 +1867,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
    control.results.replaceChildren();
    var query=worldClockNormalizeSearch(control.input.value);
    if(query.length<2){var hint=el('small',{},worldClockText('countryHint'));hint.style.cssText='padding:6px 2px;color:#66527b;font-size:12px;font-weight:800;';control.results.appendChild(hint);return;}
-   var matches=worldClockCountryData.map(function(country){return {country:country,score:worldClockSearchScore({name:country.name+' '+country.capital,aliases:country.aliases+'|'+country.code,zone:country.zone,code:country.code,capital:country.capital},query)};})
+   var matches=worldClockCountryData.map(function(country){return {country:country,score:worldClockSearchScore({name:country.name,aliases:country.aliases+'|'+country.code,code:country.code,capital:country.capital},query)};})
     .filter(function(item){return item.score<99;})
     .sort(function(a,b){return a.score-b.score||a.country.name.localeCompare(b.country.name);}).slice(0,8);
    if(!matches.length){var empty=el('small',{},worldClockText('countryNoMatch'));empty.style.cssText='padding:6px 2px;color:#66527b;font-size:12px;font-weight:800;';control.results.appendChild(empty);return;}
@@ -1944,7 +1944,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
   function worldClockSearchScore(city,query){
    query=worldClockNormalizeSearch(query);
    if(!query)return 99;
-   var fields=[city.name,city.zone,city.aliases,city.searchNames,city.countryName,city.capital,city.code].filter(Boolean).join('|');
+   var fields=[city.searchName||city.name,city.aliases,city.searchNames,city.countryName,city.capital,city.code].filter(Boolean);if(city.zone&&query.indexOf('/')>=0)fields.push(city.zone);fields=fields.join('|');
    var variants=fields.split(/[|;]/).map(worldClockNormalizeSearch).filter(Boolean);
    var compactQuery=query.replace(/ /g,''),best=99;
    variants.forEach(function(value){
@@ -1965,7 +1965,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
      if(word.indexOf(q)===0){wordBest=Math.min(wordBest,1);continue;}
      if(q.length>=3&&word.length>=3){
       var distance=worldClockEditDistance(q,word);
-      var allowed=q.length>=8?2:1;
+      var allowed=q.length>=5?2:(q.length>=3?1:0);
       if(distance<=allowed)wordBest=Math.min(wordBest,2+distance);
      }
     }
