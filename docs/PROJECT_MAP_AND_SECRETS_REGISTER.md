@@ -8,7 +8,7 @@
 - **Status: PENDING — deferred until the next otherwise-needed APK build.** Current APK remains **My Diary 1.0.232 / versionCode 231**; no APK build, signing, or release was performed for this deferred request.
 - Register-only safety backup branch: `backup/pre-kharcha-pdf-native-save-pending-register-2026-12-07` (created from Main commit `654c8372320f5dc2455cb3360c4be558df28d67e`; register blob SHA verified identical to Main before editing). Working branch: `docs/record-kharcha-pdf-native-save-apk-pending-2026-12-07`.
 
-# My Diary — My Udhaar Hisab — Web Update 614 — Phone Test Pending — 2026-12-07
+# My Diary — My Udhaar Hisab — Web Update 614 — Phone Test PASS — 2026-12-07
 
 - Added a separate **🤝 My Udhaar Hisab** button in the Me menu immediately after **💰 My Kharcha**.
 - The new section supports entries for **Diya** or **Liya**, person name, optional mobile number, date, total amount, optional return date, and details. It displays total, paid, and remaining amounts, with a separate payment-history list.
@@ -20,7 +20,7 @@
 - APK remains **My Diary 1.0.232 / versionCode 231**, unchanged. No APK build, signing, or release was performed. No MUAZZIN files were touched.
 - Safety backup branch: `backup/pre-my-udhaar-hisab-web613-2026-12-07`, created from Main commit `074de5f9740bcf2e05836e5cbd348efafbb2cef0`; the backup source blob was verified identical to Main before editing.
 - Feature branch: `feat/my-udhaar-hisab-web614-2026-12-07`.
-- **Phone Test: PENDING.** Do not mark PASS until the user tests creating Diya/Liya entries, partial and full payments, remaining totals, edit/cancel, search, favourite, delete, and confirms existing Diary sections still work.
+- **Phone Test: PASS — user-confirmed on 2026-12-07.** The user has confirmed that My Udhaar Hisab Web Update 614 passed on their phone. This records the user's phone-test confirmation; no additional device checks or individual test cases are implied.
 
 ---
 
