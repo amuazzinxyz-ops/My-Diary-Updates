@@ -1,4 +1,4 @@
-# My Diary — World Clock Country Time Difference — Web Update 624 — Phone Test Pending — 2026-12-07
+# My Diary — World Clock Country Time Difference — Web Update 624 — Phone Test PASS — 2026-12-07
 
 - Added a separate **🌍 Country Time Difference** section at the bottom of the existing World Clock, directly below the existing city search and results. The existing city search, saved city list, favourites, sunrise/sunset display, and other Diary features remain in place.
 - Added two independent country search boxes. Suggestions display the real country name and capital; typo-tolerant matching checks passed for **Kuwet → Kuwait**, **Inda → India**, and **Saudia → Saudi Arabia**. The offline country list contains 194 independent countries. For countries with multiple time zones, the comparison uses the capital's local time.
@@ -7,7 +7,8 @@
 - Safety backup branch: `backup/pre-country-time-difference-web624-2026-12-07`, created from Main commit `1a616314e8f60a9c2129361dde846fc9d7027980` and verified at that exact head before editing.
 - Feature branch: `feat/world-clock-country-time-difference-web624`; PR [#744](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/744) merged to Main as `e205db348735c87f0a4112528147aaf4ca85a377`. Verified on Main after merge: `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `0b289afe670ee5098eff86ea306266a37e240c58`); independently calculated UTF-8 SHA-256 for both is `fe0dc325d93a1d5508c01764925103c05291934214ce5ea8d9e745c8985be6f7`. Live `latest.json` advertises Web Update 624 with the same SHA-256.
 - APK remains **My Diary 1.0.232 / versionCode 231**; no APK build, signing, or release. No native Android source or MUAZZIN files are changed.
-- **Phone Test: PENDING.** After receiving Web Update 624 through **Me → Check for Update**, test India in the first box and Kuwait in the second box, verify both live times and the displayed difference, and test typo searches such as `Kuwet`, `Inda`, and `Saudia`. Do not mark PASS until the user confirms.
+- **Phone Test: PASS — user-confirmed on 2026-12-07.** User confirmed that Web Update 624 passed on the phone. This records the user's confirmation of the Country Time Difference feature; no additional device diagnostics or unreported test cases are implied.
+- This is a **register-only phone-test confirmation**. No source-code change, Web Update increment, APK build, signing, or release was performed. APK remains **My Diary 1.0.232 / versionCode 231**. No MUAZZIN files were changed.
 
 ---
 
