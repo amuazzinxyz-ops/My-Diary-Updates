@@ -1,3 +1,18 @@
+# My Diary — World Clock Initialization Order Fix — Web Update 626 — Phone Test Pending — 2026-12-08
+
+- User reported that after receiving Web Update 625 through **Me → Check for Update**, My Diary displayed its safe-rollback error and then opened normally after rollback.
+- Root cause confirmed in the live Web 625 source: `worldClockCountryCityOptions` called `worldClockCountryData.map(...)` before the `worldClockCountryData` array had been initialized. This caused World Clock startup initialization to fail and triggered the app's safety rollback.
+- Corrected only the declaration order: moved the existing, unchanged 194-country `worldClockCountryData` declaration above the `worldClockCountryCityOptions` map call. No country records, aliases, time zones, matching functions, UI/design, saved Diary data, PIN, notes, photos, other Diary features, native Android code, APK, or MUAZZIN files were changed.
+- Safety backup branch: `backup/pre-world-clock-country-data-order-fix-web625-2026-12-08`, created from the exact Web 625 Main baseline. Verified before editing that Register, `latest.json`, `web-source/index.html`, and `diary-web/index.html` matched Main; source and mirror were byte-identical (Git blob SHA `31acf7b9bc9436e49fb01e1d9e4aae50e2a19618`).
+- Feature branch: `fix/world-clock-country-data-before-map-web626-2026-12-08`. PR [#747](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/747) merged to Main as `46005c60d47c4fb80f29de63fcb08aa3876916a5`. PR changed only `web-source/index.html` and `diary-web/index.html`; the existing country-data line was moved above its first use. Post-merge, both files are byte-identical (Git blob SHA `0bd98f7baf2e221456df4208a7befc0d9e01346e`).
+- Static verification: exactly one country-data declaration remains; its position is before the map call; source and mirror contents are byte-for-byte identical; source line count is unchanged. This verifies the targeted initialization-order correction, not a full device/browser test.
+- Feed metadata: `latest.json` advanced from Web Update 625 to **Web Update 626**. Published UTF-8 SHA-256: `00e708835afda5fa03e17f66d1ce549ecbe8bb20e4c393c39bf4186a0ff6b1f5`. Release notes state this is a web-only initialization fix.
+- Register/feed metadata backup branch: `backup/pre-web626-feed-register-update-2026-12-08`.
+- APK remains **My Diary 1.0.232 / versionCode 231**. No APK build, signing, or release. No native Android or MUAZZIN files changed.
+- **Phone Test: PENDING — NOT marked PASS.** User must receive Web Update 626 through **Me → Check for Update**, confirm My Diary opens without the safe-rollback error, and test all three World Clock search boxes (city/country lookup and both country time-difference selectors). Record PASS only after the user explicitly confirms.
+
+---
+
 # My Diary — World Clock Country Name Search Improvements Across All Three Boxes — Web Update 625 — Phone Test Pending — 2026-12-07
 
 - User asked to inspect all three World Clock search boxes, fill missing country-name variants, and make full country names and slightly misspelled two- or three-word searches return the correct country.
