@@ -7,8 +7,8 @@
   "sha256": "df7ae9b434e017883ca448a78434d76d44294614bdcc4ea539835b35912c7a61",
   "releaseNotes": "My Diary 1.0.232: update over My Diary 1.0.231 / Web Update 601. Includes the complete cumulative published Diary web bundle through Web Update 601, including Web Updates 570–601. Retains existing native Smart Reminder schedules, app package identity, signing certificate, PINs, notes, photos, widgets, and saved data.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 629,
+  "webVersion": 630,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "6e5cf035f556fedc42a088f1287077685247fe80138b139cb80a8ba51dd1fed8",
-  "webReleaseNotes": "Web Update 629: Fixes the first World Clock search country matcher. Correct Unicode/whitespace normalization restores country names, official and alternate names, ISO codes, accents, short prefixes, and typo-tolerant multi-word searches across all 194 country records. The two lower Country Time Difference search boxes and other Diary features are unchanged."
+  "webSha256": "cc7f52a087087f03cbd1cd6b69179ba45ae4b96d16579c3a5b115dbde398f43b",
+  "webReleaseNotes": "Web Update 630: Fixes both lower World Clock Country Time Difference search boxes. They now use the corrected Unicode/whitespace normalizer and typo-tolerant matching from the first search, including all 194 countries' official/alternate names and ISO codes. First World Clock search and unrelated Diary features remain unchanged."
 }
