@@ -1,3 +1,14 @@
+# My Diary — My Udhaar Hisab Favourite No “Save ho gaya” Message — Web Update 623 — Phone Test PASS — 2026-12-07
+
+- **Phone Test: PASS — user-confirmed on 2026-12-07.** User confirmed that the corrected visible ⭐ Favourite button directly on a My Udhaar Hisab entry card now works as expected: Favourite toggles correctly and the unwanted “Save ho gaya” message does not appear.
+- This confirms the published Web Update 623 phone test for the corrected entry-card tap path. The earlier Web Update 622 change had modified a separate long-press/action-menu handler; Web Update 623 corrected the actual visible card button handler.
+- This is a **register-only phone-test confirmation**. No source-code change, Web Update increment, APK build, signing, or release was performed for this confirmation.
+- APK remains **My Diary 1.0.232 / versionCode 231**, SHA-256 `df7ae9b434e017883ca448a78434d76d44294614bdcc4ea539835b35912c7a61`. No native Android code or MUAZZIN files were changed.
+- Safety backup branch: `backup/pre-phone-pass-udhaar-favourite-web623-register-2026-12-07`; the backed-up Register, latest.json, web-source/index.html, and diary-web/index.html were verified against Main before this register-only update. The two web HTML files were byte-identical (Git blob SHA `cdabc3945c7bcd34c1ab61d6ab61af25d611c915`); latest.json advertised Web Update 623 and web SHA-256 `7f7d55c737be85a1a944586e5038e786c0930f4d2d2aa67dbcb137d147731a4f`.
+- Record branch: `docs/record-udhaar-favourite-phone-pass-web623-2026-12-07`.
+
+---
+
 # My Diary — Correct My Udhaar Hisab Entry-Card Favourite Status — Web Update 623 — Phone Test Pending — 2026-12-07
 
 - Correction to the previous Web Update 622 fix: the earlier change modified the long-press/action-menu Favourite handler, but the visible ⭐ Favourite button directly on each My Udhaar Hisab entry card had a separate handler that still displayed “Save ho gaya”. This is why the user's phone test still showed the message. The earlier fix was incomplete; the wrong handler was changed for the user's visible tap path.
