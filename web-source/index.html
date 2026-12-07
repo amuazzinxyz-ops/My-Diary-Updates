@@ -1953,12 +1953,26 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
    for(var i=0;i<qs.length;i++){var q=qs[i],wb=99;for(var j=0;j<words.length;j++){var w=words[j];if(w===q){wb=0;break;}if(q.length>=3&&w.indexOf(q)===0){wb=Math.min(wb,1);continue;}if(q.length>=4&&w.length>=3){var d=worldClockEditDistance(q,w),limit=q.length>=5?2:1;if(d<=limit)wb=Math.min(wb,2+d);}}if(wb===99)return 99;total+=wb;}
    return 10+total;
   }
+  function worldClockNormalizeMainSearch(value){
+   return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
+  }
+  function worldClockMainSearchScore(city,query){
+   query=worldClockNormalizeMainSearch(query);if(!query)return 99;
+   var fields=[city.searchName,city.name,city.aliases,city.searchNames,city.countryName,city.capital,city.code];
+   if(city.zone&&(/^(africa|america|antarctica|arctic|asia|atlantic|australia|europe|indian|pacific|etc) /.test(query)||query.indexOf('/')>=0))fields.push(city.zone);
+   var variants=fields.filter(Boolean).join('|').split(/[|;]/).map(worldClockNormalizeMainSearch).filter(Boolean),compact=query.replace(/ /g,''),best=99;
+   variants.forEach(function(v){if(v===query)best=Math.min(best,0);else if(query.length>=2&&v.indexOf(query)===0)best=Math.min(best,1);else if(query.length>=3&&v.indexOf(query)>=0)best=Math.min(best,2);else if(query.length>=3&&v.replace(/ /g,'').indexOf(compact)>=0)best=Math.min(best,3);});
+   if(best<99)return best;
+   var qs=query.split(' ').filter(Boolean),words=Array.from(new Set(variants.join(' ').split(' ').filter(Boolean))),total=0;
+   for(var i=0;i<qs.length;i++){var q=qs[i],wb=99;for(var j=0;j<words.length;j++){var w=words[j];if(w===q){wb=0;break;}if(q.length>=2&&w.indexOf(q)===0){wb=Math.min(wb,1);continue;}if(q.length>=3&&w.length>=3){var d=worldClockEditDistance(q,w),limit=q.length>=5?2:1;if(d<=limit)wb=Math.min(wb,2+d);}}if(wb===99)return 99;total+=wb;}
+   return 10+total;
+  }
   function refreshWorldClockOptions(){
    worldClockSearch.placeholder=worldClockText('search');worldClockResults.replaceChildren();
-   var query=worldClockNormalizeSearch(worldClockSearch.value);
+   var query=worldClockNormalizeMainSearch(worldClockSearch.value);
    if(query.length<2){var hint=el('small',{},worldClockText('hint'));hint.style.cssText='padding:6px 2px;color:#66527b;font-size:12px;font-weight:800;';worldClockResults.appendChild(hint);return;}
    var allOptions=worldClockOptions.concat(worldClockCountryCityOptions);
-   var matches=allOptions.map(function(city,index){return {city:city,score:worldClockSearchScore(city,query),priority:city.isCountry?1:0,index:index};})
+   var matches=allOptions.map(function(city,index){return {city:city,score:worldClockMainSearchScore(city,query),priority:city.isCountry?1:0,index:index};})
     .filter(function(item){return item.score<99&&(!worldClockCities.some(function(saved){return saved.zone===item.city.zone;})||item.city.isCountry&&!worldClockCities.some(function(saved){return saved.name===item.city.name;}));})
     .sort(function(x,y){return x.score-y.score||x.priority-y.priority||x.city.name.localeCompare(y.city.name);});
    var seen=new Set();matches=matches.filter(function(item){var key=item.city.zone+'|'+item.city.name;if(seen.has(key))return false;seen.add(key);return true;}).slice(0,30);

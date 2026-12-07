@@ -1,3 +1,17 @@
+# My Diary — World Clock First Search Country Matching Regex Fix — Web Update 629 — Phone Test Pending — 2026-12-08
+
+- User reported that many country names did not appear in the first/upper World Clock search after Web Update 628.
+- Inspected the live Web 628 source and found the root cause: the normalizer used double-escaped regex character ranges (/[\\u0300-\\u036f]/g and /\\s+/g) in the main search path. The first expression removed ordinary ASCII letters as well as failing to strip combining accents correctly; this corrupted country names, aliases, and short codes during matching.
+- Added a dedicated, correctly escaped worldClockNormalizeMainSearch() and worldClockMainSearchScore() for the first/upper World Clock search only. The normalizer now correctly removes Unicode combining marks, lowercases, normalizes punctuation, and collapses whitespace. Matching also accepts two-character prefixes and retains typo-tolerant multi-word matching.
+- The two lower Country Time Difference search boxes continue using their existing worldClockNormalizeSearch() and worldClockSearchScore() functions unchanged. Country dataset (194 records), alias map (194 records), result UI, city/time-zone search, saved clocks, favourites, and all unrelated Diary features remain unchanged.
+- Static validation on the proposed source: all 194/194 canonical country names return an exact match; all 194 country alias records remain present. Checks passed for US, USA, UAE, UK, South Africa, south afrca, United Arab Emirates, united arab emirats, Kuwet, Inda, Saudia, Bharat, Great Britain, Congo Kinshasa, Ivory Coast, Burma, Côte d'Ivoire, and São Tomé and Príncipe. The first search calls only the new normalizer/matcher; the lower comparison searches still call their original matcher.
+- Safety backup branch: backup/pre-world-clock-first-search-regex-fix-web628-2026-12-08, created from Main commit 5e74a035cd1fa5fd8084d3aa5017c1b746119cca. Feature branch: fix/world-clock-first-search-regex-fix-web629-2026-12-08.
+- Publication and source/mirror/checksum verification: pending PR merge and web publisher workflow. Do not claim Web Update 629 is published until latest.json, mirror, and checksum are independently verified.
+- APK remains My Diary 1.0.232 / versionCode 231. No APK build, signing, release, native Android code, saved data, PIN, notes, photos, or MUAZZIN files are changed.
+- **Phone Test: PENDING — NOT marked PASS.** After publication, user must test the first World Clock search with country names, short codes, alternate names, accents, spelling mistakes, and two-/three-word searches. The two lower comparison boxes should also remain unchanged.
+
+---
+
 # My Diary — World Clock First Search Country Names and Typo-Tolerant Matching — Web Update 628 — Phone Test Pending — 2026-12-08
 
 - User clarified the target is only the first/upper World Clock search bar (the main city search), not either of the two lower Country Time Difference search boxes.
