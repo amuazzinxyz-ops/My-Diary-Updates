@@ -1,4 +1,4 @@
-# My Diary — My Udhaar Hisab Heading Font Size 14px — Web Update 618 — Phone Test Pending — 2026-12-07
+# My Diary — My Udhaar Hisab Heading Font Size 14px — Web Update 618 — Phone Test PASS — 2026-12-07
 
 - User requested that the **🤝 My Udhaar Hisab** heading between the Back and PIN buttons be increased from **12px to 14px**.
 - Changed only the heading's scoped CSS `font-size` from `12px` to `14px`. Kept `line-height:1.2`, flex layout, wrapping, alignment, Back button, PIN button, and all other styles unchanged.
@@ -10,7 +10,7 @@
 
 ---
 
-# My Diary — My Udhaar Hisab Remove Separate Lower Jama Karein Button — Web Update 617 — Phone Test Pending — 2026-12-07
+# My Diary — My Udhaar Hisab Remove Separate Lower Jama Karein Button — Web Update 617 — Phone Test PASS — 2026-12-07
 
 - User requested that the separate lower **＋ Jama Karein** button on each saved My Udhaar Hisab entry be removed, while keeping the upper **Ab Tak Jama Hui Raqam (₹)** field in the Edit form.
 - Removed only the saved-entry card's separate lower payment button and its click handler. The upper paid-amount field remains available through **Edit**. Saving that field continues to update payment totals and payment history using the existing logic.
