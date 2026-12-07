@@ -1,3 +1,13 @@
+# My Diary — My Udhaar Hisab PIN Button Size — Web Update 616 — Phone Test PASS — 2026-12-07
+
+- **Phone Test: PASS — user-confirmed on 2026-12-07.** User confirmed that Web Update 616 was received on the phone and the My Udhaar Hisab PIN button size now matches the My Kharcha PIN button.
+- The PIN button uses the shared sizing (70px minimum width, 38px minimum height, and matching padding). The My Udhaar Hisab heading remains 12px; its wrapping and header layout are unchanged.
+- This is a register-only confirmation. No source-code change, web-version increment, APK build, signing, or release was performed. No MUAZZIN files were touched.
+- Safety backup branch: `backup/phone-pass-udhaar-pin-web616-2026-12-07`; verified the backed-up register blob SHA matches Main before this update.
+- Record branch: `docs/record-udhaar-pin-phone-pass-web616-2026-12-07`.
+
+---
+
 # My Diary — My Udhaar Hisab PIN Button Matches My Kharcha — Web Update 616 — Phone Test Pending — 2026-12-07
 
 - User requested that the **PIN** button in 🤝 My Udhaar Hisab match the size of the PIN button in 💰 My Kharcha.
