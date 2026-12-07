@@ -1,3 +1,16 @@
+# My Diary — World Clock Country Time Difference — Web Update 624 — Phone Test Pending — 2026-12-07
+
+- Added a separate **🌍 Country Time Difference** section at the bottom of the existing World Clock, directly below the existing city search and results. The existing city search, saved city list, favourites, sunrise/sunset display, and other Diary features remain in place.
+- Added two independent country search boxes. Suggestions display the real country name and capital; typo-tolerant matching checks passed for **Kuwet → Kuwait**, **Inda → India**, and **Saudia → Saudi Arabia**. The offline country list contains 194 independent countries. For countries with multiple time zones, the comparison uses the capital's local time.
+- Selected countries show live local time and date. The lower country's time is compared with the upper country's time, including exact hours/minutes. Time-zone offsets are calculated by the device's IANA/Intl time-zone data, so daylight-saving changes are applied automatically where relevant; no paid service or network API is required.
+- Static validation: 194 country records loaded; every IANA zone identifier was accepted by Intl.DateTimeFormat; typo-match checks passed. Existing World Clock city controls remain in their original order; the country comparison is appended below them.
+- Safety backup branch: `backup/pre-country-time-difference-web624-2026-12-07`, created from Main commit `1a616314e8f60a9c2129361dde846fc9d7027980` and verified at that exact head before editing.
+- Feature branch: `feat/world-clock-country-time-difference-web624`. Web source and mirror will be kept byte-identical. Live `latest.json` is updated to Web Update 624 with web SHA-256 `fe0dc325d93a1d5508c01764925103c05291934214ce5ea8d9e745c8985be6f7`.
+- APK remains **My Diary 1.0.232 / versionCode 231**; no APK build, signing, or release. No native Android source or MUAZZIN files are changed.
+- **Phone Test: PENDING.** After receiving Web Update 624 through **Me → Check for Update**, test India in the first box and Kuwait in the second box, verify both live times and the displayed difference, and test typo searches such as `Kuwet`, `Inda`, and `Saudia`. Do not mark PASS until the user confirms.
+
+---
+
 # My Diary — My Udhaar Hisab Favourite No “Save ho gaya” Message — Web Update 623 — Phone Test PASS — 2026-12-07
 
 - **Phone Test: PASS — user-confirmed on 2026-12-07.** User confirmed that the corrected visible ⭐ Favourite button directly on a My Udhaar Hisab entry card now works as expected: Favourite toggles correctly and the unwanted “Save ho gaya” message does not appear.
