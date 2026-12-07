@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 625,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "c4efd8b356560a4590c2eaaa5747aed57f251427589a5ece86d00ab60cb66760",
-  "webReleaseNotes": "Web Update 625: World Clock country-name search improvement across all three search boxes. City search also finds country capital cities by common/official/alternate names; both country comparison boxes support country aliases, abbreviations, and typo-tolerant multi-word search. Existing city search and time comparison remain. No APK update."
+  "webSha256": "4168c384d98531896aafe3ddcd90862d5fedbc2ca854e6edbf612e6d03cc09ba",
+  "webReleaseNotes": "Web Update 625: Improve all three World Clock search boxes with full and alternate country names, official names, abbreviations, accent-insensitive and typo-tolerant multi-word matching. City search also finds each country's capital by country name. Corrected capital time zones for Kuwait and both Congo countries. No APK update."
 }
