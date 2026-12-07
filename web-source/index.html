@@ -3338,7 +3338,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
   }
   function renderMeFeatureList(kind){
    var renderToken=++meFeatureRenderToken;
-   if(kind==='memories'||kind==='documents'||kind==='calendar'||kind==='reminders'||kind==='kharcha')meFeatureList.setAttribute('data-search-ready','false');
+   if(kind==='memories'||kind==='documents'||kind==='calendar'||kind==='reminders'||kind==='kharcha'||kind==='udhaar')meFeatureList.setAttribute('data-search-ready','false');
    if(kind!=='memories'&&kind!=='documents'){clearMeFeatureUrls();meFeatureList.replaceChildren();}
    if((kind==='calendar'||kind==='reminders')&&meFeatureSearchPanel){if((meFeatureSearchInput&&meFeatureSearchInput.value||'').trim())meFeatureSearchPanel.parentNode.insertBefore(meFeatureList,meFeatureSearchPanel.nextSibling);else meFeatureContent.append(meFeatureStatus,meFeatureList);}
    meFeatureAll(kind).then(function(records){
@@ -3352,6 +3352,10 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
      var totals=mfEl('div',{class:'diary-me-feature-totals'},mf('totalIncome')+': ₹'+income.toFixed(2)+'  •  '+mf('totalExpense')+': ₹'+expense.toFixed(2)+'  •  '+mf('balance')+': ₹'+(income-expense).toFixed(2));meFeatureList.appendChild(totals);
      var byCategory={};allRecords.forEach(function(x){var c=x.category||mf('categoryOther');byCategory[c]=(byCategory[c]||0)+(x.expenseAmount!==undefined?(Number(x.expenseAmount)||0):(x.flow==='income'?0:(Number(x.amount)||0)));});
      var categorySummary=mfEl('div',{class:'diary-me-feature-category-totals'},mf('categoryTotals')+': '+Object.keys(byCategory).sort().map(function(k){return k+' ₹'+byCategory[k].toFixed(2);}).join('  •  '));meFeatureList.appendChild(categorySummary);
+    }else if(kind==='udhaar'){
+     var givenOutstanding=allRecords.reduce(function(total,x){if(x.direction==='taken')return total;var paid=(x.payments||[]).reduce(function(sum,item){return sum+(Number(item.amount)||0);},0);return total+Math.max(0,Number(x.amount||0)-paid);},0);
+     var takenOutstanding=allRecords.reduce(function(total,x){if(x.direction!=='taken')return total;var paid=(x.payments||[]).reduce(function(sum,item){return sum+(Number(item.amount)||0);},0);return total+Math.max(0,Number(x.amount||0)-paid);},0);
+     meFeatureList.appendChild(mfEl('div',{class:'diary-me-feature-totals'},mf('totalGiven')+': ₹'+givenOutstanding.toFixed(2)+'  •  '+mf('totalTaken')+': ₹'+takenOutstanding.toFixed(2)));
     }
     var query=(meFeatureSearchInput&&meFeatureSearchInput.value||'').trim().toLowerCase(),categoryChoice=meFeatureCategoryFilter&&meFeatureCategoryFilter.value||'',queryWords=query.split(/\s+/).filter(Boolean);
     records=allRecords.filter(function(x){var hay=[x.title,x.phone,x.direction,x.category,x.details,x.date,x.dueDate,x.time,x.fileName,x.type,x.amount,x.incomeAmount,x.expenseAmount].join(' ').toLowerCase();var queryMatches=!query||((kind==='memories'||kind==='documents'||kind==='kharcha'||kind==='udhaar')?queryWords.every(function(word){return hay.indexOf(word)>=0;}):hay.indexOf(query)>=0);return queryMatches&&(!categoryChoice||String(x.category||'')===categoryChoice);});
@@ -3522,7 +3526,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
      var del=mfEl('button',{type:'button',class:'diary-me-feature-delete'},'🗑️ '+mf('remove'));
      del.addEventListener('click',function(){if(!window.confirm(mf('confirmDelete')))return;meFeatureDelete(record.id).then(function(){if(kind==='reminders'&&window.DiaryAppActions&&typeof window.DiaryAppActions.cancelReminder==='function')window.DiaryAppActions.cancelReminder(record.id);if(kind==='calendar')calendarCancelAlarms(record);renderMeFeatureList(kind);}).catch(function(){meFeatureStatus.textContent=mf('failed');});});
      if(kind==='documents'||kind==='memories'||kind==='kharcha'||kind==='udhaar'||kind==='calendar'||kind==='reminders'){
-      var recordActions=mfEl('div',{class:'diary-me-feature-record-actions'+((kind==='memories'||kind==='documents'||kind==='calendar'||kind==='reminders'||kind==='kharcha')?' diary-me-feature-auto-actions':'')+((kind==='calendar'||kind==='reminders')?' diary-me-feature-calendar-actions':'')+(kind==='memories'?' diary-me-feature-memory-actions':'')});
+      var recordActions=mfEl('div',{class:'diary-me-feature-record-actions'+((kind==='memories'||kind==='documents'||kind==='calendar'||kind==='reminders'||kind==='kharcha'||kind==='udhaar')?' diary-me-feature-auto-actions':'')+((kind==='calendar'||kind==='reminders')?' diary-me-feature-calendar-actions':'')+(kind==='memories'?' diary-me-feature-memory-actions':'')});
       if(kind==='kharcha'||kind==='udhaar'){
        var favouriteButton=mfEl('button',{type:'button',class:'diary-me-feature-edit diary-me-feature-memory-favourite','aria-pressed':record.isFavourite?'true':'false'},'⭐ Favourite');
        favouriteButton.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(favouriteButton.disabled)return;favouriteButton.disabled=true;var previousFavourite=!!record.isFavourite;record.isFavourite=!previousFavourite;meFeaturePut(record).then(function(){meFeatureStatus.textContent=mf('saved');renderMeFeatureList(kind);}).catch(function(){record.isFavourite=previousFavourite;favouriteButton.setAttribute('aria-pressed',previousFavourite?'true':'false');favouriteButton.disabled=false;meFeatureStatus.textContent=mf('failed');});});
@@ -3554,7 +3558,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
      meFeatureList.appendChild(card);
     });
     if(kind==='memories'||kind==='documents'||kind==='calendar'||kind==='reminders'||kind==='kharcha'||kind==='udhaar'){meFeatureList.setAttribute('data-search-ready','true');applyMeFeatureSearch(kind);}
-   }).catch(function(){if(kind==='memories'||kind==='documents'||kind==='calendar'||kind==='reminders'||kind==='kharcha')meFeatureList.setAttribute('data-search-ready','false');meFeatureList.replaceChildren(mfEl('p',{class:'diary-me-feature-empty'},mf('failed')));});
+   }).catch(function(){if(kind==='memories'||kind==='documents'||kind==='calendar'||kind==='reminders'||kind==='kharcha'||kind==='udhaar')meFeatureList.setAttribute('data-search-ready','false');meFeatureList.replaceChildren(mfEl('p',{class:'diary-me-feature-empty'},mf('failed')));});
   }
   function openMeFeature(kind){meFeatureModal.classList.toggle('diary-me-feature-kharcha',kind==='kharcha');if(meFeatureProtected(kind)&&meFeaturePinConfig(kind)){showMeFeaturePin(kind);return;}showMeFeaturePage(kind);}
 
