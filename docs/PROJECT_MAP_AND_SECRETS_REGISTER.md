@@ -1,3 +1,16 @@
+# My Diary — Keep Me Menu Open After Diary Lock Off — Web Update 620 — Phone Test Pending — 2026-12-07
+
+- User reported that when they are inside the **Me** menu and tap **🔓 Diary Lock Band Karein**, the successful lock-off flow returns them to the main Diary screen. User clarified that after entering the correct PIN, they should remain in the **Me** menu.
+- Changed only the successful turnDiaryLockOff() path in web-source/index.html: after removing the PIN shade and showing the existing lock-removed status, it now calls the existing keepDiaryMeMenuOpen() helper to explicitly restore the Me panel as visible, set **Me** expanded, and retain the open-menu styling.
+- PIN validation, PIN/recovery data removal, wrong-PIN popup, lock settings, other menu actions, saved data, all other Diary sections, and native Android/APK code were not changed.
+- Safety backup branch: backup/pre-me-menu-lock-off-web620-register-2026-12-07; source, mirror, Register, and latest.json blob SHAs were checked against Main before editing. Feature branch: fix/me-menu-stays-open-after-diary-lock-off-web620-2026-12-07.
+- PR [#734](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/734) merged to Main as 1453d61516dc1c34d12fe6659f69225a64fdd79c. The PR changed only web-source/index.html (one insertion, one deletion).
+- Web-only publisher workflow [#903](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47846533480) completed **SUCCESS**. Published **Web Update 620**; latest.json advertises web SHA-256 270ca4bd3e466a98136134def250b44b42e4a484ca2cabd1e872c6b1eb7f16a3. Verified web-source/index.html and diary-web/index.html are byte-identical (Git blob SHA d83ff269c8795c898f7227181d5d310d089fd69d).
+- APK remains **My Diary 1.0.232 / versionCode 231**, unchanged. No APK build, signing, or release was performed. No MUAZZIN files were touched.
+- **Phone Test: PENDING.** After receiving Web Update 620 through **Check for Update**, test that turning Diary Lock off from inside the Me menu leaves the Me menu open after the correct PIN is entered. Do not mark PASS until the user confirms.
+
+---
+
 # My Diary — My Udhaar Hisab Save Confirmation Popup — Web Update 619 — Phone Test PASS — 2026-12-07
 
 - User reported that after saving an entry in **🤝 My Udhaar Hisab**, the success message appeared in the form's status text instead of a popup.
