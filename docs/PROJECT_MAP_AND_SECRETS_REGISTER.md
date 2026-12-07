@@ -8,6 +8,18 @@
 - **Status: PENDING — deferred until the next otherwise-needed APK build.** Current APK remains **My Diary 1.0.232 / versionCode 231**; no APK build, signing, or release was performed for this deferred request.
 - Register-only safety backup branch: `backup/pre-kharcha-pdf-native-save-pending-register-2026-12-07` (created from Main commit `654c8372320f5dc2455cb3360c4be558df28d67e`; register blob SHA verified identical to Main before editing). Working branch: `docs/record-kharcha-pdf-native-save-apk-pending-2026-12-07`.
 
+# My Diary — My Udhaar Hisab — Web Update 614 — Phone Test Pending — 2026-12-07
+
+- Added a separate **🤝 My Udhaar Hisab** button in the Me menu immediately after **💰 My Kharcha**.
+- The new section supports entries for **Diya** or **Liya**, person name, optional mobile number, date, total amount, optional return date, and details. It displays total, paid, and remaining amounts, with a separate payment-history list.
+- Each payment is recorded against that entry with its date. Payments greater than the remaining balance are rejected. Editing the total amount below already-recorded payments is also rejected. The section shows separate outstanding totals for money given and borrowed.
+- Added Search (name, mobile, date, amount), Favourite, Edit, Delete, long-press actions, edit-cancel control, and the existing per-section PIN protection. Roman, English, and Hindi labels were added.
+- Uses the existing `diary_me_features_v1` IndexedDB records store with a separate `kind: "udhaar"` discriminator; no database version/schema upgrade or changes to existing record kinds. No existing Kharcha, Calendar, Reminder, Documents, Memories, Private Locker, notes, saved files, or native Android code was intentionally changed.
+- Only `web-source/index.html` is changed for the feature. JavaScript syntax validation passed for both inline scripts. Web source is not yet published; no APK build/sign/release has been performed.
+- Safety backup branch: `backup/pre-my-udhaar-hisab-web613-2026-12-07`, created from Main commit `074de5f9740bcf2e05836e5cbd348efafbb2cef0`; the backup source blob was verified identical to Main before editing.
+- Feature branch: `feat/my-udhaar-hisab-web614-2026-12-07`.
+- **Phone Test: PENDING.** Do not mark PASS until the user tests creating Diya/Liya entries, partial and full payments, remaining totals, edit/cancel, search, favourite, delete, and confirms existing Diary sections still work.
+
 ---
 
 # My Diary — Private Locker Select + Multi-Select Bulk Delete — Web Update 613 — Phone Test PASS — 2026-12-06
