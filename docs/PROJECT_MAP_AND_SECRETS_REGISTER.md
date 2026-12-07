@@ -1,4 +1,20 @@
-# My Diary — Roll Back World Clock Web Updates 625–626 — Restore Web Update 624 — Web Update 627 — Phone Test PASS — 2026-12-08
+# My Diary — World Clock First Search Country Names and Typo-Tolerant Matching — Web Update 628 — Phone Test Pending — 2026-12-08
+
+- User clarified the target is only the first/upper World Clock search bar (the main city search), not either of the two lower Country Time Difference search boxes.
+- Inspected the active Web Update 627 source. The first search searched available IANA city/time-zone names only; it did not include country names or aliases. The separate country data's alias fields were blank in the Web 627 baseline.
+- Added a separate, isolated country-search alias map for all 194/194 country records. Each search entry includes the canonical displayed country name, official/long name and common/alternative/local/transliterated names where available, plus the ISO alpha-2 code. Examples include India/Bharat/Hindustan, Saudi Arabia/Saudia/KSA, UAE/Emirates, UK/Britain/Great Britain, USA/America, Myanmar/Burma, Türkiye/Turkey, Ivory Coast/Côte d'Ivoire, and the two Congo variants.
+- The first search now searches cities and country capitals. Country results display the capital and full country name. Matching normalizes case, accents, punctuation and extra spaces; supports partial words, typo-tolerant word matching, and two-/three-word queries. Tested examples: Kuwet → Kuwait, Inda → India, Saudia → Saudi Arabia, united arab emirats → United Arab Emirates, south afrca → South Africa, Congo Kinshasa → DR Congo, Bharat → India, Great Britain → United Kingdom, UAE, USA, UK, Ivory Coast, and Burma → Myanmar.
+- Preserved the existing city/time-zone options, saved-clock and favourite code, and result UI. The shared worldClockCountryData array and the two lower Country Time Difference search functions are unchanged from Web Update 627; their code was compared directly against Main before publishing.
+- Static validation: all 194/194 canonical country names return an exact match; 194/194 alias records are present; all listed typo/alias test cases return the intended country as the top match. Both inline JavaScript scripts compile without syntax errors.
+- Safety backup branch: backup/pre-world-clock-first-search-country-alias-fix-web627-2026-12-08, created from the verified Web Update 627 Main baseline. Feature branch: fix/world-clock-first-search-country-aliases-web628-2026-12-08.
+- PR #749 merged to Main. Merge commit: 43a97e0eabbae0c786a865c43e110bbd75fffea2. The PR diff changed only web-source/index.html; no unrelated Diary files were changed.
+- Published Web Update 628. Verified web-source/index.html and diary-web/index.html are byte-identical (Git blob SHA fca73befa77f341534a0956efb338567cf7002f2). Independently verified UTF-8 SHA-256: 98476494066e835b659324be31c13b55c679696307acd47575b1930cd5000f77. latest.json advertises webVersion 628 with this exact checksum.
+- No new GitHub Actions publisher run appeared in the Actions run list after the connector-based Main commits; therefore no workflow success is claimed. The web mirror and feed were synchronized directly and independently re-fetched and verified.
+- APK remains My Diary 1.0.232 / versionCode 231, unchanged. No APK build/sign/release, native Android, saved data, PIN, notes, photos, or MUAZZIN files were changed.
+- Phone Test: PENDING — NOT marked PASS. User must receive Web Update 628 through Me → Check for Update, then test the first World Clock search with canonical country names, alternate names/codes, misspelled names, and two-/three-word searches. Do not mark PASS until the user explicitly confirms.
+
+---
+
 
 - User explicitly requested removal of both Web Updates 625 and 626 because the changes were incorrect. Web 625 caused the app's safe-rollback error on the user's phone; Web 626 attempted to fix the startup error but had not been phone-tested.
 - Restored `web-source/index.html` and `diary-web/index.html` byte-for-byte from the verified pre-Web-625 backup branch `backup/pre-world-clock-all-three-search-aliases-web624-2026-12-07`, which contains the user-confirmed Web Update 624 baseline. Both restored files have Git blob SHA `0b289afe670ee5098eff86ea306266a37e240c58` and are byte-identical.
