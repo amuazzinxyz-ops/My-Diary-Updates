@@ -7,8 +7,8 @@
   "sha256": "df7ae9b434e017883ca448a78434d76d44294614bdcc4ea539835b35912c7a61",
   "releaseNotes": "My Diary 1.0.232: update over My Diary 1.0.231 / Web Update 601. Includes the complete cumulative published Diary web bundle through Web Update 601, including Web Updates 570–601. Retains existing native Smart Reminder schedules, app package identity, signing certificate, PINs, notes, photos, widgets, and saved data.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 624,
+  "webVersion": 625,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "fe0dc325d93a1d5508c01764925103c05291934214ce5ea8d9e745c8985be6f7",
-  "webReleaseNotes": "Web Update 624: World Clock Country Time Difference. Search country names with typo-tolerant suggestions, compare current capital-city local times and exact time difference; existing city clock remains unchanged. No APK update."
+  "webSha256": "c4efd8b356560a4590c2eaaa5747aed57f251427589a5ece86d00ab60cb66760",
+  "webReleaseNotes": "Web Update 625: World Clock country-name search improvement across all three search boxes. City search also finds country capital cities by common/official/alternate names; both country comparison boxes support country aliases, abbreviations, and typo-tolerant multi-word search. Existing city search and time comparison remain. No APK update."
 }
