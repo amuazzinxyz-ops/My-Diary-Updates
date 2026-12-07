@@ -1,3 +1,15 @@
+# My Diary — Roll Back World Clock Web Updates 625–626 — Restore Web Update 624 — Web Update 627 — Phone Test Pending — 2026-12-08
+
+- User explicitly requested removal of both Web Updates 625 and 626 because the changes were incorrect. Web 625 caused the app's safe-rollback error on the user's phone; Web 626 attempted to fix the startup error but had not been phone-tested.
+- Restored `web-source/index.html` and `diary-web/index.html` byte-for-byte from the verified pre-Web-625 backup branch `backup/pre-world-clock-all-three-search-aliases-web624-2026-12-07`, which contains the user-confirmed Web Update 624 baseline. Both restored files have Git blob SHA `0b289afe670ee5098eff86ea306266a37e240c58` and are byte-identical.
+- This removes the Web 625 country-search alias/matching changes and the Web 626 declaration-order change from the active published web code. The verified Web 624 Country Time Difference feature remains intact. Web 625 and 626 commits remain in Git history/backups for audit and recovery; they are not part of the active web bundle.
+- Safety backup branch of the exact pre-rollback Main: `backup/pre-rollback-web625-626-web626-2026-12-08`. Feature branch: `revert/remove-web-updates-625-626-restore-web624-web627-2026-12-08`.
+- Advanced `latest.json` to **Web Update 627** (not downgraded to 624), with the restored Web 624 source checksum `fe0dc325d93a1d5508c01764925103c05291934214ce5ea8d9e745c8985be6f7`. This lets devices currently on Web 625/626 receive the rollback through **Me → Check for Update**.
+- APK remains **My Diary 1.0.232 / versionCode 231**, unchanged. No APK build, signing, or release. No native Android or MUAZZIN files changed.
+- Static verification is limited to restored source/mirror identity and feed checksum alignment; phone test remains **PENDING**. User must receive Web Update 627 through **Me → Check for Update**, confirm the app opens without safe rollback, and verify the previously working Web 624 World Clock Country Time Difference feature. Do not mark PASS until the user confirms.
+
+---
+
 # My Diary — World Clock Initialization Order Fix — Web Update 626 — Phone Test Pending — 2026-12-08
 
 - User reported that after receiving Web Update 625 through **Me → Check for Update**, My Diary displayed its safe-rollback error and then opened normally after rollback.
