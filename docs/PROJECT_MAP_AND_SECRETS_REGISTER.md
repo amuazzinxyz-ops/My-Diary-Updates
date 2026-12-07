@@ -1,4 +1,4 @@
-# My Diary — My Udhaar Hisab Save Confirmation Popup — Web Update 619 — Phone Test Pending — 2026-12-07
+# My Diary — My Udhaar Hisab Save Confirmation Popup — Web Update 619 — Phone Test PASS — 2026-12-07
 
 - User reported that after saving an entry in **🤝 My Udhaar Hisab**, the success message appeared in the form's status text instead of a popup.
 - Checked the actual Main source: the shared save handler already routes **💰 My Kharcha** to the existing persistent Save popup (with Copy and × close), but **🤝 My Udhaar Hisab** fell through to the inline status text branch.
@@ -11,7 +11,8 @@
 - APK remains **My Diary 1.0.232 / versionCode 231**, unchanged. No APK build, signing, or release was performed.
 - Register publication-verification backup branch: `backup/register-udhaar-save-popup-publish-619-2026-12-07`; Register and source backup SHAs were verified against Main before this register-only update.
 - Register verification branch: `docs/record-udhaar-save-popup-publish-619-2026-12-07`.
-- **Phone Test: PENDING.** Do not mark PASS until the user confirms the Save popup appears correctly in My Udhaar Hisab on the phone.
+- **Phone Test: PASS — user-confirmed on 2026-12-07.** User confirmed that the My Udhaar Hisab Save confirmation popup in Web Update 619 works on the phone. This records the user's phone-test confirmation only; no additional device diagnostics or test cases are implied.
+- This is a register-only confirmation. No source-code change, web-version increment, APK build, signing, or release was performed. APK remains **My Diary 1.0.232 / versionCode 231**. No MUAZZIN files were touched.
 
 ---
 
