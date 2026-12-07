@@ -5380,7 +5380,7 @@ if(patternPanel)box.appendChild(patternPanel);
   var close=el('button',{id:'diaryStatusPopupClose',type:'button','aria-label':'Close message'},'×');
   var message=el('div',{id:'diaryStatusPopupMessage','aria-live':'polite'});
   var copy=el('button',{id:'diaryStatusPopupCopy',type:'button'},'Copy');
-  head.appendChild(heading);head.appendChild(close);card.appendChild(head);card.appendChild(message);card.appendChild(copy);popup.appendChild(card);overlay.appendChild(popup);
+  head.appendChild(heading);head.appendChild(close);card.appendChild(head);card.appendChild(message);card.appendChild(copy);popup.appendChild(card);overlay.appendChild(popup);popup.addEventListener('click',function(e){e.stopPropagation();});
   function refresh(){var value=String(status.textContent||'').trim();if(value){message.textContent=value;popup.hidden=false;}else{popup.hidden=true;message.textContent='';}}
   function copyFeedback(ok){copy.textContent=ok?'Copied':'Copy failed';setTimeout(function(){copy.textContent='Copy';},1400);}
   function fallbackCopy(value){var field=el('textarea');field.value=value;field.setAttribute('readonly','');field.style.position='fixed';field.style.left='-9999px';document.body.appendChild(field);field.select();var ok=false;try{ok=!!document.execCommand('copy');}catch(error){}field.remove();copyFeedback(ok);}
