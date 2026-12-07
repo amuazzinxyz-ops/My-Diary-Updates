@@ -1866,9 +1866,9 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
   function refreshCountryTimeOptions(index){
    var control=countryTimeControls[index];if(!control)return;
    control.results.replaceChildren();
-   var query=worldClockNormalizeSearch(control.input.value);
+   var query=worldClockNormalizeMainSearch(control.input.value);
    if(query.length<2){var hint=el('small',{},worldClockText('countryHint'));hint.style.cssText='padding:6px 2px;color:#66527b;font-size:12px;font-weight:800;';control.results.appendChild(hint);return;}
-   var matches=worldClockCountryData.map(function(country){return {country:country,score:worldClockSearchScore({name:country.name+' '+country.capital+' '+country.aliases,zone:country.zone},query)};})
+   var matches=worldClockCountryData.map(function(country){var aliases=worldClockCountrySearchAliases[country.code]||'';return {country:country,score:worldClockMainSearchScore({name:country.name,capital:country.capital,aliases:country.name+'|'+country.aliases+'|'+aliases,searchNames:aliases,code:country.code,zone:country.zone},query)};})
     .filter(function(item){return item.score<99;})
     .sort(function(a,b){return a.score-b.score||a.country.name.localeCompare(b.country.name);}).slice(0,8);
    if(!matches.length){var empty=el('small',{},worldClockText('countryNoMatch'));empty.style.cssText='padding:6px 2px;color:#66527b;font-size:12px;font-weight:800;';control.results.appendChild(empty);return;}
