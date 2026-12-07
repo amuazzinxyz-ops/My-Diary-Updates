@@ -1,3 +1,16 @@
+# My Diary — My Udhaar Hisab Favourite: Hide “Save ho gaya” Status — Web Update 622 — Phone Test Pending — 2026-12-07
+
+- User reported that toggling Favourite on any entry in **🤝 My Udhaar Hisab** displayed the “Save ho gaya” success text, which should not appear for this action.
+- Checked the live Main source and identified the shared Favourite handler as the cause: after a successful storage write it unconditionally assigned the generic saved-status text for all supported sections.
+- Changed only that handler's success callback: when `kind==='udhaar'`, it now clears `meFeatureStatus` instead of displaying the saved text. Other sections retain their existing saved-status message. Favourite storage, toggle state, list refresh, and failure status remain unchanged.
+- Safety backup branch: `backup/pre-udhaar-favourite-status-web621-2026-12-07`, created from the pre-change Main baseline; verified source, mirror, Register, and latest.json backup blob SHAs. Register-publication backup branch: `backup/pre-record-udhaar-favourite-web622-register-2026-12-07`; verified Register and live source/mirror/latest.json SHAs before this register-only update.
+- Feature branch: `fix/udhaar-favourite-no-save-message-web622-2026-12-07`. PR [#739](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/739) merged to Main as `9e0b5f78b114730c7341f7ba7d32934fe0fa2947`. PR diff was exactly one file, one insertion and one deletion in `web-source/index.html`.
+- Web-only publisher workflow [#905](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47870942709) completed **SUCCESS**. Published **Web Update 622** with manifest web SHA-256 `0dccec48a0642bc43ec36bd9d5bfa430995529ef53ebcf8efc05cc36cfb3c6a0`. Verified `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `001bf0047a466e43a5b27b498f3ef58a42979287`).
+- APK remains **My Diary 1.0.232 / versionCode 231**, SHA-256 `df7ae9b434e017883ca448a78434d76d44294614bdcc4ea539835b35912c7a61`; no APK build, signing, or release. No native Android code or MUAZZIN files were changed.
+- **Phone Test: PENDING.** User must receive Web Update 622 through **Me → Check for Update**, favourite and unfavourite a My Udhaar Hisab entry, and confirm that the “Save ho gaya” text does not appear while the Favourite state still changes correctly. Do not mark PASS until the user confirms.
+
+---
+
 # My Diary — Diary Status Popup Click Isolation — Web Update 621 — Phone Test PASS — 2026-12-07
 
 - User tested Web Update 620 and reported the Me menu still closed after the Diary Lock-off confirmation popup was dismissed. User suspected the popup's position outside the Me menu was involved.
