@@ -1,3 +1,13 @@
+# My Diary — My Udhaar Hisab Paid Amount Edit + Header Fit — Web Update 615 — Phone Test Pending — 2026-12-07
+
+- User requested a separate **Ab Tak Jama Hui Raqam** field below the total amount, editable through the entry's **Edit** action. Added the field in My Udhaar Hisab; opening Edit pre-fills the current paid total. Saving an increased amount appends only the additional payment to the existing payment history; reducing the paid total adjusts the newest payment records first, preserving earlier history where possible. Paid amount cannot be negative or exceed the total udhaar amount. The displayed remaining amount continues to calculate automatically.
+- Fixed only the My Udhaar Hisab header layout: its long heading can wrap within the space between Back and PIN, while those controls remain fully visible. The style is scoped to My Udhaar Hisab, including its PIN screen.
+- Preserved the existing separate **＋ Jama Karein** payment action, payment history, saved entries, search, favourite, edit/delete, PIN protection, and all other Diary sections. Web-only change; no APK build, signing, or release. No MUAZZIN files touched.
+- Safety backup branch: `backup/pre-udhaar-paid-edit-header-web614-2026-12-07`. Feature branch: `fix/udhaar-paid-amount-edit-header-web615-2026-12-07`.
+- **Phone Test: PENDING.** User must update through Me → Check for Update and test a new entry (e.g. total ₹2,000, paid ₹1,000, remaining ₹1,000), then edit the paid amount and confirm the remaining amount and payment history update correctly. Also confirm the My Udhaar Hisab heading no longer touches or clips against PIN. Do not mark PASS until user confirms.
+
+---
+
 # PENDING — My Kharcha Save PDF Native File Picker — Next APK Build — 2026-12-07
 
 - User asked to defer the **💰 My Kharcha → 📄 PDF Report → 📄 Save PDF** native Save As improvement until the next time an APK build is required. Do **not** create a separate APK build just for this pending task.
