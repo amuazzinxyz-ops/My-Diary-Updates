@@ -7,8 +7,8 @@
   "sha256": "df7ae9b434e017883ca448a78434d76d44294614bdcc4ea539835b35912c7a61",
   "releaseNotes": "My Diary 1.0.232: update over My Diary 1.0.231 / Web Update 601. Includes the complete cumulative published Diary web bundle through Web Update 601, including Web Updates 570–601. Retains existing native Smart Reminder schedules, app package identity, signing certificate, PINs, notes, photos, widgets, and saved data.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 624,
+  "webVersion": 625,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "fe0dc325d93a1d5508c01764925103c05291934214ce5ea8d9e745c8985be6f7",
-  "webReleaseNotes": "Web Update 624: World Clock Country Time Difference. Search country names with typo-tolerant suggestions, compare current capital-city local times and exact time difference; existing city clock remains unchanged. No APK update."
+  "webSha256": "4168c384d98531896aafe3ddcd90862d5fedbc2ca854e6edbf612e6d03cc09ba",
+  "webReleaseNotes": "Web Update 625: Improve all three World Clock search boxes with full and alternate country names, official names, abbreviations, accent-insensitive and typo-tolerant multi-word matching. City search also finds each country's capital by country name. Corrected capital time zones for Kuwait and both Congo countries. No APK update."
 }
