@@ -2785,7 +2785,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
    });
    addAction('⭐ Favourite',function(){
     var updated=Object.assign({},record,{isFavourite:!record.isFavourite});
-    meFeaturePut(updated).then(function(){meFeatureStatus.textContent=mf('saved');renderMeFeatureList(kind);}).catch(function(){meFeatureStatus.textContent=mf('failed');});
+    meFeaturePut(updated).then(function(){if(kind==='udhaar')meFeatureStatus.textContent='';else meFeatureStatus.textContent=mf('saved');renderMeFeatureList(kind);}).catch(function(){meFeatureStatus.textContent=mf('failed');});
    });
    addAction('✏️ '+mf('edit'),function(){if(editButton)editButton.click();});
    if(kind==='calendar'||kind==='reminders')addAction(meFeatureBulkText('select'),function(){
