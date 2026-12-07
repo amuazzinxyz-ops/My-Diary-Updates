@@ -1,4 +1,4 @@
-# My Diary — Diary Status Popup Click Isolation — Web Update 621 — Phone Test Pending — 2026-12-07
+# My Diary — Diary Status Popup Click Isolation — Web Update 621 — Phone Test PASS — 2026-12-07
 
 - User tested Web Update 620 and reported the Me menu still closed after the Diary Lock-off confirmation popup was dismissed. User suspected the popup's position outside the Me menu was involved.
 - Rechecked the actual Main source and found the exact cause: setupDiaryStatusPopup() appends the status popup under the Diary overlay, whose outside-click handler hides the Me panel. Clicks inside the popup (including its Close control) bubbled to the overlay and were treated as outside clicks. The prior Web Update 620 helper restored the menu before the popup was dismissed but did not stop this later bubbling click.
@@ -6,7 +6,8 @@
 - Backup branch: backup/pre-status-popup-click-isolation-web621-register-2026-12-07. Feature branch: fix/status-popup-does-not-close-me-menu-web621-2026-12-07. PR [#736](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/736) merged as f4dc791f69926005083f6be178b6855ed5b2bcf2 (one insertion, one deletion in web-source/index.html).
 - Web-only publish workflow [#904](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47848092926) completed **SUCCESS**. Published **Web Update 621**; latest.json webSha256 is 5169ac8a24958dbcc8ba876ab6f9ee59ab8960aeedb178e74d4c5dab04e60947. Verified web-source/index.html and diary-web/index.html are byte-identical (Git blob SHA 6f58483a65c3b7988c1b55b08e73bfe1bd208ff4).
 - APK remains **My Diary 1.0.232 / versionCode 231**, unchanged. No APK build/sign/release. No MUAZZIN files touched.
-- **Phone Test: PENDING.** User must Check for Update and verify that closing the Diary Lock-off confirmation popup leaves the Me menu open. Do not mark PASS until user confirms.
+- **Phone Test: PASS — user-confirmed on 2026-12-07.** User confirmed that Web Update 621 passed on the phone. The Diary Lock-off confirmation popup can be dismissed without the Me menu closing. This records the user's phone-test confirmation only; no additional device diagnostics or test cases are implied.
+- This is a register-only confirmation. No source-code change, Web Update increment, APK build, signing, or release was performed. APK remains **My Diary 1.0.232 / versionCode 231**. No MUAZZIN files were touched.
 
 ---
 
