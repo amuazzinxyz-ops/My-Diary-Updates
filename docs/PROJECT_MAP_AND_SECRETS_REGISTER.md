@@ -1,4 +1,4 @@
-# My Diary — Both Lower World Clock Country Search Fix — Web Update 630 — Phone Test Pending — 2026-12-08
+# My Diary — Both Lower World Clock Country Search Fix — Web Update 630 — Phone Test PASS — 2026-12-08
 
 - User asked to fix both lower Country Time Difference search boxes using the same matching quality as the first World Clock search.
 - Root causes confirmed in Web Update 629: the lower boxes still used the old double-escaped Unicode/whitespace regex normalizer and old matcher. They searched only country display name, capital and the mostly-empty `country.aliases` field; the separate 194-entry `worldClockCountrySearchAliases` map was not being used by those two boxes.
@@ -8,11 +8,11 @@
 - Safety backup branch: `backup/pre-world-clock-lower-search-fix-web629-2026-12-08`, created before editing from the verified Web 629 Main baseline. Feature branch: `fix/world-clock-two-lower-country-searches-web630b-2026-12-08`. Superseded draft PR #751 was closed; PR #752 merged to Main as `7dd2677ca9375d1fc330ffc4a76ecdebba155105`. PR changed only `web-source/index.html` (2 additions, 2 deletions).
 - Published Web Update 630 by synchronizing the exact verified source to `diary-web/index.html` and updating `latest.json`. UTF-8 SHA-256: `cc7f52a087087f03cbd1cd6b69179ba45ae4b96d16579c3a5b115dbde398f43b`. Source/mirror equality and feed checksum must be independently re-fetched and confirmed after these writes.
 - APK remains My Diary 1.0.232 / versionCode 231. No APK build, signing, release, native Android code, saved data, PIN, notes, photos, or MUAZZIN files changed.
-- **Phone Test: PENDING — NOT marked PASS.** User must receive Web Update 630 through Me → Check for Update and test both lower country search boxes with canonical names, codes, alternate names, and misspelled multiword queries. Mark PASS only after the user explicitly confirms.
+- **Phone Test: PASS — user-confirmed on 2026-12-08.** User explicitly confirmed the phone tests for both lower Country Time Difference search boxes passed after Web Update 630. This records the user's confirmation; no extra unreported test details are inferred.
 
 ---
 
-# My Diary — World Clock First Search Country Matching Regex Fix — Web Update 629 — Phone Test Pending — 2026-12-08
+# My Diary — World Clock First Search Country Matching Regex Fix — Web Update 629 — Phone Test PASS — 2026-12-08
 
 - User reported that many country names did not appear in the first/upper World Clock search after Web Update 628.
 - Inspected the live Web 628 source and found the root cause: the normalizer used double-escaped regex character ranges (/[\\u0300-\\u036f]/g and /\\s+/g) in the main search path. The first expression removed ordinary ASCII letters as well as failing to strip combining accents correctly; this corrupted country names, aliases, and short codes during matching.
@@ -22,7 +22,7 @@
 - Safety backup branch: backup/pre-world-clock-first-search-regex-fix-web628-2026-12-08, created from Main commit 5e74a035cd1fa5fd8084d3aa5017c1b746119cca. Feature branch: fix/world-clock-first-search-regex-fix-web629-2026-12-08.
 - PR #750 merged to Main as 52c7a5f524524caed2e83c8e7723bcbcf28708de. The web-only publisher workflow did not create a run for the connector-generated merge, so no workflow success is claimed. Published the exact verified source manually to diary-web/index.html and advanced latest.json to Web Update 629. Independently re-fetched both HTML files: byte-identical, Git blob SHA 72eebb1ab8fc6619b1bbd6b7b8240ebfbd519ef8. UTF-8 SHA-256 verified as 6e5cf035f556fedc42a088f1287077685247fe80138b139cb80a8ba51dd1fed8; latest.json advertises the same version and checksum.
 - APK remains My Diary 1.0.232 / versionCode 231. No APK build, signing, release, native Android code, saved data, PIN, notes, photos, or MUAZZIN files are changed.
-- **Phone Test: PENDING — NOT marked PASS.** After publication, user must test the first World Clock search with country names, short codes, alternate names, accents, spelling mistakes, and two-/three-word searches. The two lower comparison boxes should also remain unchanged.
+- **Phone Test: PASS — user-confirmed on 2026-12-08.** User explicitly confirmed the phone test for the first/upper World Clock country search passed after Web Update 629. This records the user's confirmation; no extra unreported test details are inferred.
 
 ---
 
