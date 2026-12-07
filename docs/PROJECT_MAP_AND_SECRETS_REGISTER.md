@@ -1,3 +1,17 @@
+# My Diary — Correct My Udhaar Hisab Entry-Card Favourite Status — Web Update 623 — Phone Test Pending — 2026-12-07
+
+- Correction to the previous Web Update 622 fix: the earlier change modified the long-press/action-menu Favourite handler, but the visible ⭐ Favourite button directly on each My Udhaar Hisab entry card had a separate handler that still displayed “Save ho gaya”. This is why the user's phone test still showed the message. The earlier fix was incomplete; the wrong handler was changed for the user's visible tap path.
+- Rechecked the actual Main source and identified the exact entry-card handler at the record-actions block (the shared handler for My Kharcha and My Udhaar Hisab).
+- Corrected only that handler's success callback: when `kind==='udhaar'`, it now clears `meFeatureStatus`; for `kind==='kharcha'`, the existing `mf('saved')` message remains. Favourite persistence, state toggle, list refresh, disabled-button handling, and failure rollback/message remain unchanged. The separate long-press/action-menu handler also retains its Web Update 622 Udhaar-specific status suppression.
+- Safety backup branch: `backup/pre-record-correct-udhaar-card-favourite-web623-register-2026-12-07`; verified Main baseline source, mirror, Register, and latest.json blob SHAs before the register-only update. Source and mirror were byte-identical.
+- Feature safety backup branch: `backup/pre-correct-udhaar-card-favourite-status-web622-2026-12-07`.
+- Feature branch: `fix/udhaar-card-favourite-no-save-message-web623-2026-12-07`. PR [#741](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/741) merged to Main as `447c365c9f9f686e5bf5fbb4422e860fa3c7d5c3`; exactly one file changed, one insertion and one deletion in `web-source/index.html`.
+- Web-only publisher workflow [#906](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47872054500) completed **SUCCESS**. Published **Web Update 623** with manifest web SHA-256 `7f7d55c737be85a1a944586e5038e786c0930f4d2d2aa67dbcb137d147731a4f`. Verified `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `cdabc3945c7bcd34c1ab61d6ab61af25d611c915`).
+- APK remains **My Diary 1.0.232 / versionCode 231**, SHA-256 `df7ae9b434e017883ca448a78434d76d44294614bdcc4ea539835b35912c7a61`; no APK build, signing, or release. No native Android code or MUAZZIN files were changed.
+- **Phone Test: PENDING.** User must receive Web Update 623 through **Me → Check for Update**, then tap the visible ⭐ Favourite button on a My Udhaar Hisab entry and confirm that “Save ho gaya” no longer appears and Favourite still toggles correctly. Also check that My Kharcha's existing Favourite status message remains unchanged. Do not mark PASS until the user confirms.
+
+---
+
 # My Diary — My Udhaar Hisab Favourite: Hide “Save ho gaya” Status — Web Update 622 — Phone Test Pending — 2026-12-07
 
 - User reported that toggling Favourite on any entry in **🤝 My Udhaar Hisab** displayed the “Save ho gaya” success text, which should not appear for this action.
