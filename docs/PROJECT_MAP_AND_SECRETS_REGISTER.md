@@ -1,3 +1,15 @@
+# My Diary — My Udhaar Hisab Remove Separate Lower Jama Karein Button — Web Update 617 — Phone Test Pending — 2026-12-07
+
+- User requested that the separate lower **＋ Jama Karein** button on each saved My Udhaar Hisab entry be removed, while keeping the upper **Ab Tak Jama Hui Raqam (₹)** field in the Edit form.
+- Removed only the saved-entry card's separate lower payment button and its click handler. The upper paid-amount field remains available through **Edit**. Saving that field continues to update payment totals and payment history using the existing logic.
+- Preserved total amount, paid and remaining calculations, payment history display/storage, existing saved entries, Edit, Search, Favourite, Delete, PIN protection, other Diary sections, native Android source, and all user data. Only the one lower-button block in `web-source/index.html` was changed. The unused translation labels were intentionally left untouched.
+- This is a web-only change. No APK build, signing, or release; APK remains **My Diary 1.0.232 / versionCode 231**. No MUAZZIN files touched.
+- Safety backup branch: `backup/remove-udhaar-separate-payment-button-web617-2026-12-07`; source and Master Register blob SHAs were verified identical to Main before editing.
+- Feature branch: `fix/remove-udhaar-separate-payment-button-web617-2026-12-07`.
+- **Phone Test: PENDING.** Do not mark PASS until the user confirms the published Web Update 617 has been tested on the phone.
+
+---
+
 # My Diary — My Udhaar Hisab PIN Button Size — Web Update 616 — Phone Test PASS — 2026-12-07
 
 - **Phone Test: PASS — user-confirmed on 2026-12-07.** User confirmed that Web Update 616 was received on the phone and the My Udhaar Hisab PIN button size now matches the My Kharcha PIN button.
