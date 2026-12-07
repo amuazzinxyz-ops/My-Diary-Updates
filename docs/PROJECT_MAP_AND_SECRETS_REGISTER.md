@@ -6,7 +6,7 @@
 - Web-only update. No APK build, signing, or release; APK remains **My Diary 1.0.232 / versionCode 231**.
 - Safety backup branch: `backup/udhaar-heading-14px-web618-2026-12-07`; source, register, and mirror were verified against Main before editing.
 - Feature branch: `fix/udhaar-heading-14px-web618-2026-12-07`.
-- **Phone Test: PENDING.** Wait for user confirmation after Web Update 618 is published.
+- **Phone Test: PASS — user-confirmed on 2026-12-07.** User confirmed both recent My Udhaar Hisab changes (Web Update 617 removal of the separate lower ＋ Jama Karein button, and Web Update 618 heading font size increased to 14px) passed the phone test.
 
 ---
 
@@ -18,7 +18,7 @@
 - This is a web-only change. No APK build, signing, or release; APK remains **My Diary 1.0.232 / versionCode 231**. No MUAZZIN files touched.
 - Safety backup branch: `backup/remove-udhaar-separate-payment-button-web617-2026-12-07`; source and Master Register blob SHAs were verified identical to Main before editing.
 - Feature branch: `fix/remove-udhaar-separate-payment-button-web617-2026-12-07`.
-- **Phone Test: PENDING.** Do not mark PASS until the user confirms the published Web Update 617 has been tested on the phone.
+- **Phone Test: PASS — user-confirmed on 2026-12-07.** User confirmed both recent My Udhaar Hisab changes (Web Update 617 removal of the separate lower ＋ Jama Karein button, and Web Update 618 heading font size increased to 14px) passed the phone test.
 
 ---
 
