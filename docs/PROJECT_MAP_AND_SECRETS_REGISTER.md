@@ -6,6 +6,11 @@
 - No changes to Udhaar entry fields, payment calculations/history, saved records, Edit, Search, Favourite, Delete, PIN, other Diary sections, native Android/APK, or MUAZZIN. Web-only change; no APK build, signing, or release.
 - Safety backup branch: `backup/pre-udhaar-save-popup-web619-2026-12-07`; source, mirror, and Register blob SHAs were verified identical to Main before editing.
 - Feature branch: `fix/udhaar-save-popup-web619-2026-12-07`.
+- PR [#730](https://github.com/amuazzinxyz-ops/My-Diary-Updates/pull/730) merged to Main as `c46dc5911f26f90a5b516cb73f12394e0bfcc47d`.
+- Web-only publisher workflow [#902](https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/47834686994) completed **SUCCESS**. Published **Web Update 619** with manifest web SHA-256 `39da1e268f80393f8649f9c2e4cff12f2a833f064fe8248bea5f0ad0c0a9b71e`. Verified `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `e7b8f317121ca6bfb7ae6a6ee5ae90f45be1bc2e`).
+- APK remains **My Diary 1.0.232 / versionCode 231**, unchanged. No APK build, signing, or release was performed.
+- Register publication-verification backup branch: `backup/register-udhaar-save-popup-publish-619-2026-12-07`; Register and source backup SHAs were verified against Main before this register-only update.
+- Register verification branch: `docs/record-udhaar-save-popup-publish-619-2026-12-07`.
 - **Phone Test: PENDING.** Do not mark PASS until the user confirms the Save popup appears correctly in My Udhaar Hisab on the phone.
 
 ---
