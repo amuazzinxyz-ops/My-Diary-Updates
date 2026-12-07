@@ -10,5 +10,5 @@
   "webVersion": 627,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "fe0dc325d93a1d5508c01764925103c05291934214ce5ea8d9e745c8985be6f7",
-  "webReleaseNotes": "Web Update 627: Roll back the rejected World Clock search changes from Web Updates 625 and 626. Restore the verified Web Update 624 web files, including the Country Time Difference feature. Web 625–626 changes are no longer active in the published web bundle. No APK, native Android, saved data, PIN, notes, photos, or MUAZZIN changes."
+  "webReleaseNotes": "Web Update 628: First World Clock search now supports all 194 country names, official and alternate names, common aliases, spelling mistakes, and multi-word searches. The other two country comparison searches, APK, native app, saved data, and unrelated Diary features are unchanged."
 }
