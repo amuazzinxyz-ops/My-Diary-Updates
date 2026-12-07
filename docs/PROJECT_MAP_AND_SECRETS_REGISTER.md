@@ -1,3 +1,15 @@
+# My Diary — My Udhaar Hisab Heading Font Size 14px — Web Update 618 — Phone Test Pending — 2026-12-07
+
+- User requested that the **🤝 My Udhaar Hisab** heading between the Back and PIN buttons be increased from **12px to 14px**.
+- Changed only the heading's scoped CSS `font-size` from `12px` to `14px`. Kept `line-height:1.2`, flex layout, wrapping, alignment, Back button, PIN button, and all other styles unchanged.
+- No form fields, payment controls/history, saved entries, data, PIN logic, other Diary sections, native Android source, or MUAZZIN files changed.
+- Web-only update. No APK build, signing, or release; APK remains **My Diary 1.0.232 / versionCode 231**.
+- Safety backup branch: `backup/udhaar-heading-14px-web618-2026-12-07`; source, register, and mirror were verified against Main before editing.
+- Feature branch: `fix/udhaar-heading-14px-web618-2026-12-07`.
+- **Phone Test: PENDING.** Wait for user confirmation after Web Update 618 is published.
+
+---
+
 # My Diary — My Udhaar Hisab Remove Separate Lower Jama Karein Button — Web Update 617 — Phone Test Pending — 2026-12-07
 
 - User requested that the separate lower **＋ Jama Karein** button on each saved My Udhaar Hisab entry be removed, while keeping the upper **Ab Tak Jama Hui Raqam (₹)** field in the Edit form.
