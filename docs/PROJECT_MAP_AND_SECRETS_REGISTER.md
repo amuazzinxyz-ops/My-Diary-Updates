@@ -1,3 +1,17 @@
+# My Diary — Both Lower World Clock Country Search Fix — Web Update 630 — Phone Test Pending — 2026-12-08
+
+- User asked to fix both lower Country Time Difference search boxes using the same matching quality as the first World Clock search.
+- Root causes confirmed in Web Update 629: the lower boxes still used the old double-escaped Unicode/whitespace regex normalizer and old matcher. They searched only country display name, capital and the mostly-empty `country.aliases` field; the separate 194-entry `worldClockCountrySearchAliases` map was not being used by those two boxes.
+- Changed only `refreshCountryTimeOptions()`: both lower inputs now use the corrected `worldClockNormalizeMainSearch()` and `worldClockMainSearchScore()`, and each country lookup includes its full 194-entry alias-map variants, country name, capital, and ISO alpha-2 code. The minimum two-character query threshold is retained.
+- Preserved both lower search inputs, suggestion/result UI, country selection, live local-time display, time-difference calculation, and the first/upper World Clock search. No other Diary feature or UI was changed.
+- Static validation: all 194/194 canonical country names, all 194/194 ISO codes, and every alias variant in the 194-record alias map returned the intended country as the top result. Typo/multiword tests passed: `Kuwet`, `Inda`, `Saudia`, `south afrca`, `united arab emirats`, `Bharat`, `Great Britain`, `Congo Kinshasa`, `Ivory Coast`, `Burma`, `USA`, `UAE`, and `UK`. Both inline JavaScript scripts compile without syntax errors.
+- Safety backup branch: `backup/pre-world-clock-lower-search-fix-web629-2026-12-08`, created before editing from the verified Web 629 Main baseline. Feature branch: `fix/world-clock-two-lower-country-searches-web630b-2026-12-08`. Superseded draft PR #751 was closed; PR #752 merged to Main as `7dd2677ca9375d1fc330ffc4a76ecdebba155105`. PR changed only `web-source/index.html` (2 additions, 2 deletions).
+- Published Web Update 630 by synchronizing the exact verified source to `diary-web/index.html` and updating `latest.json`. UTF-8 SHA-256: `cc7f52a087087f03cbd1cd6b69179ba45ae4b96d16579c3a5b115dbde398f43b`. Source/mirror equality and feed checksum must be independently re-fetched and confirmed after these writes.
+- APK remains My Diary 1.0.232 / versionCode 231. No APK build, signing, release, native Android code, saved data, PIN, notes, photos, or MUAZZIN files changed.
+- **Phone Test: PENDING — NOT marked PASS.** User must receive Web Update 630 through Me → Check for Update and test both lower country search boxes with canonical names, codes, alternate names, and misspelled multiword queries. Mark PASS only after the user explicitly confirms.
+
+---
+
 # My Diary — World Clock First Search Country Matching Regex Fix — Web Update 629 — Phone Test Pending — 2026-12-08
 
 - User reported that many country names did not appear in the first/upper World Clock search after Web Update 628.
