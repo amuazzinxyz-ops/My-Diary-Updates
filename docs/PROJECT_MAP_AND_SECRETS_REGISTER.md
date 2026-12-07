@@ -1,3 +1,15 @@
+# My Diary — My Udhaar Hisab Save Confirmation Popup — Web Update 619 — Phone Test Pending — 2026-12-07
+
+- User reported that after saving an entry in **🤝 My Udhaar Hisab**, the success message appeared in the form's status text instead of a popup.
+- Checked the actual Main source: the shared save handler already routes **💰 My Kharcha** to the existing persistent Save popup (with Copy and × close), but **🤝 My Udhaar Hisab** fell through to the inline status text branch.
+- Changed only the success-message routing so both `kind==='kharcha'` and `kind==='udhaar'` clear the inline status and call the existing Save popup. The popup's Copy action and × close behavior are reused unchanged.
+- No changes to Udhaar entry fields, payment calculations/history, saved records, Edit, Search, Favourite, Delete, PIN, other Diary sections, native Android/APK, or MUAZZIN. Web-only change; no APK build, signing, or release.
+- Safety backup branch: `backup/pre-udhaar-save-popup-web619-2026-12-07`; source, mirror, and Register blob SHAs were verified identical to Main before editing.
+- Feature branch: `fix/udhaar-save-popup-web619-2026-12-07`.
+- **Phone Test: PENDING.** Do not mark PASS until the user confirms the Save popup appears correctly in My Udhaar Hisab on the phone.
+
+---
+
 # My Diary — My Udhaar Hisab Heading Font Size 14px — Web Update 618 — Phone Test PASS — 2026-12-07
 
 - User requested that the **🤝 My Udhaar Hisab** heading between the Back and PIN buttons be increased from **12px to 14px**.
