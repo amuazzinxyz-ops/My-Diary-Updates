@@ -1,3 +1,14 @@
+# My Diary — My Udhaar Hisab PIN Button Matches My Kharcha — Web Update 616 — Phone Test Pending — 2026-12-07
+
+- User requested that the **PIN** button in 🤝 My Udhaar Hisab match the size of the PIN button in 💰 My Kharcha.
+- Removed only the My Udhaar Hisab-specific compact sizing override from its PIN button. It now uses the same shared button sizing as My Kharcha: **70px minimum width, 38px minimum height, and the same padding**. The Back button styling is unchanged.
+- The **My Udhaar Hisab** heading remains **12px**; its wrapping and header layout are unchanged.
+- Only the scoped CSS rule in `web-source/index.html` was changed. No saved data, PIN logic, payment history, other Diary sections, native Android code, APK, or MUAZZIN files were changed.
+- Safety backup branch: `backup/pre-udhaar-pin-match-kharcha-web615-2026-12-07`. Feature branch: `fix/udhaar-pin-size-match-kharcha-web616-2026-12-07`.
+- **Phone Test: PENDING.** After Web Update 616 is available, user should confirm that the My Udhaar Hisab PIN button matches My Kharcha in size and remains fully visible. Do not mark PASS until user confirms.
+
+---
+
 # My Diary — My Udhaar Hisab Paid Amount Edit + Header Fit — Web Update 615 — Phone Test PASS — 2026-12-07
 
 - User requested a separate **Ab Tak Jama Hui Raqam** field below the total amount, editable through the entry's **Edit** action. Added the field in My Udhaar Hisab; opening Edit pre-fills the current paid total. Saving an increased amount appends only the additional payment to the existing payment history; reducing the paid total adjusts the newest payment records first, preserving earlier history where possible. Paid amount cannot be negative or exceed the total udhaar amount. The displayed remaining amount continues to calculate automatically.
