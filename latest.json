@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 626,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "4352a0c99671dba78ee747a4a7de039f511fc3908474e2639e171278fe6beb88",
+  "webSha256": "00e708835afda5fa03e17f66d1ce549ecbe8bb20e4c393c39bf4186a0ff6b1f5",
   "webReleaseNotes": "Web Update 626: Fix World Clock initialization error by declaring the existing 194-country data list before building the country-capital search options. This prevents the app from triggering safe rollback during startup. No feature, data, design, native Android, or APK changes."
 }
