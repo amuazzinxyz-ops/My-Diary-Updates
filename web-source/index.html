@@ -5282,7 +5282,7 @@ if(patternPanel)box.appendChild(patternPanel);
    favouriteBtn.title=isFavourite?t('removeFavourite'):t('makeFavourite');
    favouriteBtn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var saved=read(),target=saved.find(function(x){return x.id===n.id});if(!target)return;target.favourite=!target.favourite;if(!write(saved)){document.getElementById('diaryMyNotesStatus').textContent=t('storageUnavailable');return;}renderList();});
    card.appendChild(favouriteBtn);
-   card.appendChild(el('strong',null,(n.voiceClip?'🎙️ ':'')+(n.title||(!n.body?'Voice Diary':t('untitled')))));
+   card.appendChild(el('strong',null,(n.voiceClip?'🎙️ ':'')+(n.title||(n.voiceClip?'Voice Diary':t('untitled')))));
    var preview=String(n.body||'');
    if(expandedNoteId===n.id){
     card.classList.add('expanded');
