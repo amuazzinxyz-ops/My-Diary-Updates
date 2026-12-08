@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 638,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "4376aa2d2dc268479fdbd657d576b82d16183d614d69d47eb680d26a0f11a16e",
+  "webSha256": "99ca3e650fe47ddd74d40b20631ba74bc083ff7ca4e892e8f454dfaeec87886b",
   "webReleaseNotes": "Web Update 638 removes the duplicate first/second-country instruction prompts from the empty comparison cards below the two World Clock Country Time Difference search boxes. The original in-box placeholders, both country searches, suggestions, selection, live times, and time-difference calculation remain unchanged. APK and all other Diary features unchanged."
 }
