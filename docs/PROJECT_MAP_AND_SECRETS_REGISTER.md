@@ -1,4 +1,4 @@
-# My Diary — Restore Today’s Date After Cancelling Edits in My Documents and My Memories — Web Update 644 — Phone Test Pending — 2026-12-08
+# My Diary — Restore Today’s Date After Cancelling Edits in My Documents and My Memories — Web Update 644 — Phone Test PASS — 2026-12-08
 
 - User reported that editing an entry in My Documents or My Memories works, but tapping × to cancel clears the form and leaves the Date field blank. Re-entering the section shows today’s date again.
 - Root cause confirmed in the live Web 643 source: the cancel handler calls `form.reset()`, then explicitly restores today’s date for Calendar, Smart Reminder, My Kharcha, and My Udhaar, but omitted Documents and Memories.
@@ -6,7 +6,7 @@
 - Safety backup branch: `backup/pre-documents-memories-date-reset-web643-2026-12-08`. Feature branch: `fix/documents-memories-cancel-date-today-web644-2026-12-08`.
 - Source UTF-8 SHA-256: `c2782c676f618a033ce7285c39c7af7ebeb509aaa88fcb35591766cf4f5b9d89`. Source and mirror Git blob SHA both verify as `cbf4b150499293bfde88c819ffcfa56cf27a9bbc`; `latest.json` advertises Web Update 644 with the matching SHA-256. PR #768 merged to Main as `e8909a8c0744e78c23878ad351926f4d926c9dae`.
 - Web-only publisher workflow #935 / run ID `48069702436` completed **SUCCESS**. Its verification step confirmed the source, mirror, and advertised checksum already match and correctly skipped a redundant mirror rewrite. This was a web-only publication check; no APK build or release occurred.
-- **Phone Test: PENDING.** Do not mark PASS until the user checks Edit → × in both My Documents and My Memories, confirms today’s date remains visible, and confirms ordinary save/edit still works.
+- **Phone Test: PASS — user confirmed on 2026-12-08.** User reports successful phone test for this Web Update 644 fix. The Register now records PASS based on the user's confirmation.
 - Web-only change. APK remains My Diary 1.0.232 / versionCode 231; no APK build, signing, or release. No MUAZZIN project was accessed or changed.
 
 ---
