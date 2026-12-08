@@ -4663,9 +4663,8 @@ if(patternPanel)box.appendChild(patternPanel);
    var refW=Math.max(1,Number(referenceWidth)||360),refH=Math.max(1,Number(referenceHeight)||80);
    var editorScale=Math.max(refW/im.width,refH/im.height)*1.6*colour.zoom;
    var scale=editorScale*(w/refW);
-   /* A different Share card ratio may require a little extra cover, but never less
-      than the zoom selected in the saved title editor. */
-   scale=Math.max(scale,w/im.width,h/im.height);
+   /* The Share title viewport is sized to the saved editor aspect ratio below.
+      Do not add a second cover-scale pass: it changes the user's saved zoom. */
    var imageW=im.width*scale,imageH=im.height*scale;
    var left=x+(w-imageW)*(colour.posX/100),top=y+(h-imageH)*(colour.posY/100);
    ctx.drawImage(im,left,top,imageW,imageH);
@@ -4740,7 +4739,14 @@ if(patternPanel)box.appendChild(patternPanel);
     var lines=wrapLines(bodyCtx,value,Math.max(20,panelWidth-insetL-insetR),fieldStyle.tabSize);
     return Math.max(minHeight,Math.ceil((isTitle?lines.length*lineH+100:(Number(fieldStyle.paddingTop)||12)*scale+lines.length*lineH+80)));
    }
-   var coverH=measurePanelHeight(title,titleFieldStyle,true,cover?430:230);
+   /* Match the Share title panel to the exact saved Note Title editor viewport.
+      This keeps its height/aspect ratio (and therefore image crop) consistent.
+      Older notes without saved viewport dimensions retain the legacy fallback. */
+   var savedTitleWidth=Number(n.coverTextLayout&&n.coverTextLayout.fieldWidth)||0;
+   var savedTitleHeight=Number(n.coverTextLayout&&n.coverTextLayout.fieldHeight)||0;
+   var coverH=savedTitleWidth>0&&savedTitleHeight>0
+    ?Math.max(1,Math.ceil(savedTitleHeight*panelWidth/savedTitleWidth))
+    :measurePanelHeight(title,titleFieldStyle,true,cover?430:230);
    var detailH=measurePanelHeight(body||' ',bodyFieldStyle,false,detail?560:300);
    var extraReferenceWidth=Math.max(1,Number(n.photoPreviewWidth)||Number(n.detailTextLayout&&n.detailTextLayout.fieldWidth)||Number(n.coverTextLayout&&n.coverTextLayout.fieldWidth)||360);
    var photoShareScale=panelWidth/extraReferenceWidth,photoShareHeight=Number(n.photoPreviewMetrics&&n.photoPreviewMetrics.outerHeight)>0?Number(n.photoPreviewMetrics.outerHeight)*photoShareScale:220*photoShareScale+22*photoShareScale;
