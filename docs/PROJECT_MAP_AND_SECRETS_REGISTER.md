@@ -1,3 +1,14 @@
+# My Diary — Remove Two Lower World Clock Country Search Controls — Web Update 631 — Phone Test Pending — 2026-12-08
+
+- User asked to remove the two lower World Clock Country Time Difference search controls: “Pehla country search karein” and “Doosra country search karein”. The containing lower comparison panel is no longer appended to the visible World Clock.
+- Changed only the single panel insertion point in web-source/index.html, replacing it with a Web 631 comment. This removes the two lower controls and their lower comparison panel from view; the first/upper World Clock city-and-country search, saved clocks, favourites, and all other Diary features remain untouched.
+- Safety backup branch: backup/pre-remove-two-world-clock-country-searches-web630-2026-12-08. Feature branch: fix/remove-two-lower-world-clock-country-searches-web631-2026-12-08. PR #753 merged to Main as e7292d9a46a314e612176cd75c83686da4e6f51c. The PR changed only web-source/index.html (one line replaced).
+- Published Web Update 631. UTF-8 SHA-256: 2888cbcf84bc535e74441f36d07b21ad9a7bcce8abcfb35c6ff08b504b3dd291. The release feed was advanced to webVersion 631 with this checksum. The web mirror is synchronized to the exact Main source; independently re-fetch both files for final equality verification.
+- APK remains My Diary 1.0.232 / versionCode 231, unchanged. No APK build, signing, release, native Android code, saved data, PIN, notes, photos, or MUAZZIN files were changed.
+- Phone Test: PENDING. Do not mark PASS until the user receives Web Update 631 through Me → Check for Update and confirms the two lower controls are gone while the upper World Clock search and other features still work.
+
+---
+
 # My Diary — Both Lower World Clock Country Search Fix — Web Update 630 — Phone Test PASS — 2026-12-08
 
 - User asked to fix both lower Country Time Difference search boxes using the same matching quality as the first World Clock search.
