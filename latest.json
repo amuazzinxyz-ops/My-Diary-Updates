@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 640,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "872cbc2d900c99ce1df3cc2686fe37f845722aac725cfa07afccb719dade8df8",
+  "webSha256": "8a3514a637503154cdcead63c4d69a12ac826014ded1f8c28f897d47aaccf900",
   "webReleaseNotes": "Web Update 640 formats Roman country time differences with full, capitalized wording (for example, “India 2 Hours 30 Min Aage Hai Saudi Arabia Se”). English and Hindi wording, country searches, matching, selection, time cards, calculations, and all other Diary features remain unchanged."
 }
