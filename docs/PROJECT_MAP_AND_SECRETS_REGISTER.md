@@ -4,7 +4,8 @@
 - Root cause confirmed in the live Web 643 source: the cancel handler calls `form.reset()`, then explicitly restores today’s date for Calendar, Smart Reminder, My Kharcha, and My Udhaar, but omitted Documents and Memories.
 - Minimal fix: added one conditional line to the existing cancel handler in `web-source/index.html`: for `kind==='documents'` or `kind==='memories'`, restore `date.value=meFeatureToday()`. No edit/save logic, records, search, favourite, file/photo, PIN, notes, reminder scheduling, other sections, native Android source, APK, or MUAZZIN files were changed.
 - Safety backup branch: `backup/pre-documents-memories-date-reset-web643-2026-12-08`. Feature branch: `fix/documents-memories-cancel-date-today-web644-2026-12-08`.
-- Source UTF-8 SHA-256: `c2782c676f618a033ce7285c39c7af7ebeb509aaa88fcb35591766cf4f5b9d89`. Source edit commit: `0a80f8a14c8385ed6d23479cf7561075c9c8cc1f`. The source and mirror are being synchronized and release metadata advanced to Web Update 644.
+- Source UTF-8 SHA-256: `c2782c676f618a033ce7285c39c7af7ebeb509aaa88fcb35591766cf4f5b9d89`. Source and mirror Git blob SHA both verify as `cbf4b150499293bfde88c819ffcfa56cf27a9bbc`; `latest.json` advertises Web Update 644 with the matching SHA-256. PR #768 merged to Main as `e8909a8c0744e78c23878ad351926f4d926c9dae`.
+- Web-only publisher workflow #935 / run ID `48069702436` completed **SUCCESS**. Its verification step confirmed the source, mirror, and advertised checksum already match and correctly skipped a redundant mirror rewrite. This was a web-only publication check; no APK build or release occurred.
 - **Phone Test: PENDING.** Do not mark PASS until the user checks Edit → × in both My Documents and My Memories, confirms today’s date remains visible, and confirms ordinary save/edit still works.
 - Web-only change. APK remains My Diary 1.0.232 / versionCode 231; no APK build, signing, or release. No MUAZZIN project was accessed or changed.
 
