@@ -1882,7 +1882,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
   }
   function createCountryTimeControl(index){
    var wrapper=el('div',{style:'display:flex;flex-direction:column;gap:5px;margin-top:8px;'});
-   var input=el('input',{type:'search','aria-label':index===0?'First country':'Second country',placeholder:worldClockText(index===0?'countryFirst':'countrySecond')});
+   var input=el('input',{type:'search','aria-label':index===0?'First country':'Second country',});
    input.style.cssText='width:100%;box-sizing:border-box;min-height:43px;padding:9px 11px;border:2px solid #9b7ac5;border-radius:10px;background:#fff;color:#241a31;font-size:15px;font-weight:800;';
    var results=el('div',{});results.style.cssText='display:flex;flex-direction:column;gap:5px;max-height:135px;overflow:auto;padding:1px;';
    var control={input:input,results:results};countryTimeControls[index]=control;
