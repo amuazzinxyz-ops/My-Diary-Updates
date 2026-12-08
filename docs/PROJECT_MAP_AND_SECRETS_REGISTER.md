@@ -5,7 +5,8 @@
 - Forward update number: **Web Update 653** (not a feed downgrade), with the Web 650 bundle SHA-256 `9b1e5312bac06f55ed5de3f175ae7f083b15ee88790b489895755d6f99c7891f`.
 - Safety backup branch: `backup/pre-rollback-web650-2026-12-09`, created from the pre-rollback Main state. Feature branch: `fix/restore-web650-rollback-web653`.
 - APK remains My Diary **1.0.232 / versionCode 231**. No APK build, signing, or release is part of this rollback. No MUAZZIN project files are touched.
-- **Phone Test: PENDING.** After Web Update 653 is published and received through Me → Check for Update, user must confirm the Note Title/Name and large Detail image Save/Share behaviour matches Web 650. Do not mark PASS before explicit user confirmation.
+- Web publisher workflow **#950 / run 48138666791 completed SUCCESS**. The workflow verified the source/mirror/checksum and confirmed the restored Web 650 bundle is already synchronized. `web-source/index.html` and `diary-web/index.html` have identical Git blob SHA `abf4db00af1accc73b19c297e73b14f83c510406`; `latest.json` advertises Web Update **653** with the Web 650 SHA-256 `9b1e5312bac06f55ed5de3f175ae7f083b15ee88790b489895755d6f99c7891f`.
+- **Phone Test: PENDING.** After Web Update 653 is received through Me → Check for Update, user must confirm the Note Title/Name and large Detail image Save/Share behaviour matches Web 650. Do not mark PASS before explicit user confirmation. and received through Me → Check for Update, user must confirm the Note Title/Name and large Detail image Save/Share behaviour matches Web 650. Do not mark PASS before explicit user confirmation.
 
 ---
 
