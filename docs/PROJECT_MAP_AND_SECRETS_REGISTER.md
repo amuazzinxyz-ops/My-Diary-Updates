@@ -1,11 +1,11 @@
-# My Diary — Remove Duplicate Empty-Card Prompts Below World Clock Country Searches — Web Update 638 — Phone Test Pending — 2026-12-08
+# My Diary — Remove Duplicate Empty-Card Prompts Below World Clock Country Searches — Web Update 638 — Phone Test PASS — 2026-12-08
 
 - User confirmed the exact target: remove only the repeated first/second-country instruction text rendered again in the empty comparison cards below the two lower World Clock Country Time Difference search boxes.
 - In `web-source/index.html`, removed the empty-selection prompt branch from `renderCountryTimeComparison()`. Empty comparison cards are no longer rendered until a country is selected; this prevents blank bordered cards as well as duplicate text. Both in-box placeholders remain unchanged. Country search input handlers, suggestions, no-match feedback, country selection, selected-country live time cards, and the time-difference calculation remain intact.
 - Synchronized `diary-web/index.html` byte-for-byte with `web-source/index.html`. Updated `latest.json` to Web Update 638 with UTF-8 SHA-256 `4376aa2d2dc268479fdbd657d576b82d16183d614d69d47eb680d26a0f11a16e`.
 - Safety backup branch: `backup/pre-remove-world-clock-empty-card-prompts-web637-2026-12-08`. Feature branch: `fix/remove-duplicate-world-clock-card-prompts-web638-2026-12-08`. APK remains My Diary 1.0.232 / versionCode 231; no APK build, signing, or release. No native Android source, saved data, PIN, notes, photos, unrelated Diary features, or MUAZZIN files changed.
 - Static checks: both lower input placeholders are retained; duplicate empty-card prompt branch is absent; both country search event handlers and selected-country comparison/time rendering remain in place. Source/mirror equality and release checksum are to be re-verified after the PR merge/publish workflow.
-- **Phone Test: PENDING.** Do not mark PASS until the user checks for Web Update 638 and confirms the duplicate text is gone while both country search boxes still work.
+- **Phone Test: PASS — user-confirmed on 2026-12-08.** User explicitly confirmed that Web Update 638 passed the phone test. This records the user's confirmation; no additional test details are inferred.
 
 ---
 
