@@ -7,8 +7,8 @@
   "sha256": "df7ae9b434e017883ca448a78434d76d44294614bdcc4ea539835b35912c7a61",
   "releaseNotes": "My Diary 1.0.232: update over My Diary 1.0.231 / Web Update 601. Includes the complete cumulative published Diary web bundle through Web Update 601, including Web Updates 570–601. Retains existing native Smart Reminder schedules, app package identity, signing certificate, PINs, notes, photos, widgets, and saved data.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 652,
+  "webVersion": 653,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "91d66726b733e9009c0560795e1dab3ffd3d79660c54121c4233e4b529250914",
-  "webReleaseNotes": "Web Update 652: Fix the saved large Detail image preview turning blue after Web 651. Corrected the width and height percentage conversion so the saved preview retains the editor's selected zoom and position. The Note Title/Name box, Detail editor, Share renderer, and saved data format are unchanged."
+  "webSha256": "9b1e5312bac06f55ed5de3f175ae7f083b15ee88790b489895755d6f99c7891f",
+  "webReleaseNotes": "Web Update 653: Restore the exact Web Update 650 web bundle after the rejected Web Updates 651 and 652. This forward update returns the Note Title/Name and large Detail image preview/share behaviour to the Web 650 baseline. Web 651/652 remain in Git history for audit and recovery; active source and mirror are restored. No APK, PIN, saved notes/photos, or native app changes."
 }
