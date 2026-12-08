@@ -1893,7 +1893,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
   var countryTimeOutput=el('div',{id:'diaryWorldClockCountryResult'});
   countryTimeOutput.style.cssText='display:flex;flex-direction:column;gap:8px;margin-top:9px;';
   countryTimePanel.appendChild(countryTimeOutput);
-  worldClockControls.appendChild(countryTimePanel);
+  /* Web 631: the two lower Country Time Difference search controls are intentionally removed; retain the main World Clock search and all other tools. */
   function renderCountryTimeComparison(){
    if(!countryTimeOutput)return;
    countryTimeOutput.replaceChildren();
