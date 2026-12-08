@@ -1,3 +1,16 @@
+# My Diary — Add Voice Diary Recording Beside the Existing Photo Option — Web Update 645 — Phone Test Pending — 2026-12-08
+
+- User approved adding a separate **🎙️ Voice Diary** option inside the existing Diary Entry editor, beside the existing Photo option. The original title/text writing fields and Photo button remain in place.
+- Added browser-based audio recording with explicit microphone permission, Record/Stop controls, playback, remove-before-save, a 2-minute recording limit, and an 8 MB per-recording limit. Voice-only notes are accepted and identified in the saved-note list.
+- Voice audio is stored as Blob records in a separate IndexedDB database (`myDiaryVoiceClips`), not in the existing localStorage note JSON, to avoid filling the existing text/photo storage quota. The existing note record stores only a small `voiceClip` flag.
+- Added Voice Diary audio to the existing automatic local safety snapshot and the existing JSON Backup/Restore flow (backup schema version 5). Import validates the audio data and stores it separately; export stops if a note marked as having audio cannot be read, rather than silently omitting it. Permanent deletion removes its audio, with a restore attempt if the Trash update fails. Existing notes without audio continue through the old save path.
+- No existing text, Photo, PIN, favourites, notes, documents, memories, calendar, reminders, saved records, app identity, native Android source, APK, or MUAZZIN files were intentionally changed. This is a web-only implementation; no APK build/sign/release has been performed.
+- Safety backup branch: `backup/pre-voice-diary-web644-2026-12-08`. Feature branch: `feature/voice-diary-web645-2026-12-08`. Candidate source Git blob SHA: `301ec8e168b2825f5be7a5245a0903648bdab715`.
+- Static JavaScript syntax compilation: **PASS** for the main Diary script. This is source-level validation only; microphone access, recording playback, save/reopen, Backup/Restore, and installed-Android-WebView permission behavior still require a real phone test.
+- **Phone Test: PENDING.** Specifically verify that the installed My Diary app grants microphone permission, records and plays audio, saves it with the text/photo entry (or as a voice-only note), reopens it, and includes the recording in Backup/Restore. If the installed Android WebView denies microphone access, native Android microphone permission handling may need a separate APK update; no such APK change has been made yet.
+
+---
+
 # My Diary — Restore Today’s Date After Cancelling Edits in My Documents and My Memories — Web Update 644 — Phone Test PASS — 2026-12-08
 
 - User reported that editing an entry in My Documents or My Memories works, but tapping × to cancel clears the form and leaves the Date field blank. Re-entering the section shows today’s date again.
