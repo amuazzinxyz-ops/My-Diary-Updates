@@ -1,3 +1,14 @@
+# My Diary — Restore Original World Clock Country Controls — Web Update 633 — Phone Test Pending — 2026-12-08
+
+- Corrected the Web 632 mistake by restoring both original Country Time Difference country-search controls: `createCountryTimeControl(0)` and `createCountryTimeControl(1)`. Their search suggestions, country selection, local-time display, and time-difference calculation are restored.
+- The upper/main World Clock city-and-country search remains unchanged. The Country Time Difference panel remains visible. Only `web-source/index.html` was changed in the corrective PR; no other Diary feature, saved data, native Android source, APK, or MUAZZIN file was changed.
+- Safety backup branch: `backup/pre-restore-country-controls-web632-2026-12-08`. Fix branch: `fix/restore-country-controls-original-web632-2026-12-08`. PR #755 merged to Main as `a58a45958550fda9109eebd6d3a66ecda1817931` (1 insertion, 1 deletion).
+- Web-only publisher workflow #924 completed SUCCESS. It published Web Update 633. `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `bd84fb1e567fa8c5233d094c74ea699b60623c4e`). Published UTF-8 SHA-256 is `cc7f52a087087f03cbd1cd6b69179ba45ae4b96d16579c3a5b115dbde398f43b`; this matches the original Web 630 bundle because the corrective change restores that original code.
+- `latest.json` advertises Web Update 633 with the same SHA-256. APK remains My Diary 1.0.232 / versionCode 231, unchanged.
+- **Phone Test: PENDING.** Do not mark PASS until the user receives Web Update 633 and confirms both lower country searches work again and the main World Clock search remains unchanged.
+
+---
+
 # My Diary — World Clock Search Preserved; Remove Only Two Lower Country Controls — Web Update 632 — Phone Test Pending — 2026-12-08
 
 - Corrected the previous Web 631 scope mistake. Restored the Country Time Difference panel insertion into World Clock controls; removed only the two lower country-search control invocations (the controls labelled “Pehla country search karein” and “Doosra country search karein”). The main/upper World Clock search input and its city/country matching code were not changed.
