@@ -1,3 +1,16 @@
+# My Diary — Match Saved Large Detail Image Preview Zoom — Web Update 651 — Phone Test Pending — 2026-12-09
+
+- User reported that the large Detail image looked slightly more zoomed after Save, while Share retained the selected zoom. The Note Title/Name box was already correct and was explicitly not to be changed.
+- Rechecked Main source and confirmed the editor saves the Detail field's actual viewport dimensions in `detailTextLayout.fieldWidth` and `fieldHeight`. The saved-note Detail preview was recalculating its background image size from the preview box's different dimensions, causing the slight crop/zoom difference.
+- Narrow web-only correction: the saved-note large Detail image preview now uses the saved editor viewport geometry when calculating image scale. Older notes without saved dimensions retain the existing fallback.
+- The large Detail editor itself, Share canvas rendering, Note Title/Name box, image position controls, save format/data, attached Photo, and unrelated Diary features were not changed. Only `web-source/index.html` changed in PR #780 (3 additions, 3 deletions); the safety backup branch is `backup/pre-detail-preview-zoom-web650-2026-12-09`.
+- PR #780 merged to Main as `b323894dc84012412d01837d61c4dff74f017467`. Both inline JavaScript blocks passed syntax parsing. PR diff confirmed only `web-source/index.html` changed.
+- Web publisher workflow run `48134727908` completed **SUCCESS**. Published **Web Update 651**. `web-source/index.html` and `diary-web/index.html` have the same Git blob SHA `775b3413375f76f16242c188141557f46bc3a5b4`. `latest.json` advertises Web Update 651 with SHA-256 `fba6223ff55d94252a49e246e164bd538c7eff5d1b1913103765b785720b7c43`.
+- APK remains My Diary **1.0.232 / versionCode 231**. No APK build, signing, or release was performed. No MUAZZIN files were accessed or changed.
+- **Phone Test: PENDING.** User must receive Web Update 651 through Me → Check for Update and compare the saved large Detail image preview against the editor and Share. Do not mark PASS until the user confirms.
+ 
+---
+
 # My Diary — Share Note Title Box Uses Saved Editor Size — Web Update 650 — Phone Test Pending — 2026-12-09
 
 - User authorized a narrow correction after confirming that the Name/Note Title box appeared larger in Share than in the editor, leaving an unwanted gap below.
