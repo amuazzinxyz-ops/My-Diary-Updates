@@ -1,3 +1,16 @@
+# My Diary — Preserve Scroll Position on Favourite Toggles in Four Me Sections — Web Update 642 — Phone Test Pending — 2026-12-08
+
+- User reported that after repeatedly favouriting/unfavouriting entries, the screen unexpectedly jumps and exposes the New Entry form. The affected sections are My Kharcha, My Udhaar Hisaab, Personal Calendar, and Smart Reminder.
+- Changed only `web-source/index.html`: the four sections' inline Favourite buttons and long-press/context-menu Favourite action now preserve the Me feature modal's current scroll position during the asynchronous list refresh. The old list remains present until the refreshed records are ready; after the rebuild and search filtering, the prior modal `scrollTop` is restored. Ordinary rendering paths without this optional Favourite flag remain unchanged.
+- My Documents and My Memories regular Favourite behavior remains unchanged. No edits were made to totals, outstanding balances, payment handling, edit/delete logic, PDF selection, search matching, calendar alarm scheduling/cancellation, Smart Reminder scheduling/ringtone, PIN, saved records, notes, photos, native Android source, APK, or MUAZZIN.
+- Pre-change Web 641 safety backup branch: `backup/pre-favourite-scroll-preserve-web641-2026-12-08`. Feature branch: `fix/favourite-scroll-preserve-four-sections-web642-2026-12-08`. PR #766 merged to Main as `e7e051dd202f8e05599d6487469121067bbfd006`.
+- JavaScript syntax check: both inline script blocks parsed successfully. Static checks confirmed the Favourite-only optional scroll-preservation path, deferred list rebuild, scroll restoration after success/failure, and unchanged bulk-select path. This is source-level validation, not a browser/device test.
+- Web-only publisher workflow #933 / run ID `48055077959` completed **SUCCESS**. Published **Web Update 642**. `web-source/index.html` and `diary-web/index.html` are byte-for-byte identical (Git blob SHA `60171ea32155eb3d086b0c127dfad98f2cb097e4`). Published UTF-8 SHA-256: `59257a964a765501263b455fdfca337d26a53837bbac2bc3cadc518afa256e63`. `latest.json` advertises Web Update 642 with the same checksum.
+- APK remains My Diary **1.0.232 / versionCode 231**, unchanged. No APK build, signing, or release was performed.
+- **Phone Test: PENDING.** Do not mark PASS until the user installs Web Update 642 through Me → Check for Update and confirms repeated Favourite/Unfavourite in all four sections no longer jumps to the New Entry form, and their other functions still work. If the test fails, restore the saved Web 641 baseline from the backup branch as a new forward web update.
+
+---
+
 # My Diary — My Kharcha Favourite Status Matches My Udhaar Hisab — Web Update 641 — Phone Test PASS — 2026-12-08
 
 - User requested that My Kharcha Favourite behave like My Udhaar Hisab. Changed only the two Favourite-success status handlers (the inline ⭐ Favourite button and the card action-menu Favourite item): both now suppress the “Save ho gaya” status text for `kind==='kharcha'`, matching the existing Udhaar behavior.
