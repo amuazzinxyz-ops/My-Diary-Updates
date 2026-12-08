@@ -3153,6 +3153,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
       window.__diaryActiveReminderForm=null;
      }
      if((kind==='kharcha'||kind==='udhaar')&&date)date.value=meFeatureToday();
+     if((kind==='documents'||kind==='memories')&&date)date.value=meFeatureToday();
      meFeatureStatus.textContent='';
     });
    }else form.appendChild(submit);
