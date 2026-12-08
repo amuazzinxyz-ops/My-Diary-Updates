@@ -1,3 +1,18 @@
+# My Diary — Share Note Title Box Uses Saved Editor Size — Web Update 650 — Phone Test Pending — 2026-12-09
+
+- User authorized a narrow correction after confirming that the Name/Note Title box appeared larger in Share than in the editor, leaving an unwanted gap below.
+- Rechecked the current Main source and confirmed the Share title panel had a 430px minimum height while the editor's actual Note Title viewport dimensions were already saved in `coverTextLayout.fieldWidth` and `fieldHeight`. The title image renderer also applied an extra cover-scale pass that could enlarge the image beyond the saved editor zoom.
+- Web-only correction in `web-source/index.html`:
+  - Share title panel height is now scaled from the saved editor width/height, preserving the same viewport aspect ratio. Older notes without saved dimensions retain the prior fallback.
+  - Removed only the extra second scaling pass from the dedicated Title image renderer so the selected zoom is retained.
+  - The large Detail text box renderer/call, generic `drawImageCover`, attached Photo renderer, save format, and all other features remain unchanged.
+- Safety backup branch: `backup/pre-title-box-share-height-web649-2026-12-09`. Superseded initial PR #778 was closed without merging because Main had advanced; final feature branch was based on current Main. PR #779 merged as `6c90f48ed0e8c42092c0004e61f03d2ad1e9f434`.
+- PR diff: only `web-source/index.html` changed (10 additions, 4 deletions). Both inline JavaScript blocks passed syntax parsing. Static compare confirms only one file changed; this is not a visual or device test.
+- Published Web Update 650 by synchronizing `diary-web/index.html` with `web-source/index.html` and updating `latest.json`. Web bundle SHA-256: `9b1e5312bac06f55ed5de3f175ae7f083b15ee88790b489895755d6f99c7891f`. APK remains 1.0.232 / versionCode 231; no APK build, signing, or release was performed. No MUAZZIN files were changed.
+- Phone Test: PENDING. User must receive Web Update 650 through Me → Check for Update and test the Note Title image and box height in Share. Do not mark PASS until the user confirms.
+
+---
+
 # My Diary — Fix Share Image Zoom in Note Title Box Only — Web Update 649 — Phone Test Pending — 2026-12-08
 
 - User reported that the image in the Note Title/Cover box did not retain the zoom/position chosen in the editor when shared. User explicitly instructed: fix only the Note Title box and do not touch the large Detail text box.
