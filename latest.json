@@ -10,5 +10,5 @@
   "webVersion": 648,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "5f0bfb76a51152bb970c9acf8f285bf031b3d4657b7bd9febcbe51575e6dd490",
-  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
+  "webReleaseNotes": "My Diary Web Update 648: aligns Cover/Detail image positioning with editor CSS positions, saves attached-photo preview geometry for matching pan/zoom in Share, and improves saved text wrapping. Web-only; APK unchanged."
 }
