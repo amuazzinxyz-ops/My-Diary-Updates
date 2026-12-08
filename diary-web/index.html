@@ -4655,6 +4655,21 @@ if(patternPanel)box.appendChild(patternPanel);
    var left=x+(w-imageW)*(colour.posX/100),top=y+(h-imageH)*(colour.posY/100);
    ctx.drawImage(im,left,top,imageW,imageH);
   }
+  /* Title box only: retain the editor's saved viewport geometry when composing Share.
+     Detail continues to use drawImageCover unchanged. */
+  function drawTitleImageCover(ctx,im,x,y,w,h,colour,referenceWidth,referenceHeight){
+   if(!im){drawImageCover(ctx,null,x,y,w,h,colour);return;}
+   colour=cleanDiaryColour(colour);
+   var refW=Math.max(1,Number(referenceWidth)||360),refH=Math.max(1,Number(referenceHeight)||80);
+   var editorScale=Math.max(refW/im.width,refH/im.height)*1.6*colour.zoom;
+   var scale=editorScale*(w/refW);
+   /* A different Share card ratio may require a little extra cover, but never less
+      than the zoom selected in the saved title editor. */
+   scale=Math.max(scale,w/im.width,h/im.height);
+   var imageW=im.width*scale,imageH=im.height*scale;
+   var left=x+(w-imageW)*(colour.posX/100),top=y+(h-imageH)*(colour.posY/100);
+   ctx.drawImage(im,left,top,imageW,imageH);
+  }
   function drawAttachedImage(ctx,im,x,y,w,h,colour,referenceWidth,metrics){
    if(!im){drawImageCover(ctx,null,x,y,w,h,colour);return;}
    colour=cleanDiaryColour(colour);
@@ -4679,9 +4694,9 @@ if(patternPanel)box.appendChild(patternPanel);
    if(theme){ctx.strokeStyle=theme.accent;ctx.lineWidth=Math.max(1,2*ratio*zoom);ctx.strokeRect(left+8*ratio*zoom,top+8*ratio*zoom,Math.max(1,outerW*zoom-16*ratio*zoom),Math.max(1,outerH*zoom-16*ratio*zoom));}
    ctx.restore();
   }
-  function drawPanel(ctx,im,x,y,w,h,caption,isTitle,fieldStyle,colour,imageMode,referenceWidth,photoMetrics){
+  function drawPanel(ctx,im,x,y,w,h,caption,isTitle,fieldStyle,colour,imageMode,referenceWidth,photoMetrics,titleImageGeometry){
    ctx.save();ctx.beginPath();ctx.roundRect(x,y,w,h,26);ctx.clip();
-   if(imageMode==='attached')drawAttachedImage(ctx,im,x,y,w,h,colour,referenceWidth,photoMetrics);else drawImageCover(ctx,im,x,y,w,h,colour);
+   if(imageMode==='attached')drawAttachedImage(ctx,im,x,y,w,h,colour,referenceWidth,photoMetrics);else if(imageMode==='title')drawTitleImageCover(ctx,im,x,y,w,h,colour,titleImageGeometry&&titleImageGeometry.width,titleImageGeometry&&titleImageGeometry.height);else drawImageCover(ctx,im,x,y,w,h,colour);
    colour=cleanDiaryColour(colour);var pamphlet=diaryPamphletStyle(colour.template);if(pamphlet){ctx.fillStyle=pamphlet.base;ctx.globalAlpha=im?0.42:1;ctx.fillRect(x,y,w,h);ctx.globalAlpha=1;}else if(colour.mode!=='none'){if(colour.mode==='gradient'){var cg=ctx.createLinearGradient(x,y,x+w,y+h);cg.addColorStop(0,colour.first);cg.addColorStop(1,colour.second);ctx.fillStyle=cg;}else ctx.fillStyle=colour.first;ctx.globalAlpha=im?0.32:1;ctx.fillRect(x,y,w,h);ctx.globalAlpha=1;}
    if(im){var shade=ctx.createLinearGradient(0,y,0,y+h);shade.addColorStop(0,'rgba(0,0,0,.34)');shade.addColorStop(.45,'rgba(0,0,0,.25)');shade.addColorStop(1,'rgba(0,0,0,.18)');ctx.fillStyle=shade;ctx.fillRect(x,y,w,h);}
    var value=String(caption||' '),rtl=/[\u0590-\u08ff]/.test(value),size,lineH,insetL,insetR,tx,ty,align;
@@ -4738,7 +4753,7 @@ if(patternPanel)box.appendChild(patternPanel);
    ctx.fillStyle='#45266f';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='900 48px Arial, sans-serif';ctx.fillText('📒  '+(language()==='english'?'MY DIARY':language()==='hindi'?'मेरी डायरी':'MERI DIARY'),W/2,margin+64);
    ctx.restore();
    var y=margin+headerH;
-   drawPanel(ctx,cover,margin,y,panelWidth,coverH,title,true,titleFieldStyle,n.coverColour);y+=coverH+gap;
+   drawPanel(ctx,cover,margin,y,panelWidth,coverH,title,true,titleFieldStyle,n.coverColour,'title',null,{width:n.coverTextLayout&&n.coverTextLayout.fieldWidth,height:n.coverTextLayout&&n.coverTextLayout.fieldHeight});y+=coverH+gap;
    drawPanel(ctx,detail,margin,y,panelWidth,detailH,body||' ',false,bodyFieldStyle,n.detailColour);y+=detailH;
    if(extra){y+=gap;drawPanel(ctx,extra,margin,y,W-2*margin,extraH,'📷',false,null,n.photoColour,'attached',extraReferenceWidth,n.photoPreviewMetrics);y+=extraH;}
    /* Bottom signature is also drawn into the PNG artwork itself. */
