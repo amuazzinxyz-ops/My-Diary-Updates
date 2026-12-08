@@ -1,3 +1,16 @@
+# My Diary — Keep Note Text and Image Positions After Save and Share — Web Update 647 — Phone Test Pending — 2026-12-08
+
+- User requested that note text remain exactly where typed and each image remain exactly where positioned, including zoom and left/right/up/down adjustments, both after saving/reopening and in the composed Share image. All unrelated working Diary features must remain untouched.
+- Confirmed source causes: saved-note display skipped the editor's stored four-side text padding; Share composition read live editor styles instead of the saved note's text layout; Share image crop used a different background-image scale from the editor; the attached photo Share panel did not reproduce the saved preview's contain/translate/scale transform.
+- Targeted web-only correction in `web-source/index.html`: saved text padding is reapplied to the saved display; editor field dimensions are stored with the note's text layout; Share composition uses the saved text layout and formatting rather than current live editor styles; Cover/Detail image zoom matches the editor's 1.6x sizing; attached-photo Share rendering uses the saved preview width and the same pan/zoom transform. No unrelated feature code, existing saved records, PIN, native Android source, APK, or MUAZZIN project was changed.
+- Safety backup branch of the pre-change Web 646 Main: `backup/pre-note-image-text-position-web646-2026-12-08`. Feature branch: `fix/diary-image-text-position-save-share-web647-2026-12-08`. PR #771 merged to Main as `b386af5292ce66a359fb9473ba5a7d58bba9b28f`; PR changed only `web-source/index.html`.
+- Static JavaScript syntax validation: both inline script blocks parsed successfully. This confirms syntax only; it is not a visual browser/device test.
+- Web publisher workflow #939 / run ID `48099485353` completed **SUCCESS**. Published **Web Update 647** with UTF-8 SHA-256 `eac19a092854faf2c5de320351beb9ce12d36aef0308bc7a23cd5356f3337c58`. Post-publish verification confirms `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `0196f132ae1d63245bdcf296b361f80e`); `latest.json` advertises Web Update 647 with the same checksum.
+- APK remains My Diary **1.0.232 / versionCode 231**. No APK build, signing, or release was performed.
+- **Phone Test: PENDING.** User must receive Web Update 647 through Me → Check for Update, then test a note with text and Cover/Detail/attached photo: adjust image zoom and all directions, save, reopen, and share. Confirm that text and each image remain in the same chosen position. Do not mark PASS until the user explicitly confirms.
+
+---
+
 # My Diary — Roll Back Voice Diary and Restore Web Update 644 — Web Update 646 — Phone Test PASS — 2026-12-08
 
 - User explicitly rejected the Voice Diary feature introduced in Web Update 645 and requested that its entire web change be removed, returning to the immediately preceding Web Update 644 behavior.
