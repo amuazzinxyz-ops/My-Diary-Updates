@@ -1,3 +1,13 @@
+# My Diary — Roman Country Time Difference Full-Word Format — Web Update 640 — Phone Test Pending — 2026-12-08
+
+- User approved the exact Roman result format, for example: `India 2 Hours 30 Min Aage Hai Saudi Arabia Se`.
+- Changed only the Roman World Clock country time-difference result formatting: full `Hour`/`Hours`, `Min`, and capitalized `Aage Hai`; the trailing `Se` remains. Singular hour is displayed as `1 Hour`; zero-hour differences show minutes only. English and Hindi formatting remain unchanged.
+- Preserved the comparison calculation, both country searches, country matching/suggestions/selection, live country cards, and all unrelated Diary features. `web-source/index.html` and `diary-web/index.html` are synchronized byte-for-byte. `latest.json` advanced to Web Update 640 with web SHA-256 `872cbc2d900c99ce1df3cc2686fe37f845722aac725cfa07afccb719dade8df8`.
+- Safety backup branch: `backup/pre-roman-country-time-format-web640-2026-12-08`. Feature branch: `fix/roman-country-time-format-web640-2026-12-08`. APK remains My Diary 1.0.232 / versionCode 231; no APK build, signing, or release. No native Android source, saved data, PIN, notes, photos, unrelated Diary features, or MUAZZIN files changed.
+- **Phone Test: PENDING.** Do not mark PASS until the user receives Web Update 640 and confirms the exact result format and both country searches work.
+
+---
+
 # My Diary — Clarify Country Time Difference Direction with “se” — Web Update 639 — Phone Test Pending — 2026-12-08
 
 - User requested that the country time-difference result explicitly end with “se”, so it is clear which country's time the comparison refers to. Roman result now reads, for example, `India 2h 30m aage hai Saudi Arabia se`. Hindi mode uses `से`; English retains its existing grammatically complete `ahead of` wording.

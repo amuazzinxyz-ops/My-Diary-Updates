@@ -1913,7 +1913,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
     var first=countryTimeSelections[0],second=countryTimeSelections[1],delta=worldClockZoneOffset(now,second.zone)-worldClockZoneOffset(now,first.zone),absolute=Math.abs(delta),hours=Math.floor(absolute/60),minutes=absolute%60;
     var difference=el('div',{});difference.style.cssText='padding:10px;border:2px solid #d4af37;border-radius:10px;background:linear-gradient(145deg,#fff8df,#f1dfaa);text-align:center;color:#49350b;font-size:13px;font-weight:1000;line-height:1.5;';
     if(delta===0)difference.textContent=worldClockText('countrySame');
-    else{var amount=(hours?hours+'h ':'')+(minutes?minutes+'m':'');var from=worldClockText('countryFrom');difference.textContent=(delta>0?second.name+' '+amount+' '+worldClockText('countryAhead')+' '+first.name:first.name+' '+amount+' '+worldClockText('countryAhead')+' '+second.name)+(from?' '+from:'');}
+    else{var activeLanguage=language(),amount;if(activeLanguage==='roman'){amount=(hours?hours+(hours===1?' Hour ':' Hours '):'')+(minutes?minutes+' Min':'');}else{amount=(hours?hours+'h ':'')+(minutes?minutes+'m':'');}var aheadText=activeLanguage==='roman'?'Aage Hai':worldClockText('countryAhead'),from=worldClockText('countryFrom');difference.textContent=(delta>0?second.name+' '+amount+' '+aheadText+' '+first.name:first.name+' '+amount+' '+aheadText+' '+second.name)+(from?' '+from:'');}
     countryTimeOutput.appendChild(difference);
    }
   }
