@@ -1,4 +1,4 @@
-# My Diary — Restore Web Update 650 Baseline — Web Update 653 — Phone Test Pending — 2026-12-09
+# My Diary — Restore Web Update 650 Baseline — Web Update 653 — Phone Test PASS — 2026-12-09
 
 - User rejected Web Updates 651 and 652 and explicitly confirmed Web Update 650 as the correct baseline. Restoring the exact Web 650 web source from the verified Web 650 Main state (PR #779 merge commit `6c90f48ed0e8c42092c0004e61f03d2ad1e9f434`).
 - Web 651 and 652 are removed from the active website by restoring the Web 650 source into both `web-source/index.html` and `diary-web/index.html`. Their Git commits/history are retained; no historical commits or branches are deleted.
@@ -6,7 +6,7 @@
 - Safety backup branch: `backup/pre-rollback-web650-2026-12-09`, created from the pre-rollback Main state. Feature branch: `fix/restore-web650-rollback-web653`.
 - APK remains My Diary **1.0.232 / versionCode 231**. No APK build, signing, or release is part of this rollback. No MUAZZIN project files are touched.
 - Web publisher workflow **#950 / run 48138666791 completed SUCCESS**. The workflow verified the source/mirror/checksum and confirmed the restored Web 650 bundle is already synchronized. `web-source/index.html` and `diary-web/index.html` have identical Git blob SHA `abf4db00af1accc73b19c297e73b14f83c510406`; `latest.json` advertises Web Update **653** with the Web 650 SHA-256 `9b1e5312bac06f55ed5de3f175ae7f083b15ee88790b489895755d6f99c7891f`.
-- **Phone Test: PASS — user confirmed on phone on 2026-12-09.** After Web Update 653 is received through Me → Check for Update, user must confirm the Note Title/Name and large Detail image Save/Share behaviour matches Web 650. Do not mark PASS before explicit user confirmation. and received through Me → Check for Update, user must confirm the Note Title/Name and large Detail image Save/Share behaviour matches Web 650. Do not mark PASS before explicit user confirmation.
+- **Phone Test: PASS — user confirmed on phone on 2026-12-09.** Web Update 653 received and tested on the phone; user confirmed the restored Web 650 behaviour.
 
 ---
 
