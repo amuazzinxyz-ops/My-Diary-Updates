@@ -10,5 +10,5 @@
   "webVersion": 645,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "32cf6ec804dc3d4319e60224965782c0407a68b604d198c46b09c69e5bc37cd4",
-  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
+  "webReleaseNotes": "My Diary Web Update 645: Adds Voice Diary beside the existing Photo option, with recording, playback, voice-only notes, and audio included in JSON Backup/Restore. No APK was built. Installed Android WebView microphone permission remains subject to phone testing."
 }
