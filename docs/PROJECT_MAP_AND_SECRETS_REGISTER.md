@@ -1,10 +1,10 @@
-# My Diary — My Kharcha Favourite Status Matches My Udhaar Hisab — Web Update 641 — Phone Test Pending — 2026-12-08
+# My Diary — My Kharcha Favourite Status Matches My Udhaar Hisab — Web Update 641 — Phone Test PASS — 2026-12-08
 
 - User requested that My Kharcha Favourite behave like My Udhaar Hisab. Changed only the two Favourite-success status handlers (the inline ⭐ Favourite button and the card action-menu Favourite item): both now suppress the “Save ho gaya” status text for `kind==='kharcha'`, matching the existing Udhaar behavior.
 - Favourite/unfavourite saving, the Favourite state and ordering, error feedback, and all other My Kharcha/My Udhaar functions remain unchanged. No unrelated Diary feature, saved data, PIN, notes, photos, native Android source, APK, or MUAZZIN file was changed.
 - Synchronized `web-source/index.html` and `diary-web/index.html` byte-for-byte. Advanced `latest.json` to Web Update 641 with UTF-8 SHA-256 `19d3c40b4a8892c699d3b678b8d6396df1b6e7d34121abc32adea51ddc1df4a0`.
 - Safety backup branch: `backup/pre-kharcha-favourite-no-toast-web640-2026-12-08`. Feature branch: `fix/kharcha-favourite-no-success-text-web641-2026-12-08`. APK remains My Diary 1.0.232 / versionCode 231; no APK build, signing, or release.
-- **Phone Test: PENDING.** Do not mark PASS until the user confirms that favouriting and unfavouriting a My Kharcha entry no longer displays “Save ho gaya”, while Favourite still saves and toggles correctly.
+- **Phone Test: PASS — 2026-12-08.** User explicitly confirmed the phone test passed after receiving Web Update 641. This confirmation is recorded as user-reported; no independent device inspection is claimed.
 
 ---
 
