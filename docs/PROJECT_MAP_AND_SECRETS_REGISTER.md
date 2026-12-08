@@ -1,11 +1,11 @@
-# My Diary — Remove Only the Two Hints Below World Clock Search Boxes — Web Update 637 — Phone Test Pending — 2026-12-08
+# My Diary — Remove Only the Two Hints Below World Clock Search Boxes — Web Update 637 — Phone Test PASS — 2026-12-08
 
 - Correction to Web Update 636: the user meant the repeated helper instruction shown **below** each of the two lower World Clock Country Time Difference search boxes, not the placeholder text inside the boxes.
 - Restored both original in-box placeholders (`Pehla country search karein` / `Doosra country search karein`, language-aware via existing text keys).
 - Removed only the helper hint row shown below each search input before a query is entered. Country suggestion list still appears after the user types at least two characters; no-match feedback, country selection, comparison cards, live time display, and time-difference calculation remain unchanged.
 - Synchronized `diary-web/index.html` byte-for-byte with `web-source/index.html`; advanced `latest.json` to Web Update 637 with UTF-8 SHA-256 `92dfff57de0e4116c857889b4ee482f5d1f87bbeaec2e67cd13a972b4edbfddd`.
 - Web Update 636 was published with the wrong target and is superseded by this correction; history is retained. Safety backup: `backup/pre-correct-world-clock-hints-web636-2026-12-08`. Feature branch: `fix/remove-two-lower-world-clock-hints-web637-2026-12-08`. APK remains My Diary 1.0.232 / versionCode 231; no APK build. No other Diary features/data or MUAZZIN files changed.
-- **Phone Test: PENDING.** Wait for user confirmation before marking PASS.
+- **Phone Test: PASS — user-confirmed on 2026-12-08.** User explicitly confirmed Web Update 637 passed on the phone. This records the user's confirmation; no additional test details are inferred.
 
 ---
 
