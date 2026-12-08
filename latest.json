@@ -10,5 +10,5 @@
   "webVersion": 647,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "eac19a092854faf2c5de320351beb9ce12d36aef0308bc7a23cd5356f3337c58",
-  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
+  "webReleaseNotes": "My Diary Web Update 647: keeps saved note text position and Cover, Detail, and attached-photo pan/zoom positions consistent after Save and in the Share image. Web-only; APK unchanged."
 }
