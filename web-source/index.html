@@ -1899,16 +1899,14 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
    countryTimeOutput.replaceChildren();
    var now=new Date(),localeMap={roman:'en-IN',english:'en',hindi:'hi-IN',urdu:'ur-PK',arabic:'ar',bengali:'bn-BD',gujarati:'gu-IN',marathi:'mr-IN',tamil:'ta-IN',telugu:'te-IN'},activeLocale=localeMap[language()]||'en-IN';
    countryTimeSelections.forEach(function(country,index){
+    if(!country)return;
     var card=el('div',{});card.style.cssText='padding:9px 10px;border:1px solid #cbb9df;border-left:4px solid #d4af37;border-radius:10px;background:linear-gradient(145deg,#fff,#f5efff);';
-    if(!country){var prompt=el('small',{},worldClockText(index===0?'countryFirst':'countrySecond'));prompt.style.cssText='font-size:12px;font-weight:800;color:#66527b;';card.appendChild(prompt);}
-    else{
-     var name=el('strong',{},country.name);name.style.cssText='display:block;font-size:14px;font-weight:1000;color:#35145f;';
-     var capital=el('small',{},worldClockText('countryCapital')+': '+country.capital);capital.style.cssText='display:block;margin-top:2px;font-size:11px;font-weight:800;color:#66527b;';
-     var time=el('div',{});time.style.cssText='margin-top:3px;font-size:25px;line-height:1.25;font-weight:1000;color:#24133e;font-variant-numeric:tabular-nums;';
-     var date=el('small',{});date.style.cssText='font-size:11px;font-weight:800;color:#66527b;';
-     try{time.textContent=new Intl.DateTimeFormat(activeLocale,{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true,timeZone:country.zone}).format(now);date.textContent=new Intl.DateTimeFormat(activeLocale,{weekday:'short',day:'2-digit',month:'short',year:'numeric',timeZone:country.zone}).format(now);}catch(err){time.textContent='--:--:--';}
-     card.append(name,capital,time,date);
-    }
+    var name=el('strong',{},country.name);name.style.cssText='display:block;font-size:14px;font-weight:1000;color:#35145f;';
+    var capital=el('small',{},worldClockText('countryCapital')+': '+country.capital);capital.style.cssText='display:block;margin-top:2px;font-size:11px;font-weight:800;color:#66527b;';
+    var time=el('div',{});time.style.cssText='margin-top:3px;font-size:25px;line-height:1.25;font-weight:1000;color:#24133e;font-variant-numeric:tabular-nums;';
+    var date=el('small',{});date.style.cssText='font-size:11px;font-weight:800;color:#66527b;';
+    try{time.textContent=new Intl.DateTimeFormat(activeLocale,{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true,timeZone:country.zone}).format(now);date.textContent=new Intl.DateTimeFormat(activeLocale,{weekday:'short',day:'2-digit',month:'short',year:'numeric',timeZone:country.zone}).format(now);}catch(err){time.textContent='--:--:--';}
+    card.append(name,capital,time,date);
     countryTimeOutput.appendChild(card);
    });
    if(countryTimeSelections[0]&&countryTimeSelections[1]){
