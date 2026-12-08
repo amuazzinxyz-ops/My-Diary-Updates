@@ -1,4 +1,4 @@
-# My Diary — Restore Personal Calendar and Smart Reminder Search Result Position — Web Update 643 — Phone Test Pending — 2026-12-08
+# My Diary — Restore Personal Calendar and Smart Reminder Search Result Position — Web Update 643 — Phone Test PASS — 2026-12-08
 
 - User reported that after Web Update 642, search results in Personal Calendar and Smart Reminder no longer appeared directly below their respective search bars. My Kharcha and My Udhaar Hisaab Favourite-scroll behavior was reported as correct and is not to be disturbed.
 - Source inspection found that the Calendar/Reminder search input handler relied on `meFeatureSearchPanel`, but `meFeatureTools(kind)` did not assign those two sections' own search-tools wrapper to that variable. It could therefore refer to a stale panel from a different section or no panel at all.
@@ -7,7 +7,7 @@
 - Both inline JavaScript blocks parsed successfully; static check confirmed the Calendar and Reminder search-panel assignment. This is source-level validation, not a real phone/browser test.
 - Web-only publisher workflow #934 / run ID `48057093589` completed **SUCCESS**. Published **Web Update 643**. `web-source/index.html` and `diary-web/index.html` are byte-for-byte identical (Git blob SHA `610a1161b592675ce9e0f1884ff2965ac4138d0a`). Published SHA-256: `ec03e36d96f1dbe98c563e5f9b887674d6ac6522cb770e46204bff9b09a8feaf`. `latest.json` advertises Web Update 643 with the same checksum.
 - APK remains My Diary **1.0.232 / versionCode 231**, unchanged. No APK build, signing, or release was performed.
-- **Phone Test: PENDING.** User must receive Web Update 643 and confirm Calendar/Reminder search results appear directly below their own search bars, and that Favourite toggles still preserve position in all four sections. Do not mark PASS before user confirmation.
+- **Phone Test: PASS — user-confirmed on 2026-12-08.** User instructed that the Phone Test PASS register be updated after Web Update 643. Record the result as user-confirmed; no additional device diagnostics or detailed test observations were supplied in this message.
 
 ---
 
