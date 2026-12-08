@@ -1,3 +1,14 @@
+# My Diary — World Clock Country Controls Re-delivery — Web Update 634 — Phone Test Pending — 2026-12-08
+
+- Root cause: Web Update 633 restored the exact same HTML bytes as Web Update 630. The published UTF-8 SHA-256 therefore remained `cc7f52a087087f03cbd1cd6b69179ba45ae4b96d16579c3a5b115dbde398f43b`. Phones already containing Web 630 correctly compared equal to the Web 633 target and displayed “Diary pehle se update hai,” so they did not download it again.
+- Minimal correction: added one non-rendering HTML comment to `web-source/index.html` only, producing a distinct bundle checksum while preserving the restored Web 630/633 behavior. No visible UI, JavaScript behavior, data, native Android source, APK, PIN, notes, photos, other Diary feature, or MUAZZIN file was changed.
+- Safety backup branch: `backup/pre-redelivery-web633-2026-12-08`. Feature branch: `fix/force-redelivery-web633-as-web634-2026-12-08`. PR #756 merged to Main as `1e13c758ddbf016e3850e9188589a5a56068e840`.
+- Web-only publisher workflow #925 / run ID `47967267453` completed **SUCCESS**. It published **Web Update 634**. `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `e6b27d9a0adafd012123a60b1e0d9d7ba5517a4a`). Independently verified UTF-8 SHA-256: `98fd8f54c59a51efbc58165b81cb91f28c0b2b5676d692dd0efdadefb673eafc`; `latest.json` advertises Web Update 634 with the same checksum.
+- APK remains My Diary **1.0.232 / versionCode 231**; no APK build, signing, or release was performed.
+- **Phone Test: PENDING.** Ask the user to tap Me → Check for Update and confirm the update downloads/applies, then verify both lower World Clock country searches work. Do not mark PASS until explicit user confirmation.
+
+---
+
 # My Diary — Restore Original World Clock Country Controls — Web Update 633 — Phone Test Pending — 2026-12-08
 
 - Corrected the Web 632 mistake by restoring both original Country Time Difference country-search controls: `createCountryTimeControl(0)` and `createCountryTimeControl(1)`. Their search suggestions, country selection, local-time display, and time-difference calculation are restored.
