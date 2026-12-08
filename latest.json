@@ -7,8 +7,8 @@
   "sha256": "df7ae9b434e017883ca448a78434d76d44294614bdcc4ea539835b35912c7a61",
   "releaseNotes": "My Diary 1.0.232: update over My Diary 1.0.231 / Web Update 601. Includes the complete cumulative published Diary web bundle through Web Update 601, including Web Updates 570–601. Retains existing native Smart Reminder schedules, app package identity, signing certificate, PINs, notes, photos, widgets, and saved data.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 645,
+  "webVersion": 646,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "32cf6ec804dc3d4319e60224965782c0407a68b604d198c46b09c69e5bc37cd4",
-  "webReleaseNotes": "My Diary Web Update 645: Adds Voice Diary beside the existing Photo option, with recording, playback, voice-only notes, and audio included in JSON Backup/Restore. No APK was built. Installed Android WebView microphone permission remains subject to phone testing."
+  "webSha256": "c2782c676f618a033ce7285c39c7af7ebeb509aaa88fcb35591766cf4f5b9d89",
+  "webReleaseNotes": "My Diary Web Update 646: restores the exact Web Update 644 web bundle. Voice Diary from Web Update 645 is removed. No APK build."
 }

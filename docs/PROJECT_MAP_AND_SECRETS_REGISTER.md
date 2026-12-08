@@ -1,3 +1,13 @@
+# My Diary — Roll Back Voice Diary and Restore Web Update 644 — Web Update 646 — Phone Test Pending — 2026-12-08
+
+- User explicitly rejected the Voice Diary feature introduced in Web Update 645 and requested that its entire web change be removed, returning to the immediately preceding Web Update 644 behavior.
+- Restored `web-source/index.html` and `diary-web/index.html` byte-for-byte from the verified safety backup branch `backup/pre-voice-diary-web644-2026-12-08`. Both restored files have Git blob SHA `cbf4b150499293bfde88c819ffcfa56cf27a9bbc`; the restored web SHA-256 is `c2782c676f618a033ce7285c39c7af7ebeb509aaa88fcb35591766cf4f5b9d89`, matching the pre-645 Web 644 baseline recorded in the backup `latest.json`.
+- Published as forward-only **Web Update 646** so devices already on Web 645 can receive the rollback through Check for Update. Web Update 645 history and its backup branch are retained; no history or branches are deleted.
+- This rollback removes the Voice Diary UI/recording implementation and restores the exact Web 644 web files. APK remains My Diary 1.0.232 / versionCode 231; no APK build, signing, or release was performed. No MUAZZIN files or project were accessed or changed.
+- **Phone Test: PENDING.** User must receive Web Update 646 through Me → Check for Update and confirm the Diary editor is back to the Web 644 layout, with the original text and Photo options and no Voice Diary option. Do not mark PASS until user confirmation.
+
+---
+
 # My Diary — Add Voice Diary Recording Beside the Existing Photo Option — Web Update 645 — Phone Test Pending — 2026-12-08
 
 - User approved adding a separate **🎙️ Voice Diary** option inside the existing Diary Entry editor, beside the existing Photo option. The original title/text writing fields and Photo button remain in place.
