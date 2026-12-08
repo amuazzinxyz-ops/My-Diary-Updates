@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 637,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "92dfff57de0e4116c857889b4ee482f5d1f87bbeaec2e67cd13a972b4edbfddd",
+  "webSha256": "da965dfa7fdfb2f2f9be25c1e6910e3f260b8b475cad83271d9f090150024066",
   "webReleaseNotes": "Web Update 637 corrects World Clock Country Time Difference instructions: restores the two search-box placeholders and removes only the repeated hint text shown below each of the two search boxes. Country search suggestions appear after typing; selection and time comparison remain unchanged. Supersedes mistaken Web Update 636. APK and all other Diary features unchanged."
 }
