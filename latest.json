@@ -10,5 +10,5 @@
   "webVersion": 632,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "d0157a5b406fa7ebe520ca05012270b4e6f56ca53e098ff5f802912d31c6cded",
-  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
+  "webReleaseNotes": "Web Update 632: Restores the Country Time Difference panel and removes only its two lower country-search controls. The main/upper World Clock city and country search remains unchanged. No other Diary feature or APK was changed."
 }
