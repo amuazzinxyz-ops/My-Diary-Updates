@@ -1,4 +1,4 @@
-# My Diary — Keep Note Text and Image Positions Consistent in Save and Share — Web Update 648 — Phone Test Pending — 2026-12-08
+# My Diary — Keep Note Text and Image Positions Consistent in Save and Share — Web Update 648 — Phone Test PASS — 2026-12-08
 
 - User asked for Cover image, Detail image, attached Photo, and written text to remain in the exact position set by the user, with no unintended left/right/up/down movement after Save, reopen, or Share. The user explicitly instructed that unrelated working features must not be damaged.
 - Rechecked the live Web 647 source and found that the Share crop for Cover/Detail clamped saved background-position percentages to 0–100%, even though the editor allows positions outside that range. This could move an image after Share. The attached-photo Share panel also estimated the image frame using a fixed height instead of the actual editor preview geometry. Share text wrapping split at arbitrary characters rather than preferring the editor's normal word-break opportunities.
@@ -10,7 +10,7 @@
 - Static JavaScript syntax validation: both inline script blocks parsed successfully. Static regression checks confirmed the unbounded CSS crop-position path, attached-photo geometry capture/use, saved text-layout use, and that only `web-source/index.html` changed.
 - Web publisher workflow #941 / run ID `48103509404` completed **SUCCESS**. Published **Web Update 648**. `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `829179346bb27ec3211c2a74d435553644e84724`). `latest.json` advertises Web Update 648 with SHA-256 `5f0bfb76a51152bb970c9acf8f285bf031b3d4657b7bd9febcbe51575e6dd490`.
 - APK remains My Diary **1.0.232 / versionCode 231**. No APK build, signing, or release was performed. No native Android source, saved user records, PIN, unrelated Diary features, or MUAZZIN project files were changed.
-- **Phone Test: PENDING.** Static checks are not a visual phone test and do not prove pixel-perfect alignment on the installed app. After receiving Web Update 648, verify Cover and Detail images moved in all directions and zoomed; attached Photo moved/zoomed; title and body text with multiple lines/spaces; then Save, reopen, and Share. Record PASS only after the user explicitly confirms the phone test.
+- **Phone Test: PASS — user-confirmed on 2026-12-08.** User explicitly confirmed “Good 👍👍👍” and instructed “Phone Test Pass Register Update Karo” after testing Web Update 648 on the phone. Record the Web 648 text/image position consistency fix as user-confirmed PASS. No additional device diagnostics or unreported test details are inferred.
 
 ---
 
