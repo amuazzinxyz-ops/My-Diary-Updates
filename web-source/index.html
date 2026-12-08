@@ -4618,13 +4618,14 @@ if(patternPanel)box.appendChild(patternPanel);
   function loadImage(data){return new Promise(function(resolve){if(!data){resolve(null);return;}var im=new Image();im.onload=function(){resolve(im)};im.onerror=function(){resolve(null)};im.src=data;});}
   /* Read the real editor field styling so text on an image is shared at the
      same alignment, inset, font size and vertical starting position as typed. */
-  function readImageFieldStyle(id,value,format){
-   var field=document.getElementById(id),cs=field&&window.getComputedStyle?window.getComputedStyle(field):null;
-   var fieldWidth=field?(field.clientWidth||field.getBoundingClientRect().width||0):0;
-   var width=fieldWidth||Math.max(240,(window.innerWidth||408)-48),size=Number(format&&format.size)||18;
-   var firstStrong=String(value||'').match(/[\u0590-\u08ffA-Za-z\u0900-\u097f]/),direction=firstStrong&&/[\u0590-\u08ff]/.test(firstStrong[0])?'rtl':'ltr';
-   if(cs&&cs.direction==='rtl'&&field&&String(field.value||'')===String(value||''))direction='rtl';
-   return {width:width,textAlign:cs&&cs.textAlign||'start',direction:direction,fontFamily:format&&format.family||cs&&cs.fontFamily||'Arial, sans-serif',fontWeight:format&&format.bold?'900':'400',fontSize:size,lineHeight:size*(id==='diaryMyNotesText'?1.55:1.2),paddingLeft:cs?(parseFloat(cs.paddingLeft)||12):12,paddingRight:cs?(parseFloat(cs.paddingRight)||12):12,paddingTop:cs?(parseFloat(cs.paddingTop)||12):12,textIndent:cs?(parseFloat(cs.textIndent)||0):0,letterSpacing:cs&&cs.letterSpacing||'0px',verticalAlign:id==='diaryMyNotesTitle'?'middle':'top'};
+  function readImageFieldStyle(id,value,format,savedLayout){
+   var field=document.getElementById(id),cs=field&&window.getComputedStyle?window.getComputedStyle(field):null,layout=savedLayout&&typeof savedLayout==='object'?savedLayout:{};
+   var liveWidth=field?(field.clientWidth||field.getBoundingClientRect().width||0):0;
+   var width=Number(layout.fieldWidth)>0?Number(layout.fieldWidth):(liveWidth||Math.max(240,(window.innerWidth||408)-48)),size=Number(format&&format.size)||18;
+   var firstStrong=String(value||'').match(/[\u0590-\u08ffA-Za-z\u0900-\u097f]/),direction=layout.direction|| (firstStrong&&/[\u0590-\u08ff]/.test(firstStrong[0])?'rtl':'ltr');
+   function metric(key,fallback){var v=Number(layout[key]);return isFinite(v)?v:(cs?(parseFloat(cs[key.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase();})])||fallback):fallback);}
+   var savedLineHeight=Number(layout.lineHeight);
+   return {width:width,textAlign:layout.textAlign||cs&&cs.textAlign||'start',direction:direction,fontFamily:format&&format.family||cs&&cs.fontFamily||'Arial, sans-serif',fontWeight:format&&format.bold?'900':'400',fontSize:size,lineHeight:isFinite(savedLineHeight)&&savedLineHeight>0?savedLineHeight:size*(id==='diaryMyNotesText'?1.55:1.2),paddingLeft:metric('paddingLeft',12),paddingRight:metric('paddingRight',12),paddingTop:metric('paddingTop',12),textIndent:metric('textIndent',0),letterSpacing:isFinite(Number(layout.letterSpacing))?Number(layout.letterSpacing)+'px':cs&&cs.letterSpacing||'0px',wordSpacing:metric('wordSpacing',0),verticalAlign:layout.verticalAlign|| (id==='diaryMyNotesTitle'?'middle':'top')};
   }
   function wrapLines(ctx,value,maxWidth){
    /* Keep every typed space and explicit newline. Splitting on /\s+/ used to
@@ -4648,7 +4649,7 @@ if(patternPanel)box.appendChild(patternPanel);
   }
   function drawImageCover(ctx,im,x,y,w,h,colour){
    if(!im){var g=ctx.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,'#fffaf0');g.addColorStop(1,'#e8f2e8');ctx.fillStyle=g;ctx.fillRect(x,y,w,h);return;}
-   colour=cleanDiaryColour(colour);var scale=Math.max(w/im.width,h/im.height)*colour.zoom,sw=w/scale,sh=h/scale,sx=(im.width-sw)*(colour.posX/100),sy=(im.height-sh)*(colour.posY/100);sx=Math.max(0,Math.min(im.width-sw,sx));sy=Math.max(0,Math.min(im.height-sh,sy));ctx.drawImage(im,sx,sy,sw,sh,x,y,w,h);
+   colour=cleanDiaryColour(colour);var scale=Math.max(w/im.width,h/im.height)*1.6*colour.zoom,sw=w/scale,sh=h/scale,sx=(im.width-sw)*(colour.posX/100),sy=(im.height-sh)*(colour.posY/100);sx=Math.max(0,Math.min(im.width-sw,sx));sy=Math.max(0,Math.min(im.height-sh,sy));ctx.drawImage(im,sx,sy,sw,sh,x,y,w,h);
   }
   function drawPanel(ctx,im,x,y,w,h,caption,isTitle,fieldStyle,colour){
    ctx.save();ctx.beginPath();ctx.roundRect(x,y,w,h,26);ctx.clip();drawImageCover(ctx,im,x,y,w,h,colour);
@@ -4662,6 +4663,7 @@ if(patternPanel)box.appendChild(patternPanel);
     if(align!=='right'&&align!=='center')align='left';
     ctx.font=(fieldStyle.fontStyle==='italic'?'italic ':'')+(fieldStyle.fontWeight||'800')+' '+size+'px '+(fieldStyle.fontFamily||'Arial, sans-serif');
     if('letterSpacing' in ctx)ctx.letterSpacing=fieldStyle.letterSpacing||'0px';
+    if('wordSpacing' in ctx)ctx.wordSpacing=(Number(fieldStyle.wordSpacing)||0)+'px';
     ctx.direction=fieldStyle.direction|| (rtl?'rtl':'ltr');ctx.textAlign=align;ctx.textBaseline='top';
     var indent=(Number(fieldStyle.textIndent)||0)*scale;
     tx=align==='right'?x+w-insetR-indent:align==='center'?x+w/2:x+insetL+indent;
@@ -4684,8 +4686,8 @@ if(patternPanel)box.appendChild(patternPanel);
    var cover=images[0],detail=images[1],extra=images[2],W=1080,margin=54,gap=34;
    var bodyCtx=document.createElement('canvas').getContext('2d');
    var panelWidth=W-2*margin;
-   var titleFieldStyle=readImageFieldStyle('diaryMyNotesTitle',title,coverFormat);Object.assign(titleFieldStyle,{fontSize:coverFormat.size,fontFamily:coverFormat.family,fontWeight:coverFormat.bold?'900':'400',fontStyle:coverFormat.italic?'italic':'normal',textDecoration:coverFormat.underline?'underline':'none',color:coverFormat.colorCustom?coverFormat.color:(cover?'#ffffff':'#172033')});
-   var bodyFieldStyle=readImageFieldStyle('diaryMyNotesText',body,detailFormat);Object.assign(bodyFieldStyle,{fontSize:detailFormat.size,fontFamily:detailFormat.family,fontWeight:detailFormat.bold?'900':'400',fontStyle:detailFormat.italic?'italic':'normal',textDecoration:detailFormat.underline?'underline':'none',color:detailFormat.colorCustom?detailFormat.color:(detail?'#ffffff':'#172033')});
+   var titleFieldStyle=readImageFieldStyle('diaryMyNotesTitle',title,coverFormat,n.coverTextLayout);Object.assign(titleFieldStyle,{fontSize:coverFormat.size,fontFamily:coverFormat.family,fontWeight:coverFormat.bold?'900':'400',fontStyle:coverFormat.italic?'italic':'normal',textDecoration:coverFormat.underline?'underline':'none',color:coverFormat.colorCustom?coverFormat.color:(cover?'#ffffff':'#172033')});
+   var bodyFieldStyle=readImageFieldStyle('diaryMyNotesText',body,detailFormat,n.detailTextLayout);Object.assign(bodyFieldStyle,{fontSize:detailFormat.size,fontFamily:detailFormat.family,fontWeight:detailFormat.bold?'900':'400',fontStyle:detailFormat.italic?'italic':'normal',textDecoration:detailFormat.underline?'underline':'none',color:detailFormat.colorCustom?detailFormat.color:(detail?'#ffffff':'#172033')});
    function measurePanelHeight(value,fieldStyle,isTitle,minHeight){
     var scale=panelWidth/Math.max(1,Number(fieldStyle.width)||360),size=Math.max(18,(Number(fieldStyle.fontSize)||18)*scale),lineH=Math.max(size*1.15,(Number(fieldStyle.lineHeight)||28)*scale);
     var insetL=(Number(fieldStyle.paddingLeft)||12)*scale,insetR=(Number(fieldStyle.paddingRight)||12)*scale;
@@ -4763,6 +4765,7 @@ if(patternPanel)box.appendChild(patternPanel);
   var cs=window.getComputedStyle(field);
   function num(value,fallback,min,max){var n=parseFloat(value);return isFinite(n)?Math.max(min,Math.min(max,n)):fallback;}
   function pick(value,allowed,fallback){return allowed.indexOf(value)>=0?value:fallback;}
+  var rect=field.getBoundingClientRect();
   return {
    paddingTop:num(cs.paddingTop,12,0,120),paddingRight:num(cs.paddingRight,12,0,120),
    paddingBottom:num(cs.paddingBottom,12,0,120),paddingLeft:num(cs.paddingLeft,12,0,120),
@@ -4774,7 +4777,9 @@ if(patternPanel)box.appendChild(patternPanel);
    tabSize:num(cs.tabSize,4,1,16),
    overflowWrap:pick(cs.overflowWrap,['normal','break-word','anywhere'],'anywhere'),
    boxSizing:pick(cs.boxSizing,['border-box','content-box'],'border-box'),
-   verticalAlign:pick(cs.verticalAlign,['top','middle','bottom','baseline'],'top')
+   verticalAlign:pick(cs.verticalAlign,['top','middle','bottom','baseline'],'top'),
+   fieldWidth:Math.max(1,Math.round(field.clientWidth||rect.width||1)),
+   fieldHeight:Math.max(1,Math.round(field.clientHeight||rect.height||1))
   };
  }
  function resetDiaryTextLayout(field){
@@ -4783,11 +4788,11 @@ if(patternPanel)box.appendChild(patternPanel);
  }
  function applyDiaryTextLayout(field,layout,savedDisplay){
   if(!field||!layout||typeof layout!=='object')return;
-  if(!savedDisplay){
-   ['paddingTop','paddingRight','paddingBottom','paddingLeft'].forEach(function(key){
-    var value=Number(layout[key]);if(isFinite(value))field.style.setProperty(key.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase();}),value+'px','important');
-   });
-  }
+  /* Reapply the exact four editor insets on the saved-note display too.
+     Skipping these made the text jump when a note was saved/reopened. */
+  ['paddingTop','paddingRight','paddingBottom','paddingLeft'].forEach(function(key){
+   var value=Number(layout[key]);if(isFinite(value))field.style.setProperty(key.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase();}),value+'px','important');
+  });
   ['letterSpacing','wordSpacing','textIndent','tabSize'].forEach(function(key){
    var value=Number(layout[key]);if(isFinite(value))field.style.setProperty(key.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase();}),value+(key==='tabSize'?'':'px'),'important');
   });
@@ -4804,8 +4809,10 @@ if(patternPanel)box.appendChild(patternPanel);
   var category=document.getElementById('diaryMyNotesCategory').value;
   var coverTextLayout=readDiaryTextLayout(document.getElementById('diaryMyNotesTitle'));
   var detailTextLayout=readDiaryTextLayout(document.getElementById('diaryMyNotesText'));
-  if(found){found.title=title;found.body=body;found.coverTextFormat=cleanDiaryTextFormat(activeCoverTextFormat);found.detailTextFormat=cleanDiaryTextFormat(activeDetailTextFormat);found.coverTextLayout=coverTextLayout;found.detailTextLayout=detailTextLayout;found.category=category;found.photoData=activePhotoData||null;found.coverPhotoData=activeCoverPhotoData||null;found.coverColour=cleanDiaryColour(activeCoverColour);found.detailColour=cleanDiaryColour(activeDetailColour);found.photoColour=cleanDiaryColour(activePhotoColour);found.coverText=activeCoverText||'';found.detailPhotoData=activeDetailPhotoData||null;found.detailText=activeDetailText||'';found.updated=now}
-  else{var id='note-'+now+'-'+Math.random().toString(36).slice(2,9);all.unshift({id:id,title:title,body:body,coverTextFormat:cleanDiaryTextFormat(activeCoverTextFormat),detailTextFormat:cleanDiaryTextFormat(activeDetailTextFormat),coverTextLayout:coverTextLayout,detailTextLayout:detailTextLayout,category:category,photoData:activePhotoData||null,coverPhotoData:activeCoverPhotoData||null,coverColour:cleanDiaryColour(activeCoverColour),detailColour:cleanDiaryColour(activeDetailColour),photoColour:cleanDiaryColour(activePhotoColour),coverText:activeCoverText||'',detailPhotoData:activeDetailPhotoData||null,detailText:activeDetailText||'',created:now,updated:now});activeId=id}
+  var photoPreviewBox=document.getElementById('diaryMyNotesPhotoPreview');
+  var photoPreviewWidth=photoPreviewBox?Math.max(1,Math.round(photoPreviewBox.clientWidth||photoPreviewBox.getBoundingClientRect().width||0)):0;
+  if(found){found.title=title;found.body=body;found.coverTextFormat=cleanDiaryTextFormat(activeCoverTextFormat);found.detailTextFormat=cleanDiaryTextFormat(activeDetailTextFormat);found.coverTextLayout=coverTextLayout;found.detailTextLayout=detailTextLayout;found.category=category;found.photoData=activePhotoData||null;found.coverPhotoData=activeCoverPhotoData||null;found.coverColour=cleanDiaryColour(activeCoverColour);found.detailColour=cleanDiaryColour(activeDetailColour);found.photoColour=cleanDiaryColour(activePhotoColour);found.coverText=activeCoverText||'';found.detailPhotoData=activeDetailPhotoData||null;found.detailText=activeDetailText||'';found.photoPreviewWidth=photoPreviewWidth||found.photoPreviewWidth||0;found.updated=now}
+  else{var id='note-'+now+'-'+Math.random().toString(36).slice(2,9);all.unshift({id:id,title:title,body:body,coverTextFormat:cleanDiaryTextFormat(activeCoverTextFormat),detailTextFormat:cleanDiaryTextFormat(activeDetailTextFormat),coverTextLayout:coverTextLayout,detailTextLayout:detailTextLayout,category:category,photoData:activePhotoData||null,coverPhotoData:activeCoverPhotoData||null,coverColour:cleanDiaryColour(activeCoverColour),detailColour:cleanDiaryColour(activeDetailColour),photoColour:cleanDiaryColour(activePhotoColour),coverText:activeCoverText||'',detailPhotoData:activeDetailPhotoData||null,detailText:activeDetailText||'',photoPreviewWidth:photoPreviewWidth,created:now,updated:now});activeId=id}
   var ok=write(all,requiredNoteIds);if(ok){expandedNoteId=activeId;/* A successful save must return the list to the complete saved-notes view; stale search/category filters can otherwise make an older note look missing. */var savedSearch=document.getElementById('diaryMyNotesSearch');if(savedSearch)savedSearch.value='';var savedCategoryFilter=document.getElementById('diaryMyNotesCategoryFilter');if(savedCategoryFilter)savedCategoryFilter.value='all';showingFavouriteNotes=false;}
   document.getElementById('diaryMyNotesDelete').style.display=activeId?'':'none';
   document.getElementById('diaryMyNotesStatus').textContent=ok?t('saved'):t('storageSaveError');
