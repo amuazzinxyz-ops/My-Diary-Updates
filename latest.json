@@ -7,8 +7,8 @@
   "sha256": "df7ae9b434e017883ca448a78434d76d44294614bdcc4ea539835b35912c7a61",
   "releaseNotes": "My Diary 1.0.232: update over My Diary 1.0.231 / Web Update 601. Includes the complete cumulative published Diary web bundle through Web Update 601, including Web Updates 570–601. Retains existing native Smart Reminder schedules, app package identity, signing certificate, PINs, notes, photos, widgets, and saved data.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 632,
+  "webVersion": 633,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "d0157a5b406fa7ebe520ca05012270b4e6f56ca53e098ff5f802912d31c6cded",
-  "webReleaseNotes": "Web Update 632: Restores the Country Time Difference panel and removes only its two lower country-search controls. The main/upper World Clock city and country search remains unchanged. No other Diary feature or APK was changed."
+  "webSha256": "cc7f52a087087f03cbd1cd6b69179ba45ae4b96d16579c3a5b115dbde398f43b",
+  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
 }
