@@ -1,3 +1,15 @@
+# My Diary — Restore Today’s Date After Cancelling Edits in My Documents and My Memories — Web Update 644 — Phone Test Pending — 2026-12-08
+
+- User reported that editing an entry in My Documents or My Memories works, but tapping × to cancel clears the form and leaves the Date field blank. Re-entering the section shows today’s date again.
+- Root cause confirmed in the live Web 643 source: the cancel handler calls `form.reset()`, then explicitly restores today’s date for Calendar, Smart Reminder, My Kharcha, and My Udhaar, but omitted Documents and Memories.
+- Minimal fix: added one conditional line to the existing cancel handler in `web-source/index.html`: for `kind==='documents'` or `kind==='memories'`, restore `date.value=meFeatureToday()`. No edit/save logic, records, search, favourite, file/photo, PIN, notes, reminder scheduling, other sections, native Android source, APK, or MUAZZIN files were changed.
+- Safety backup branch: `backup/pre-documents-memories-date-reset-web643-2026-12-08`. Feature branch: `fix/documents-memories-cancel-date-today-web644-2026-12-08`.
+- Source UTF-8 SHA-256: `c2782c676f618a033ce7285c39c7af7ebeb509aaa88fcb35591766cf4f5b9d89`. Source edit commit: `0a80f8a14c8385ed6d23479cf7561075c9c8cc1f`. The source and mirror are being synchronized and release metadata advanced to Web Update 644.
+- **Phone Test: PENDING.** Do not mark PASS until the user checks Edit → × in both My Documents and My Memories, confirms today’s date remains visible, and confirms ordinary save/edit still works.
+- Web-only change. APK remains My Diary 1.0.232 / versionCode 231; no APK build, signing, or release. No MUAZZIN project was accessed or changed.
+
+---
+
 # My Diary — Restore Personal Calendar and Smart Reminder Search Result Position — Web Update 643 — Phone Test PASS — 2026-12-08
 
 - User reported that after Web Update 642, search results in Personal Calendar and Smart Reminder no longer appeared directly below their respective search bars. My Kharcha and My Udhaar Hisaab Favourite-scroll behavior was reported as correct and is not to be disturbed.
