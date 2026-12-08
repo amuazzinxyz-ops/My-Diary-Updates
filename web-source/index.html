@@ -1889,7 +1889,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
    input.addEventListener('input',function(){countryTimeSelections[index]=null;refreshCountryTimeOptions(index);renderCountryTimeComparison();});
    wrapper.append(input,results);countryTimePanel.appendChild(wrapper);refreshCountryTimeOptions(index);
   }
-  /* Web 632: omit only the two lower Country Time Difference search controls; preserve the upper World Clock search. */
+  createCountryTimeControl(0);createCountryTimeControl(1);
   var countryTimeOutput=el('div',{id:'diaryWorldClockCountryResult'});
   countryTimeOutput.style.cssText='display:flex;flex-direction:column;gap:8px;margin-top:9px;';
   countryTimePanel.appendChild(countryTimeOutput);
