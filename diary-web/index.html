@@ -1867,7 +1867,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
    var control=countryTimeControls[index];if(!control)return;
    control.results.replaceChildren();
    var query=worldClockNormalizeMainSearch(control.input.value);
-   if(query.length<2){var hint=el('small',{},worldClockText('countryHint'));hint.style.cssText='padding:6px 2px;color:#66527b;font-size:12px;font-weight:800;';control.results.appendChild(hint);return;}
+   if(query.length<2)return;
    var matches=worldClockCountryData.map(function(country){var aliases=worldClockCountrySearchAliases[country.code]||'';return {country:country,score:worldClockMainSearchScore({name:country.name,capital:country.capital,aliases:country.name+'|'+country.aliases+'|'+aliases,searchNames:aliases,code:country.code,zone:country.zone},query)};})
     .filter(function(item){return item.score<99;})
     .sort(function(a,b){return a.score-b.score||a.country.name.localeCompare(b.country.name);}).slice(0,8);
@@ -1882,7 +1882,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
   }
   function createCountryTimeControl(index){
    var wrapper=el('div',{style:'display:flex;flex-direction:column;gap:5px;margin-top:8px;'});
-   var input=el('input',{type:'search','aria-label':index===0?'First country':'Second country',});
+   var input=el('input',{type:'search','aria-label':index===0?'First country':'Second country',placeholder:worldClockText(index===0?'countryFirst':'countrySecond')});
    input.style.cssText='width:100%;box-sizing:border-box;min-height:43px;padding:9px 11px;border:2px solid #9b7ac5;border-radius:10px;background:#fff;color:#241a31;font-size:15px;font-weight:800;';
    var results=el('div',{});results.style.cssText='display:flex;flex-direction:column;gap:5px;max-height:135px;overflow:auto;padding:1px;';
    var control={input:input,results:results};countryTimeControls[index]=control;
