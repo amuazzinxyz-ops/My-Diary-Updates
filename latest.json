@@ -10,5 +10,5 @@
   "webVersion": 651,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "fba6223ff55d94252a49e246e164bd538c7eff5d1b1913103765b785720b7c43",
-  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
+  "webReleaseNotes": "Web Update 651: Match the saved large Detail-box image preview zoom to the editor's saved viewport dimensions. Only the saved preview crop calculation changed; the Detail editor, Share output, Note Title/Name box, saved data format, and other Diary features remain unchanged."
 }
