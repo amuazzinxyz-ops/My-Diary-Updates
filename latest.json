@@ -10,5 +10,5 @@
   "webVersion": 650,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "9b1e5312bac06f55ed5de3f175ae7f083b15ee88790b489895755d6f99c7891f",
-  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
+  "webReleaseNotes": "Web Update 650: Match the Share image's Note Title/Name panel height and aspect ratio to the saved editor viewport; preserve the selected image zoom and position. The large Detail text box and other Diary features are unchanged."
 }
