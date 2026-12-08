@@ -1,3 +1,13 @@
+# My Diary — World Clock Search Preserved; Remove Only Two Lower Country Controls — Web Update 632 — Phone Test Pending — 2026-12-08
+
+- Corrected the previous Web 631 scope mistake. Restored the Country Time Difference panel insertion into World Clock controls; removed only the two lower country-search control invocations (the controls labelled “Pehla country search karein” and “Doosra country search karein”). The main/upper World Clock search input and its city/country matching code were not changed.
+- The Web 631 change had hidden the whole Country Time Difference panel. Web 632 restores that panel while leaving the two lower search controls out. All unrelated Diary features and UI remain untouched.
+- Safety backup branch: backup/pre-correct-world-clock-lower-buttons-web632-2026-12-08. Fix branch: fix/restore-world-clock-panel-remove-only-two-lower-controls-web632-2026-12-08. PR #754 merged to Main as 7a3a44ebfe1974438ee0e4837ebe7ea63df91615. PR changed only web-source/index.html (2 additions, 2 deletions).
+- Published web source SHA-256: d0157a5b406fa7ebe520ca05012270b4e6f56ca53e098ff5f802912d31c6cded. The mirror is synchronized to the exact Main source; release feed advanced to Web Update 632 with the same checksum. APK remains 1.0.232 / versionCode 231, unchanged.
+- Phone Test: PENDING. Do not mark PASS until the user checks for Web Update 632 on the phone and confirms the upper World Clock search still works and only the two lower controls are gone.
+
+---
+
 # My Diary — Remove Two Lower World Clock Country Search Controls — Web Update 631 — Phone Test Pending — 2026-12-08
 
 - User asked to remove the two lower World Clock Country Time Difference search controls: “Pehla country search karein” and “Doosra country search karein”. The containing lower comparison panel is no longer appended to the visible World Clock.
