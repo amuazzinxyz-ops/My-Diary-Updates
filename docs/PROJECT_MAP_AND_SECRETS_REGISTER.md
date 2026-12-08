@@ -1,3 +1,21 @@
+# My Diary — Fix Share Image Zoom in Note Title Box Only — Web Update 649 — Phone Test Pending — 2026-12-08
+
+- User reported that the image in the Note Title/Cover box did not retain the zoom/position chosen in the editor when shared. User explicitly instructed: fix only the Note Title box and do not touch the large Detail text box.
+- Root cause confirmed in Web 648: Share reused the generic Cover/Detail image renderer using the Share card's dimensions. The editor's actual Note Title viewport dimensions (coverTextLayout.fieldWidth and fieldHeight) were already saved with the note, but the Share crop calculation ignored those saved dimensions. Thus the same zoom value could produce a different crop when the Share card had a different aspect ratio.
+- Web-only targeted correction in web-source/index.html:
+  - Added a dedicated drawTitleImageCover renderer that uses the saved Note Title editor width/height to calculate the selected zoom and pan before composing Share.
+  - Routed only the Cover/Title panel through that renderer.
+  - Kept the generic drawImageCover renderer and the large Detail text panel call unchanged. The attached Photo renderer and all save/data formats are unchanged.
+  - Only web-source/index.html changed in PR #777 (18 additions, 3 deletions). No native Android source, APK, PIN, notes, photos, other Diary features, or MUAZZIN files were changed.
+- Safety backup branch: backup/pre-title-image-share-web648-2026-12-08, created from pre-change Main commit 2c0b9f8684c81e39de5ea45f87d8b48029d4f915. Feature branch: fix/title-box-image-share-web649-2026-12-08.
+- PR #777 merged to Main as 1f5b54dc7e984bb126a7ab972d51880863c03651.
+- Static JavaScript syntax validation: both inline script blocks parsed successfully. Diff inspection confirms only the Title/Cover image renderer was added/routed; Detail continues to use its existing drawImageCover path. This is static validation, not a visual/device test.
+- Web publisher workflow #943 / run ID 48129004842 completed SUCCESS. Published Web Update 649. web-source/index.html and diary-web/index.html are byte-identical (Git blob SHA b4f07332c0f533bb61cbcb1b09e7581b709141d1). latest.json advertises Web Update 649 with SHA-256 52f23fefad256f66ef60b9b229fc2acc8ed81517e24cbd0961ace1ef9f8d25ac.
+- APK remains My Diary 1.0.232 / versionCode 231. No APK build, signing, or release was performed.
+- Phone Test: PENDING. User must receive Web Update 649 through Me → Check for Update and verify the Note Title image zoom/position in Share. Do not mark PASS until the user confirms.
+
+---
+
 # My Diary — Keep Note Text and Image Positions Consistent in Save and Share — Web Update 648 — Phone Test PASS — 2026-12-08
 
 - User asked for Cover image, Detail image, attached Photo, and written text to remain in the exact position set by the user, with no unintended left/right/up/down movement after Save, reopen, or Share. The user explicitly instructed that unrelated working features must not be damaged.
