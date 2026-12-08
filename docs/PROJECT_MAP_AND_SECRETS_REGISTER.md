@@ -1,3 +1,13 @@
+# My Diary — Clarify Country Time Difference Direction with “se” — Web Update 639 — Phone Test Pending — 2026-12-08
+
+- User requested that the country time-difference result explicitly end with “se”, so it is clear which country's time the comparison refers to. Roman result now reads, for example, `India 2h 30m aage hai Saudi Arabia se`. Hindi mode uses `से`; English retains its existing grammatically complete `ahead of` wording.
+- Changed only the World Clock country comparison result suffix and its Roman/English/Hindi text keys in `web-source/index.html`. The two lower country searches, search matching, suggestions, selection, country cards, live times, calculations, and all unrelated Diary features remain unchanged.
+- Synchronized `diary-web/index.html` byte-for-byte with `web-source/index.html`. Advanced `latest.json` to Web Update 639 with UTF-8 SHA-256 `e66e783b73235523a989b2eca8373df4a66abe1ead74007a0de703d3c612dbd8`.
+- Safety backup branch: `backup/pre-add-country-from-word-world-clock-web639-2026-12-08`. Feature branch: `fix/add-country-from-word-world-clock-web639-2026-12-08`. APK remains My Diary 1.0.232 / versionCode 231; no APK build, signing, or release. No native Android source, saved data, PIN, notes, photos, unrelated Diary features, or MUAZZIN files changed.
+- **Phone Test: PENDING.** Do not mark PASS until the user receives Web Update 639 and confirms the result wording is clear and both country searches still work.
+
+---
+
 # My Diary — Remove Duplicate Empty-Card Prompts Below World Clock Country Searches — Web Update 638 — Phone Test PASS — 2026-12-08
 
 - User confirmed the exact target: remove only the repeated first/second-country instruction text rendered again in the empty comparison cards below the two lower World Clock Country Time Difference search boxes.
