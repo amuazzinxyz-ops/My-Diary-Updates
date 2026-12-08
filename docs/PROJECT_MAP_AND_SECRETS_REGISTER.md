@@ -1,3 +1,13 @@
+# My Diary — Remove Only Two World Clock Search Placeholders — Web Update 636 — Phone Test Pending — 2026-12-08
+
+- User clarified that the only requested change is to remove the two instruction strings shown inside the lower World Clock Country Time Difference search boxes.
+- In `web-source/index.html`, removed only the `placeholder` property from the input element created by `createCountryTimeControl(index)`. Both input elements remain; their accessible labels, country data, search suggestions, selection, live local-time display, and time-difference calculation remain unchanged. The separate comparison-card prompts and all language text data remain unchanged.
+- Synchronized `diary-web/index.html` to the exact same edited source bytes. Advanced `latest.json` to Web Update 636 with UTF-8 SHA-256 `4420266f8d2cdb7bb6d709de6b8318d58a8dbbb7dbcfe888d2d3f176e8f671de`.
+- Safety backup branch: `backup/pre-remove-two-world-clock-placeholders-web635-2026-12-08`. Feature branch: `fix/remove-only-two-world-clock-placeholders-web636-2026-12-08`. APK remains My Diary 1.0.232 / versionCode 231; no APK build or release. No other Diary features, saved data, PIN, notes, photos, native Android source, or MUAZZIN files are changed.
+- **Phone Test: PENDING.** Do not mark PASS until the user confirms the two placeholders are gone and both country search boxes still work.
+
+---
+
 # My Diary — Restore Verified Web 630 Bundle — Web Update 635 — Phone Test PASS — 2026-12-08
 
 - User approved restoring the last user-confirmed Phone Test PASS bundle, Web Update 630, as a new forward-only release **Web Update 635**. Web Updates 631–634 are superseded in the active web bundle; Git history is retained and no commits or branches are deleted.
