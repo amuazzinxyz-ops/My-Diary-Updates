@@ -1,3 +1,14 @@
+# My Diary — Restore Web Update 650 Baseline — Web Update 653 — Phone Test Pending — 2026-12-09
+
+- User rejected Web Updates 651 and 652 and explicitly confirmed Web Update 650 as the correct baseline. Restoring the exact Web 650 web source from the verified Web 650 Main state (PR #779 merge commit `6c90f48ed0e8c42092c0004e61f03d2ad1e9f434`).
+- Web 651 and 652 are removed from the active website by restoring the Web 650 source into both `web-source/index.html` and `diary-web/index.html`. Their Git commits/history are retained; no historical commits or branches are deleted.
+- Forward update number: **Web Update 653** (not a feed downgrade), with the Web 650 bundle SHA-256 `9b1e5312bac06f55ed5de3f175ae7f083b15ee88790b489895755d6f99c7891f`.
+- Safety backup branch: `backup/pre-rollback-web650-2026-12-09`, created from the pre-rollback Main state. Feature branch: `fix/restore-web650-rollback-web653`.
+- APK remains My Diary **1.0.232 / versionCode 231**. No APK build, signing, or release is part of this rollback. No MUAZZIN project files are touched.
+- **Phone Test: PENDING.** After Web Update 653 is published and received through Me → Check for Update, user must confirm the Note Title/Name and large Detail image Save/Share behaviour matches Web 650. Do not mark PASS before explicit user confirmation.
+
+---
+
 # My Diary — Fix Blue Large Detail Image Preview — Web Update 652 — Phone Test Pending — 2026-12-09
 
 - User tested Web Update 651 and reported that after Save the large Detail-box image displayed blue, while Share showed the selected zoom. Web 651's new saved-preview geometry calculation contained an incorrect height conversion: it multiplied the height percentage by the preview/editor width ratio, producing an excessively large background height and hiding the photo behind the blue/background area.
