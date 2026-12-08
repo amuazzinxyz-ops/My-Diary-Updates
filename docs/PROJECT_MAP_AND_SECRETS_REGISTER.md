@@ -1,3 +1,15 @@
+# My Diary — Fix Blue Large Detail Image Preview — Web Update 652 — Phone Test Pending — 2026-12-09
+
+- User tested Web Update 651 and reported that after Save the large Detail-box image displayed blue, while Share showed the selected zoom. Web 651's new saved-preview geometry calculation contained an incorrect height conversion: it multiplied the height percentage by the preview/editor width ratio, producing an excessively large background height and hiding the photo behind the blue/background area.
+- Narrow correction in `web-source/index.html`: convert both editor width and height image percentages independently using the saved editor dimensions and the actual saved-preview dimensions. This retains the editor's chosen zoom and pan without distorting the background size.
+- **Untouched:** Note Title/Name box; large Detail editor itself; Share renderer; image controls; save/data format; attached Photo; PIN, notes and unrelated features. Only one line in `web-source/index.html` changed in PR #781 (one addition, one deletion).
+- Safety backup branch: `backup/web651-detail-blue-preview-2026-12-09`. PR #781 merged to Main as `f14df8f236741a60f7670bd7ccd90bd264373696`. Both inline JavaScript blocks passed syntax parsing.
+- Publisher workflow run `48136196468` completed **SUCCESS**. Published **Web Update 652**. `web-source/index.html` and `diary-web/index.html` have matching Git blob SHA `56bb553f57ca50a3f906ec341647ca1d854d3f19`. `latest.json` advertises Web Update 652 with SHA-256 `91d66726b733e9009c0560795e1dab3ffd3d79660c54121c4233e4b529250914`.
+- APK remains My Diary **1.0.232 / versionCode 231**. No APK build, signing or release was performed. No MUAZZIN files were accessed or changed.
+- **Phone Test: PENDING.** User must receive Web Update 652 through Me → Check for Update and confirm the large Detail image appears normally after Save, and matches the chosen zoom in Share. Do not mark PASS until user confirmation.
+
+---
+
 # My Diary — Match Saved Large Detail Image Preview Zoom — Web Update 651 — Phone Test Pending — 2026-12-09
 
 - User reported that the large Detail image looked slightly more zoomed after Save, while Share retained the selected zoom. The Note Title/Name box was already correct and was explicitly not to be changed.
