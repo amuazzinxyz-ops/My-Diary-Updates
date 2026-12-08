@@ -1,4 +1,4 @@
-# My Diary — Restore Verified Web 630 Bundle — Web Update 635 — Phone Test Pending — 2026-12-08
+# My Diary — Restore Verified Web 630 Bundle — Web Update 635 — Phone Test PASS — 2026-12-08
 
 - User approved restoring the last user-confirmed Phone Test PASS bundle, Web Update 630, as a new forward-only release **Web Update 635**. Web Updates 631–634 are superseded in the active web bundle; Git history is retained and no commits or branches are deleted.
 - Restored `web-source/index.html` byte-for-byte from the verified Web 630 source at commit `7dd2677ca9375d1fc330ffc4a76ecdebba155105` (Git blob SHA `bd84fb1e567fa8c5233d094c74ea699b60623c4e`). Synchronized `diary-web/index.html` to the exact same bytes.
@@ -6,7 +6,7 @@
 - Web 630 retains both lower Country Time Difference country search boxes, all 194 country records, aliases, typo/multiword matching, and the upper World Clock search. No unrelated Diary feature, UI, saved data, PIN, notes, photos, native Android source, APK, or MUAZZIN file is changed.
 - APK remains My Diary **1.0.232 / versionCode 231**, unchanged. No APK build, signing, or release was performed.
 - Safety backup branch of the pre-change Main: `backup/pre-restore-web630-web635-2026-12-08`. Feature branch: `revert/restore-web630-as-web635-2026-12-08`. The proposed PR changes only `web-source/index.html`, `diary-web/index.html`, `latest.json`, and this Master Register entry.
-- **Phone Test: PENDING.** Do not mark PASS until the user receives Web Update 635 through Me → Check for Update and confirms the app updates and the World Clock searches work as expected.
+- **Phone Test: PASS — user-confirmed on 2026-12-08.** User explicitly confirmed the Web Update 635 phone test passed. This records the user's confirmation; no additional test details are inferred.
 
 ---
 
