@@ -7,8 +7,8 @@
   "sha256": "df7ae9b434e017883ca448a78434d76d44294614bdcc4ea539835b35912c7a61",
   "releaseNotes": "My Diary 1.0.232: update over My Diary 1.0.231 / Web Update 601. Includes the complete cumulative published Diary web bundle through Web Update 601, including Web Updates 570–601. Retains existing native Smart Reminder schedules, app package identity, signing certificate, PINs, notes, photos, widgets, and saved data.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 639,
+  "webVersion": 640,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "e66e783b73235523a989b2eca8373df4a66abe1ead74007a0de703d3c612dbd8",
-  "webReleaseNotes": "Web Update 639 adds the clarifying word “se” at the end of Roman country time-difference results (and “से” in Hindi), so the reference country is clear. English wording remains “ahead of”. Both country searches, matching, selection, time cards, calculations, and all other Diary features remain unchanged."
+  "webSha256": "872cbc2d900c99ce1df3cc2686fe37f845722aac725cfa07afccb719dade8df8",
+  "webReleaseNotes": "Web Update 640 formats Roman country time differences with full, capitalized wording (for example, “India 2 Hours 30 Min Aage Hai Saudi Arabia Se”). English and Hindi wording, country searches, matching, selection, time cards, calculations, and all other Diary features remain unchanged."
 }
