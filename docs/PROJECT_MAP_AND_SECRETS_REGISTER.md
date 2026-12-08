@@ -1,4 +1,4 @@
-# My Diary — Keep Note Text and Image Positions After Save and Share — Web Update 647 — Phone Test Pending — 2026-12-08
+# My Diary — Keep Note Text and Image Positions After Save and Share — Web Update 647 — Phone Test PASS — 2026-12-08
 
 - User requested that note text remain exactly where typed and each image remain exactly where positioned, including zoom and left/right/up/down adjustments, both after saving/reopening and in the composed Share image. All unrelated working Diary features must remain untouched.
 - Confirmed source causes: saved-note display skipped the editor's stored four-side text padding; Share composition read live editor styles instead of the saved note's text layout; Share image crop used a different background-image scale from the editor; the attached photo Share panel did not reproduce the saved preview's contain/translate/scale transform.
@@ -7,7 +7,7 @@
 - Static JavaScript syntax validation: both inline script blocks parsed successfully. This confirms syntax only; it is not a visual browser/device test.
 - Web publisher workflow #939 / run ID `48099485353` completed **SUCCESS**. Published **Web Update 647** with UTF-8 SHA-256 `eac19a092854faf2c5de320351beb9ce12d36aef0308bc7a23cd5356f3337c58`. Post-publish verification confirms `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `0196f132ae1d63245bdcf296b361f80e`); `latest.json` advertises Web Update 647 with the same checksum.
 - APK remains My Diary **1.0.232 / versionCode 231**. No APK build, signing, or release was performed.
-- **Phone Test: PENDING.** User must receive Web Update 647 through Me → Check for Update, then test a note with text and Cover/Detail/attached photo: adjust image zoom and all directions, save, reopen, and share. Confirm that text and each image remain in the same chosen position. Do not mark PASS until the user explicitly confirms.
+- **Phone Test: PASS — user-confirmed on 2026-12-08.** User explicitly reported “Phone Test Pass” after receiving Web Update 647. Record the requested text/image position fix as user-confirmed PASS. No additional device diagnostics or unreported test details are inferred.
 
 ---
 
