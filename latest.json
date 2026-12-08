@@ -10,5 +10,5 @@
   "webVersion": 652,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "91d66726b733e9009c0560795e1dab3ffd3d79660c54121c4233e4b529250914",
-  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
+  "webReleaseNotes": "Web Update 652: Fix the saved large Detail image preview turning blue after Web 651. Corrected the width and height percentage conversion so the saved preview retains the editor's selected zoom and position. The Note Title/Name box, Detail editor, Share renderer, and saved data format are unchanged."
 }
