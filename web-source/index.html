@@ -1184,7 +1184,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
   diaryWriteQueue=diaryWriteQueue.then(function(){
    if(diaryNativeStorageEnabled())return diaryNativeStorageReady().then(function(){diaryNativeStorageResult(window.DiaryNativeEncryptedStorage.putIndexedDb('diary_diary_safety_v1','snapshots','latest',JSON.stringify(snapshot)),'save Diary safety copy');return true;});
    return openDiaryDb().then(function(db){return new Promise(function(resolve,reject){var tx=db.transaction(DIARY_DB_STORE,'readwrite');tx.objectStore(DIARY_DB_STORE).put(snapshot,'latest');tx.oncomplete=function(){resolve(true)};tx.onerror=function(){reject(tx.error||new Error('Diary backup write failed'))};tx.onabort=function(){reject(tx.error||new Error('Diary backup write aborted'))};});});
-  }).catch(function(){return false});
+  }).catch(function(error){if(diaryNativeStorageEnabled())throw error;return false});
   return diaryWriteQueue;
  }
  function readDiarySafetyCopy(){
@@ -1199,8 +1199,8 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
    if(raw!==null){try{var parsed=JSON.parse(raw);valid=Array.isArray(parsed);}catch(e){valid=false;}}
    return readDiarySafetyCopy().then(function(copy){
     if(copy&&!valid){try{var recovered=JSON.parse(copy.notes||'[]');if(Array.isArray(recovered)){localStorage.setItem(KEY,JSON.stringify(recovered));if(typeof copy.trash==='string')localStorage.setItem(TRASH_KEY,copy.trash);}}catch(e){}}
-   }).catch(function(){}).then(function(){saveDiarySafetyCopy();diaryStorageReady=true;});
-  }).catch(function(){diaryStorageReady=true;});
+   }).catch(function(error){if(diaryNativeStorageEnabled())throw error;}).then(function(){return saveDiarySafetyCopy();}).then(function(saved){if(diaryNativeStorageEnabled()&&saved!==true)throw new Error('Encrypted Diary safety copy could not be verified');diaryStorageReady=true;});
+  }).catch(function(error){if(diaryNativeStorageEnabled()){diaryStorageReady=false;window.__diaryEncryptedStorageError=String(error&&error.message||error);throw error;}diaryStorageReady=true;});
   return diaryPreparePromise;
  }
  var showingTrash=false;
