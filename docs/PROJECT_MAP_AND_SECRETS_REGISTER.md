@@ -1,3 +1,15 @@
+# My Diary — World Clock Country Time Difference Popup — Web Update 654 — Phone Test Pending — 2026-12-09
+
+- User requested a clean result popup for **World Clock → Country Time Difference**, located inside the existing World Clock section (not the Welcome Screen), positioned toward the upper part of the World Clock card, with Copy and × close controls inside it. The user explicitly required that copying must not create a separate bottom popup.
+- Implemented a narrow web-only change in `web-source/index.html`: the two-country difference message now appears in an overlay nested inside `#diaryWorldClockCard`; the popup includes Copy and × controls; copy success/failure feedback stays inside the popup; closing dismisses it until a country selection changes. The previous inline difference result was removed from the bottom of the Country Time Difference panel.
+- **Scope verified:** PR #783 changed only `web-source/index.html` (33 additions, 6 deletions). Existing country search, country time cards, World Clock city list, other Diary features, saved records, PIN, native Android app, and MUAZZIN project were not changed.
+- Safety backup branch: `backup/pre-world-clock-result-popup-web653-2026-12-09`. Feature branch: `fix/world-clock-country-difference-popup-web654-2026-12-09`. PR #783 merged to Main as `7c682421f0c60f8b4582b792ee9568272c7e044d`.
+- Web publisher workflow **#951 / run 48210148305 completed SUCCESS**. It published **Web Update 654**. Post-publish verification confirms `web-source/index.html` and `diary-web/index.html` are identical (Git blob SHA `3077fa94e234e8bb063e79c04ef9e37e628b8033`). `latest.json` advertises Web Update 654 with web SHA-256 `11bd3d186060ee320c281b2e24a1cfc742e42f4cb044a794fa96e1b845c06f28`.
+- APK remains My Diary **1.0.232 / versionCode 231**. No APK build, signing, or release was performed. No MUAZZIN project files were touched.
+- **Phone Test: PENDING.** User must receive Web Update 654 through Me → Check for Update and test India + Kuwait comparison, popup position, Copy, and × close. Do not mark PASS until the user confirms.
+
+---
+
 # My Diary — Restore Web Update 650 Baseline — Web Update 653 — Phone Test PASS — 2026-12-09
 
 - User rejected Web Updates 651 and 652 and explicitly confirmed Web Update 650 as the correct baseline. Restoring the exact Web 650 web source from the verified Web 650 Main state (PR #779 merge commit `6c90f48ed0e8c42092c0004e61f03d2ad1e9f434`).
