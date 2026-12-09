@@ -3305,7 +3305,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
    var config=meFeaturePinConfig(kind);if(!config)return Promise.resolve(false);
    return meFeaturePinDigest(value,config.salt).then(function(hash){return hash===config.hash;});
   }
-  function meFeatureVerifyCurrent(kind,callback){
+  function meFeatureVerifyCurrent(kind,callback,autoFocus){
    var config=meFeaturePinConfig(kind),form=mfEl('form',{class:'diary-me-feature-form diary-me-feature-pin-form'});
    meFeatureTitle.textContent=mf('pinManage');meFeatureContent.replaceChildren();meFeatureStatus.textContent='';
    var current=mfField(form,mf('pinPrompt'),'password','currentPin',true);current.inputMode='numeric';current.maxLength=config&&config.digits===4?4:8;current.placeholder=mf('pinPlaceholder');
@@ -3314,7 +3314,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
     submit.disabled=true;meFeatureVerifyValue(kind,value).then(function(ok){if(!ok){showDiaryErrorMessage(mf('pinWrong'),function(){submit.disabled=false;submit.dataset.autoSubmitted='0';current.value='';current.focus();});return;}callback(value);}).catch(function(){submit.disabled=false;meFeatureStatus.textContent=mf('failed');});
    });
    current.addEventListener('input',function(){if(current.value.length===current.maxLength&&submit.dataset.autoSubmitted!=='1'){submit.dataset.autoSubmitted='1';submit.click();}});
-   meFeatureContent.append(form,meFeatureStatus);
+   meFeatureContent.append(form,meFeatureStatus);if(autoFocus)current.focus();
   }
   function showMeFeaturePin(kind){
    meFeatureModal.classList.toggle('diary-me-feature-calendar',kind==='calendar');
@@ -3355,7 +3355,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
     var change=mfEl('button',{type:'button',class:'diary-me-feature-save'},mf('pinChange'));
     var remove=mfEl('button',{type:'button',class:'diary-me-feature-delete'},mf('pinRemove'));
     change.addEventListener('click',function(){meFeatureVerifyCurrent(kind,function(){meFeatureAskNewPin(kind,function(){showMeFeaturePage(kind);});});});
-    remove.addEventListener('click',function(){meFeatureVerifyCurrent(kind,function(){localStorage.removeItem('diary_me_section_pin_v1_'+kind);localStorage.removeItem('diary_me_section_recovery_v1_'+kind);meFeatureManage.hidden=false;meFeatureStatus.textContent=mf('pinRemoved');showMeFeaturePage(kind);});});
+    remove.addEventListener('click',function(){meFeatureVerifyCurrent(kind,function(){localStorage.removeItem('diary_me_section_pin_v1_'+kind);localStorage.removeItem('diary_me_section_recovery_v1_'+kind);meFeatureManage.hidden=false;meFeatureStatus.textContent=mf('pinRemoved');showMeFeaturePage(kind);},true);});
     wrap.append(change,remove);
    }
    meFeatureContent.append(wrap,meFeatureStatus);
