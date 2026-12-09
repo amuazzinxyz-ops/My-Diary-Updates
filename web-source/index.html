@@ -1894,7 +1894,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
   countryTimeOutput.style.cssText='display:flex;flex-direction:column;gap:8px;margin-top:9px;';
   countryTimePanel.appendChild(countryTimeOutput);
   var countryTimePopup=el('div',{id:'diaryWorldClockCountryPopup',hidden:'hidden','aria-live':'polite'});
-  countryTimePopup.style.cssText='position:absolute;inset:0;z-index:30;display:none;align-items:flex-start;justify-content:center;box-sizing:border-box;padding:clamp(18px,6vh,48px) 12px 12px;background:rgba(20,12,32,.46);border-radius:14px;backdrop-filter:blur(2px);';
+  countryTimePopup.style.cssText='position:absolute;inset:0;z-index:30;display:none;align-items:center;justify-content:center;box-sizing:border-box;padding:12px;background:rgba(20,12,32,.46);border-radius:14px;backdrop-filter:blur(2px);';
   var countryTimePopupCard=el('div',{});
   countryTimePopupCard.style.cssText='width:min(100%,380px);max-height:100%;overflow:auto;box-sizing:border-box;padding:16px 14px 14px;border:3px solid #d4af37;border-radius:16px;background:linear-gradient(145deg,#fffdf7,#f1e8ff);color:#35145f;box-shadow:inset 0 2px 0 #fff,0 4px 0 #7540b8,0 10px 24px #0006;';
   var countryTimePopupHead=el('div',{style:'display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;'});
