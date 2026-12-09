@@ -1,6 +1,7 @@
 name: Validate My Diary encryption branch (no publishing)
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - feature/normal-diary-encryption-2026-12-09
