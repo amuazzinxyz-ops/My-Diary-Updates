@@ -1,3 +1,16 @@
+# My Diary — World Clock Country Time Difference Popup Centering — Web Update 655 — Phone Test Pending — 2026-12-09
+
+- User tested Web Update 654 and reported that the Country Time Difference popup appeared too high on mobile. User requested it be positioned in the middle.
+- Adjusted only the popup overlay alignment in `web-source/index.html`: vertical alignment changed from `flex-start` with top padding to `center` with even 12px padding. Popup remains vertically centered inside the existing World Clock card (not the Welcome Screen).
+- Copy, × close, copy feedback inside popup, and popup dismissal behaviour are unchanged.
+- **Scope:** PR #784 merged to Main as `9e0fb58bf59ca766f9cf78a23feaac4418df594d`; exactly one file changed, one CSS line replaced (1 addition, 1 deletion). No other Diary features/data, native APK, or MUAZZIN files changed.
+- Safety backup branch: `backup/pre-world-clock-popup-center-web654-2026-12-09`; feature branch: `fix/world-clock-popup-vertical-center-web655-2026-12-09`.
+- Web publisher workflow #953 / run `48210659379` was triggered. Main source and mirror currently match (Git blob SHA `8e8d0d8dba29327cffc1dd9c7a56f9ea59cb13e4`); `latest.json` advertises Web Update 655 with SHA-256 `6c3b64dff40684346fed4af99bcafa72e7dd490f63787f8c8c852930ab6acf7f`. Confirm workflow #953 success before telling user update is available.
+- APK remains My Diary **1.0.232 / versionCode 231**; no APK build/sign/release. No MUAZZIN files touched.
+- **Phone Test: PENDING.** Do not mark PASS until user confirms popup is vertically centered on their phone and Copy/× still work.
+
+---
+
 # My Diary — World Clock Country Time Difference Popup — Web Update 654 — Phone Test Pending — 2026-12-09
 
 - User requested a clean result popup for **World Clock → Country Time Difference**, located inside the existing World Clock section (not the Welcome Screen), positioned toward the upper part of the World Clock card, with Copy and × close controls inside it. The user explicitly required that copying must not create a separate bottom popup.
