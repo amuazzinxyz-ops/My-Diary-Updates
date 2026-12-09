@@ -29,7 +29,13 @@ shutil.copyfile(test_source, test_target)
 gradle_file = Path("diary-project/app/build.gradle.kts")
 gradle_text = gradle_file.read_text(encoding="utf-8")
 if "testInstrumentationRunner" not in gradle_text:
-    version_match = re.search(r'(?m)^(\s*versionName\s*=\s*"[^"]+")
+    version_match = re.search(r'(?m)^(\s*versionName\s*=\s*"[^"]+")$', gradle_text)
+    if not version_match:
+        raise SystemExit("BLOCKED: Android defaultConfig versionName insertion point missing")
+    version_line = version_match.group(1)
+    indent = version_line[:len(version_line) - len(version_line.lstrip())]
+    insertion = version_match.end()
+    gradle_text = gradle_text[:insertion] + "\n" + indent + 'testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"' + gradle_text[insertion:]
 test_dependencies = (
     '    androidTestImplementation("androidx.test.ext:junit:1.2.1")',
     '    androidTestImplementation("androidx.test:runner:1.6.2")',
