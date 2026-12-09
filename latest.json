@@ -10,5 +10,5 @@
   "webVersion": 658,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "039a3db0e947c5bed22a21cbe08fcd03909d19062629a39b0d23cc36a20b98d2",
-  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
+  "webReleaseNotes": "Web Update 658: Me → ↔ Button Set Karein now visibly shows the live Size percentage (for example 100%, 105%) beside the Size slider. Only the percentage display is unhidden inside this editor; other hidden Me-panel elements remain hidden. No JavaScript, saved data, APK, or unrelated Diary features changed."
 }
