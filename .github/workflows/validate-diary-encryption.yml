@@ -121,9 +121,9 @@ jobs:
           emulator-boot-timeout: 900
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           disable-animations: true
+          script: cd diary-project && gradle --no-daemon :app:connectedDebugAndroidTest
         env:
           ANDROID_I_WANT_MY_TCG: "yes"
-          script: cd diary-project && gradle --no-daemon :app:connectedDebugAndroidTest
 
       - name: Upload validation APK for inspection
         uses: actions/upload-artifact@v4
