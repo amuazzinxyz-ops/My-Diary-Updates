@@ -7,8 +7,8 @@
   "sha256": "df7ae9b434e017883ca448a78434d76d44294614bdcc4ea539835b35912c7a61",
   "releaseNotes": "My Diary 1.0.232: update over My Diary 1.0.231 / Web Update 601. Includes the complete cumulative published Diary web bundle through Web Update 601, including Web Updates 570–601. Retains existing native Smart Reminder schedules, app package identity, signing certificate, PINs, notes, photos, widgets, and saved data.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 658,
+  "webVersion": 659,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "039a3db0e947c5bed22a21cbe08fcd03909d19062629a39b0d23cc36a20b98d2",
-  "webReleaseNotes": "Web Update 658: Me → ↔ Button Set Karein now visibly shows the live Size percentage (for example 100%, 105%) beside the Size slider. Only the percentage display is unhidden inside this editor; other hidden Me-panel elements remain hidden. No JavaScript, saved data, APK, or unrelated Diary features changed."
+  "webSha256": "19c3fcbd281489c5fb1ed1460e03e79fb5d85411ffb7636b4a29664b91bc7046",
+  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
 }
