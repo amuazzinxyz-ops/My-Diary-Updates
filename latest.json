@@ -10,5 +10,5 @@
   "webVersion": 654,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "11bd3d186060ee320c281b2e24a1cfc742e42f4cb044a794fa96e1b845c06f28",
-  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
+  "webReleaseNotes": "Web Update 654: World Clock → Country Time Difference now opens a clean popup inside the existing World Clock card, positioned toward the top. The popup includes Copy and × close controls; copy success/failure feedback stays inside the popup and no bottom toast is shown. Closing keeps it dismissed until a country selection changes. Only web-source/index.html changed; publisher synchronized diary-web/index.html. APK remains 1.0.232 / versionCode 231; no APK build, signing, or release."
 }
