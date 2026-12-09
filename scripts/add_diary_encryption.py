@@ -204,21 +204,21 @@ new_recovery = """    private fun restorePreviousDiaryHtml(): Boolean {
             false
         }
     }"""
-old_neutral = """        if (diaryPreviousHtmlFile().isFile) {
-            builder.setNeutralButton("Pichhla version restore karein") { _, _ ->
-                restorePreviousDiaryHtml()
-                diaryWebUpdatePrefs().edit().putBoolean("webStartupPending", false).remove("pendingWebVersion").apply()
-                reloadSafeDiaryFromNative()
-            }
-        }"""
-new_neutral = """        val bundledVersion = try { assets.open("web-bundle-version.txt").bufferedReader().use { it.readText().trim().toInt() } } catch (_: Exception) { 0 }
-        if (diaryPreviousHtmlFile().isFile && bundledVersion < 660) {
-            builder.setNeutralButton("Pichhla version restore karein") { _, _ ->
-                restorePreviousDiaryHtml()
-                diaryWebUpdatePrefs().edit().putBoolean("webStartupPending", false).remove("pendingWebVersion").apply()
-                reloadSafeDiaryFromNative()
-            }
-        }"""
+old_neutral = """            if (diaryPreviousHtmlFile().isFile) {
+                builder.setNeutralButton("Pichhla version restore karein") { _, _ ->
+                    restorePreviousDiaryHtml()
+                    diaryWebUpdatePrefs().edit().putBoolean("webStartupPending", false).remove("pendingWebVersion").apply()
+                    reloadSafeDiaryFromNative()
+                }
+            }"""
+new_neutral = """            val bundledVersion = try { assets.open("web-bundle-version.txt").bufferedReader().use { it.readText().trim().toInt() } } catch (_: Exception) { 0 }
+            if (diaryPreviousHtmlFile().isFile && bundledVersion < 660) {
+                builder.setNeutralButton("Pichhla version restore karein") { _, _ ->
+                    restorePreviousDiaryHtml()
+                    diaryWebUpdatePrefs().edit().putBoolean("webStartupPending", false).remove("pendingWebVersion").apply()
+                    reloadSafeDiaryFromNative()
+                }
+            }"""
 if old_recovery not in text:
     raise SystemExit("BLOCKED: expected original Web recovery function was not found exactly")
 text = text.replace(old_recovery, new_recovery, 1)
