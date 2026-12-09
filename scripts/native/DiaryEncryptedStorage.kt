@@ -136,7 +136,7 @@ class DiaryEncryptedStorage(context: Context) {
     fun encryptReminderIntentField(field: String, value: String): String = synchronized(lock) {
         require(field in setOf("title", "details", "soundUri")) { "Unsupported reminder intent field" }
         val secret = ensureKey(database())
-        val sealed = seal(secret, "native:diary_reminder_intents_v1\\u0000$field", value)
+        val sealed = seal(secret, "native:diary_reminder_intents_v1\u0000$field", value)
         Base64.encodeToString(sealed.iv + sealed.ciphertext, Base64.NO_WRAP)
     }
 
@@ -147,7 +147,7 @@ class DiaryEncryptedStorage(context: Context) {
         val secret = ensureKey(database())
         unseal(
             secret,
-            "native:diary_reminder_intents_v1\\u0000$field",
+            "native:diary_reminder_intents_v1\u0000$field",
             raw.copyOfRange(0, 12),
             raw.copyOfRange(12, raw.size)
         )
