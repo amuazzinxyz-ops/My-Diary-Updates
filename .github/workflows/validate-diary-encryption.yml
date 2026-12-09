@@ -147,9 +147,34 @@ jobs:
           emulator-boot-timeout: 900
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           disable-animations: true
-          script: cd diary-project && gradle --no-daemon :app:connectedDebugAndroidTest
-        env:
-          ANDROID_I_WANT_MY_TCG: "yes"
+          script: |
+            set -o pipefail
+            cd diary-project
+            gradle --no-daemon :app:connectedDebugAndroidTest --info
+        # Let the hosted runner use its normal KVM acceleration. Forcing TCG
+        # software emulation made Android 15 boot extremely slowly.
+
+      - name: Capture emulator and instrumentation diagnostics on failure
+        if: failure()
+        run: |
+          mkdir -p validation-diagnostics
+          adb devices -l > validation-diagnostics/adb-devices.txt 2>&1 || true
+          adb logcat -d -b all > validation-diagnostics/emulator-logcat.txt 2>&1 || true
+          if [ -d diary-project/app/build/reports/androidTests/connected ]; then
+            cp -R diary-project/app/build/reports/androidTests/connected validation-diagnostics/android-test-report
+          fi
+          if [ -d diary-project/app/build/outputs/androidTest-results ]; then
+            cp -R diary-project/app/build/outputs/androidTest-results validation-diagnostics/android-test-results
+          fi
+
+      - name: Upload validation diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: My-Diary-encryption-validation-diagnostics
+          path: validation-diagnostics/
+          if-no-files-found: ignore
+          retention-days: 5
 
       - name: Upload validation APK for inspection
         uses: actions/upload-artifact@v4
