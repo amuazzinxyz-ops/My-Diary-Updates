@@ -99,9 +99,11 @@ jobs:
             "legacy localStorage verified before clearing": "verify localStorage" in asset and "legacy.clear()" in asset,
             "two normal IndexedDB stores migrated": "diary_diary_safety_v1" in asset and "diary_me_features_v1" in asset,
             "native reminder preferences encrypted": "native:diary_reminders_native_v1" in native and "ensureEncryptedReminderPreferences" in main,
+            "reminder PendingIntent text encrypted": "encryptReminderIntentField" in native and "decryptReminderIntentField" in native and "diary_reminder_title_enc" in main and 'putExtra("diary_reminder_title", title)' not in main and 'putExtra("diary_reminder_details", details)' not in main,
             "Private Locker database excluded": "diary_private_locker_v1" not in native and "diary_private_locker_v1" not in asset,
             "web feature integration": "DIARY_NATIVE_ENCRYPTION_V1" in html,
             "Android encryption instrumentation test": "normalDiaryRecordsMigrateAndRemainEncrypted" in test,
+            "encrypted reminder payload test": "reminderTitle" in test and "decryptReminderIntentField" in test,
           }
           failed=[name for name,ok in checks.items() if not ok]
           if failed: raise SystemExit("Encryption validation failed: "+", ".join(failed))
