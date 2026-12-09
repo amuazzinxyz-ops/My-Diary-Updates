@@ -91,6 +91,7 @@ jobs:
           asset=Path("diary-project/app/src/main/assets/diary-encrypted-storage-bootstrap.js").read_text(encoding="utf-8")
           test=Path("diary-project/app/src/androidTest/java/com/muazzin/diary/DiaryEncryptedStorageInstrumentedTest.kt").read_text(encoding="utf-8")
           html=Path("diary-project/app/src/main/assets/index.html").read_text(encoding="utf-8")
+          release_workflow=Path(".github/workflows/build-diary-from-zip.yml").read_text(encoding="utf-8")
           checks={
             "Android Keystore AES-GCM": "AES/GCM/NoPadding" in native and "AndroidKeyStore" in native,
             "document-start injection": "WebViewCompat.addDocumentStartJavaScript" in main,
@@ -106,11 +107,16 @@ jobs:
             "encrypted reminder payload test": "reminderTitle" in test and "decryptReminderIntentField" in test,
             "encrypted migration failure is not swallowed": "catch(function(error){if(diaryNativeStorageEnabled())throw error;})" in html,
             "encrypted safety-copy failure blocks readiness": "if(diaryNativeStorageEnabled()&&saved!==true)throw new Error" in html,
+            "release publishes APK 1.0.234 versionCode 233": "printf '1.0.234\\n233\\n%s\\n'" in release_workflow and "Publish verified Diary update 1.0.234" in release_workflow,
+            "release emulator uses TCG fallback": "ANDROID_I_WANT_MY_TCG: \\\"yes\\\"" in release_workflow,
           }
           failed=[name for name,ok in checks.items() if not ok]
           if failed: raise SystemExit("Encryption validation failed: "+", ".join(failed))
           print("PASS: encryption scope, migration and Private Locker exclusion checks")
           PY
+
+      - name: Compile patched original v13 Android project before emulator tests
+        run: cd diary-project && gradle --no-daemon :app:assembleDebug
 
       - name: Run AES-GCM storage instrumentation tests on Android 15 emulator
         uses: reactivecircus/android-emulator-runner@v2
