@@ -2701,3 +2701,18 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - Published `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `1e504fdd9a6a527148e7e1e82e410cae2b89aa49`). Live `latest.json` advertises **Web Update 607**, web SHA-256 `ac00fdbe95dda95e27c03ac77aa3963e98e4f0c9b2b7228b23c0f92fb8fc2c00`.
 - APK remains **My Diary 1.0.232 / versionCode 231**, SHA-256 `df7ae9b434e017883ca448a78434d76d44294614bdcc4ea539835b35912c7a61`; no APK build, signing, or release was performed.
 - **Phone Test: PENDING.** User should use Me → Check for Update to receive Web Update 607 and check the Open/Kholein and Download buttons in both sections. Do not mark PASS until user confirms.
+
+# Update Report vs Check for Update — Diagnostic Rule — 2026-12-09
+
+- User clarified that when a new Web Update is visible in the update report, **Me → Check for Update must give a clear, correct result**. An unexplained “Diary pehle se update hai” message creates confusion and must not be accepted as proof by itself.
+- **Permanent incident rule:** If this mismatch happens again, investigate it at that time using the exact live phone state and server state. Do not guess the cause, do not label it a user error, and do not change updater code before collecting evidence.
+- Record and compare, with timestamp:
+  1. The Web Update number shown in the report and the exact message shown by Check for Update.
+  2. The live Main `latest.json` values: `webVersion`, `webSha256`, and `webUrl`.
+  3. SHA-256 of the phone's installed `filesDir/diary-web/index.html` at the moment Check for Update runs, compared with the live `webSha256`.
+  4. The phone's saved `diary_web_updates.webVersion` preference, separately from the installed-file hash.
+  5. Whether the updater took the hash-match/refresh path or download/apply path; if downloading, record HTTP response/final URL, downloaded byte count, calculated SHA-256, validation result, file replacement result, and any error.
+  6. APK `versionCode` / `versionName` separately. Do not confuse an APK version with a Web Update number.
+- **Interpretation:** If installed HTML SHA-256 exactly equals the live `webSha256`, the current web file is already identical to the published file even if the report shows a newer Web Update label; record that evidence and check whether the newer Web Update changed only metadata or actually changed HTML bytes. If hashes differ, “pehle se update hai” is not a valid conclusion until the updater's branch and result are explained. A saved version preference alone is not proof that the installed file is current.
+- After identifying the actual cause, add a dated incident note here with the evidence, root cause, narrowly scoped correction (if needed), verification, and user-confirmed phone-test status. Never invent a root cause in advance. Do not mark Phone Test PASS without the user's confirmation.
+- This is a **diagnostic/register rule only**. No updater code, web source, APK, user data, or Diary feature was changed by recording this rule.
