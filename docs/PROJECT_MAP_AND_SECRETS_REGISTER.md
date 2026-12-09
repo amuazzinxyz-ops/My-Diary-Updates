@@ -1,11 +1,11 @@
-# My Diary — Home Screen Widget Settings Save Confirmation Popup — Web Update 657 — Phone Test Pending — 2026-12-09
+# My Diary — Home Screen Widget Settings Save Confirmation Popup — Web Update 657 — Phone Test PASS — 2026-12-09
 
 - User requested the Home Screen Widget Settings save confirmation to use a popup like the World Clock popup, in the same location and contained inside the Widget Settings modal.
 - PR #786 merged the narrowly scoped code change. Only `web-source/index.html` and its `diary-web/index.html` mirror were changed for the popup. The popup is attached to `widgetSettingsModal`, centered with safe-area padding, and retains the existing “Widget Settings save ho gayi.” message and close control. Save logic and widget actions remain unchanged.
 - Safety backup branch: `backup/pre-widget-save-popup-web657-2026-12-09`. Feature branch: `fix/home-widget-settings-save-popup-web657-2026-12-09`. Code PR #786 merged as `ead1646dd3d11842f70323eafec966abe6836645`.
 - Verification: source and mirror are byte-identical (Git blob SHA `012c8c4864a4779c72ddc335438401143d303e31`); JavaScript syntax check passed. Publisher workflow #957 / run `48213684805` completed SUCCESS, but its log showed it only repaired the stale checksum for Web 656 because the mirror had already been synchronized; it did not increment the web version. To make the already-merged Web 657 bundle available to Check for Update, this follow-up advances only `latest.json` to Web Version 657 and records the verified bundle SHA-256 `3d73353d16ed624d46526dd2960fcaa4f8b50756cd46a1990ecbb58fd4b041ec`.
 - APK remains My Diary 1.0.232 / versionCode 231; no APK build, signing, or release. No MUAZZIN files touched.
-- **Phone Test: PENDING.** User must receive Web Update 657 through Me → Check for Update and confirm the Widget Settings save popup appears inside the settings modal in the intended location. Do not mark PASS until the user confirms.
+- **Phone Test: PASS — user confirmed on 2026-12-09.** User instructed: “Phone Test Pass Register Update Karo”, confirming Web Update 657 passed the phone test. No additional device observations beyond this confirmation are inferred.
 
 ---
 
