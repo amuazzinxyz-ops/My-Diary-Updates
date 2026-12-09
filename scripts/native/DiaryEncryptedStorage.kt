@@ -7,6 +7,7 @@ import android.database.sqlite.SQLiteOpenHelper
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.webkit.JavascriptInterface
+import android.util.Base64
 import org.json.JSONArray
 import org.json.JSONObject
 import java.nio.charset.StandardCharsets
@@ -127,6 +128,29 @@ class DiaryEncryptedStorage(context: Context) {
         cipher.init(Cipher.DECRYPT_MODE, key, GCMParameterSpec(128, iv))
         cipher.updateAAD(aad.toByteArray(StandardCharsets.UTF_8))
         return String(cipher.doFinal(ciphertext), StandardCharsets.UTF_8)
+    }
+
+    /** Protect reminder text and custom sound URI while stored in Android PendingIntents.
+     * Notification text is still shown normally when the reminder fires.
+     */
+    fun encryptReminderIntentField(field: String, value: String): String = synchronized(lock) {
+        require(field in setOf("title", "details", "soundUri")) { "Unsupported reminder intent field" }
+        val secret = ensureKey(database())
+        val sealed = seal(secret, "native:diary_reminder_intents_v1\\u0000$field", value)
+        Base64.encodeToString(sealed.iv + sealed.ciphertext, Base64.NO_WRAP)
+    }
+
+    fun decryptReminderIntentField(field: String, encoded: String): String = synchronized(lock) {
+        require(field in setOf("title", "details", "soundUri")) { "Unsupported reminder intent field" }
+        val raw = Base64.decode(encoded, Base64.NO_WRAP)
+        require(raw.size >= 28) { "Encrypted reminder intent field is incomplete" }
+        val secret = ensureKey(database())
+        unseal(
+            secret,
+            "native:diary_reminder_intents_v1\\u0000$field",
+            raw.copyOfRange(0, 12),
+            raw.copyOfRange(12, raw.size)
+        )
     }
 
     private fun keyHash(key: String): String = MessageDigest.getInstance("SHA-256")
