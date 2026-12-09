@@ -2,7 +2,9 @@
   'use strict';
   if (window.__diaryEncryptedStorageInstalled) return;
   var bridge = window.DiaryNativeEncryptedStorage;
-  if (!bridge) { try { window.stop(); } catch (_) {} return; }
+  // The same HTML also supports ordinary browser/PWA use. Only native Android
+  // receives this document-start bridge; without it, leave browser storage alone.
+  if (!bridge) return;
 
   function result(raw, operation) {
     var value;
