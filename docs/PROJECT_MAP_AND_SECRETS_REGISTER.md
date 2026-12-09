@@ -1,3 +1,14 @@
+# My Diary — APK 1.0.233 Published with Web Update 659 — Check for Update Ready — Phone Test Pending — 2026-12-09
+
+- User-authorized order: first embed the current approved Web Update 659 in the APK, publish the APK through the existing Check for Update feed, wait for the user's phone PASS, and only then begin the separately authorized normal Diary data-encryption task. Encryption has NOT been started.
+- GitHub Actions build run **657** (`48317079687`) completed **SUCCESS**. It extracted the existing `Diary-Android-Project-v13 (6).zip`, passed the project/integrity checks, built the signed Release APK, and published the release.
+- The build verified that `web-source/index.html` and `diary-web/index.html` are byte-identical and that the exact published HTML SHA-256 is `19c3fcbd281489c5fb1ed1460e03e79fb5d85411ffb7636b4a29664b91bc7046`. It embedded that exact bundle and recorded embedded Web bundle version **659**. JavaScript syntax, native Smart Reminder scheduling, Pattern Lock/PIN fallback markers, widgets, FileProvider/share, and the APK recovery/rollback checks reported PASS in the build logs.
+- Release version: **My Diary 1.0.233**, versionCode **232**, package `com.personal.diaryapp`. The release signing certificate was checked against the previously supplied SHA-256 fingerprint and matched. Build output reports the signed Release APK was successfully uploaded.
+- **Check for Update publication:** commit `2a7e6be` (`Publish My Diary update 1.0.233`) pushed `My-Diary.apk`, `My-Diary-1.0.233.apk`, and updated `latest.json` to Main. Live `latest.json` advertises versionName `1.0.233`, versionCode `232`, Web Update `659`, APK URL `https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/My-Diary.apk`, and APK SHA-256 `75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. Thus the update feed now points to the new APK; actual in-app phone delivery/installation still needs the user's test.
+- Existing app package identity and signing certificate were retained. The build workflow's native feature checks passed. No encryption code was changed; Private Locker, PIN/Forgot PIN/Favourite Name, notes/photos, and saved user data were not intentionally modified.
+- **Phone Test: PENDING.** User must receive/install 1.0.233 through My Diary → Me → Check for Update and confirm the app opens and their existing data/features remain available. Do not mark PASS until the user confirms.
+
+---
 # My Diary — Lock Hataayein PIN Keyboard Auto-Focus — Web Update 659 — Phone Test Pending — 2026-12-09
 
 - User reported that in the six Me sections — 📅 Personal Calendar, ⏰ Smart Reminder, 💰 My Kharcha, 🤝 My Udhaar Hisab, 📁 My Documents, and 📒 My Memories — tapping **Lock Hataayein** opens the PIN box, but the mobile keyboard does not open until the user taps inside the already-open PIN box.
