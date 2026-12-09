@@ -7,8 +7,8 @@
   "sha256": "df7ae9b434e017883ca448a78434d76d44294614bdcc4ea539835b35912c7a61",
   "releaseNotes": "My Diary 1.0.232: update over My Diary 1.0.231 / Web Update 601. Includes the complete cumulative published Diary web bundle through Web Update 601, including Web Updates 570–601. Retains existing native Smart Reminder schedules, app package identity, signing certificate, PINs, notes, photos, widgets, and saved data.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 655,
+  "webVersion": 656,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "6c3b64dff40684346fed4af99bcafa72e7dd490f63787f8c8c852930ab6acf7f",
-  "webReleaseNotes": "Web Update 655: Based on Web Update 654, the World Clock → Country Time Difference popup is now vertically centered inside the World Clock card on mobile instead of appearing near the top. Copy, × close, and in-popup copy feedback are unchanged. Only the popup's alignment CSS was adjusted. No APK build or native app changes."
+  "webSha256": "4cab9d7d07e7043ca638e5197c639d941760ca0d049505fa4ddb714b20eacfc9",
+  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
 }
