@@ -1,25 +1,13 @@
 # My Diary — World Clock Country Time Difference Popup Centered on Full Mobile Screen — Web Update 656 — Phone Test PASS — 2026-12-09
 
-- **Phone Test: PASS — user confirmed on 2026-12-09.** User instructed: “Phone Test Pass register update karo”, confirming the Web Update 656 phone test passed. The test status is recorded as PASS; no additional device observations beyond this confirmation are inferred.
-- User had reported Web Update 655's result popup still appeared too high. Reinspection found the previous CSS centered the popup only within the relatively small `#diaryWorldClockCard`, not the full mobile viewport. The previous placement did not meet the user's explicit requirement.
-- Corrected only the popup's overlay positioning: moved `#diaryWorldClockCountryPopup` from being a child of `#diaryWorldClockCard` to a sibling overlay inside the full-screen `#diaryWorldClockModal`. The World Clock modal itself is fixed to the viewport, so the popup can now center across the full mobile screen. Kept safe-area top/bottom padding for phone insets.
-- The popup remains scoped to the open World Clock modal, not the Welcome Screen. Copy, × close, in-popup copy feedback, country selection, and dismissal behavior are unchanged. No other World Clock controls or Diary features were intentionally changed.
-- Safety backup branch: `backup/pre-world-clock-screen-center-web655-2026-12-09`. Feature branch: `fix/world-clock-popup-screen-center-web656-2026-12-09`. Source commit on feature branch: `3f38fb126597fc8dad1630f9f50794145446aa75`.
-- **Scope:** feature PR #785 changed only `web-source/index.html` (popup CSS/sibling placement) plus this Register entry. PR #785 merged to Main as `d5d1f4c4d599c1c4a0ac511d799e2c74f0cadf70`. Web publisher workflow #955 / run `48212009614` completed SUCCESS and published Web Update **656**. `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `23d63db78c577f0450e2d8ac8e57491242b1ad13`); `latest.json` advertises Web Update 656 with SHA-256 `4cab9d7d07e7043ca638e5197c639d941760ca0d049505fa4ddb714b20eacfc9`. The release note explicitly describes full-mobile-screen centering. APK remains 1.0.232 / versionCode 231; no APK build/sign/release. No MUAZZIN files touched.
-
----
-
- Diary — World Clock Country Time Difference Popup Centered on Full Mobile Screen — Web Update 656 — Phone Test Pending — 2026-12-09
-
+- **Phone Test: PASS — user confirmed on 2026-12-09.** User instructed: “Phone Test Pass register update karo”, confirming the Web Update 656 phone test passed. No additional device observations beyond this confirmation are inferred.
 - User tested Web Update 655 and reported that the result popup still appeared too high on the phone. Reinspection found the previous CSS centered the popup only within the relatively small `#diaryWorldClockCard`, not the full mobile viewport. The previous placement did not meet the user's explicit requirement.
 - Corrected only the popup's overlay positioning: moved `#diaryWorldClockCountryPopup` from being a child of `#diaryWorldClockCard` to a sibling overlay inside the full-screen `#diaryWorldClockModal`. The World Clock modal itself is fixed to the viewport, so the popup can now center across the full mobile screen. Kept safe-area top/bottom padding for phone insets.
 - The popup remains scoped to the open World Clock modal, not the Welcome Screen. Copy, × close, in-popup copy feedback, country selection, and dismissal behavior are unchanged. No other World Clock controls or Diary features were intentionally changed.
 - Safety backup branch: `backup/pre-world-clock-screen-center-web655-2026-12-09`. Feature branch: `fix/world-clock-popup-screen-center-web656-2026-12-09`. Source commit on feature branch: `3f38fb126597fc8dad1630f9f50794145446aa75`.
 - **Scope:** feature PR #785 changed only `web-source/index.html` (popup CSS/sibling placement) plus this Register entry. PR #785 merged to Main as `d5d1f4c4d599c1c4a0ac511d799e2c74f0cadf70`. Web publisher workflow #955 / run `48212009614` completed SUCCESS and published Web Update **656**. `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `23d63db78c577f0450e2d8ac8e57491242b1ad13`); `latest.json` advertises Web Update 656 with SHA-256 `4cab9d7d07e7043ca638e5197c639d941760ca0d049505fa4ddb714b20eacfc9`. The release note explicitly describes full-mobile-screen centering. APK remains 1.0.232 / versionCode 231; no APK build/sign/release. No MUAZZIN files touched.
-- **Phone Test: PENDING.** Do not mark PASS until the user confirms that the popup is at the middle of the full phone screen and Copy/× still work.
 
 ---
-
 # My Diary — World Clock Country Time Difference Popup Centering — Web Update 655 — Phone Test Pending — 2026-12-09
 
 - User tested Web Update 654 and reported that the Country Time Difference popup appeared too high on mobile. User requested it be positioned in the middle.
