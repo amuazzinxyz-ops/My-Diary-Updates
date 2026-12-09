@@ -1,3 +1,14 @@
+# My Diary — Show Live Size Percentage in Button Set Karein — Web Update 658 — Phone Test Pending — 2026-12-09
+
+- User asked whether the number appears while changing the button size, then authorized the fix and required it to arrive through **Me → Check for Update**.
+- Rechecked live Main source and identified the cause: the Size slider already updates its adjacent `<strong>` value (100%, 105%, etc.), but the broad CSS rule `#diaryDiaryMePanel strong{display:none!important}` hid it.
+- Minimal fix: added exactly one scoped CSS override, `#diaryDiaryMePanel #diaryHeaderButtonLayoutEditor strong{display:inline!important}`. The general rule remains unchanged, so other hidden `strong` elements in the Me panel stay hidden. No JavaScript or saved-data format was changed.
+- Safety backup branch: `backup/pre-button-size-number-web657-2026-12-09`. Feature branch: `fix/show-button-size-number-web658-2026-12-09`. PR #789 merged to Main as `1debd61ef7a095dc7d599e5e35ba602a24f28b1d`; PR diff confirms exactly one file and one CSS-line addition in `web-source/index.html`.
+- Publisher workflow #959 / run `48258878747` completed **SUCCESS**. It published **Web Update 658**. Post-publish verification: `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `66e5d6813e61fe78ecd259dc42a85a95936854be`). `latest.json` advertises Web Update 658 with bundle SHA-256 `039a3db0e947c5bed22a21cbe08fcd03909d19062629a39b0d23cc36a20b98d2`; release notes specifically describe the percentage display. No APK build, signing, or release; APK remains My Diary 1.0.232 / versionCode 231. No MUAZZIN files touched.
+- **Phone Test: PENDING.** User must receive Web Update 658 through Me → Check for Update and confirm that the percentage appears beside the Size slider and changes as the slider moves. Do not mark PASS until user confirms.
+
+---
+
 # My Diary — Home Screen Widget Settings Save Confirmation Popup — Web Update 657 — Phone Test PASS — 2026-12-09
 
 - User requested the Home Screen Widget Settings save confirmation to use a popup like the World Clock popup, in the same location and contained inside the Widget Settings modal.
