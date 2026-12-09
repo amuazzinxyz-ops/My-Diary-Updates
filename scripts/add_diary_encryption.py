@@ -475,3 +475,5 @@ print("PASS: Private Locker database is not intercepted or modified")
 print("PASS: Android app backup remains disabled")
 
 # CI validation rerun: regex-based versionName insertion supports the published 1.0.233 baseline.
+
+# Validation rerun after repairing the Gradle versionName regex literal.
