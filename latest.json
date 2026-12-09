@@ -10,5 +10,5 @@
   "webVersion": 659,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "19c3fcbd281489c5fb1ed1460e03e79fb5d85411ffb7636b4a29664b91bc7046",
-  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
+  "webReleaseNotes": "Web Update 659: In the six Me sections (Personal Calendar, Smart Reminder, My Kharcha, My Udhaar Hisab, My Documents, My Memories), tapping Lock Hataayein now focuses the current-PIN input immediately so the mobile keyboard can open without a second tap. PIN Badlein and other PIN entry flows are unchanged. No saved data or APK changed."
 }
