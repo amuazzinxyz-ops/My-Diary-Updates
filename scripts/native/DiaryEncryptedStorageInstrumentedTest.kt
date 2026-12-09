@@ -66,6 +66,19 @@ class DiaryEncryptedStorageInstrumentedTest {
             "native:diary_reminders_native_v1", "auto_items", "[]"
         ))
 
+        val reminderTitle = "Private reminder title " + System.nanoTime()
+        val encryptedTitle = storage.encryptReminderIntentField("title", reminderTitle)
+        assertFalse("PendingIntent must not contain reminder title in plaintext", encryptedTitle.contains(reminderTitle))
+        assertEquals(reminderTitle, storage.decryptReminderIntentField("title", encryptedTitle))
+        val reminderDetails = "Private reminder details " + System.nanoTime()
+        val encryptedDetails = storage.encryptReminderIntentField("details", reminderDetails)
+        assertFalse("PendingIntent must not contain reminder details in plaintext", encryptedDetails.contains(reminderDetails))
+        assertEquals(reminderDetails, storage.decryptReminderIntentField("details", encryptedDetails))
+        val soundUri = "content://private.example/reminder-sound"
+        val encryptedSoundUri = storage.encryptReminderIntentField("soundUri", soundUri)
+        assertFalse("PendingIntent must not contain custom sound URI in plaintext", encryptedSoundUri.contains(soundUri))
+        assertEquals(soundUri, storage.decryptReminderIntentField("soundUri", encryptedSoundUri))
+
         val privateLockerDenied = JSONObject(storage.getIndexedDb(
             "diary_private_locker_v1", "records", "private-test"
         ))
