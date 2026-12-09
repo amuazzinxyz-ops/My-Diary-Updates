@@ -500,7 +500,7 @@ jobs:
           bootstrap=Path("diary-project/app/src/main/assets/diary-encrypted-storage-bootstrap.js").read_text(encoding="utf-8")
           required_html=("DIARY_NATIVE_ENCRYPTION_V1","window.__diaryEncryptedStorageNative","putIndexedDbBatch","__diaryEncryptedPackValue","__diaryEncryptedUnpackValue")
           missing=[x for x in required_html if x not in html]
-          required_native=("AES/GCM/NoPadding","AndroidKeyStore","importLocalStorage","importIndexedDbChunk","putIndexedDbBatch","diary_diary_safety_v1","diary_me_features_v1","native:diary_reminders_native_v1","importNativePreferences","getNativePreference","putNativePreference")
+          required_native=("AES/GCM/NoPadding","AndroidKeyStore","importLocalStorage","importIndexedDbChunk","putIndexedDbBatch","diary_diary_safety_v1","diary_me_features_v1","native:diary_reminders_native_v1","importNativePreferences","getNativePreference","putNativePreference","encryptReminderIntentField","decryptReminderIntentField")
           missing += [x for x in required_native if x not in kotlin]
           if "ensureEncryptedReminderPreferences" not in Path("diary-project/app/src/main/java/com/muazzin/diary/MainActivity.kt").read_text(encoding="utf-8"):
               missing.append("native Smart Reminder encrypted preference migration")
