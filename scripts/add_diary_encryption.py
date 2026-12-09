@@ -144,15 +144,16 @@ text = text.replace(old_reminder_storage, new_reminder_storage, 1)
 
 # Keep reminder titles, details and custom sound URIs encrypted inside OS-held PendingIntents.
 # The visible notification itself still displays its normal text when it fires.
-for plain, encrypted, field in (
-    ('putExtra("diary_reminder_title", title)', 'putExtra("diary_reminder_title_enc", DiaryEncryptedStorage.getInstance(context).encryptReminderIntentField("title", title))', "title"),
-    ('putExtra("diary_reminder_details", details)', 'putExtra("diary_reminder_details_enc", DiaryEncryptedStorage.getInstance(context).encryptReminderIntentField("details", details))', "details"),
-    ('putExtra("diary_reminder_sound_uri", soundUri)', 'putExtra("diary_reminder_sound_uri_enc", DiaryEncryptedStorage.getInstance(context).encryptReminderIntentField("soundUri", soundUri))', "soundUri"),
+for plain, encrypted, field, expected, replace_count in (
+    ('putExtra("diary_reminder_title", title)', 'putExtra("diary_reminder_title_enc", DiaryEncryptedStorage.getInstance(context).encryptReminderIntentField("title", title))', "title", 4, 4),
+    ('putExtra("diary_reminder_details", details)', 'putExtra("diary_reminder_details_enc", DiaryEncryptedStorage.getInstance(context).encryptReminderIntentField("details", details))', "details", 4, 4),
+    # One additional plain sound URI belongs to the immediate playback Service start,
+    # not an OS-held PendingIntent; leave that transient service hand-off unchanged.
+    ('putExtra("diary_reminder_sound_uri", soundUri)', 'putExtra("diary_reminder_sound_uri_enc", DiaryEncryptedStorage.getInstance(context).encryptReminderIntentField("soundUri", soundUri))', "soundUri", 5, 4),
 ):
-    expected = 4
     if text.count(plain) != expected:
-        raise SystemExit(f"BLOCKED: expected {expected} reminder PendingIntent {field} payload sites, found {text.count(plain)}")
-    text = text.replace(plain, encrypted)
+        raise SystemExit(f"BLOCKED: expected {expected} reminder {field} payload sites, found {text.count(plain)}")
+    text = text.replace(plain, encrypted, replace_count)
 
 old_wake_forward = '''            putExtra("diary_reminder_title", intent?.getStringExtra("diary_reminder_title") ?: "My Diary Reminder")
             putExtra("diary_reminder_details", intent?.getStringExtra("diary_reminder_details") ?: "")
