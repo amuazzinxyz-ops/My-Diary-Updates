@@ -1,3 +1,16 @@
+# My Diary — Lock Hataayein PIN Keyboard Auto-Focus — Web Update 659 — Phone Test Pending — 2026-12-09
+
+- User reported that in the six Me sections — 📅 Personal Calendar, ⏰ Smart Reminder, 💰 My Kharcha, 🤝 My Udhaar Hisab, 📁 My Documents, and 📒 My Memories — tapping **Lock Hataayein** opens the PIN box, but the mobile keyboard does not open until the user taps inside the already-open PIN box.
+- Confirmed the exact cause in the current Main source: the current-PIN verification form in `meFeatureVerifyCurrent` was appended to the visible modal without focusing its input. The existing PIN box itself already opened correctly.
+- Minimal fix: add an optional autofocus parameter to `meFeatureVerifyCurrent`; only the **Lock Hataayein** button passes it, and the current PIN input is focused immediately after the form is inserted. The **PIN Badlein** button does not pass autofocus. The ordinary section PIN entry, Diary master PIN, Private Locker, and all unrelated flows are unchanged.
+- Safety backup branch: `backup/pre-lock-remove-keyboard-web658-2026-12-09`, created from pre-change Main commit `e14cf2c3ff0418314d6a03528950fbc8bc6f90f2`. Feature branch: `fix/lock-remove-pin-autofocus-web659-2026-12-09`.
+- PR #791 merged to Main as `c6a24def9b8751299a399a64eee0b7c8643ac95d`. Diff verification: exactly one file, `web-source/index.html`, with 3 additions and 3 deletions; no other source paths changed.
+- Web publisher workflow #961 / run `48293992470` completed **SUCCESS** and published **Web Update 659**. Post-publish verification: `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `29a67f3819c0f34ec3c92efb12c39c1f5fb9cffa`). `latest.json` advertises Web Update 659 with bundle SHA-256 `19c3fcbd281489c5fb1ed1460e03e79fb5d85411ffb7636b4a29664b91bc7046`; release notes specify the six sections and the Lock Hataayein-only behavior.
+- APK remains My Diary **1.0.232 / versionCode 231**; no APK build, signing, or release was performed. Saved data, PIN values, notes, photos, and MUAZZIN were not changed.
+- **Phone Test: PENDING.** User must receive Web Update 659 through Me → Check for Update and test Lock Hataayein in all six sections. Confirm that the already-open PIN box receives focus and the keyboard opens without a second tap. Also confirm PIN Badlein and other section features still behave normally. Do not mark PASS until the user explicitly confirms.
+
+---
+
 # My Diary — Show Live Size Percentage in Button Set Karein — Web Update 658 — Phone Test PASS — 2026-12-09
 
 - User asked whether the number appears while changing the button size, then authorized the fix and required it to arrive through **Me → Check for Update**.
