@@ -151,7 +151,7 @@ jobs:
             set -euo pipefail
             cd diary-project
             # Retry only transient Maven Central rate limiting; do not mask real test failures.
-            for attempt in 1 2 3; do
+            for attempt in 1 2 3 4 5; do
               set +e
               gradle --no-daemon :app:connectedDebugAndroidTest --info 2>&1 | tee "../encryption-instrumentation-attempt-${attempt}.log"
               result=${PIPESTATUS[0]}
@@ -163,8 +163,8 @@ jobs:
                 exit "$result"
               fi
               if [ "$attempt" -lt 3 ]; then
-                echo "Maven Central rate limit detected; retrying instrumentation dependency resolution in 20 seconds (attempt $((attempt+1))/3)."
-                sleep 20
+                echo "Maven Central rate limit detected; retrying instrumentation dependency resolution in 20 seconds (attempt $((attempt+1))/5)."
+                sleep 45
               fi
             done
             exit 1
