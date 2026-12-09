@@ -1,3 +1,14 @@
+# My Diary — World Clock Country Time Difference Popup Centered on Full Mobile Screen — Web Update 656 — Phone Test Pending — 2026-12-09
+
+- User tested Web Update 655 and reported that the result popup still appeared too high on the phone. Reinspection found the previous CSS centered the popup only within the relatively small `#diaryWorldClockCard`, not the full mobile viewport. The previous placement did not meet the user's explicit requirement.
+- Corrected only the popup's overlay positioning: moved `#diaryWorldClockCountryPopup` from being a child of `#diaryWorldClockCard` to a sibling overlay inside the full-screen `#diaryWorldClockModal`. The World Clock modal itself is fixed to the viewport, so the popup can now center across the full mobile screen. Kept safe-area top/bottom padding for phone insets.
+- The popup remains scoped to the open World Clock modal, not the Welcome Screen. Copy, × close, in-popup copy feedback, country selection, and dismissal behavior are unchanged. No other World Clock controls or Diary features were intentionally changed.
+- Safety backup branch: `backup/pre-world-clock-screen-center-web655-2026-12-09`. Feature branch: `fix/world-clock-popup-screen-center-web656-2026-12-09`. Source commit on feature branch: `3f38fb126597fc8dad1630f9f50794145446aa75`.
+- **Scope:** only `web-source/index.html` is changed by the feature commit. Web publisher workflow will increment the web version after the PR is merged and verify/publish the mirror and checksum. APK remains 1.0.232 / versionCode 231; no APK build/sign/release. No MUAZZIN files touched.
+- **Phone Test: PENDING.** Do not mark PASS until the user confirms that the popup is at the middle of the full phone screen and Copy/× still work.
+
+---
+
 # My Diary — World Clock Country Time Difference Popup Centering — Web Update 655 — Phone Test Pending — 2026-12-09
 
 - User tested Web Update 654 and reported that the Country Time Difference popup appeared too high on mobile. User requested it be positioned in the middle.
