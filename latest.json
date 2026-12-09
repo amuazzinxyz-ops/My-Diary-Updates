@@ -10,5 +10,5 @@
   "webVersion": 656,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "4cab9d7d07e7043ca638e5197c639d941760ca0d049505fa4ddb714b20eacfc9",
-  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
+  "webReleaseNotes": "Web Update 656: World Clock → Country Time Difference popup is now centered on the full mobile screen, not just inside the smaller World Clock card. It remains inside the open World Clock section, not the Welcome Screen. Copy, × close, and in-popup copy feedback are unchanged."
 }
