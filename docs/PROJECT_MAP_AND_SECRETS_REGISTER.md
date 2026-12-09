@@ -7,7 +7,7 @@
 - PR #791 merged to Main as `c6a24def9b8751299a399a64eee0b7c8643ac95d`. Diff verification: exactly one file, `web-source/index.html`, with 3 additions and 3 deletions; no other source paths changed.
 - Web publisher workflow #961 / run `48293992470` completed **SUCCESS** and published **Web Update 659**. Post-publish verification: `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `29a67f3819c0f34ec3c92efb12c39c1f5fb9cffa`). `latest.json` advertises Web Update 659 with bundle SHA-256 `19c3fcbd281489c5fb1ed1460e03e79fb5d85411ffb7636b4a29664b91bc7046`; release notes specify the six sections and the Lock Hataayein-only behavior.
 - APK remains My Diary **1.0.232 / versionCode 231**; no APK build, signing, or release was performed. Saved data, PIN values, notes, photos, and MUAZZIN were not changed.
-- **Phone Test: PENDING.** User must receive Web Update 659 through Me → Check for Update and test Lock Hataayein in all six sections. Confirm that the already-open PIN box receives focus and the keyboard opens without a second tap. Also confirm PIN Badlein and other section features still behave normally. Do not mark PASS until the user explicitly confirms.
+- **Phone Test: PASS — user confirmed on 2026-12-09.** After receiving Web Update 659 through Me → Check for Update, the user explicitly confirmed: “Very nice very good 💯👍” and instructed “Phone Test Pass register update karo”. This is the user's PASS confirmation for Web Update 659. No additional device observations beyond the user's confirmation are inferred.
 
 ---
 
