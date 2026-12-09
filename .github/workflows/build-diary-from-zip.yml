@@ -502,8 +502,11 @@ jobs:
           missing=[x for x in required_html if x not in html]
           required_native=("AES/GCM/NoPadding","AndroidKeyStore","importLocalStorage","importIndexedDbChunk","putIndexedDbBatch","diary_diary_safety_v1","diary_me_features_v1","native:diary_reminders_native_v1","importNativePreferences","getNativePreference","putNativePreference","encryptReminderIntentField","decryptReminderIntentField")
           missing += [x for x in required_native if x not in kotlin]
-          if "ensureEncryptedReminderPreferences" not in Path("diary-project/app/src/main/java/com/muazzin/diary/MainActivity.kt").read_text(encoding="utf-8"):
+          main_activity=Path("diary-project/app/src/main/java/com/muazzin/diary/MainActivity.kt").read_text(encoding="utf-8")
+          if "ensureEncryptedReminderPreferences" not in main_activity:
               missing.append("native Smart Reminder encrypted preference migration")
+          if "diary_reminder_title_enc" not in main_activity or "diary_reminder_details_enc" not in main_activity or 'putExtra("diary_reminder_title", title)' in main_activity or 'putExtra("diary_reminder_details", details)' in main_activity:
+              missing.append("encrypted Smart Reminder PendingIntent payloads")
           if "diary_private_locker_v1" in kotlin or "diary_private_locker_v1" in bootstrap:
               raise SystemExit("BLOCKED: Private Locker database must remain outside the encryption bridge")
           if missing:
