@@ -1,0 +1,125 @@
+name: Validate My Diary encryption branch (no publishing)
+
+on:
+  push:
+    branches:
+      - feature/normal-diary-encryption-2026-12-09
+    paths:
+      - "Diary-Android-Project-v13 (6).zip"
+      - "scripts/**"
+      - "web-source/index.html"
+      - ".github/workflows/validate-diary-encryption.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: diary-encryption-validation
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout feature branch only
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Android SDK packages
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Extract original v13 Android project
+        run: |
+          test -f 'Diary-Android-Project-v13 (6).zip'
+          mkdir -p diary-project
+          unzip -q 'Diary-Android-Project-v13 (6).zip' -d diary-project
+          test -f diary-project/app/build.gradle.kts
+          test -f diary-project/scripts/verify_project.py
+
+      - name: Verify original project and supply exact Web 660 source
+        run: |
+          set -euo pipefail
+          cd diary-project
+          python3 scripts/verify_project.py
+          cd ..
+          python3 - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          source=Path("web-source/index.html")
+          html=source.read_text(encoding="utf-8")
+          if "DIARY_NATIVE_ENCRYPTION_V1" not in html:
+              raise SystemExit("Native encryption web integration marker missing")
+          meta=json.loads(Path("latest.json").read_text(encoding="utf-8"))
+          meta["webVersion"]=660
+          meta["webSha256"]=hashlib.sha256(source.read_bytes()).hexdigest()
+          Path("latest.json").write_text(json.dumps(meta,indent=2)+"\n",encoding="utf-8")
+          target=Path("diary-project/app/src/main/assets/index.html")
+          target.write_bytes(source.read_bytes())
+          Path("diary-project/app/src/main/assets/web-bundle-version.txt").write_text("660\n",encoding="utf-8")
+          PY
+
+      - name: Install existing Diary native features and emergency recovery
+        run: |
+          python3 -m py_compile scripts/add_diary_app_actions.py scripts/add_online_diary_updates.py scripts/add_diary_emergency_recovery.py scripts/add_diary_encryption.py
+          python3 scripts/add_diary_app_actions.py
+          python3 scripts/add_online_diary_updates.py
+          python3 scripts/add_diary_emergency_recovery.py
+          node --check scripts/native/diary-encrypted-storage-bootstrap.js
+          python3 scripts/add_diary_encryption.py
+
+      - name: Preserve original app identity and run final static checks
+        run: |
+          python3 scripts/apply_diary_identity.py
+          python3 - <<'PY'
+          from pathlib import Path
+          main=Path("diary-project/app/src/main/java/com/muazzin/diary/MainActivity.kt").read_text(encoding="utf-8")
+          native=Path("diary-project/app/src/main/java/com/muazzin/diary/DiaryEncryptedStorage.kt").read_text(encoding="utf-8")
+          asset=Path("diary-project/app/src/main/assets/diary-encrypted-storage-bootstrap.js").read_text(encoding="utf-8")
+          test=Path("diary-project/app/src/androidTest/java/com/muazzin/diary/DiaryEncryptedStorageInstrumentedTest.kt").read_text(encoding="utf-8")
+          html=Path("diary-project/app/src/main/assets/index.html").read_text(encoding="utf-8")
+          checks={
+            "Android Keystore AES-GCM": "AES/GCM/NoPadding" in native and "AndroidKeyStore" in native,
+            "document-start injection": "WebViewCompat.addDocumentStartJavaScript" in main,
+            "encrypted recovery avoids incompatible old bundle": "bundledVersion >= 660" in main and "bundledVersion < 660" in main,
+            "encrypted localStorage bridge": "DiaryNativeEncryptedStorage" in main and "window.__diaryEncryptedStorageNative" in asset,
+            "legacy localStorage verified before clearing": "verify localStorage" in asset and "legacy.clear()" in asset,
+            "two normal IndexedDB stores migrated": "diary_diary_safety_v1" in asset and "diary_me_features_v1" in asset,
+            "native reminder preferences encrypted": "native:diary_reminders_native_v1" in native and "ensureEncryptedReminderPreferences" in main,
+            "Private Locker database excluded": "diary_private_locker_v1" not in native and "diary_private_locker_v1" not in asset,
+            "web feature integration": "DIARY_NATIVE_ENCRYPTION_V1" in html,
+            "Android encryption instrumentation test": "normalDiaryRecordsMigrateAndRemainEncrypted" in test,
+          }
+          failed=[name for name,ok in checks.items() if not ok]
+          if failed: raise SystemExit("Encryption validation failed: "+", ".join(failed))
+          print("PASS: encryption scope, migration and Private Locker exclusion checks")
+          PY
+
+      - name: Run AES-GCM storage instrumentation tests on Android 15 emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          script: cd diary-project && gradle --no-daemon :app:connectedDebugAndroidTest
+
+      - name: Upload validation APK for inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: My-Diary-encryption-validation-debug
+          path: diary-project/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 5

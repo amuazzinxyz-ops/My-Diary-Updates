@@ -46,9 +46,11 @@ jobs:
           # web bundle to an older installed APK until the signed native release
           # is already present in the feed. The APK workflow's feed commit then
           # triggers this publisher again.
-          if "ringDurationSeconds" in text or "ringVolumePercent" in text or "snoozeInterval:" in text or "saveMemoryImage" in text or "authenticateFingerprint" in text or "canUseFingerprint" in text or "scheduleReminderCustom" in text or "saveHomeWidgetSettings" in text or "requestHomeWidgetPin" in text or "showSmartSearch" in text or "showQuickNote" in text:
+          if "DIARY_NATIVE_ENCRYPTION_V1" in text or "ringDurationSeconds" in text or "ringVolumePercent" in text or "snoozeInterval:" in text or "saveMemoryImage" in text or "authenticateFingerprint" in text or "canUseFingerprint" in text or "scheduleReminderCustom" in text or "saveHomeWidgetSettings" in text or "requestHomeWidgetPin" in text or "showSmartSearch" in text or "showQuickNote" in text:
               app_version = (int(meta.get("versionCode", 0)), meta.get("versionName"))
-              if "showSmartSearch" in text or "showQuickNote" in text:
+              if "DIARY_NATIVE_ENCRYPTION_V1" in text:
+                  required_native = (233, "1.0.234")
+              elif "showSmartSearch" in text or "showQuickNote" in text:
                   required_native = (206, "1.0.207")
               elif "saveHomeWidgetSettings" in text or "requestHomeWidgetPin" in text:
                   required_native = (194, "1.0.195")

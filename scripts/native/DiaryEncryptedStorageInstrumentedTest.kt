@@ -1,0 +1,85 @@
+package com.muazzin.diary
+
+import android.content.Context
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import org.json.JSONArray
+import org.json.JSONObject
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import java.nio.charset.StandardCharsets
+
+@RunWith(AndroidJUnit4::class)
+class DiaryEncryptedStorageInstrumentedTest {
+    @Test
+    fun normalDiaryRecordsMigrateAndRemainEncrypted() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val storage = DiaryEncryptedStorage.getInstance(context)
+        assertTrue(JSONObject(storage.initialize()).getBoolean("ok"))
+
+        val secret = "normal-diary-secret-" + System.nanoTime()
+        val legacyLocal = JSONArray()
+            .put(JSONObject().put("key", "instrumentation-test-key").put("value", secret))
+        val migratedLocal = JSONObject(storage.importLocalStorage(legacyLocal.toString()))
+        assertTrue(migratedLocal.getBoolean("ok"))
+        assertEquals(secret, JSONObject(storage.getItem("instrumentation-test-key")).getString("value"))
+
+        val changedLegacy = JSONArray()
+            .put(JSONObject().put("key", "instrumentation-test-key").put("value", "must-not-overwrite"))
+        storage.importLocalStorage(changedLegacy.toString())
+        assertEquals("migration marker prevents stale legacy overwrite", secret,
+            JSONObject(storage.getItem("instrumentation-test-key")).getString("value"))
+
+        val safetyJson = JSONObject().put("notes", "[]").put("trash", "[]").toString()
+        val safetyEntries = JSONArray().put(JSONObject().put("key", "latest").put("json", safetyJson))
+        val safetyImport = JSONObject(storage.importIndexedDbChunk(
+            "diary_diary_safety_v1", "snapshots", safetyEntries.toString(), true
+        ))
+        assertTrue(safetyImport.getBoolean("ok"))
+        assertTrue(safetyImport.getBoolean("complete"))
+        assertEquals(safetyJson, JSONObject(storage.getIndexedDb(
+            "diary_diary_safety_v1", "snapshots", "latest"
+        )).getString("json"))
+
+        val featureJson = JSONObject().put("id", "instrumentation-record")
+            .put("kind", "documents").put("title", secret).toString()
+        val featureEntries = JSONArray().put(JSONObject().put("key", "instrumentation-record").put("json", featureJson))
+        val featureImport = JSONObject(storage.importIndexedDbChunk(
+            "diary_me_features_v1", "records", featureEntries.toString(), true
+        ))
+        assertTrue(featureImport.getBoolean("ok"))
+        val allFeatures = JSONObject(storage.getAllIndexedDb("diary_me_features_v1", "records"))
+            .getJSONArray("entries")
+        assertEquals(1, allFeatures.length())
+        assertEquals(featureJson, allFeatures.getJSONObject(0).getString("json"))
+
+        val reminders = JSONArray().put(JSONObject().put("id", "test-reminder").put("title", secret)).toString()
+        storage.importNativePreferences("native:diary_reminders_native_v1", mapOf("items" to reminders))
+        assertEquals(reminders, storage.getNativePreference(
+            "native:diary_reminders_native_v1", "items", "[]"
+        ))
+        storage.putNativePreference("native:diary_reminders_native_v1", "auto_items", "[]")
+        assertEquals("[]", storage.getNativePreference(
+            "native:diary_reminders_native_v1", "auto_items", "[]"
+        ))
+
+        val privateLockerDenied = JSONObject(storage.getIndexedDb(
+            "diary_private_locker_v1", "records", "private-test"
+        ))
+        assertFalse("Private Locker must remain outside this encryption bridge",
+            privateLockerDenied.getBoolean("ok"))
+
+        val dbFile = context.getDatabasePath("my_diary_encrypted_local_data.db")
+        assertTrue("encrypted storage database should exist", dbFile.isFile)
+        val relatedFiles = dbFile.parentFile?.listFiles()
+            ?.filter { it.name.startsWith(dbFile.name) } ?: emptyList()
+        assertTrue("encrypted database files should be present", relatedFiles.isNotEmpty())
+        val plaintextFound = relatedFiles.any {
+            String(it.readBytes(), StandardCharsets.ISO_8859_1).contains(secret)
+        }
+        assertFalse("plaintext Diary data must not appear in the encrypted database files", plaintextFound)
+    }
+}
