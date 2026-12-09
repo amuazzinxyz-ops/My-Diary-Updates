@@ -104,6 +104,8 @@ jobs:
             "web feature integration": "DIARY_NATIVE_ENCRYPTION_V1" in html,
             "Android encryption instrumentation test": "normalDiaryRecordsMigrateAndRemainEncrypted" in test,
             "encrypted reminder payload test": "reminderTitle" in test and "decryptReminderIntentField" in test,
+            "encrypted migration failure is not swallowed": "catch(function(error){if(diaryNativeStorageEnabled())throw error;})" in html,
+            "encrypted safety-copy failure blocks readiness": "if(diaryNativeStorageEnabled()&&saved!==true)throw new Error" in html,
           }
           failed=[name for name,ok in checks.items() if not ok]
           if failed: raise SystemExit("Encryption validation failed: "+", ".join(failed))
@@ -119,6 +121,8 @@ jobs:
           emulator-boot-timeout: 900
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           disable-animations: true
+        env:
+          ANDROID_I_WANT_MY_TCG: "yes"
           script: cd diary-project && gradle --no-daemon :app:connectedDebugAndroidTest
 
       - name: Upload validation APK for inspection
