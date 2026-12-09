@@ -251,3 +251,5 @@ print("PASS: native Diary AES-GCM storage bridge installed before WebView docume
 print("PASS: only normal Diary localStorage, diary safety snapshots and Me feature records are in scope")
 print("PASS: Private Locker database is not intercepted or modified")
 print("PASS: Android app backup remains disabled")
+
+# Installer file ends here; all migration and verification code is above.
