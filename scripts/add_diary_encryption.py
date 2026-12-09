@@ -142,6 +142,83 @@ if old_reminder_storage not in text:
     raise SystemExit("BLOCKED: expected native Smart Reminder SharedPreferences block was not found exactly")
 text = text.replace(old_reminder_storage, new_reminder_storage, 1)
 
+# Keep reminder titles, details and custom sound URIs encrypted inside OS-held PendingIntents.
+# The visible notification itself still displays its normal text when it fires.
+for plain, encrypted, field in (
+    ('putExtra("diary_reminder_title", title)', 'putExtra("diary_reminder_title_enc", DiaryEncryptedStorage.getInstance(context).encryptReminderIntentField("title", title))', "title"),
+    ('putExtra("diary_reminder_details", details)', 'putExtra("diary_reminder_details_enc", DiaryEncryptedStorage.getInstance(context).encryptReminderIntentField("details", details))', "details"),
+    ('putExtra("diary_reminder_sound_uri", soundUri)', 'putExtra("diary_reminder_sound_uri_enc", DiaryEncryptedStorage.getInstance(context).encryptReminderIntentField("soundUri", soundUri))', "soundUri"),
+):
+    expected = 4
+    if text.count(plain) != expected:
+        raise SystemExit(f"BLOCKED: expected {expected} reminder PendingIntent {field} payload sites, found {text.count(plain)}")
+    text = text.replace(plain, encrypted)
+
+old_wake_forward = '''            putExtra("diary_reminder_title", intent?.getStringExtra("diary_reminder_title") ?: "My Diary Reminder")
+            putExtra("diary_reminder_details", intent?.getStringExtra("diary_reminder_details") ?: "")
+            putExtra("diary_reminder_sound_uri", intent?.getStringExtra("diary_reminder_sound_uri") ?: "")'''
+new_wake_forward = '''            if (intent?.hasExtra("diary_reminder_title_enc") == true) putExtra("diary_reminder_title_enc", intent.getStringExtra("diary_reminder_title_enc"))
+            else putExtra("diary_reminder_title", intent?.getStringExtra("diary_reminder_title") ?: "My Diary Reminder")
+            if (intent?.hasExtra("diary_reminder_details_enc") == true) putExtra("diary_reminder_details_enc", intent.getStringExtra("diary_reminder_details_enc"))
+            else putExtra("diary_reminder_details", intent?.getStringExtra("diary_reminder_details") ?: "")
+            if (intent?.hasExtra("diary_reminder_sound_uri_enc") == true) putExtra("diary_reminder_sound_uri_enc", intent.getStringExtra("diary_reminder_sound_uri_enc"))
+            else putExtra("diary_reminder_sound_uri", intent?.getStringExtra("diary_reminder_sound_uri") ?: "")'''
+if text.count(old_wake_forward) != 1:
+    raise SystemExit("BLOCKED: expected wake-screen action forwarding block was not found exactly")
+text = text.replace(old_wake_forward, new_wake_forward, 1)
+
+old_receiver_fields = '''        val title = msg.getStringExtra("diary_reminder_title") ?: "My Diary Reminder"
+        val details = msg.getStringExtra("diary_reminder_details") ?: ""
+        val soundUri = msg.getStringExtra("diary_reminder_sound_uri") ?: ""'''
+new_receiver_fields = '''        val payloadStorage = DiaryEncryptedStorage.getInstance(context)
+        fun reminderField(field: String, encryptedKey: String, legacyKey: String, fallback: String): String {
+            val encrypted = msg.getStringExtra(encryptedKey)
+            return if (encrypted != null) payloadStorage.decryptReminderIntentField(field, encrypted)
+            else msg.getStringExtra(legacyKey) ?: fallback
+        }
+        val title: String
+        val details: String
+        val soundUri: String
+        try {
+            title = reminderField("title", "diary_reminder_title_enc", "diary_reminder_title", "My Diary Reminder")
+            details = reminderField("details", "diary_reminder_details_enc", "diary_reminder_details", "")
+            soundUri = reminderField("soundUri", "diary_reminder_sound_uri_enc", "diary_reminder_sound_uri", "")
+        } catch (error: Exception) {
+            android.util.Log.e("MyDiaryReminder", "Encrypted reminder payload could not be opened; alarm data was not replaced", error)
+            return
+        }'''
+if text.count(old_receiver_fields) != 1:
+    raise SystemExit("BLOCKED: expected reminder receiver payload reads were not found exactly")
+text = text.replace(old_receiver_fields, new_receiver_fields, 1)
+
+# The wake screen decrypts only for display/action handling; its PendingIntent forwards ciphertext.
+wake_class_anchor = "class DiaryReminderWakeActivity : android.app.Activity() {"
+wake_class_code = '''class DiaryReminderWakeActivity : android.app.Activity() {
+    private fun readReminderField(field: String, encryptedKey: String, legacyKey: String, fallback: String): String {
+        val encrypted = intent?.getStringExtra(encryptedKey)
+        return if (encrypted != null) DiaryEncryptedStorage.getInstance(this).decryptReminderIntentField(field, encrypted)
+        else intent?.getStringExtra(legacyKey) ?: fallback
+    }'''
+if text.count(wake_class_anchor) != 1:
+    raise SystemExit("BLOCKED: expected single reminder wake activity class")
+text = text.replace(wake_class_anchor, wake_class_code, 1)
+
+old_wake_fields = '''        val title = intent?.getStringExtra("diary_reminder_title") ?: "My Diary Reminder"
+        val details = intent?.getStringExtra("diary_reminder_details") ?: ""'''
+new_wake_fields = '''        val title: String
+        val details: String
+        try {
+            title = readReminderField("title", "diary_reminder_title_enc", "diary_reminder_title", "My Diary Reminder")
+            details = readReminderField("details", "diary_reminder_details_enc", "diary_reminder_details", "")
+        } catch (error: Exception) {
+            android.util.Log.e("MyDiaryReminder", "Encrypted wake-screen payload could not be opened", error)
+            finish()
+            return
+        }'''
+if text.count(old_wake_fields) != 1:
+    raise SystemExit("BLOCKED: expected wake activity title/details reads were not found exactly")
+text = text.replace(old_wake_fields, new_wake_fields, 1)
+
 # Web 659 does not understand the encrypted IndexedDB bridge. After this APK embeds
 # Web 660, recovery must use the APK-bundled Web 660 instead of rolling back to Web 659.
 old_recovery = """    private fun restorePreviousDiaryHtml(): Boolean {
