@@ -7,8 +7,8 @@
   "sha256": "df7ae9b434e017883ca448a78434d76d44294614bdcc4ea539835b35912c7a61",
   "releaseNotes": "My Diary 1.0.232: update over My Diary 1.0.231 / Web Update 601. Includes the complete cumulative published Diary web bundle through Web Update 601, including Web Updates 570–601. Retains existing native Smart Reminder schedules, app package identity, signing certificate, PINs, notes, photos, widgets, and saved data.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 656,
+  "webVersion": 657,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "3d73353d16ed624d46526dd2960fcaa4f8b50756cd46a1990ecbb58fd4b041ec",
-  "webReleaseNotes": "Web Update 656: World Clock → Country Time Difference popup is now centered on the full mobile screen, not just inside the smaller World Clock card. It remains inside the open World Clock section, not the Welcome Screen. Copy, × close, and in-popup copy feedback are unchanged."
+  "webReleaseNotes": "Web Update 657: Home Screen Widget Settings save confirmation now appears as a centered popup inside the open Widget Settings modal, in the same settings area. The popup does not appear on the Welcome Screen. Existing save logic, message text, widget actions, and other Diary features are unchanged."
 }
