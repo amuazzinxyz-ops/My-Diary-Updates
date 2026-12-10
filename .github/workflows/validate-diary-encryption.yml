@@ -147,30 +147,8 @@ jobs:
           emulator-boot-timeout: 900
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           disable-animations: true
-          script: |
-            # android-emulator-runner executes this script with /bin/sh; keep it POSIX.
-            set -eu
-            cd diary-project
-            # Retry only transient Maven Central rate limiting; do not mask real test failures.
-            for attempt in 1 2 3 4 5; do
-              log="../encryption-instrumentation-attempt-${attempt}.log"
-              if gradle --no-daemon :app:connectedDebugAndroidTest --info > "$log" 2>&1; then
-                cat "$log"
-                exit 0
-              else
-                result=$?
-                cat "$log"
-              fi
-              if ! grep -Eqi 'HTTP 429|status code 429|Too Many Requests' "$log"; then
-                exit "$result"
-              fi
-              if [ "$attempt" -lt 5 ]; then
-                delay=$((30 * attempt))
-                echo "Maven Central rate limit detected; retrying instrumentation dependency resolution after ${delay}s (attempt $((attempt+1))/5)."
-                sleep "$delay"
-              fi
-            done
-            exit 1
+          # Run one command: the action invokes each script line separately via /bin/sh -c.
+          script: gradle --no-daemon -p diary-project :app:connectedDebugAndroidTest --info
         env:
           ANDROID_I_WANT_MY_TCG: "yes"
 
