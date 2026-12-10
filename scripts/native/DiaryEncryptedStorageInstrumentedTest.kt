@@ -36,10 +36,22 @@ class DiaryEncryptedStorageInstrumentedTest {
         val safetyJson = JSONObject().put("notes", "[]").put("trash", "[]").toString()
         val safetyEntries = JSONArray().put(JSONObject().put("key", "latest").put("json", safetyJson))
         val safetyImport = JSONObject(storage.importIndexedDbChunk(
-            "diary_diary_safety_v1", "snapshots", safetyEntries.toString(), true
+            "diary_diary_safety_v1", "snapshots", safetyEntries.toString(), false
         ))
         assertTrue(safetyImport.getBoolean("ok"))
-        assertTrue(safetyImport.getBoolean("complete"))
+        assertFalse("migration must not be marked complete before whole-store verification",
+            JSONObject(storage.isMigrationComplete("diary_diary_safety_v1", "snapshots")).getBoolean("value"))
+        val wrongSafetyFinalize = JSONObject(storage.finalizeIndexedDbMigration(
+            "diary_diary_safety_v1", "snapshots", 2
+        ))
+        assertFalse("wrong expected count must fail closed", wrongSafetyFinalize.getBoolean("ok"))
+        assertFalse("failed count verification must not leave a completion marker",
+            JSONObject(storage.isMigrationComplete("diary_diary_safety_v1", "snapshots")).getBoolean("value"))
+        val safetyFinalize = JSONObject(storage.finalizeIndexedDbMigration(
+            "diary_diary_safety_v1", "snapshots", 1
+        ))
+        assertTrue(safetyFinalize.getBoolean("ok"))
+        assertTrue(safetyFinalize.getBoolean("complete"))
         assertEquals(safetyJson, JSONObject(storage.getIndexedDb(
             "diary_diary_safety_v1", "snapshots", "latest"
         )).getString("json"))
@@ -48,9 +60,14 @@ class DiaryEncryptedStorageInstrumentedTest {
             .put("kind", "documents").put("title", secret).toString()
         val featureEntries = JSONArray().put(JSONObject().put("key", "instrumentation-record").put("json", featureJson))
         val featureImport = JSONObject(storage.importIndexedDbChunk(
-            "diary_me_features_v1", "records", featureEntries.toString(), true
+            "diary_me_features_v1", "records", featureEntries.toString(), false
         ))
         assertTrue(featureImport.getBoolean("ok"))
+        val featureFinalize = JSONObject(storage.finalizeIndexedDbMigration(
+            "diary_me_features_v1", "records", 1
+        ))
+        assertTrue(featureFinalize.getBoolean("ok"))
+        assertTrue(featureFinalize.getBoolean("complete"))
         val allFeatures = JSONObject(storage.getAllIndexedDb("diary_me_features_v1", "records"))
             .getJSONArray("entries")
         assertEquals(1, allFeatures.length())
