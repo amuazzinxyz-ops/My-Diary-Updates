@@ -1,4 +1,4 @@
-# Approved release build: publish signed Diary 1.0.235/234 with verified Backup save integrity and existing Web Update 660.
+# Approved release build: publish signed Diary 1.0.235/234 with verified Backup save integrity and existing Web Update 661.
 name: Build Diary APK from uploaded project ZIP
 
 on:
@@ -117,15 +117,10 @@ jobs:
               raise SystemExit("BLOCKED: native encrypted Diary storage web integration marker is missing")
           actual=hashlib.sha256(source.read_bytes()).hexdigest()
           current_web=int(meta.get("webVersion", 0))
-          if current_web == 659:
-              # Publish the native-dependent web integration only alongside its matching APK.
-              mirror.write_bytes(source.read_bytes())
-              meta["webVersion"]=660
-              meta["webReleaseNotes"]="Web Update 660: native Android AES-GCM encrypted storage bridge for ordinary Diary local data; Private Locker remains separate."
-          elif current_web != 660:
-              raise SystemExit(f"BLOCKED: expected Web Update 659 baseline or approved target 660, found {current_web}")
+          if current_web != 661:
+              raise SystemExit(f"BLOCKED: expected the current published Web Update 661, found {current_web}")
           if not mirror.is_file() or mirror.read_bytes()!=source.read_bytes():
-              raise SystemExit("BLOCKED: web-source and diary-web mirror are not byte-identical after controlled Web 660 sync")
+              raise SystemExit("BLOCKED: web-source and diary-web mirror are not byte-identical after current Web 661 source/mirror match")
           meta["webUrl"]="https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html"
           meta["webSha256"]=actual
           Path("latest.json").write_text(json.dumps(meta,indent=2)+"\n",encoding="utf-8")
@@ -421,7 +416,7 @@ jobs:
           if "bridge.saveMemoryImage(base64" not in generated_html or "kind==='memories'" not in generated_html or "reader.readAsDataURL(record.fileBlob)" not in generated_html:
               raise SystemExit("BLOCKED: My Memories Download button is not connected to the native Downloads save bridge")
           if "if(kind==='memories'||kind==='documents'||kind==='kharcha'||kind==='udhaar'){var memoryTools=meFeatureTools(kind),memoryForm=meFeatureForm(kind);" not in generated_html or "memoryTools.style.order='1'" not in generated_html or "meFeatureContent.append(memoryTools,meFeatureList,memoryForm,meFeatureStatus)" not in generated_html:
-              raise SystemExit("BLOCKED: My Memories search tools must appear before the entry form in the current Web 659 layout")
+              raise SystemExit("BLOCKED: My Memories search tools must appear before the entry form in the current Web 661 layout")
           if "diary-memories-search-download-repair" not in generated_html or "My Memories — Search Saved Images" not in generated_html or "diary-memory-download-status" not in generated_html:
               raise SystemExit("BLOCKED: My Memories search visibility and per-image download feedback repair is missing")
           if "val chooser = Intent.createChooser(viewIntent, \"Open document\")" not in kotlin or kotlin.count("clipData = grantClip") < 2 or "val extensionType = android.webkit.MimeTypeMap.getSingleton()" not in kotlin:
@@ -520,9 +515,9 @@ jobs:
           bundle_version = Path("diary-project/app/src/main/assets/web-bundle-version.txt").read_text(encoding="utf-8").strip()
           required = ("DIARY_WEB_STARTUP_RECOVERY_V1", "prepareDiaryWebStartupRecovery()", "scheduleDiaryWebStartupHealthCheck(view: WebView)", "restorePreviousDiaryHtml(): Boolean", "handleDiaryWebStartupFailure(reason: String)", "showNativeDiaryRepairDialog(reason: String)", "webStartupPending", "pendingWebVersion", "previousWebVersion", "forceDownloadedWebBundle", "recoveryPinnedBundleVersion", "onReceivedError", "diaryMyNotesOverlay", "current.exists() && !current.delete()", "diaryHomeEntryHost", "APK wala safe Diary kholein", "web-bundle-version.txt", "bundledVersion >= 660", "bundledVersion < 660")
           missing = [item for item in required if item not in kotlin]
-          if missing or bundle_version != "660":
-              raise SystemExit("BLOCKED: Emergency Recovery or embedded Web 660 version guard missing: " + ", ".join(missing) + "; bundle version=" + bundle_version)
-          print("PASS: native Emergency Recovery, startup health check, previous-bundle rollback, APK-bundled repair path and embedded Web 660 marker verified")
+          if missing or bundle_version != "661":
+              raise SystemExit("BLOCKED: Emergency Recovery or embedded Web 661 version guard missing: " + ", ".join(missing) + "; bundle version=" + bundle_version)
+          print("PASS: native Emergency Recovery, startup health check, previous-bundle rollback, APK-bundled repair path and embedded Web 661 marker verified")
           PY
           python3 - <<'PY'
           from pathlib import Path
@@ -646,8 +641,8 @@ jobs:
           if code != 234 or name != "1.0.235":
               raise SystemExit(f"BLOCKED: expected approved APK version 1.0.235/234, found {name}/{code}")
           feed_version = (int(meta.get("versionCode", 0)), meta.get("versionName"))
-          if feed_version != (233, "1.0.234") or int(meta.get("webVersion", 0)) != 660:
-              raise SystemExit(f"BLOCKED: update feed must be the installed My Diary 1.0.234/233 baseline with Web Update 660 before building: {feed_version}")
+          if feed_version != (233, "1.0.234") or int(meta.get("webVersion", 0)) != 661:
+              raise SystemExit(f"BLOCKED: update feed must be the installed My Diary 1.0.234/233 baseline with Web Update 661 before building: {feed_version}")
           print(f"PASS: package={package}, release={name}/{code}; feed state is approved: {feed_version}")
           PY
 
@@ -689,7 +684,7 @@ jobs:
           gradle_with_retry :app:assembleDebug
 
       # Emulator instrumentation is intentionally not run per the user's instruction.
-      # The user confirmed My Diary 1.0.234 / Web Update 660 as the current live release.
+      # The user confirmed My Diary 1.0.234 / Web Update 660 as the current live release with Web Update 661.
 
       - name: Build unsigned Release APK for private owner-side signing
         if: env.DIARY_RELEASE_READY != 'true'
@@ -793,7 +788,7 @@ jobs:
           from pathlib import Path
           meta = json.loads(Path("latest.json").read_text(encoding="utf-8"))
           feed_version = (int(meta.get("versionCode", 0)), meta.get("versionName"))
-          if meta.get("packageName") != "com.personal.diaryapp" or feed_version != (233, "1.0.234") or int(meta.get("webVersion", 0)) != 660:
+          if meta.get("packageName") != "com.personal.diaryapp" or feed_version != (233, "1.0.234") or int(meta.get("webVersion", 0)) != 661:
               raise SystemExit(f"BLOCKED: live main feed is neither the installed baseline nor the approved target release: {feed_version}")
           lines = Path("/tmp/diary-release-version.txt").read_text(encoding="utf-8").splitlines()
           meta["appName"] = "My Diary"
@@ -803,9 +798,8 @@ jobs:
           meta["apkUrl"] = "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/My-Diary.apk"
           meta["sha256"] = lines[2]
           meta["releaseNotes"] = "My Diary 1.0.235: update over My Diary 1.0.234 / Web Update 660. Improves Backup save integrity: validates the generated backup JSON, then reopens the saved file and verifies its byte count and SHA-256 before reporting success. Existing encrypted Diary storage, PIN/Forgot PIN/Favourite Name, Private Locker, notes, photos and all other features remain unchanged."
-          meta["webVersion"] = 660
+          meta["webVersion"] = 661
           meta["webUrl"] = "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html"
-          meta["webReleaseNotes"] = "Web Update 660: native Android AES-GCM encrypted storage bridge for ordinary Diary local data; Private Locker remains separate."
           meta["webSha256"] = hashlib.sha256(Path("web-source/index.html").read_bytes()).hexdigest()
           Path("diary-web/index.html").write_bytes(Path("web-source/index.html").read_bytes())
           Path("latest.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
