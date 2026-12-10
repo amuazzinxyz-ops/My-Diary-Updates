@@ -85,7 +85,7 @@ jobs:
       - name: Diagnose actual Java and Kotlin target settings
         working-directory: diary-project
         run: |
-          echo "=== Gradle target declarations ==="
+          echo "=== Gradle target declarations (diagnostic pass 2) ==="
           grep -RInE 'VERSION_1_8|sourceCompatibility|targetCompatibility|jvmTarget|JavaVersion' . --include='*.gradle' --include='*.gradle.kts' || true
 
       - name: Compile original Diary Android app
