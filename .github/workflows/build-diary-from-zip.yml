@@ -786,7 +786,8 @@ jobs:
           rm -f app/diary-release.jks
 
       - name: Publish verified Diary update 1.0.234 after release verification PASS
-        if: env.DIARY_RELEASE_READY == 'true'
+        # Experimental encryption branch must never write APKs or latest.json to Main.
+        if: env.DIARY_RELEASE_READY == 'true' && github.ref == 'refs/heads/main'
         shell: bash
         run: |
           set -euo pipefail
