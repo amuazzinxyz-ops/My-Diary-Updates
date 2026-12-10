@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 660,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "5170b238159169700be648dd0fa7a412b47ea11740c1f6553ebf3c0ba5bbb685",
+  "webSha256": "73855c9d063ed811a8bd638e293a6b9190788929fcde7aee40d73ee8ee61c707",
   "webReleaseNotes": "Web Update 660: native Android AES-GCM encrypted storage bridge for ordinary Diary local data; Private Locker remains separate."
 }
