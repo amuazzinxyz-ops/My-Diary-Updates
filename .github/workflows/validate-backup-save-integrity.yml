@@ -1,6 +1,13 @@
 name: Validate My Diary backup save integrity fix
 
 on:
+  push:
+    branches:
+      - fix/backup-write-integrity-2026-12-11
+    paths:
+      - "scripts/add_diary_app_actions.py"
+      - "Diary-Android-Project-v13 (6).zip"
+      - ".github/workflows/validate-backup-save-integrity.yml"
   pull_request:
     branches:
       - main
