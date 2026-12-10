@@ -162,9 +162,10 @@ jobs:
               if ! grep -Eqi 'HTTP 429|status code 429|Too Many Requests' "../encryption-instrumentation-attempt-${attempt}.log"; then
                 exit "$result"
               fi
-              if [ "$attempt" -lt 3 ]; then
-                echo "Maven Central rate limit detected; retrying instrumentation dependency resolution in 20 seconds (attempt $((attempt+1))/5)."
-                sleep 45
+              if [ "$attempt" -lt 5 ]; then
+                delay=$((30 * attempt))
+                echo "Maven Central rate limit detected; retrying instrumentation dependency resolution after ${delay}s (attempt $((attempt+1))/5)."
+                sleep "$delay"
               fi
             done
             exit 1
