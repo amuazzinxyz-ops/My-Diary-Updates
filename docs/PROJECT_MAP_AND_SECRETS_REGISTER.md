@@ -2818,3 +2818,12 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - Artifact: My-Diary-1.0.234-encryption-signed-candidate (artifact ID 16414476945; run 48564095719; expires 2026-12-24).
 - Downloaded APK SHA-256: f403883547e4f9ca228fc9887e060729decaedae533847cbd69c1472eb74e288. ZIP integrity and embedded v1 signer certificate fingerprint independently checked locally.
 - No functional/emulator/phone tests were run per user instruction. Not merged, not published; Main/latest.json and production APK/feed remain unchanged. This is a signed candidate only, not a phone PASS release.
+
+
+# My Diary — Backup Restore Compatibility Hardening — Web Update 661 candidate — 2026-12-10
+
+- User reported that a backup exported from APK 1.0.233 is rejected by APK 1.0.234 with the generic “Backup file galat hai” message. The exact uploaded backup JSON was not present in the conversation runtime, so its private contents and exact failing record have not been inspected; no such inspection is claimed.
+- Rechecked the live Master Register, Main latest.json, and the original APK 1.0.233 / 1.0.234 embedded restore code. Both releases use backup format version 4 and the same top-level validation rules. The 1.0.234 native encrypted restore path introduced an all-record single-call batch write to encrypted SQLite; this was a fragile point for larger backups and any thrown error was hidden behind the generic invalid-backup text.
+- Feature branch `fix/backup-restore-encryption-2026-12-10`, based on live Main commit `09c40f1d9765829b4dbba96d4ad68828934b709a`. Safety backup branch: `backup/pre-backup-restore-fix-2026-12-10`.
+- Candidate source change: split encrypted feature-record restore into bounded 8 MiB batches, validate each batch's returned record count, and keep retry behavior idempotent by retaining record IDs. Restore failures now show the underlying reason instead of masking every asynchronous/synchronous failure as “Backup file galat hai”. Existing backup version 4 support, notes format, Private Locker encryption/validation, PIN UI, and all unrelated Diary features remain unchanged.
+- Scope: `web-source/index.html`, its byte-identical `diary-web/index.html` mirror, and this Register. No native source, app data, Main latest.json, APK, or MUAZZIN files changed. Candidate is not published. Static syntax/build and phone restore tests are still required before release; do not claim restore PASS until tested with an actual 1.0.233 backup.
