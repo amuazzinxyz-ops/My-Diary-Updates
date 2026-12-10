@@ -1175,12 +1175,22 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
   });
   return diaryDbPromise;
  }
+ /* DIARY_NATIVE_ENCRYPTION_V1: ordinary Diary localStorage and selected IndexedDB records use Android Keystore AES-GCM. */
+ function diaryNativeStorageEnabled(){return !!(window.__diaryEncryptedStorageNative&&window.DiaryNativeEncryptedStorage);}
+ function diaryNativeStorageReady(){return diaryNativeStorageEnabled()?Promise.resolve(window.__diaryEncryptedDatabasesReady):Promise.resolve();}
+ function diaryNativeStorageResult(raw,operation){var result;try{result=JSON.parse(String(raw||'{}'));}catch(e){throw new Error('Encrypted Diary storage response invalid: '+operation);}if(!result||result.ok!==true)throw new Error(result&&result.error||('Encrypted Diary storage failed: '+operation));return result;}
  function saveDiarySafetyCopy(){
   var snapshot={notes:localStorage.getItem(KEY)||'[]',trash:localStorage.getItem(TRASH_KEY)||'[]',savedAt:Date.now()};
-  diaryWriteQueue=diaryWriteQueue.then(function(){return openDiaryDb().then(function(db){return new Promise(function(resolve,reject){var tx=db.transaction(DIARY_DB_STORE,'readwrite');tx.objectStore(DIARY_DB_STORE).put(snapshot,'latest');tx.oncomplete=function(){resolve(true)};tx.onerror=function(){reject(tx.error||new Error('Diary backup write failed'))};tx.onabort=function(){reject(tx.error||new Error('Diary backup write aborted'))};});});}).catch(function(){return false});
+  diaryWriteQueue=diaryWriteQueue.then(function(){
+   if(diaryNativeStorageEnabled())return diaryNativeStorageReady().then(function(){diaryNativeStorageResult(window.DiaryNativeEncryptedStorage.putIndexedDb('diary_diary_safety_v1','snapshots','latest',JSON.stringify(snapshot)),'save Diary safety copy');return true;});
+   return openDiaryDb().then(function(db){return new Promise(function(resolve,reject){var tx=db.transaction(DIARY_DB_STORE,'readwrite');tx.objectStore(DIARY_DB_STORE).put(snapshot,'latest');tx.oncomplete=function(){resolve(true)};tx.onerror=function(){reject(tx.error||new Error('Diary backup write failed'))};tx.onabort=function(){reject(tx.error||new Error('Diary backup write aborted'))};});});
+  }).catch(function(error){if(diaryNativeStorageEnabled())throw error;return false});
   return diaryWriteQueue;
  }
- function readDiarySafetyCopy(){return openDiaryDb().then(function(db){return new Promise(function(resolve,reject){var tx=db.transaction(DIARY_DB_STORE,'readonly'),req=tx.objectStore(DIARY_DB_STORE).get('latest');req.onsuccess=function(){resolve(req.result||null)};req.onerror=function(){reject(req.error||new Error('Diary backup read failed'))};});});}
+ function readDiarySafetyCopy(){
+  if(diaryNativeStorageEnabled())return diaryNativeStorageReady().then(function(){var result=diaryNativeStorageResult(window.DiaryNativeEncryptedStorage.getIndexedDb('diary_diary_safety_v1','snapshots','latest'),'read Diary safety copy');return result.found?JSON.parse(result.json):null;});
+  return openDiaryDb().then(function(db){return new Promise(function(resolve,reject){var tx=db.transaction(DIARY_DB_STORE,'readonly'),req=tx.objectStore(DIARY_DB_STORE).get('latest');req.onsuccess=function(){resolve(req.result||null)};req.onerror=function(){reject(req.error||new Error('Diary backup read failed'))};});});
+ }
  function prepareDiaryStorage(){
   if(diaryPreparePromise)return diaryPreparePromise;
   diaryPreparePromise=Promise.resolve().then(function(){
@@ -1189,8 +1199,8 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
    if(raw!==null){try{var parsed=JSON.parse(raw);valid=Array.isArray(parsed);}catch(e){valid=false;}}
    return readDiarySafetyCopy().then(function(copy){
     if(copy&&!valid){try{var recovered=JSON.parse(copy.notes||'[]');if(Array.isArray(recovered)){localStorage.setItem(KEY,JSON.stringify(recovered));if(typeof copy.trash==='string')localStorage.setItem(TRASH_KEY,copy.trash);}}catch(e){}}
-   }).catch(function(){}).then(function(){saveDiarySafetyCopy();diaryStorageReady=true;});
-  }).catch(function(){diaryStorageReady=true;});
+   }).catch(function(error){if(diaryNativeStorageEnabled())throw error;}).then(function(){return saveDiarySafetyCopy();}).then(function(saved){if(diaryNativeStorageEnabled()&&saved!==true)throw new Error('Encrypted Diary safety copy could not be verified');diaryStorageReady=true;});
+  }).catch(function(error){if(diaryNativeStorageEnabled()){diaryStorageReady=false;window.__diaryEncryptedStorageError=String(error&&error.message||error);throw error;}diaryStorageReady=true;});
   return diaryPreparePromise;
  }
  var showingTrash=false;
@@ -2825,12 +2835,14 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
    return meFeatureDbPromise;
   }
   function meFeatureAll(kind){
+   function filterAndSort(records){return (records||[]).filter(function(x){return kind==='all'||x.kind===kind;}).sort(function(a,b){return String(b.date||'').localeCompare(String(a.date||''))||((b.created||0)-(a.created||0));});}
+   if(diaryNativeStorageEnabled())return diaryNativeStorageReady().then(function(){var result=diaryNativeStorageResult(window.DiaryNativeEncryptedStorage.getAllIndexedDb('diary_me_features_v1','records'),'read Diary feature records');var entries=result.entries||[];return Promise.all(entries.map(function(entry){return window.__diaryEncryptedUnpackValue(JSON.parse(entry.json));}));}).then(filterAndSort);
    return openMeFeatureDb().then(function(db){return new Promise(function(resolve,reject){
     var tx,req,settled=false,guard=setTimeout(function(){finish(reject,new Error('Reading '+kind+' from Diary storage timed out after 15 seconds'));},15000);
     function finish(fn,value){if(settled)return;settled=true;clearTimeout(guard);fn(value);}
     try{tx=db.transaction('records','readonly');req=tx.objectStore('records').getAll();}
     catch(error){finish(reject,error);return;}
-    req.onsuccess=function(){finish(resolve,(req.result||[]).filter(function(x){return x.kind===kind;}).sort(function(a,b){return String(b.date||'').localeCompare(String(a.date||''))||((b.created||0)-(a.created||0));}));};
+    req.onsuccess=function(){finish(resolve,filterAndSort(req.result));};
     req.onerror=function(){finish(reject,req.error||new Error('Could not read '+kind+' records'));};
     tx.onabort=function(){finish(reject,tx.error||new Error('Reading '+kind+' was aborted'));};
     tx.onerror=function(){finish(reject,tx.error||new Error('Reading '+kind+' failed'));};
@@ -2838,9 +2850,11 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
   }
   diaryMeFeatureAllForBackup=meFeatureAll;diaryOpenMeFeatureDbForBackup=openMeFeatureDb;
   function meFeaturePut(record){
+   if(diaryNativeStorageEnabled())return diaryNativeStorageReady().then(function(){return window.__diaryEncryptedPackValue(record);}).then(function(packed){diaryNativeStorageResult(window.DiaryNativeEncryptedStorage.putIndexedDb('diary_me_features_v1','records',String(record.id),JSON.stringify(packed)),'save Diary feature record');return true;});
    if(typeof diaryOpenMeFeatureDbForBackup!=='function')return Promise.reject(new Error('My Documents storage is not ready. Open My Documents once, then retry backup.'));return diaryOpenMeFeatureDbForBackup().then(function(db){return new Promise(function(resolve,reject){var tx=db.transaction('records','readwrite');tx.objectStore('records').put(record);tx.oncomplete=function(){resolve(true);};tx.onerror=function(){reject(tx.error||new Error('Save failed'));};tx.onabort=function(){reject(tx.error||new Error('Save aborted'));};});});
   }
   function meFeatureDelete(id){
+   if(diaryNativeStorageEnabled())return diaryNativeStorageReady().then(function(){diaryNativeStorageResult(window.DiaryNativeEncryptedStorage.deleteIndexedDb('diary_me_features_v1','records',String(id)),'delete Diary feature record');return true;});
    return openMeFeatureDb().then(function(db){return new Promise(function(resolve,reject){var tx=db.transaction('records','readwrite');tx.objectStore('records').delete(id);tx.oncomplete=function(){resolve(true);};tx.onerror=function(){reject(tx.error||new Error('Delete failed'));};});});
   }
   var meFeatureActionMenuOutsideHandler=null,meFeatureActionMenuCard=null,meFeatureActionMenuPosition='',meFeatureActionMenuZIndex='';
@@ -5482,6 +5496,14 @@ if(patternPanel)box.appendChild(patternPanel);
   var added={documents:0,memories:0,calendar:0,reminders:0,kharcha:0};
   function restoreFeatureRecords(){
    if(!incoming.length)return Promise.resolve();
+   if(diaryNativeStorageEnabled()){
+    return diaryMeFeatureAllForBackup('all').then(function(existing){
+     var ids={};(existing||[]).forEach(function(record){ids[record.id]=true;});
+     var batch=[],newCalendar=[],newReminders=[];
+     incoming.forEach(function(record){if(!record||typeof record.id!=='string'||!['documents','memories','calendar','reminders','kharcha'].includes(record.kind)||ids[record.id])return;var restored={};Object.keys(record).forEach(function(key){if(key!=='fileData'&&key!=='fileBlob')restored[key]=record[key];});if(typeof record.fileData==='string')restored.fileBlob=diaryBackupDataUrlToBlob(record.fileData);batch.push(restored);ids[record.id]=true;if(record.kind==='calendar')newCalendar.push(restored);if(record.kind==='reminders')newReminders.push(restored);});
+     return diaryNativeStorageReady().then(function(){return Promise.all(batch.map(function(record){return window.__diaryEncryptedPackValue(record).then(function(packed){return {key:String(record.id),json:JSON.stringify(packed)};});}));}).then(function(entries){var result=diaryNativeStorageResult(window.DiaryNativeEncryptedStorage.putIndexedDbBatch('diary_me_features_v1','records',JSON.stringify(entries)),'restore Diary feature records');if(Number(result.count)!==entries.length)throw new Error('Diary restore verification count mismatch');batch.forEach(function(record){added[record.kind]++;});var follow=[];newCalendar.forEach(function(record){try{if(record.remind&&calendarScheduleAlarms(record))follow.push(meFeaturePut(record).catch(function(){return false;}));}catch(e){}});newReminders.forEach(function(record){try{if(mfScheduleSavedReminder(record))follow.push(Promise.resolve(true));}catch(e){}});return Promise.all(follow);});
+    });
+   }
    if(typeof diaryOpenMeFeatureDbForBackup!=='function')return Promise.reject(new Error('My Documents storage is not ready. Open My Documents once, then retry restore.'));
    return diaryOpenMeFeatureDbForBackup().then(function(db){return new Promise(function(resolve,reject){
     var tx=db.transaction('records','readwrite'),store=tx.objectStore('records'),get=store.getAll(),newCalendar=[],newReminders=[];

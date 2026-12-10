@@ -1,14 +1,14 @@
 {
   "appName": "My Diary",
   "packageName": "com.personal.diaryapp",
-  "versionCode": 232,
-  "versionName": "1.0.233",
+  "versionCode": 233,
+  "versionName": "1.0.234",
   "apkUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/My-Diary.apk",
-  "sha256": "75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245",
-  "releaseNotes": "My Diary 1.0.233: update over My Diary 1.0.232 / Web Update 659. Includes the exact current approved cumulative Diary web bundle through Web Update 659; rolled-back web changes are excluded. Preserves the existing native Smart Reminder schedules, widgets, app package identity, signing certificate, PINs, notes, photos, and saved data.",
+  "sha256": "ca7a97ed83cd0bc88d1c1b11196f28e66b7943c0c2bb6a8d41ec69d6f3262236",
+  "releaseNotes": "My Diary 1.0.234: update over My Diary 1.0.233 / Web Update 660. Adds AES-256-GCM at-rest encryption for normal Diary localStorage, notes safety snapshots, Personal Calendar, Smart Reminder, My Kharcha, My Udhaar, My Documents and My Memories using Android Keystore. Existing data is migrated and verified before legacy copies are removed. Existing PIN/Forgot PIN/Favourite Name and Private Locker encryption remain unchanged.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 659,
+  "webVersion": 660,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "19c3fcbd281489c5fb1ed1460e03e79fb5d85411ffb7636b4a29664b91bc7046",
-  "webReleaseNotes": "Web Update 659: In the six Me sections (Personal Calendar, Smart Reminder, My Kharcha, My Udhaar Hisab, My Documents, My Memories), tapping Lock Hataayein now focuses the current-PIN input immediately so the mobile keyboard can open without a second tap. PIN Badlein and other PIN entry flows are unchanged. No saved data or APK changed."
+  "webSha256": "5170b238159169700be648dd0fa7a412b47ea11740c1f6553ebf3c0ba5bbb685",
+  "webReleaseNotes": "Web Update 660: native Android AES-GCM encrypted storage bridge for ordinary Diary local data; Private Locker remains separate."
 }
