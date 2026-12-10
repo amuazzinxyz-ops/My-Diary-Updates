@@ -52,6 +52,15 @@ jobs:
           test -f diary-project/app/src/main/java/com/muazzin/diary/MainActivity.kt
           python3 diary-project/scripts/verify_project.py
 
+      - name: Use the exact current Diary HTML in the extracted Android project
+        run: |
+          set -euo pipefail
+          test -s web-source/index.html
+          test -s diary-project/app/src/main/assets/index.html
+          cp web-source/index.html diary-project/app/src/main/assets/index.html
+          cmp -s web-source/index.html diary-project/app/src/main/assets/index.html
+          echo "PASS: Android project now uses the exact current Diary web source."
+
       - name: Verify backup-save guard and generate native Android source
         run: |
           python3 -m py_compile scripts/add_diary_app_actions.py
