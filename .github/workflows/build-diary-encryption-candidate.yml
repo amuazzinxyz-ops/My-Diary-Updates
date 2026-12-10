@@ -181,7 +181,7 @@ jobs:
           APK_SIGNER="$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)"
           SIGNER_OUTPUT="$("$APK_SIGNER" verify --verbose --print-certs "$APK")"
           echo "$SIGNER_OUTPUT"
-          ACTUAL="$(printf '%s\n' "$SIGNER_OUTPUT" | awk -F': ' '/certificate SHA-256 digest:/ {print toupper($2); exit}')"
+          ACTUAL="$(printf '%s\n' "$SIGNER_OUTPUT" | awk -F': ' '/certificate SHA-256 digest:/ {print toupper($NF); exit}')"
           EXPECTED="23A4E93F3C7911DCE18389EA583548700C6AD6A3759707F1CD222D07E2408B5A"
           test "$ACTUAL" = "$EXPECTED"
           rm -f app/diary-release.jks
