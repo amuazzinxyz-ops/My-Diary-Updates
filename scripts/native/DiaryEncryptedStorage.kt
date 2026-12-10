@@ -48,7 +48,7 @@ class DiaryEncryptedStorage(context: Context) {
     private class EncryptedStorageDb(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME, null, DATABASE_VERSION) {
         override fun onConfigure(db: SQLiteDatabase) {
             super.onConfigure(db)
-            db.execSQL("PRAGMA secure_delete=ON")
+            db.rawQuery("PRAGMA secure_delete=ON", null).use { cursor -> if (cursor.moveToFirst()) cursor.getInt(0) }
             db.setForeignKeyConstraintsEnabled(true)
         }
 
