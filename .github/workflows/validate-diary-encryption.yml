@@ -66,10 +66,10 @@ jobs:
           meta=json.loads(Path("latest.json").read_text(encoding="utf-8"))
           meta["webVersion"]=660
           meta["webSha256"]=hashlib.sha256(source.read_bytes()).hexdigest()
-          Path("latest.json").write_text(json.dumps(meta,indent=2)+"\\n",encoding="utf-8")
+          Path("latest.json").write_text(json.dumps(meta,indent=2)+"\n",encoding="utf-8")
           target=Path("diary-project/app/src/main/assets/index.html")
           target.write_bytes(source.read_bytes())
-          Path("diary-project/app/src/main/assets/web-bundle-version.txt").write_text("660\\n",encoding="utf-8")
+          Path("diary-project/app/src/main/assets/web-bundle-version.txt").write_text("660\n",encoding="utf-8")
           PY
 
       - name: Install existing Diary native features and emergency recovery
@@ -107,7 +107,7 @@ jobs:
             "encrypted reminder payload test": "reminderTitle" in test and "decryptReminderIntentField" in test,
             "encrypted migration failure is not swallowed": "catch(function(error){if(diaryNativeStorageEnabled())throw error;})" in html,
             "encrypted safety-copy failure blocks readiness": "if(diaryNativeStorageEnabled()&&saved!==true)throw new Error" in html,
-            "release publishes APK 1.0.234 versionCode 233": "printf '1.0.234\\\\n233\\\\n%s\\\\n'" in release_workflow and "Publish verified Diary update 1.0.234" in release_workflow,
+            "release publishes APK 1.0.234 versionCode 233": "printf '1.0.234\\n233\\n%s\\n'" in release_workflow and "Publish verified Diary update 1.0.234" in release_workflow,
             "release emulator uses TCG fallback": 'ANDROID_I_WANT_MY_TCG: "yes"' in release_workflow,
           }
           failed=[name for name,ok in checks.items() if not ok]
