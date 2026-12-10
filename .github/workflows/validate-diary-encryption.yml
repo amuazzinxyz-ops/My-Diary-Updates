@@ -84,6 +84,24 @@ jobs:
       - name: Preserve original app identity and run final static checks
         run: |
           python3 scripts/apply_diary_identity.py
+          # The validation APK is a separately installable test copy; never replace the user's Main app.
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          gradle=Path("diary-project/app/build.gradle.kts")
+          text=gradle.read_text(encoding="utf-8")
+          text,n=re.subn(r'applicationId\\s*=\\s*"com\\.personal\\.diaryapp"', 'applicationId = "com.personal.diaryapp.testcopy"', text, count=1)
+          if n != 1: raise SystemExit("Could not isolate validation APK package identity")
+          gradle.write_text(text,encoding="utf-8")
+          manifest=Path("diary-project/app/src/main/AndroidManifest.xml")
+          text=manifest.read_text(encoding="utf-8")
+          text,n=re.subn(r'android:label="My Diary"', 'android:label="My Diary Test Copy"', text, count=1)
+          if n != 1: raise SystemExit("Could not label validation APK as test copy")
+          manifest.write_text(text,encoding="utf-8")
+          if 'applicationId = "com.personal.diaryapp.testcopy"' not in gradle.read_text(encoding="utf-8"):
+              raise SystemExit("Validation APK package is not isolated")
+          print("PASS: validation APK isolated as com.personal.diaryapp.testcopy")
+          PY
           python3 - <<'PY'
           from pathlib import Path
           main=Path("diary-project/app/src/main/java/com/muazzin/diary/MainActivity.kt").read_text(encoding="utf-8")
