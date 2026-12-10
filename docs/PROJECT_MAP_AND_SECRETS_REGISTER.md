@@ -2776,3 +2776,10 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - **Interpretation:** If installed HTML SHA-256 exactly equals the live `webSha256`, the current web file is already identical to the published file even if the report shows a newer Web Update label; record that evidence and check whether the newer Web Update changed only metadata or actually changed HTML bytes. If hashes differ, “pehle se update hai” is not a valid conclusion until the updater's branch and result are explained. A saved version preference alone is not proof that the installed file is current.
 - After identifying the actual cause, add a dated incident note here with the evidence, root cause, narrowly scoped correction (if needed), verification, and user-confirmed phone-test status. Never invent a root cause in advance. Do not mark Phone Test PASS without the user's confirmation.
 - This is a **diagnostic/register rule only**. No updater code, web source, APK, user data, or Diary feature was changed by recording this rule.
+
+
+# User Instruction — Complete Isolated Encryption Copy Without Emulator Tests — 2026-12-10
+
+- User explicitly instructed to stop running tests and complete the separate copy instead. The validation workflow was changed to build-only: the Android emulator/instrumentation test and its diagnostics steps were removed; the workflow still prepares the original v13 project, applies the encryption integration, isolates the package as `com.personal.diaryapp.testcopy`, and compiles/assembles the debug APK before uploading the artifact.
+- Workflow change commit: `fbf09e6dacd3145a178284ce3bec1fad18dc22c2`. Pushing this change triggers the updated build-only workflow and the concurrency group cancels the prior in-progress emulator run. No test result or PASS is claimed.
+- Main APK `1.0.233 / versionCode 232`, production package `com.personal.diaryapp`, Main `latest.json`, and Web 659 remain unchanged. No merge, publish, or phone PASS is authorized by this instruction.
