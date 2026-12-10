@@ -2797,3 +2797,11 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - The first no-tests/no-publish release-candidate build compiled successfully and the APK signature used the expected My Diary production certificate fingerprint, but the workflow's shell parser failed to extract the fingerprint; this was a workflow verification-script issue, not a Gradle compilation or signing failure.
 - Fixed the fingerprint extraction to read the `certificate SHA-256 digest` line with `awk`; commit `f0ea1d5f36f9d5143802d23508a9176f2de06205` on `feature/normal-diary-encryption-2026-12-09`.
 - Retry the isolated signed candidate build. Do not run tests, merge, publish, or modify Main/latest.json without separate approval. Preserve the production 1.0.233 baseline.
+
+## 2026-12-10 — My Diary encryption signed candidate build
+- Candidate workflow run #4: 48564095719 — SUCCESS; job 149213990851.
+- Feature branch commit: df645c18d30c0c566a0810395556243b83585977 (fixed certificate SHA-256 extraction using the final colon-delimited field).
+- Built signed candidate APK: package identity configured as com.personal.diaryapp, versionName 1.0.234, versionCode 233, Web Update 660 embedded. Gradle assembleRelease succeeded; signing certificate SHA-256 verified as 23A4E93F3C7911DCE18389EA583548700C6AD6A3759707F1CD222D07E2408B5A.
+- Artifact: My-Diary-1.0.234-encryption-signed-candidate (artifact ID 16414476945; run 48564095719; expires 2026-12-24).
+- Downloaded APK SHA-256: f403883547e4f9ca228fc9887e060729decaedae533847cbd69c1472eb74e288. ZIP integrity and embedded v1 signer certificate fingerprint independently checked locally.
+- No functional/emulator/phone tests were run per user instruction. Not merged, not published; Main/latest.json and production APK/feed remain unchanged. This is a signed candidate only, not a phone PASS release.
