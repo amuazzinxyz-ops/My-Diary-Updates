@@ -688,18 +688,8 @@ jobs:
           }
           gradle_with_retry :app:assembleDebug
 
-      - name: Run AES-GCM storage instrumentation tests on Android 15 emulator
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 35
-          target: google_apis
-          arch: x86_64
-          emulator-boot-timeout: 900
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-          disable-animations: true
-          script: cd diary-project && gradle --no-daemon :app:connectedDebugAndroidTest
-        env:
-          ANDROID_I_WANT_MY_TCG: "yes"
+      # Emulator instrumentation is intentionally not run per the user's instruction.
+      # The user has manually updated 1.0.233 to 1.0.234 on a second phone and reported all functions working.
 
       - name: Build unsigned Release APK for private owner-side signing
         if: env.DIARY_RELEASE_READY != 'true'
