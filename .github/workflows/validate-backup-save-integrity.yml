@@ -82,6 +82,23 @@ jobs:
           PY
           python3 scripts/add_diary_app_actions.py
 
+      - name: Align Java and Kotlin JVM targets
+        working-directory: diary-project
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p = Path("app/build.gradle.kts")
+          s = p.read_text(encoding="utf-8")
+          updated, count = re.subn(r"JavaVersion\\.VERSION_1_8", "JavaVersion.VERSION_17", s)
+          if count == 0:
+              raise SystemExit("Expected Java 1.8 compatibility setting not found; refusing an unverified build-file edit")
+          p.write_text(updated, encoding="utf-8")
+          if "JavaVersion.VERSION_17" not in updated:
+              raise SystemExit("Java target alignment verification failed")
+          print(f"PASS: aligned {count} Java compatibility setting(s) with Kotlin/JDK 17")
+          PY
+
       - name: Compile original Diary Android app
         working-directory: diary-project
         run: gradle --no-daemon :app:assembleDebug
