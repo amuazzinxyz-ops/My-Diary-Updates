@@ -945,10 +945,35 @@ outer = r"""
         val destination = data?.data
         if (resultCode == Activity.RESULT_OK && destination != null && content != null) {
             try {
+                val expectedBytes = content.toByteArray(Charsets.UTF_8)
+                val backupObject = try { org.json.JSONObject(content) }
+                    catch (error: Exception) { throw java.io.IOException("Backup JSON taiyaar nahi thi", error) }
+                if (!backupObject.has("notes")) throw java.io.IOException("Backup JSON adhuri hai")
                 val output = contentResolver.openOutputStream(destination) ?: throw java.io.IOException("Save location open nahi hui")
-                output.bufferedWriter(Charsets.UTF_8).use { it.write(content) }
+                output.use { stream ->
+                    stream.write(expectedBytes)
+                    stream.flush()
+                }
+                val expectedHash = java.security.MessageDigest.getInstance("SHA-256").digest(expectedBytes)
+                val actualDigest = java.security.MessageDigest.getInstance("SHA-256")
+                var verifiedBytes = 0L
+                val input = contentResolver.openInputStream(destination) ?: throw java.io.IOException("Saved backup ko dobara padh nahi sake")
+                input.use { stream ->
+                    val buffer = ByteArray(64 * 1024)
+                    while (true) {
+                        val count = stream.read(buffer)
+                        if (count < 0) break
+                        if (count == 0) continue
+                        actualDigest.update(buffer, 0, count)
+                        verifiedBytes += count.toLong()
+                    }
+                }
+                if (verifiedBytes != expectedBytes.size.toLong() ||
+                    !java.security.MessageDigest.isEqual(expectedHash, actualDigest.digest())) {
+                    throw java.io.IOException("Backup file poori save nahi hui; dobara save karein")
+                }
                 notifyDiaryBackupResult(true)
-                Toast.makeText(this@MainActivity, "Backup save ho gaya.", Toast.LENGTH_LONG).show()
+                Toast.makeText(this@MainActivity, "Backup save aur verify ho gaya.", Toast.LENGTH_LONG).show()
             } catch (e: Exception) {
                 notifyDiaryBackupResult(false)
                 Toast.makeText(this@MainActivity, "Backup save nahi ho saka. Doosri location chunein.", Toast.LENGTH_LONG).show()
