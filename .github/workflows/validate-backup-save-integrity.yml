@@ -90,7 +90,8 @@ jobs:
           import re
           p = Path("app/build.gradle.kts")
           s = p.read_text(encoding="utf-8")
-          updated, count = re.subn(r"JavaVersion\\.VERSION_1_8", "JavaVersion.VERSION_17", s)
+          updated = s.replace("JavaVersion.VERSION_1_8", "JavaVersion.VERSION_17")
+          count = (len(s) - len(updated)) // len("JavaVersion.VERSION_1_8")
           if count == 0:
               raise SystemExit("Expected Java 1.8 compatibility setting not found; refusing an unverified build-file edit")
           p.write_text(updated, encoding="utf-8")
