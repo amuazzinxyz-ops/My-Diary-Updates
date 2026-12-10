@@ -144,7 +144,7 @@ jobs:
           api-level: 35
           target: google_apis
           arch: x86_64
-          emulator-boot-timeout: 1800
+          emulator-boot-timeout: 900
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           disable-animations: true
           script: |
@@ -169,8 +169,8 @@ jobs:
               fi
             done
             exit 1
-        # Use the hosted runner's normal KVM acceleration; do not force
-        # TCG software emulation, which previously made Android 15 boot very slowly.
+        env:
+          ANDROID_I_WANT_MY_TCG: "yes"
 
       - name: Capture emulator and instrumentation diagnostics on failure
         if: failure()
