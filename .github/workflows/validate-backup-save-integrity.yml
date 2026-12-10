@@ -82,11 +82,25 @@ jobs:
           PY
           python3 scripts/add_diary_app_actions.py
 
-      - name: Diagnose actual Java and Kotlin target settings
+      - name: Align original Java and Kotlin JVM targets to 17
         working-directory: diary-project
         run: |
-          echo "=== Gradle target declarations (diagnostic pass 2) ==="
-          grep -RInE 'VERSION_1_8|sourceCompatibility|targetCompatibility|jvmTarget|JavaVersion' . --include='*.gradle' --include='*.gradle.kts' || true
+          cat >> app/build.gradle.kts <<'GRADLE'
+
+          android {
+              compileOptions {
+                  sourceCompatibility = JavaVersion.VERSION_17
+                  targetCompatibility = JavaVersion.VERSION_17
+              }
+          }
+          tasks.withType<JavaCompile>().configureEach {
+              sourceCompatibility = JavaVersion.VERSION_17.toString()
+              targetCompatibility = JavaVersion.VERSION_17.toString()
+          }
+          tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
+              kotlinOptions.jvmTarget = "17"
+          }
+          GRADLE
 
       - name: Compile original Diary Android app
         working-directory: diary-project
