@@ -2831,3 +2831,12 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - Artifact: My-Diary-1.0.234-encryption-signed-candidate (artifact ID 16414476945; run 48564095719; expires 2026-12-24).
 - Downloaded APK SHA-256: f403883547e4f9ca228fc9887e060729decaedae533847cbd69c1472eb74e288. ZIP integrity and embedded v1 signer certificate fingerprint independently checked locally.
 - No functional/emulator/phone tests were run per user instruction. Not merged, not published; Main/latest.json and production APK/feed remain unchanged. This is a signed candidate only, not a phone PASS release.
+
+
+# My Diary — Backup Restore Compatibility Hardening — Web Update 661 candidate — 2026-12-10
+
+- User reported that a backup exported from APK 1.0.233 is rejected by APK 1.0.234 with the generic “Backup file galat hai” message. The exact backup JSON was not available in the runtime, so no private diary content or failing record was inspected.
+- Rechecked the live Master Register, Main latest.json, and APK 1.0.233 / 1.0.234 embedded restore code. Both releases use backup format version 4 and the same top-level validation rules. The 1.0.234 encrypted native restore path sent all feature records through one SQLite bridge call; this was a fragile point for larger backups, while the generic error handler concealed the actual failure reason.
+- Safety backup branch: `backup/pre-backup-restore-fix-live-main-2026-12-10`. Feature branch: `fix/backup-restore-encryption-live-main-2026-12-10`, based on Main commit `d7bd8e40b82e774a4577173711d376932ac61ed0`.
+- Candidate fix: split encrypted feature-record imports into bounded 8 MiB batches, verify each batch count, preserve idempotent retry through stable record IDs, and surface the actual sync/async failure reason rather than masking it as “Backup file galat hai”. Backup v4 compatibility, notes format, Private Locker code/encryption, PIN UI, and unrelated Diary features remain unchanged.
+- Scope: only `web-source/index.html`, byte-identical `diary-web/index.html`, and this Register. No native source, user data, Main `latest.json`, APK, or MUAZZIN files changed. Candidate not published. Static validation passed for both inline JavaScript blocks; real 1.0.233-backup phone restore test is still required before marking PASS or publishing.
