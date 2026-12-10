@@ -14,8 +14,6 @@
 - Main was restored to the exact user-confirmed baseline commit `2a7e6bec81611a8238f6082f042b9d1aca61947a` from 2026-12-09. This restores the matching historical `My-Diary.apk`, `My-Diary-1.0.233.apk`, `latest.json`, and Web 659 source/mirror together; it does not rebuild or modify the separately retained original APK.
 - Re-read Main `latest.json`: package `com.personal.diaryapp`, versionName **1.0.233**, versionCode **232**, APK SHA-256 `75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245`, Web Update **659**, web SHA-256 `19c3fcbd281489c5fb1ed1460e03e79fb5d85411ffb7636b4a29664b91bc7046`.
 - Verified `web-source/index.html` and `diary-web/index.html` are identical at Git blob SHA `29a67f3819c0f34ec3c92efb12c39c1f5fb9cffa`. Their bytes correspond to the Web 659 bundle recorded above.
-- Main now points to baseline commit `2a7e6bec81611a8238f6082f042b9d1aca61947a`; the only subsequent Main change is this register entry. The former 1.0.234/235 and Web 660/661 releases are no longer advertised by Main.
-- **Important version rule:** APK 1.0.233 / code 232 cannot install as an in-place downgrade over 1.0.234 / code 233 or 1.0.235 / code 234. Phones on an older supported version can receive 1.0.233; a phone already on a newer code will not be downgraded by Check for Update.
 - No phone-side Check for Update confirmation is claimed yet. Ask the user to check on the phone and report the exact message/version shown. My Diary only; MUAZZIN untouched.
 
 ---
