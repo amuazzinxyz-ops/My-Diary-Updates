@@ -99,6 +99,7 @@ jobs:
             "encrypted localStorage bridge": "DiaryNativeEncryptedStorage" in main and "window.__diaryEncryptedStorageNative" in asset,
             "legacy localStorage verified before clearing": "verify localStorage" in asset and "legacy.clear()" in asset,
             "two normal IndexedDB stores migrated": "diary_diary_safety_v1" in asset and "diary_me_features_v1" in asset,
+            "IndexedDB legacy copies deleted only after count-verified finalization": "finalizeIndexedDbMigration" in asset and "finalizeIndexedDbMigration" in native and "verified IndexedDB migration" in asset,
             "native reminder preferences encrypted": "native:diary_reminders_native_v1" in native and "ensureEncryptedReminderPreferences" in main,
             "reminder PendingIntent text encrypted": "encryptReminderIntentField" in native and "decryptReminderIntentField" in native and "diary_reminder_title_enc" in main and 'putExtra("diary_reminder_title", title)' not in main and 'putExtra("diary_reminder_details", details)' not in main,
             "Private Locker database excluded": "diary_private_locker_v1" not in native and "diary_private_locker_v1" not in asset,
