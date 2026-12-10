@@ -1,3 +1,16 @@
+# My Diary — Normal Diary Encryption — ACTIVE / NOT RELEASED — 2026-12-10
+
+- The user-confirmed baseline remains APK **1.0.233 / versionCode 232 / Web Update 659 — phone PASS**. Main `latest.json` is intentionally unchanged at that baseline.
+- Normal Diary encryption work is active only on PR **#794**, branch `feature/normal-diary-encryption-2026-12-09`; it is not merged or published. MUAZZIN is out of scope.
+- Android Keystore AES-256-GCM work covers normal Diary localStorage, normal Diary safety-snapshot IndexedDB, Me-feature IndexedDB records including Blob/File values, and native Smart Reminder preferences / encrypted PendingIntent fields. Existing Private Locker database and key remain explicitly excluded.
+- Validation Run #48 (**48545577314**) completed SUCCESS with 1/1 Android 14 instrumentation test before the latest migration-hardening change. It is not sufficient as final coverage.
+- A migration-hardening fix now requires a full IndexedDB record-count verification before the native migration-complete marker is committed; legacy IndexedDB is deleted only after that finalization succeeds. A negative expected-count test was added to prove fail-closed behavior.
+- Latest validation run **48551856591** (job **149170681930**, head `9e15cf52f0f6a1f3baf324ee2941c7b8fd3a9e2e`) has completed original v13 extraction, identity/static checks, JVM 17 alignment, and debug compilation successfully; Android 14 emulator instrumentation step is still **in progress** as last checked at 2026-12-10 13:05 UTC. GitHub has not made the in-progress job log downloadable yet.
+- Do not merge, publish, update Main `latest.json`, build/publish the production APK, or claim phone PASS until the full validation is successful, the release artifact is checked, and the user tests the release on their phone.
+- Planned release target remains Web Update **660** + APK **1.0.234 / versionCode 233**, only after all checks and explicit phone confirmation.
+
+---
+
 # My Diary — Normal Local Data Encryption — Implementation in Progress — 2026-12-09
 
 - User authorized the next task after APK **1.0.233 / versionCode 232** and Web Update **659** were confirmed Phone Test PASS. This work is for **My Diary only**; MUAZZIN is not to be touched.
