@@ -1,4 +1,4 @@
-# Approved release build: publish signed Diary 1.0.234/233 with encrypted normal Diary storage and exact Web Update 660.
+# Approved release build: publish signed Diary 1.0.235/234 with verified Backup save integrity and existing Web Update 660.
 name: Build Diary APK from uploaded project ZIP
 
 on:
@@ -608,7 +608,7 @@ jobs:
       - name: Apply independent Diary Android identity
         run: python3 scripts/apply_diary_identity.py
 
-      - name: Set approved next Diary release version 1.0.234 (versionCode 233)
+      - name: Set approved next Diary release version 1.0.235 (versionCode 234)
         working-directory: diary-project
         run: |
           python3 - <<'PY'
@@ -616,12 +616,12 @@ jobs:
           from pathlib import Path
           p = Path("app/build.gradle.kts")
           s = p.read_text(encoding="utf-8")
-          s, code_count = re.subn(r'versionCode\s*=\s*\d+', 'versionCode = 233', s, count=1)
-          s, name_count = re.subn(r'versionName\s*=\s*"[^"]+"', 'versionName = "1.0.234"', s, count=1)
+          s, code_count = re.subn(r'versionCode\s*=\s*\d+', 'versionCode = 234', s, count=1)
+          s, name_count = re.subn(r'versionName\s*=\s*"[^"]+"', 'versionName = "1.0.235"', s, count=1)
           if code_count != 1 or name_count != 1:
               raise SystemExit("Could not safely set exactly one Android versionCode/versionName")
           p.write_text(s, encoding="utf-8")
-          print("Set Diary release versionName=1.0.234, versionCode=233")
+          print("Set Diary release versionName=1.0.235, versionCode=234")
           PY
 
       - name: Fail closed unless source version matches the approved next Diary release
@@ -643,11 +643,11 @@ jobs:
           name = one(r'versionName\s*=\s*"([^"]+)"', "versionName")
           if package != "com.personal.diaryapp" or meta.get("packageName") != package:
               raise SystemExit("BLOCKED: APK package and update metadata do not match")
-          if code != 233 or name != "1.0.234":
-              raise SystemExit(f"BLOCKED: expected approved APK version 1.0.234/233, found {name}/{code}")
+          if code != 234 or name != "1.0.235":
+              raise SystemExit(f"BLOCKED: expected approved APK version 1.0.235/234, found {name}/{code}")
           feed_version = (int(meta.get("versionCode", 0)), meta.get("versionName"))
-          if feed_version != (232, "1.0.233") or int(meta.get("webVersion", 0)) != 660:
-              raise SystemExit(f"BLOCKED: update feed must be the installed My Diary 1.0.233/232 baseline with Web Update 660 before building: {feed_version}")
+          if feed_version != (233, "1.0.234") or int(meta.get("webVersion", 0)) != 660:
+              raise SystemExit(f"BLOCKED: update feed must be the installed My Diary 1.0.234/233 baseline with Web Update 660 before building: {feed_version}")
           print(f"PASS: package={package}, release={name}/{code}; feed state is approved: {feed_version}")
           PY
 
@@ -689,7 +689,7 @@ jobs:
           gradle_with_retry :app:assembleDebug
 
       # Emulator instrumentation is intentionally not run per the user's instruction.
-      # The user has manually updated 1.0.233 to 1.0.234 on a second phone and reported all functions working.
+      # The user confirmed My Diary 1.0.234 / Web Update 660 as the current live release.
 
       - name: Build unsigned Release APK for private owner-side signing
         if: env.DIARY_RELEASE_READY != 'true'
@@ -775,7 +775,7 @@ jobs:
           echo "Release APK certificate matches the previously supplied SHA-256 fingerprint."
           rm -f app/diary-release.jks
 
-      - name: Publish verified Diary update 1.0.234 after release verification PASS
+      - name: Publish verified Diary update 1.0.235 after release verification PASS
         # Experimental encryption branch must never write APKs or latest.json to Main.
         if: env.DIARY_RELEASE_READY == 'true' && github.ref == 'refs/heads/main'
         shell: bash
@@ -785,7 +785,7 @@ jobs:
           test -s "$APK"
           SHA256="$(sha256sum "$APK" | awk '{print $1}')"
           cp "$APK" /tmp/My-Diary-verified.apk
-          printf '1.0.234\n233\n%s\n' "$SHA256" > /tmp/diary-release-version.txt
+          printf '1.0.235\n234\n%s\n' "$SHA256" > /tmp/diary-release-version.txt
           git fetch origin main
           git checkout -f -B diary-publish-main origin/main
           python3 - <<'PY'
@@ -793,7 +793,7 @@ jobs:
           from pathlib import Path
           meta = json.loads(Path("latest.json").read_text(encoding="utf-8"))
           feed_version = (int(meta.get("versionCode", 0)), meta.get("versionName"))
-          if meta.get("packageName") != "com.personal.diaryapp" or feed_version != (232, "1.0.233") or int(meta.get("webVersion", 0)) != 659:
+          if meta.get("packageName") != "com.personal.diaryapp" or feed_version != (233, "1.0.234") or int(meta.get("webVersion", 0)) != 660:
               raise SystemExit(f"BLOCKED: live main feed is neither the installed baseline nor the approved target release: {feed_version}")
           lines = Path("/tmp/diary-release-version.txt").read_text(encoding="utf-8").splitlines()
           meta["appName"] = "My Diary"
@@ -802,7 +802,7 @@ jobs:
           meta["versionCode"] = int(lines[1])
           meta["apkUrl"] = "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/My-Diary.apk"
           meta["sha256"] = lines[2]
-          meta["releaseNotes"] = "My Diary 1.0.234: update over My Diary 1.0.233 / Web Update 660. Adds AES-256-GCM at-rest encryption for normal Diary localStorage, notes safety snapshots, Personal Calendar, Smart Reminder, My Kharcha, My Udhaar, My Documents and My Memories using Android Keystore. Existing data is migrated and verified before legacy copies are removed. Existing PIN/Forgot PIN/Favourite Name and Private Locker encryption remain unchanged."
+          meta["releaseNotes"] = "My Diary 1.0.235: update over My Diary 1.0.234 / Web Update 660. Improves Backup save integrity: validates the generated backup JSON, then reopens the saved file and verifies its byte count and SHA-256 before reporting success. Existing encrypted Diary storage, PIN/Forgot PIN/Favourite Name, Private Locker, notes, photos and all other features remain unchanged."
           meta["webVersion"] = 660
           meta["webUrl"] = "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html"
           meta["webReleaseNotes"] = "Web Update 660: native Android AES-GCM encrypted storage bridge for ordinary Diary local data; Private Locker remains separate."
@@ -811,12 +811,12 @@ jobs:
           Path("latest.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           PY
           cp /tmp/My-Diary-verified.apk My-Diary.apk
-          cp /tmp/My-Diary-verified.apk My-Diary-1.0.234.apk
+          cp /tmp/My-Diary-verified.apk My-Diary-1.0.235.apk
           python3 -m json.tool latest.json >/dev/null
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add My-Diary.apk My-Diary-1.0.234.apk latest.json diary-web/index.html
-          git commit -m "Publish My Diary update 1.0.234 with encrypted local storage"
+          git add My-Diary.apk My-Diary-1.0.235.apk latest.json diary-web/index.html
+          git commit -m "Publish My Diary update 1.0.235 with verified backup save"
           git push origin HEAD:main
       - name: Upload unsigned Release APK for private owner-side signing
         if: env.DIARY_RELEASE_READY != 'true'
@@ -831,7 +831,7 @@ jobs:
         if: env.DIARY_RELEASE_READY == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: My-Diary-1.0.234-signed-APK
+          name: My-Diary-1.0.235-signed-APK
           path: diary-project/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 30
@@ -847,7 +847,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: My-Diary-1.0.234-debug-APK
+          name: My-Diary-1.0.235-debug-APK
           path: diary-project/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
