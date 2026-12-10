@@ -82,6 +82,12 @@ jobs:
           PY
           python3 scripts/add_diary_app_actions.py
 
+      - name: Diagnose actual Java and Kotlin target settings
+        working-directory: diary-project
+        run: |
+          echo "=== Gradle target declarations ==="
+          grep -RInE 'VERSION_1_8|sourceCompatibility|targetCompatibility|jvmTarget|JavaVersion' . --include='*.gradle' --include='*.gradle.kts' || true
+
       - name: Compile original Diary Android app
         working-directory: diary-project
         run: gradle --no-daemon :app:assembleDebug
