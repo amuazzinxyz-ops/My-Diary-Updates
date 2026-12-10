@@ -2783,3 +2783,11 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - User explicitly instructed to stop running tests and complete the separate copy instead. The validation workflow was changed to build-only: the Android emulator/instrumentation test and its diagnostics steps were removed; the workflow still prepares the original v13 project, applies the encryption integration, isolates the package as `com.personal.diaryapp.testcopy`, and compiles/assembles the debug APK before uploading the artifact.
 - Workflow change commit: `fbf09e6dacd3145a178284ce3bec1fad18dc22c2`. Pushing this change triggers the updated build-only workflow and the concurrency group cancels the prior in-progress emulator run. No test result or PASS is claimed.
 - Main APK `1.0.233 / versionCode 232`, production package `com.personal.diaryapp`, Main `latest.json`, and Web 659 remain unchanged. No merge, publish, or phone PASS is authorized by this instruction.
+
+
+## Isolated Signed APK 1.0.234 Candidate Build — 2026-12-10
+
+- After the user explicitly instructed that no emulator/instrumentation tests be run, a separate no-publish candidate workflow was added on `feature/normal-diary-encryption-2026-12-09`: `.github/workflows/build-diary-encryption-candidate.yml`.
+- It builds the original v13 project with the encryption branch's Web 660 source, package `com.personal.diaryapp`, versionName `1.0.234`, versionCode `233`, and requires the existing Diary production signing key/certificate fingerprint before uploading a signed Release APK artifact.
+- This workflow does not run tests, merge PR #794, publish any APK/web update, or modify Main `latest.json`. The original Main APK 1.0.233 / Code 232 / Web 659 remains the rollback baseline.
+- The earlier debug Test Copy artifact is separate and is not the production-installable candidate. The signed candidate workflow must finish successfully before claiming that APK 1.0.234 is built. No Phone Test PASS is claimed.
