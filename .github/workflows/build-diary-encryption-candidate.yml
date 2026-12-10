@@ -1,0 +1,196 @@
+name: Build My Diary 1.0.234 encryption candidate (no tests, no publishing)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/normal-diary-encryption-2026-12-09
+    paths:
+      - "Diary-Android-Project-v13 (6).zip"
+      - "scripts/**"
+      - "web-source/index.html"
+      - ".github/workflows/build-diary-encryption-candidate.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: diary-encryption-release-candidate
+  cancel-in-progress: true
+
+jobs:
+  build-candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      DIARY_RELEASE_READY: ${{ secrets.DIARY_KEYSTORE_BASE64 != '' && secrets.DIARY_KEY_ALIAS != '' && secrets.DIARY_KEY_PASSWORD != '' && secrets.DIARY_STORE_PASSWORD != '' }}
+    steps:
+      - name: Checkout encryption feature branch only
+        uses: actions/checkout@v4
+
+      - name: Require the existing Diary production signing key
+        env:
+          HAS_KEYSTORE: ${{ secrets.DIARY_KEYSTORE_BASE64 != '' }}
+          HAS_ALIAS: ${{ secrets.DIARY_KEY_ALIAS != '' }}
+          HAS_KEY_PASSWORD: ${{ secrets.DIARY_KEY_PASSWORD != '' }}
+          HAS_STORE_PASSWORD: ${{ secrets.DIARY_STORE_PASSWORD != '' }}
+        run: |
+          echo "Keystore present: $HAS_KEYSTORE"
+          echo "Alias present: $HAS_ALIAS"
+          echo "Key password present: $HAS_KEY_PASSWORD"
+          echo "Store password present: $HAS_STORE_PASSWORD"
+          test "$HAS_KEYSTORE" = true
+          test "$HAS_ALIAS" = true
+          test "$HAS_KEY_PASSWORD" = true
+          test "$HAS_STORE_PASSWORD" = true
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Android SDK packages
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-34" "build-tools;35.0.0"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Extract original v13 Android project
+        run: |
+          test -f 'Diary-Android-Project-v13 (6).zip'
+          mkdir -p diary-project
+          unzip -q 'Diary-Android-Project-v13 (6).zip' -d diary-project
+          test -f diary-project/app/build.gradle.kts
+          test -f diary-project/scripts/verify_project.py
+          cd diary-project
+          python3 scripts/verify_project.py
+
+      - name: Embed exact encryption Web Update 660 source
+        run: |
+          python3 - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          source=Path("web-source/index.html")
+          html=source.read_text(encoding="utf-8")
+          if "DIARY_NATIVE_ENCRYPTION_V1" not in html:
+              raise SystemExit("Web 660 encryption integration marker missing")
+          meta=json.loads(Path("latest.json").read_text(encoding="utf-8"))
+          digest=hashlib.sha256(source.read_bytes()).hexdigest()
+          if int(meta.get("webVersion",0)) != 659:
+              raise SystemExit("Feature branch must start from the untouched Web 659 production feed")
+          meta["webVersion"]=660
+          meta["webSha256"]=digest
+          Path("latest.json").write_text(json.dumps(meta,indent=2)+"\n",encoding="utf-8")
+          target=Path("diary-project/app/src/main/assets/index.html")
+          target.write_bytes(source.read_bytes())
+          Path("diary-project/app/src/main/assets/web-bundle-version.txt").write_text("660\n",encoding="utf-8")
+          print("Embedded Web 660 SHA-256:",digest)
+          PY
+
+      - name: Apply existing native features, recovery, and encryption
+        run: |
+          python3 -m py_compile scripts/add_diary_app_actions.py scripts/add_online_diary_updates.py scripts/add_diary_emergency_recovery.py scripts/add_diary_encryption.py
+          python3 scripts/add_diary_app_actions.py
+          python3 scripts/add_online_diary_updates.py
+          python3 scripts/add_diary_emergency_recovery.py
+          node --check scripts/native/diary-encrypted-storage-bootstrap.js
+          python3 scripts/add_diary_encryption.py
+
+      - name: Preserve production app identity and set candidate version
+        run: |
+          python3 scripts/apply_diary_identity.py
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          p=Path("diary-project/app/build.gradle.kts")
+          s=p.read_text(encoding="utf-8")
+          s,n1=re.subn(r'applicationId\s*=\s*"[^"]+"','applicationId = "com.personal.diaryapp"',s,count=1)
+          s,n2=re.subn(r'versionCode\s*=\s*\d+','versionCode = 233',s,count=1)
+          s,n3=re.subn(r'versionName\s*=\s*"[^"]+"','versionName = "1.0.234"',s,count=1)
+          if (n1,n2,n3)!=(1,1,1):
+              raise SystemExit(f"Could not set exact production identity/version: {(n1,n2,n3)}")
+          p.write_text(s,encoding="utf-8")
+          if 'applicationId = "com.personal.diaryapp"' not in s or 'versionCode = 233' not in s or 'versionName = "1.0.234"' not in s:
+              raise SystemExit("Candidate identity/version mismatch")
+          print("Candidate package com.personal.diaryapp, version 1.0.234/233")
+          PY
+
+      - name: Align Java and Kotlin JVM targets to 17
+        working-directory: diary-project
+        run: |
+          cat >> app/build.gradle.kts <<'GRADLE'
+
+          android {
+              compileOptions {
+                  sourceCompatibility = JavaVersion.VERSION_17
+                  targetCompatibility = JavaVersion.VERSION_17
+              }
+          }
+          tasks.withType<JavaCompile>().configureEach {
+              sourceCompatibility = JavaVersion.VERSION_17.toString()
+              targetCompatibility = JavaVersion.VERSION_17.toString()
+          }
+          tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
+              kotlinOptions.jvmTarget = "17"
+          }
+          GRADLE
+
+      - name: Configure the existing production signing certificate
+        working-directory: diary-project
+        env:
+          DIARY_KEYSTORE_BASE64: ${{ secrets.DIARY_KEYSTORE_BASE64 }}
+          DIARY_KEY_ALIAS: ${{ secrets.DIARY_KEY_ALIAS }}
+          DIARY_KEY_PASSWORD: ${{ secrets.DIARY_KEY_PASSWORD }}
+          DIARY_STORE_PASSWORD: ${{ secrets.DIARY_STORE_PASSWORD }}
+        run: |
+          python3 - <<'PY'
+          import base64,os
+          from pathlib import Path
+          data=base64.b64decode(os.environ["DIARY_KEYSTORE_BASE64"],validate=True)
+          if not data: raise SystemExit("Empty Diary signing keystore")
+          Path("app/diary-release.jks").write_bytes(data)
+          p=Path("app/build.gradle.kts")
+          p.write_text(p.read_text(encoding="utf-8")+"""
+          android {
+              signingConfigs {
+                  create("diaryRelease") {
+                      storeFile = file("diary-release.jks")
+                      storePassword = System.getenv("DIARY_STORE_PASSWORD")
+                      keyAlias = System.getenv("DIARY_KEY_ALIAS")
+                      keyPassword = System.getenv("DIARY_KEY_PASSWORD")
+                  }
+              }
+              buildTypes {
+                  getByName("release") {
+                      signingConfig = signingConfigs.getByName("diaryRelease")
+                  }
+              }
+          }
+          """,encoding="utf-8")
+          PY
+          keytool -list -keystore app/diary-release.jks -storepass "$DIARY_STORE_PASSWORD" -alias "$DIARY_KEY_ALIAS" >/dev/null
+          gradle --no-daemon :app:assembleRelease
+          APK="app/build/outputs/apk/release/app-release.apk"
+          test -s "$APK"
+          jarsigner -verify "$APK" >/dev/null
+          APK_SIGNER="$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)"
+          SIGNER_OUTPUT="$("$APK_SIGNER" verify --verbose --print-certs "$APK")"
+          echo "$SIGNER_OUTPUT"
+          ACTUAL="$(printf '%s\n' "$SIGNER_OUTPUT" | awk -F': ' '/certificate SHA-256 digest:/ {print toupper($NF); exit}')"
+          EXPECTED="23A4E93F3C7911DCE18389EA583548700C6AD6A3759707F1CD222D07E2408B5A"
+          test "$ACTUAL" = "$EXPECTED"
+          rm -f app/diary-release.jks
+          echo "Signed candidate matches the existing My Diary production certificate."
+
+      - name: Upload signed 1.0.234 candidate (no tests, no publishing)
+        uses: actions/upload-artifact@v4
+        with:
+          name: My-Diary-1.0.234-encryption-signed-candidate
+          path: diary-project/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+          retention-days: 14

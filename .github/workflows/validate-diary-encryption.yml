@@ -1,0 +1,166 @@
+name: Validate My Diary encryption branch (no publishing)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/normal-diary-encryption-2026-12-09
+    paths:
+      - "Diary-Android-Project-v13 (6).zip"
+      - "scripts/**"
+      - "web-source/index.html"
+      - ".github/workflows/validate-diary-encryption.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: diary-encryption-validation
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Checkout feature branch only
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Android SDK packages
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-34" "build-tools;35.0.0"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Extract original v13 Android project
+        run: |
+          test -f 'Diary-Android-Project-v13 (6).zip'
+          mkdir -p diary-project
+          unzip -q 'Diary-Android-Project-v13 (6).zip' -d diary-project
+          test -f diary-project/app/build.gradle.kts
+          test -f diary-project/scripts/verify_project.py
+
+      - name: Verify original project and supply exact Web 660 source
+        run: |
+          set -euo pipefail
+          cd diary-project
+          python3 scripts/verify_project.py
+          cd ..
+          python3 - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          source=Path("web-source/index.html")
+          html=source.read_text(encoding="utf-8")
+          if "DIARY_NATIVE_ENCRYPTION_V1" not in html:
+              raise SystemExit("Native encryption web integration marker missing")
+          meta=json.loads(Path("latest.json").read_text(encoding="utf-8"))
+          meta["webVersion"]=660
+          meta["webSha256"]=hashlib.sha256(source.read_bytes()).hexdigest()
+          Path("latest.json").write_text(json.dumps(meta,indent=2)+"\n",encoding="utf-8")
+          target=Path("diary-project/app/src/main/assets/index.html")
+          target.write_bytes(source.read_bytes())
+          Path("diary-project/app/src/main/assets/web-bundle-version.txt").write_text("660\n",encoding="utf-8")
+          PY
+
+      - name: Install existing Diary native features and emergency recovery
+        run: |
+          python3 -m py_compile scripts/add_diary_app_actions.py scripts/add_online_diary_updates.py scripts/add_diary_emergency_recovery.py scripts/add_diary_encryption.py
+          python3 scripts/add_diary_app_actions.py
+          python3 scripts/add_online_diary_updates.py
+          python3 scripts/add_diary_emergency_recovery.py
+          node --check scripts/native/diary-encrypted-storage-bootstrap.js
+          python3 scripts/add_diary_encryption.py
+
+      - name: Preserve original app identity and run final static checks
+        run: |
+          python3 scripts/apply_diary_identity.py
+          # The validation APK is a separately installable test copy; never replace the user's Main app.
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          gradle=Path("diary-project/app/build.gradle.kts")
+          text=gradle.read_text(encoding="utf-8")
+          text,n=re.subn(r'applicationId\s*=\s*"com\.personal\.diaryapp"', 'applicationId = "com.personal.diaryapp.testcopy"', text, count=1)
+          if n != 1: raise SystemExit("Could not isolate validation APK package identity")
+          gradle.write_text(text,encoding="utf-8")
+          manifest=Path("diary-project/app/src/main/AndroidManifest.xml")
+          text=manifest.read_text(encoding="utf-8")
+          text,n=re.subn(r'android:label="My Diary"', 'android:label="My Diary Test Copy"', text, count=1)
+          if n != 1: raise SystemExit("Could not label validation APK as test copy")
+          manifest.write_text(text,encoding="utf-8")
+          if 'applicationId = "com.personal.diaryapp.testcopy"' not in gradle.read_text(encoding="utf-8"):
+              raise SystemExit("Validation APK package is not isolated")
+          print("PASS: validation APK isolated as com.personal.diaryapp.testcopy")
+          PY
+          python3 - <<'PY'
+          from pathlib import Path
+          main=Path("diary-project/app/src/main/java/com/muazzin/diary/MainActivity.kt").read_text(encoding="utf-8")
+          native=Path("diary-project/app/src/main/java/com/muazzin/diary/DiaryEncryptedStorage.kt").read_text(encoding="utf-8")
+          asset=Path("diary-project/app/src/main/assets/diary-encrypted-storage-bootstrap.js").read_text(encoding="utf-8")
+          test=Path("diary-project/app/src/androidTest/java/com/muazzin/diary/DiaryEncryptedStorageInstrumentedTest.kt").read_text(encoding="utf-8")
+          html=Path("diary-project/app/src/main/assets/index.html").read_text(encoding="utf-8")
+          release_workflow=Path(".github/workflows/build-diary-from-zip.yml").read_text(encoding="utf-8")
+          checks={
+            "Android Keystore AES-GCM": "AES/GCM/NoPadding" in native and "AndroidKeyStore" in native,
+            "document-start injection": "WebViewCompat.addDocumentStartJavaScript" in main,
+            "encrypted recovery avoids incompatible old bundle": "bundledVersion >= 660" in main and "bundledVersion < 660" in main,
+            "encrypted localStorage bridge": "DiaryNativeEncryptedStorage" in main and "window.__diaryEncryptedStorageNative" in asset,
+            "legacy localStorage verified before clearing": "verify localStorage" in asset and "legacy.clear()" in asset,
+            "two normal IndexedDB stores migrated": "diary_diary_safety_v1" in asset and "diary_me_features_v1" in asset,
+            "IndexedDB legacy copies deleted only after count-verified finalization": "finalizeIndexedDbMigration" in asset and "finalizeIndexedDbMigration" in native and "verified IndexedDB migration" in asset,
+            "native reminder preferences encrypted": "native:diary_reminders_native_v1" in native and "ensureEncryptedReminderPreferences" in main,
+            "reminder PendingIntent text encrypted": "encryptReminderIntentField" in native and "decryptReminderIntentField" in native and "diary_reminder_title_enc" in main and 'putExtra("diary_reminder_title", title)' not in main and 'putExtra("diary_reminder_details", details)' not in main,
+            "Private Locker database excluded": "diary_private_locker_v1" not in native and "diary_private_locker_v1" not in asset,
+            "web feature integration": "DIARY_NATIVE_ENCRYPTION_V1" in html,
+            "Android encryption instrumentation test": "normalDiaryRecordsMigrateAndRemainEncrypted" in test,
+            "encrypted reminder payload test": "reminderTitle" in test and "decryptReminderIntentField" in test,
+            "encrypted migration failure is not swallowed": "catch(function(error){if(diaryNativeStorageEnabled())throw error;})" in html,
+            "encrypted safety-copy failure blocks readiness": "if(diaryNativeStorageEnabled()&&saved!==true)throw new Error" in html,
+            "release publishes APK 1.0.234 versionCode 233": "printf '1.0.234\\n233\\n%s\\n'" in release_workflow and "Publish verified Diary update 1.0.234" in release_workflow,
+            "release emulator uses TCG fallback": 'ANDROID_I_WANT_MY_TCG: "yes"' in release_workflow,
+          }
+          failed=[name for name,ok in checks.items() if not ok]
+          if failed: raise SystemExit("Encryption validation failed: "+", ".join(failed))
+          print("PASS: encryption scope, migration and Private Locker exclusion checks")
+          PY
+
+      - name: Align original Java and Kotlin JVM targets to 17
+        working-directory: diary-project
+        run: |
+          cat >> app/build.gradle.kts <<'GRADLE'
+
+          android {
+              compileOptions {
+                  sourceCompatibility = JavaVersion.VERSION_17
+                  targetCompatibility = JavaVersion.VERSION_17
+              }
+          }
+          tasks.withType<JavaCompile>().configureEach {
+              sourceCompatibility = JavaVersion.VERSION_17.toString()
+              targetCompatibility = JavaVersion.VERSION_17.toString()
+          }
+          tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
+              kotlinOptions.jvmTarget = "17"
+          }
+          GRADLE
+
+      - name: Build patched original v13 Android test-copy APK (no emulator tests)
+        run: cd diary-project && gradle --no-daemon :app:assembleDebug
+
+      - name: Upload validation APK for inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: My-Diary-encryption-validation-debug
+          path: diary-project/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 5
