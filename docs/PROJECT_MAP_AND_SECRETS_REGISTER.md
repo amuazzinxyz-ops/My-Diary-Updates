@@ -1,3 +1,16 @@
+# My Diary — APK 1.0.234 / Web Update 660 — LIVE RELEASE CONFIRMED — 2026-12-10
+
+- **Published successfully to Main** by GitHub Actions run **#658 / 48571563072** at commit `09c40f1d9765829b4dbba96d4ad68828934b709a`. Overall run conclusion: **SUCCESS**.
+- Release workflow steps **Configure signed Release build**, **Publish verified Diary update 1.0.234 after release verification PASS**, **Upload signed Release APK**, and **Upload APK** all completed SUCCESS. Debug APK build also completed SUCCESS. Android emulator instrumentation was not run, per the user's instruction; no emulator-test PASS is claimed.
+- Main `latest.json` now declares package `com.personal.diaryapp`, versionName **1.0.234**, versionCode **233**, APK URL `https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/My-Diary.apk`, APK SHA-256 `ca7a97ed83cd0bc88d1c1b11196f28e66b7943c0c2bb6a8d41ec69d6f3262236`, Web Update **660**, and web mirror SHA-256 `5170b238159169700be648dd0fa7a412b47ea11740c1f6553ebf3c0ba5bbb685`.
+- The signed release APK artifact from run #658 (artifact ID `16418116774`) was downloaded and inspected. Its APK SHA-256 is `ca7a97ed83cd0bc88d1c1b11196f28e66b7943c0c2bb6a8d41ec69d6f3262236`, exactly matching Main `latest.json`. APK size: 2,153,118 bytes.
+- User reports that on a second mobile, APK 1.0.234 installed over 1.0.233 and all functions worked. This is a user-reported phone update confirmation, not an emulator or automated test result.
+- The user requested that **Me → Check for Update** deliver APK 1.0.234 over APK 1.0.233 and Web Update 660. The Main feed is now published with those values; the app can now check for the update. Keep APK 1.0.233 as a backup/rollback reference.
+- Encryption scope remains normal Diary data via Android Keystore AES-256-GCM; existing PIN/Forgot PIN/Favourite Name UI and Private Locker's existing encryption remain unchanged. MUAZZIN remains untouched.
+- The earlier candidate-only and ACTIVE / NOT RELEASED notes below are historical and superseded by this release confirmation.
+
+---
+
 # My Diary — APK 1.0.234 / Web Update 660 — User Phone Update PASS — 2026-12-10
 
 - User reports that on a second mobile, the previous My Diary APK **1.0.233 / versionCode 232** was successfully updated over the top to the signed **APK 1.0.234 / versionCode 233** candidate; the user also reports that all app functions worked after the update. Record this as **user-reported phone update PASS**; do not infer more granular tests than the user's statement.
