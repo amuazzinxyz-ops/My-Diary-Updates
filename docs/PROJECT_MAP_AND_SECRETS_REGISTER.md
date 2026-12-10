@@ -1,3 +1,16 @@
+# My Diary — APK 1.0.234 / Web Update 660 — User Phone Update PASS — 2026-12-10
+
+- User reports that on a second mobile, the previous My Diary APK **1.0.233 / versionCode 232** was successfully updated over the top to the signed **APK 1.0.234 / versionCode 233** candidate; the user also reports that all app functions worked after the update. Record this as **user-reported phone update PASS**; do not infer more granular tests than the user's statement.
+- User explicitly requested that **Me → Check for Update** deliver APK **1.0.234** to installations on APK 1.0.233, together with **Web Update 660**.
+- Signed candidate build run **48564095719** / job **149213990851** completed SUCCESS. Candidate package is `com.personal.diaryapp`, versionName `1.0.234`, versionCode `233`; the original production signing certificate SHA-256 matched `23a4e93f3c7911dce18389ea583548700c6ad6a3759707f1cd222d07e2408b5a`. Candidate APK SHA-256: `f403883547e4f9ca228fc9887e060729decaedae533847cbd69c1472eb74e288`.
+- User instructed not to run functional/emulator tests. Accordingly, the release workflow's Android 15 instrumentation step has been removed on the feature branch; compile/build and signing verification remain. No emulator instrumentation PASS is claimed.
+- The normal-data AES-256-GCM encryption implementation and Web 660 integration remain in PR **#794**, branch `feature/normal-diary-encryption-2026-12-09`. Existing Private Locker encryption, PIN/Forgot PIN/Favourite Name, and app package identity remain excluded from change.
+- Safety backup `backup/pre-normal-diary-encryption-2026-12-09-latest` remains the pre-encryption baseline at Main commit `591e9959d9a85c016ef714884d5752c41937330e`.
+- **Live Check-for-Update feed is still unchanged at APK 1.0.233 / code 232 / Web 659 at the time of this entry.** No Main APK, `latest.json`, or production mirror has yet been changed. Publishing must occur only via the reviewed Main release workflow, after its signed release build succeeds; never publish the candidate artifact directly or alter the pre-encryption backup.
+- MUAZZIN is out of scope and untouched.
+
+---
+
 # My Diary — Normal Diary Encryption — ACTIVE / NOT RELEASED — 2026-12-10
 
 - The user-confirmed baseline remains APK **1.0.233 / versionCode 232 / Web Update 659 — phone PASS**. Main `latest.json` is intentionally unchanged at that baseline.
