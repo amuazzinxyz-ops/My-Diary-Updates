@@ -2791,3 +2791,9 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - It builds the original v13 project with the encryption branch's Web 660 source, package `com.personal.diaryapp`, versionName `1.0.234`, versionCode `233`, and requires the existing Diary production signing key/certificate fingerprint before uploading a signed Release APK artifact.
 - This workflow does not run tests, merge PR #794, publish any APK/web update, or modify Main `latest.json`. The original Main APK 1.0.233 / Code 232 / Web 659 remains the rollback baseline.
 - The earlier debug Test Copy artifact is separate and is not the production-installable candidate. The signed candidate workflow must finish successfully before claiming that APK 1.0.234 is built. No Phone Test PASS is claimed.
+
+
+## 2026-12-10 — Signed 1.0.234 candidate build retry
+- The first no-tests/no-publish release-candidate build compiled successfully and the APK signature used the expected My Diary production certificate fingerprint, but the workflow's shell parser failed to extract the fingerprint; this was a workflow verification-script issue, not a Gradle compilation or signing failure.
+- Fixed the fingerprint extraction to read the `certificate SHA-256 digest` line with `awk`; commit `f0ea1d5f36f9d5143802d23508a9176f2de06205` on `feature/normal-diary-encryption-2026-12-09`.
+- Retry the isolated signed candidate build. Do not run tests, merge, publish, or modify Main/latest.json without separate approval. Preserve the production 1.0.233 baseline.
