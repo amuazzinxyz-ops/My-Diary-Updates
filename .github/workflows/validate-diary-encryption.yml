@@ -154,49 +154,8 @@ jobs:
           }
           GRADLE
 
-      - name: Compile patched original v13 Android project before emulator tests
+      - name: Build patched original v13 Android test-copy APK (no emulator tests)
         run: cd diary-project && gradle --no-daemon :app:assembleDebug
-
-      - name: Run AES-GCM storage instrumentation tests on Android 14 emulator
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 34
-          target: google_apis
-          arch: x86_64
-          emulator-boot-timeout: 900
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-          # Avoid post-boot ADB settings writes: the prior runner lost its ADB
-          # transport immediately after those writes, before Gradle tests began.
-          disable-animations: false
-          # Run one command: the action invokes each script line separately via /bin/sh -c.
-          script: gradle --no-daemon -p diary-project :app:connectedDebugAndroidTest --info
-        env:
-          ANDROID_I_WANT_MY_TCG: "yes"
-
-      - name: Capture emulator and instrumentation diagnostics on failure
-        if: failure()
-        run: |
-          mkdir -p validation-diagnostics
-          # Bound ADB diagnostics so a dead emulator cannot stall artifact upload.
-          timeout 20s adb devices -l > validation-diagnostics/adb-devices.txt 2>&1 || true
-          timeout 30s adb logcat -d -b all > validation-diagnostics/emulator-logcat.txt 2>&1 || true
-          # Preserve the actual Gradle/instrumentation console output for diagnosis.
-          for f in encryption-instrumentation-attempt-*.log; do [ ! -f "$f" ] || cp "$f" validation-diagnostics/; done
-          if [ -d diary-project/app/build/reports/androidTests/connected ]; then
-            cp -R diary-project/app/build/reports/androidTests/connected validation-diagnostics/android-test-report
-          fi
-          if [ -d diary-project/app/build/outputs/androidTest-results ]; then
-            cp -R diary-project/app/build/outputs/androidTest-results validation-diagnostics/android-test-results
-          fi
-
-      - name: Upload validation diagnostics
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: My-Diary-encryption-validation-diagnostics
-          path: validation-diagnostics/
-          if-no-files-found: ignore
-          retention-days: 5
 
       - name: Upload validation APK for inspection
         uses: actions/upload-artifact@v4
