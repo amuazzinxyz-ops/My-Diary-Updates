@@ -7,8 +7,8 @@
   "sha256": "ca7a97ed83cd0bc88d1c1b11196f28e66b7943c0c2bb6a8d41ec69d6f3262236",
   "releaseNotes": "My Diary 1.0.234: update over My Diary 1.0.233 / Web Update 660. Adds AES-256-GCM at-rest encryption for normal Diary localStorage, notes safety snapshots, Personal Calendar, Smart Reminder, My Kharcha, My Udhaar, My Documents and My Memories using Android Keystore. Existing data is migrated and verified before legacy copies are removed. Existing PIN/Forgot PIN/Favourite Name and Private Locker encryption remain unchanged.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 660,
+  "webVersion": 661,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "73855c9d063ed811a8bd638e293a6b9190788929fcde7aee40d73ee8ee61c707",
-  "webReleaseNotes": "Web Update 660: native Android AES-GCM encrypted storage bridge for ordinary Diary local data; Private Locker remains separate."
+  "webReleaseNotes": "Web Update 661: improves My Diary 1.0.234 encrypted backup restore by importing feature records in bounded, count-verified batches and displaying the actual restore failure reason. Keeps backup format v4, PIN/Forgot PIN/Favourite Name, Private Locker encryption, and all other Diary features unchanged."
 }
