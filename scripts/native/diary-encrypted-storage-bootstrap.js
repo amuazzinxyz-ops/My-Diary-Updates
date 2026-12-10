@@ -198,10 +198,11 @@
       var oldEntries = await readLegacyDatabase(database, storeName);
       var batch = [], batchBytes = 2, total = 0;
       async function flushBatch(finalBatch) {
-        var imported = result(bridge.importIndexedDbChunk(database, storeName, JSON.stringify(batch), !!finalBatch), 'import existing IndexedDB');
+        // Never mark migration complete while importing. A separate native finalizer
+        // validates the complete record count before legacy IndexedDB can be deleted.
+        result(bridge.importIndexedDbChunk(database, storeName, JSON.stringify(batch), false), 'import existing IndexedDB');
         total += batch.length;
         batch = []; batchBytes = 2;
-        if (finalBatch && imported.complete !== true) throw new Error('Encrypted Diary migration did not reach its verified completion marker');
       }
       for (var i = 0; i < oldEntries.length; i++) {
         var entry = { key: oldEntries[i].key, json: JSON.stringify(await pack(oldEntries[i].value)) };
@@ -212,6 +213,8 @@
       await flushBatch(true);
       var imported = result(bridge.getAllIndexedDb(database, storeName), 'verify migrated IndexedDB');
       if ((imported.entries || []).length !== oldEntries.length || total !== oldEntries.length) throw new Error('Existing Diary database record count did not match after encryption');
+      var finalized = result(bridge.finalizeIndexedDbMigration(database, storeName, oldEntries.length), 'finalize verified IndexedDB migration');
+      if (finalized.complete !== true || Number(finalized.count) !== oldEntries.length) throw new Error('Encrypted Diary migration did not reach its verified completion marker');
     }
     await deleteLegacyDatabase(database);
   }
