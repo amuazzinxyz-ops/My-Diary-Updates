@@ -363,11 +363,34 @@ class DiaryEncryptedStorage(context: Context) {
                     writeStored(db, secret, namespace, key, json)
                     if (readStored(db, secret, namespace, key)?.value != json) throw SecurityException("Diary database migration verification failed")
                 }
-                if (completeMigration) markMigration(db, marker)
                 db.setTransactionSuccessful()
             } finally { db.endTransaction() }
         }
         JSONObject().put("count", allStored(db, secret, namespace).size).put("complete", migrationDone(db, marker))
+    }
+
+    @JavascriptInterface
+    fun finalizeIndexedDbMigration(dbName: String, store: String, expectedCount: Int): String = jsonResult {
+        require(expectedCount >= 0) { "Diary migration expected record count is invalid" }
+        val namespace = idbNamespace(dbName, store)
+        val db = database(); val secret = ensureKey(db); val marker = "migration:$namespace:v1"
+        val actualCount = allStored(db, secret, namespace).size
+        if (!migrationDone(db, marker)) {
+            if (actualCount != expectedCount) {
+                throw SecurityException("Diary encrypted migration record count verification failed")
+            }
+            db.beginTransaction()
+            try {
+                // Recount inside the transaction before committing the completion marker.
+                val verifiedCount = allStored(db, secret, namespace).size
+                if (verifiedCount != expectedCount) throw SecurityException("Diary encrypted migration changed during verification")
+                markMigration(db, marker)
+                db.setTransactionSuccessful()
+            } finally { db.endTransaction() }
+        }
+        val finalCount = allStored(db, secret, namespace).size
+        if (finalCount != expectedCount) throw SecurityException("Diary encrypted migration final count verification failed")
+        JSONObject().put("count", finalCount).put("complete", migrationDone(db, marker))
     }
 
     @JavascriptInterface
