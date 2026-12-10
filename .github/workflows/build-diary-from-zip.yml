@@ -684,7 +684,7 @@ jobs:
           gradle_with_retry :app:assembleDebug
 
       # Emulator instrumentation is intentionally not run per the user's instruction.
-      # The user confirmed My Diary 1.0.234 / Web Update 660 as the current live release with Web Update 661.
+      # The user confirmed My Diary 1.0.234 / Web Update 661 as the current live release.
 
       - name: Build unsigned Release APK for private owner-side signing
         if: env.DIARY_RELEASE_READY != 'true'
@@ -797,7 +797,7 @@ jobs:
           meta["versionCode"] = int(lines[1])
           meta["apkUrl"] = "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/My-Diary.apk"
           meta["sha256"] = lines[2]
-          meta["releaseNotes"] = "My Diary 1.0.235: update over My Diary 1.0.234 / Web Update 660. Improves Backup save integrity: validates the generated backup JSON, then reopens the saved file and verifies its byte count and SHA-256 before reporting success. Existing encrypted Diary storage, PIN/Forgot PIN/Favourite Name, Private Locker, notes, photos and all other features remain unchanged."
+          meta["releaseNotes"] = "My Diary 1.0.235: update over My Diary 1.0.234 / Web Update 661. Improves Backup save integrity: validates the generated backup JSON, then reopens the saved file and verifies its byte count and SHA-256 before reporting success. Existing encrypted Diary storage, PIN/Forgot PIN/Favourite Name, Private Locker, notes, photos and all other features remain unchanged."
           meta["webVersion"] = 661
           meta["webUrl"] = "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html"
           meta["webSha256"] = hashlib.sha256(Path("web-source/index.html").read_bytes()).hexdigest()
