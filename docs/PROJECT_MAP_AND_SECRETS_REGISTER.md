@@ -1,3 +1,13 @@
+# My Diary — Backup Save Integrity Fix — IN PROGRESS — 2026-12-11
+
+- User reports a backup created after APK 1.0.234 fails to restore with **“Unexpected end of JSON input”**. This is raised by the initial `JSON.parse` of the selected file, before backup-format validation or encrypted feature-record restoration. The exact affected backup file has not been supplied for byte-level inspection; do not claim its corruption mechanism is proven.
+- Rechecked the pre-encryption baseline commit `591e9959d9a85c016ef714884d5752c41937330e` against current Main: the JavaScript `exportNotes()` serialization flow and native `saveBackup()` / SAF save implementation are unchanged. This comparison alone does not rule out a runtime interaction.
+- Created safety branch `backup/pre-backup-write-verify-2026-12-11` from Main `537515ca6c480136e526a92f0dac5e427df20006`; working branch is `fix/backup-write-integrity-2026-12-11`.
+- Working change in `scripts/add_diary_app_actions.py`: validate that the outgoing backup is parseable JSON with the expected `notes` field; after writing through Android's document picker, reopen the saved URI and compare byte count plus SHA-256 before reporting success. A short/incomplete file must be reported as a failed save, not “Backup save ho gaya.”
+- Change commit: `204739f837f51b3b72f82d36be1b150b3d03e1ef`. Static/build validation and a real-device backup-save/restore test are still pending. Do not publish or claim PASS until those checks pass. This integrity guard prevents future silent partial saves; it cannot reconstruct bytes already missing from an existing damaged backup. Preserve all existing app data, backup files, encryption, PIN UI, Private Locker, and other Diary features. MUAZZIN untouched.
+
+---
+
 # My Diary — APK 1.0.234 / Web Update 660 — LIVE RELEASE CONFIRMED — 2026-12-10
 
 - **Published successfully to Main** by GitHub Actions run **#658 / 48571563072** at commit `09c40f1d9765829b4dbba96d4ad68828934b709a`. Overall run conclusion: **SUCCESS**.
