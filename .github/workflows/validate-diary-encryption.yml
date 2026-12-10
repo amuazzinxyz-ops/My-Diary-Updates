@@ -160,7 +160,7 @@ jobs:
           timeout 20s adb devices -l > validation-diagnostics/adb-devices.txt 2>&1 || true
           timeout 30s adb logcat -d -b all > validation-diagnostics/emulator-logcat.txt 2>&1 || true
           # Preserve the actual Gradle/instrumentation console output for diagnosis.
-          find . -maxdepth 1 -type f -name 'encryption-instrumentation-attempt-*.log' -exec cp {} validation-diagnostics/ \\; || true
+          for f in encryption-instrumentation-attempt-*.log; do [ ! -f "$f" ] || cp "$f" validation-diagnostics/; done
           if [ -d diary-project/app/build/reports/androidTests/connected ]; then
             cp -R diary-project/app/build/reports/androidTests/connected validation-diagnostics/android-test-report
           fi
