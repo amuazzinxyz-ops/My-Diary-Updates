@@ -140,8 +140,6 @@ jobs:
 
       - name: Run AES-GCM storage instrumentation tests on Android 15 emulator
         uses: reactivecircus/android-emulator-runner@v2
-        env:
-          ANDROID_I_WANT_MY_TCG: "yes"
         with:
           api-level: 35
           target: google_apis
@@ -170,8 +168,8 @@ jobs:
               fi
             done
             exit 1
-        # Let the hosted runner use its normal KVM acceleration. Forcing TCG
-        # software emulation made Android 15 boot extremely slowly.
+        # Use the hosted runner's normal KVM acceleration; do not force
+        # TCG software emulation, which previously made Android 15 boot very slowly.
 
       - name: Capture emulator and instrumentation diagnostics on failure
         if: failure()
