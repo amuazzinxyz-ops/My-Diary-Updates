@@ -109,9 +109,9 @@ jobs:
           from pathlib import Path
           p=Path("diary-project/app/build.gradle.kts")
           s=p.read_text(encoding="utf-8")
-          s,n1=re.subn(r'applicationId\\s*=\\s*"[^"]+"','applicationId = "com.personal.diaryapp"',s,count=1)
-          s,n2=re.subn(r'versionCode\\s*=\\s*\\d+','versionCode = 233',s,count=1)
-          s,n3=re.subn(r'versionName\\s*=\\s*"[^"]+"','versionName = "1.0.234"',s,count=1)
+          s,n1=re.subn(r'applicationId\s*=\s*"[^"]+"','applicationId = "com.personal.diaryapp"',s,count=1)
+          s,n2=re.subn(r'versionCode\s*=\s*\d+','versionCode = 233',s,count=1)
+          s,n3=re.subn(r'versionName\s*=\s*"[^"]+"','versionName = "1.0.234"',s,count=1)
           if (n1,n2,n3)!=(1,1,1):
               raise SystemExit(f"Could not set exact production identity/version: {(n1,n2,n3)}")
           p.write_text(s,encoding="utf-8")
