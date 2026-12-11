@@ -1,4 +1,4 @@
-# Feature-branch verification build: signed Diary 1.0.235/233 with Web Update 661 and isolated reinstall recovery.
+# Feature-branch verification build: signed Diary 1.0.235/234 with Web Update 661 and isolated reinstall recovery.
 name: Build Diary APK from uploaded project ZIP
 
 on:
@@ -593,7 +593,7 @@ jobs:
       - name: Apply independent Diary Android identity
         run: python3 scripts/apply_diary_identity.py
 
-      - name: Set approved next Diary release version 1.0.235 (versionCode 233)
+      - name: Set approved next Diary release version 1.0.235 (versionCode 234)
         working-directory: diary-project
         run: |
           python3 - <<'PY'
@@ -629,7 +629,7 @@ jobs:
           if package != "com.personal.diaryapp" or meta.get("packageName") != package:
               raise SystemExit("BLOCKED: APK package and update metadata do not match")
           if code != 234 or name != "1.0.235":
-              raise SystemExit(f"BLOCKED: expected approved APK version 1.0.235/233, found {name}/{code}")
+              raise SystemExit(f"BLOCKED: expected approved APK version 1.0.235/234, found {name}/{code}")
           feed_version = (int(meta.get("versionCode", 0)), meta.get("versionName"))
           if feed_version != (232, "1.0.233") or int(meta.get("webVersion", 0)) != 661:
               raise SystemExit(f"BLOCKED: update feed must be the installed My Diary 1.0.233/232 baseline with Web Update 661 before building: {feed_version}")
