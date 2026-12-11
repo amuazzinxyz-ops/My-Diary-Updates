@@ -194,9 +194,14 @@ bridge = r'''
         }
 
         @JavascriptInterface fun isFreshDiaryInstall(): Boolean {
+            // PackageInfo timestamps are not a reliable reinstall signal across Android
+            // vendors. Use app-private state instead: it survives APK upgrades but is
+            // cleared by uninstall, which is exactly the lifecycle this recovery needs.
             return try {
-                val info = packageManager.getPackageInfo(packageName, 0)
-                info.firstInstallTime == info.lastUpdateTime
+                val prefs = getSharedPreferences("diary_reinstall_recovery_v1", android.content.Context.MODE_PRIVATE)
+                val alreadySeen = prefs.getBoolean("install_seen", false)
+                if (!alreadySeen) prefs.edit().putBoolean("install_seen", true).apply()
+                !alreadySeen
             } catch (_: Exception) { false }
         }
 
