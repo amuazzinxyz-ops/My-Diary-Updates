@@ -1,3 +1,16 @@
+# My Diary — My Udhaar Hisaab Backup + Restore — Web Update 660 — Phone Test Pending — 2026-12-11
+
+- User required My Udhaar Hisaab to be included in **Backup Banayein** and restored from the selected backup, while leaving every other function and code unchanged.
+- Inspected the live Web 659 source and confirmed that My Udhaar Hisaab records use the existing `diary_me_features_v1` IndexedDB `records` store with `kind: 'udhaar'`. Its saved record contains the person/title, phone, direction, total amount, due date, details, and `payments` history. The old backup path omitted this record kind.
+- Minimal change: extended only the existing backup/restore path in `web-source/index.html` to export the `udhaar` records as `myUdhaar`, validate them, and merge them back into the same existing records store. The restore retains record IDs and all fields including payment history; existing duplicate-ID protection remains. Older backup files without `myUdhaar` remain valid and restore as before.
+- **Scope verified:** PR #798 changed exactly one source file, `web-source/index.html` (10 additions, 9 deletions). No UI, other feature logic, PIN, Private Locker, native Android code, APK, or MUAZZIN project was changed. Safety backup branch: `backup/pre-udhaar-backup-restore-web659-2026-12-11`.
+- PR #798 merged to Main as `6d95d595bc86ab0209993136d70ebe12550de9f4`. JavaScript syntax parsing passed for both inline script blocks. A focused restore simulation passed: one Udhaar record and its payment history were restored into the shared records store, with the Udhaar count reported as 1.
+- Web publisher workflow #966 / run `48746945490` completed **SUCCESS** and published **Web Update 660**. Its verified source SHA-256 is `b060d3a70a71d77bdc84db566911c4d79ca1b994da4fc748a2094174e9bc2264`. `web-source/index.html` and `diary-web/index.html` are byte-identical at Git blob SHA `3624f6b8090d65f248505e62b1896f7173a985c8`. `latest.json` advertises Web Update 660 and describes the Udhaar backup/restore change.
+- APK remains My Diary **1.0.233 / versionCode 232**; no APK build, signing, or release was performed.
+- **Phone Test: PENDING.** User must receive Web Update 660 through Me → Check for Update, create a backup containing at least one My Udhaar Hisaab entry with a partial payment, then restore it and confirm the person, direction, total amount, remaining amount, and payment history are present. Also confirm existing Notes, Documents, Memories, Calendar, Reminder, Kharcha, and Private Locker backup/restore still work. Do not mark PASS until user confirms. My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — Web Update 659 — Check for Update + Phone Test PASS — 2026-12-11
 
 - **User-confirmed status: PASS.** User confirmed that **Me → Check for Update** delivered Web Update **659** and that the phone test passed for the Lock Hataayein current-PIN keyboard auto-focus behavior.
