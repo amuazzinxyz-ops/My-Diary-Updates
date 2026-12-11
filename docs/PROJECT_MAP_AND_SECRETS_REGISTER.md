@@ -1,3 +1,14 @@
+# My Diary — Keep APK 1.0.233 / Code 232 / Web 659; Disable Future APK Builds — 2026-12-11
+
+- User requested that APK 1.0.233 / versionCode 232 / Web Update 659 remain the last APK and that no newer APK be built.
+- Confirmed Main already contains only the canonical APK files `My-Diary.apk` and `My-Diary-1.0.233.apk` at the 1.0.233 baseline; no newer APK file is present in the repository root. The Releases API returned no releases/assets.
+- Created safety branch `backup/pre-stop-apk-builds-2026-12-11` from pre-change Main commit `fb4d59d19de6853d1dc82cac75228761b6a1a685`.
+- Disabled the only APK build workflow by adding a job-level unconditional false guard to `.github/workflows/build-diary-from-zip.yml`. Web publisher workflows were not changed. This prevents automatic or manually dispatched runs of this workflow from executing the APK build job.
+- GitHub Actions artifact inventory showed later APK artifacts for 1.0.234 and 1.0.235 (including debug/signed and unsigned release artifacts). The connected GitHub actions exposed read/download but no artifact-delete operation, so those historical artifacts could not be deleted in this session. No claim of deletion is made.
+- Kept APK 1.0.233 / Code 232 and Web Updates 660–661 unchanged. No MUAZZIN files touched. Future APK build requests should remain blocked unless the user explicitly reverses this instruction.
+
+---
+
 # My Diary — Edited Note Timestamp Label + Dark Bold Styling — Web Update 661 — Check for Update + Phone Test PASS — 2026-12-11
 
 - User requested the existing note-edit timestamp to read **“Note Badla gaya: [date and time]”** and appear dark black and bold. The existing timestamp value and save/update behavior remain unchanged; only its Roman Hindi label and scoped display styling were changed.
