@@ -26,7 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       DIARY_SIGNING_READY: ${{ secrets.DIARY_KEYSTORE_BASE64 != '' && secrets.DIARY_KEY_ALIAS != '' && secrets.DIARY_KEY_PASSWORD != '' && secrets.DIARY_STORE_PASSWORD != '' }}
-    DIARY_RELEASE_READY: ${{ github.ref == 'refs/heads/main' && secrets.DIARY_KEYSTORE_BASE64 != '' && secrets.DIARY_KEY_ALIAS != '' && secrets.DIARY_KEY_PASSWORD != '' && secrets.DIARY_STORE_PASSWORD != '' }}
+      DIARY_RELEASE_READY: ${{ github.ref == 'refs/heads/main' && secrets.DIARY_KEYSTORE_BASE64 != '' && secrets.DIARY_KEY_ALIAS != '' && secrets.DIARY_KEY_PASSWORD != '' && secrets.DIARY_STORE_PASSWORD != '' }}
     timeout-minutes: 20
     steps:
       - name: Checkout standalone Diary repository
