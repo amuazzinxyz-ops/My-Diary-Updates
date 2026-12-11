@@ -494,6 +494,7 @@ jobs:
           if missing or bundle_version != "661":
               raise SystemExit("BLOCKED: Emergency Recovery or embedded Web 661 version guard missing: " + ", ".join(missing) + "; bundle version=" + bundle_version)
           print("PASS: native Emergency Recovery, startup health check, previous-bundle rollback, APK-bundled repair path and embedded Web 661 marker verified")
+          PY
           python3 -m py_compile scripts/add_diary_reinstall_backup_recovery.py scripts/test_diary_reinstall_backup_recovery.py
           python3 scripts/add_diary_reinstall_backup_recovery.py
           python3 scripts/test_diary_reinstall_backup_recovery.py
@@ -507,7 +508,6 @@ jobs:
           Path("/tmp/diary-reinstall-recovery.js").write_text(matches[0], encoding="utf-8")
           PY
           node --check /tmp/diary-reinstall-recovery.js
-          PY
           python3 - <<'PY'
           from pathlib import Path
           html = Path("diary-project/app/src/main/assets/index.html").read_text(encoding="utf-8")
