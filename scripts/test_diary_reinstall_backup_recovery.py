@@ -94,6 +94,9 @@ class RecoveryContractTests(unittest.TestCase):
         )
         for item in required:
             self.assertIn(item, KOTLIN)
+        # A recovery copy is already handled by the current install; app-private prefs
+        # disappear on uninstall, allowing the new install to discover it.
+        self.assertIn("handled.add(recoveryId)", KOTLIN)
 
     def test_prompt_uses_existing_restore_input_and_has_fallback_picker(self):
         for item in (
@@ -102,6 +105,8 @@ class RecoveryContractTests(unittest.TestCase):
             "bridge.pickReinstallRecoveryBackup()", "diaryMyNotesImportFile",
             "input.dispatchEvent(new Event('change',{bubbles:true}))",
             "window.__diaryRecoveryFilePicked",
+            "diaryRecoveryInstallSeen",
+            "if(result.accessible&&!firstInstall)return;",
         ):
             self.assertIn(item, HTML)
 
