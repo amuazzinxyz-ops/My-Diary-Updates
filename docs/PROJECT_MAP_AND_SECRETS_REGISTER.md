@@ -1,3 +1,14 @@
+# My Diary — Edited Note Timestamp Label + Dark Bold Styling — Web Update 661 — Check for Update + Phone Test PASS — 2026-12-11
+
+- User requested the existing note-edit timestamp to read **“Note Badla gaya: [date and time]”** and appear dark black and bold. The existing timestamp value and save/update behavior remain unchanged; only its Roman Hindi label and scoped display styling were changed.
+- Minimal change in `web-source/index.html`: changed the localized label from `Badla gaya` to `Note Badla gaya`, applied the `diary-note-updated` class to the existing expanded-note timestamp, and added scoped styling for bold black text on a white backing. No note data, save logic, buttons, PIN, Private Locker, other Diary features, native Android code, APK, or MUAZZIN files were changed.
+- Safety backup branch: `backup/pre-note-updated-label-web661-2026-12-11`. Feature branch: `fix/note-updated-label-dark-bold-web661-2026-12-11`. PR #799 merged to Main as `58990229919e2bd3a05565e92034d0f25a3771bb`; exactly one source file was changed (`web-source/index.html`, 3 additions and 2 deletions).
+- Web publisher workflow #968 / run `48762244934` completed **SUCCESS** and published **Web Update 661**. Post-publish verification: `web-source/index.html` and `diary-web/index.html` are identical at Git blob SHA `97cc85037497373149bae7a4f928813113d0ff9c`. Live `latest.json` advertises Web Update **661** with web SHA-256 `44633f1e33bc47a454b584834256a3c56837dbdeb8b7acc49f06165e37f0b591`.
+- APK remains My Diary **1.0.233 / versionCode 232**, SHA-256 `75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245`; no APK build, signing, or release was performed.
+- **User-confirmed result: PASS.** User explicitly confirmed **Check for Update PASS** and **Phone Test PASS** for Web Update 661 on 2026-12-11. This records the user's confirmation; no additional device observations are inferred. My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — My Udhaar Hisaab Backup + Restore — Web Update 660 — Check for Update + Phone Test PASS — 2026-12-11
 
 - User required My Udhaar Hisaab to be included in **Backup Banayein** and restored from the selected backup, while leaving every other function and code unchanged.
