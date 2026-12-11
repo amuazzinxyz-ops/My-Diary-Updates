@@ -143,7 +143,9 @@ bridge = r'''
             val found = org.json.JSONArray()
             val stack = java.util.ArrayDeque<Pair<android.net.Uri, Int>>()
             val visited = HashSet<String>()
-            stack.add(root to 0)
+            val rootDocumentId = android.provider.DocumentsContract.getTreeDocumentId(root)
+            val rootDocument = android.provider.DocumentsContract.buildDocumentUriUsingTree(root, rootDocumentId)
+            stack.add(rootDocument to 0)
             var inspected = 0
             while (stack.isNotEmpty() && inspected < 5000 && found.length() < 100) {
                 val (directory, depth) = stack.removeLast()
@@ -173,7 +175,7 @@ bridge = r'''
                                 val parsed = JSONObject(raw)
                                 val envelope = if (parsed.optString("marker") == "MY_DIARY_REINSTALL_RECOVERY_V1") validateDiaryRecoveryEnvelope(raw) else null
                                 val payload = if (envelope != null) JSONObject(envelope.getString("payloadJson")) else parsed
-                                if (payload.optString("app") != "Diary Saheb My Diary" || payload.optInt("version") != 4 || payload.optJSONArray("notes") == null) continue
+                                if (payload.optString("app") != "Diary Saheb My Diary" || payload.optJSONArray("notes") == null) continue
                                 val digestInput = if (envelope != null) envelope.optString("payloadSha256") else java.security.MessageDigest.getInstance("SHA-256").digest(raw.toByteArray(Charsets.UTF_8)).joinToString("") { "%02x".format(it.toInt() and 0xff) }
                                 val exported = if (envelope != null) envelope.optString("exported") else payload.optString("exported")
                                 val savedAt = if (envelope != null) envelope.optString("savedAt") else exported
@@ -227,7 +229,7 @@ bridge = r'''
                 if (parsed.optString("marker") == "MY_DIARY_REINSTALL_RECOVERY_V1") {
                     validateDiaryRecoveryEnvelope(raw).getString("payloadJson")
                 } else {
-                    if (parsed.optString("app") != "Diary Saheb My Diary" || parsed.optInt("version") != 4 || parsed.optJSONArray("notes") == null) throw IllegalArgumentException("Not a My Diary backup")
+                    if (parsed.optString("app") != "Diary Saheb My Diary" || parsed.optJSONArray("notes") == null) throw IllegalArgumentException("Not a My Diary backup")
                     raw
                 }
             } catch (error: Exception) {

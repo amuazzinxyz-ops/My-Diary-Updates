@@ -93,6 +93,8 @@ class RecoveryContractTests(unittest.TestCase):
             "takePersistableUriPermission",
             "scanDiaryRecoveryTree",
             "DocumentsContract.buildChildDocumentsUriUsingTree",
+            "getTreeDocumentId(root)",
+            "buildDocumentUriUsingTree(root, rootDocumentId)",
             "needsFolderAccess",
             "Not a My Diary backup",
         )
@@ -102,6 +104,7 @@ class RecoveryContractTests(unittest.TestCase):
         # disappear on uninstall, allowing the new install to discover it.
         self.assertIn("handled.add(recoveryId)", KOTLIN)
         self.assertIn('putString("tree_uri", tree.toString())', KOTLIN)
+        self.assertIn('payload.optString("app") != "Diary Saheb My Diary" || payload.optJSONArray("notes") == null', KOTLIN)
 
     def test_prompt_uses_existing_restore_input_and_folder_picker(self):
         for item in (
