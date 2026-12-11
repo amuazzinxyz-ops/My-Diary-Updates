@@ -113,3 +113,15 @@ Updated: 2026-12-11
 
 ## Next action
 - Prepare a draft PR from this feature branch for the user's phone test. The user must install/test the signed 1.0.234 APK, confirm that recovery backup creation, uninstall/reinstall discovery or SAF fallback, and restore of all exported sections work, and confirm the existing manual Backup/Restore still works. Do not merge/publish or change Main/latest.json until the phone test is confirmed PASS.
+
+
+## Reinstall recovery first-launch picker correction — 2026-12-11
+
+- User confirmed that APK 1.0.234 installed after uninstall/reinstall showed no Restore prompt and did not request folder permission. Treat that phone test as **FAIL**.
+- Root cause found in the implementation's lifecycle gate: relying on `firstInstallTime == lastUpdateTime` did not reliably trigger the first-launch flow on the user's Android device.
+- Replaced the unreliable timestamp comparison with an app-private `install_seen` marker. It survives in-place APK updates and is cleared by uninstall. The marker is written only after SAF folder permission is successfully granted, so cancelling the picker retries on the next launch.
+- Changed first-launch behavior to invoke Android's SAF folder picker immediately when no recovery backup is visible and no saved folder permission exists. Once a folder is granted, the app recursively scans it and its descendants. Existing manual Backup/Restore importer and save picker remain unchanged.
+- Recovery contract tests were updated; full build workflow run **#684**, ID `48807216133`, completed **SUCCESS**. Debug APK build PASS, signed Release APK build PASS, signing certificate verification PASS; publish step SKIPPED. Artifacts: signed APK ID `16534929794`, debug APK ID `16533793571`.
+- New test candidate: My Diary **1.0.235 / versionCode 234**, package `com.personal.diaryapp`. Run URL: https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/48807216133
+- Main/latest.json remains APK **1.0.233 / code 232 / Web Update 661**. No merge or publish. The 1.0.235 APK is test-only; phone test is still REQUIRED. Do not ask the user to uninstall again. Install 1.0.235 over their currently installed test APK; on first launch it should open the Android folder picker. After selecting the folder containing the backup, verify candidate detection and restore. Keep the existing app/data safe.
+- My Diary only; MUAZZIN untouched.
