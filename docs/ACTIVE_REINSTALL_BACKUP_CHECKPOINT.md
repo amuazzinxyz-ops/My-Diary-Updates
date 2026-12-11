@@ -1,0 +1,60 @@
+# My Diary — Reinstall Backup Recovery — Active Checkpoint
+
+Updated: 2026-12-11
+
+## Project safety
+- Repository: amuazzinxyz-ops/My-Diary-Updates
+- Feature branch: feature/reinstall-backup-restore-2026-12-11
+- Safety branch: backup/pre-reinstall-restore-feature-2026-12-11
+- Both branches started from base commit: fb4d59d19de6853d1dc82cac75228761b6a1a685
+- Main/latest.json remain unchanged. No feature code has been edited and no APK has been built or published.
+- My Diary only. Never modify MUAZZIN.
+- Manual Backup/Restore must remain unchanged: preserve the existing Backup Banayein picker, manual import/restore, existing JSON version-4 format and all UI/behavior.
+
+## Last confirmed release baseline
+- APK 1.0.233 / versionCode 232 / package com.personal.diaryapp
+- APK SHA-256: 75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245
+- Web Update 661; web SHA-256: 44633f1e33bc47a454b584834256a3c56837dbdeb8b7acc49f06165e37f0b591
+- web-source/index.html and diary-web/index.html byte-identical at blob 97cc85037497373149bae7a4f928813113d0ff9c
+- latest.json still advertises APK 1.0.233 / 232 and Web 661.
+- Next APK version likely 1.0.234 / code 233, but confirm all workflow guards before changing.
+
+## Inspected source
+- Downloaded successful workflow artifact ID 16444479817 as /mnt/data/Diary-original-Android-source.zip.
+- Extracted to /mnt/data/diary_src.
+- Original ZIP MainActivity.kt is the unpatched base. Native Diary actions are injected by scripts/add_diary_app_actions.py.
+- In generator, DiaryNativeActions.saveBackup(content, suggestedName) calls startDiaryBackupSave().
+- startDiaryBackupSave launches ACTION_CREATE_DOCUMENT (manual save picker).
+- onActivityResult handles DIARY_BACKUP_REQUEST_CODE and writes the exact JSON content to the user-selected URI, then calls notifyDiaryBackupResult().
+- Do not rewrite/replace those manual methods or change the web importNotes() manual restore logic.
+- web-source/index.html backup JSON version is 4 and includes exported ISO timestamp, notes, My Documents, My Memories, Calendar, Reminders, Kharcha, Udhaar, and Private Locker.
+- Existing importNotes(e) is the complete manual import path and should remain intact.
+- Build workflow .github/workflows/build-diary-from-zip.yml extracts the ZIP, overlays the exact web-source bundle, runs scripts/add_diary_app_actions.py, validates JS, builds APK, and has hardcoded Web 659 / APK 1.0.233 / code 232 release guards. Do not bulk-replace; inspect each guard.
+- No source files have been modified yet.
+
+## Android storage finding
+- Official Android docs state shared MediaStore media and shared Downloads/document files are not removed on uninstall, unlike app-specific files.
+- MediaStore Downloads is available from Android 10 (API 29); documents and downloads created by other apps generally require Storage Access Framework selection.
+- Relevant docs:
+  - https://developer.android.com/training/data-storage
+  - https://developer.android.com/training/data-storage/shared/media
+- Proposed safe design to validate: create an additional recovery-only copy in shared Downloads using a distinct native helper, leaving the selected manual backup file untouched. Put a self-identifying metadata envelope inside the recovery copy (app/package ID, schema, exact exported backup date/time, save time, payload SHA-256, payload JSON, record counts). Keep all older copies; never overwrite.
+- On next install, scan eligible recovery files, validate marker/hash/schema, choose newest by embedded export timestamp then exact saved timestamp, not filename/count. Renaming the file must not invalidate detection.
+- Need verify Android behavior for reinstalled package querying its previously app-created Downloads item on actual emulator/device; do not claim guaranteed until tested.
+- One-time prompt must be separate from manual UI: “Purana Backup Mila Hai”, date/time/count, Restore Karein and ×. Reuse existing import behavior via an isolated recovery entry point without altering manual importNotes().
+- Track dismissed/restored recovery ID so prompt is one-time per candidate.
+- If OS does not permit safe automatic access, use a separate SAF folder/file selection fallback; never silently claim auto-discovery.
+
+## Next steps (continue from here)
+1. Re-read this checkpoint and Master Register before edits.
+2. Inspect complete generator injection anchors, exact Android manifest/build config, workflow emulator/test jobs, and JS DOM points for isolated recovery prompt.
+3. Implement only isolated native recovery storage/scanning plus a separate JS recovery prompt/import adapter. Do not alter existing manual save picker or manual importNotes() behavior.
+4. Add tests for envelope metadata/hash/ordering/rename detection/invalid files/one-time prompt and manual backup restore regression.
+5. Run source verification, JS syntax, Kotlin/Gradle build, emulator tests, APK integrity/signature/hash and all regression checks. A successful CI test is not a phone PASS; user must confirm phone testing.
+6. Do not update Main/latest.json or publish unless all automated checks pass. Then user phone-tests. Release version and exact web bundle must be verified before publishing.
+7. Update this checkpoint after every major stage with branch/head commit, changed files, tests, results, and next action.
+
+## User's explicit constraints
+- Keep manual Backup/Restore exactly as the user likes it.
+- User asked for checkpoints during work so a new chat can continue at the exact point without restarting.
+- Do not make unsupported PASS claims; no publish if any test fails.
