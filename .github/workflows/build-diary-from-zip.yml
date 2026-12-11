@@ -693,7 +693,7 @@ jobs:
           test -s app/build/outputs/apk/release/app-release-unsigned.apk
 
       - name: Configure signed Release build
-        if: env.DIARY_RELEASE_READY == 'true'
+        if: env.DIARY_SIGNING_READY == 'true'
         working-directory: diary-project
         env:
           DIARY_KEYSTORE_BASE64: ${{ secrets.DIARY_KEYSTORE_BASE64 }}
