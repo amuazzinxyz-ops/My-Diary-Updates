@@ -58,3 +58,11 @@ Updated: 2026-12-11
 - Keep manual Backup/Restore exactly as the user likes it.
 - User asked for checkpoints during work so a new chat can continue at the exact point without restarting.
 - Do not make unsupported PASS claims; no publish if any test fails.
+
+## Inspection milestone — 2026-12-11
+- Re-read the current Main Master Register and live `latest.json`: the confirmed baseline is APK 1.0.233 / versionCode 232 and Web Update 661. The live web source SHA-256 is `44633f1e33bc47a454b584834256a3c56837dbdeb8b7acc49f06165e37f0b591`.
+- Confirmed the feature branch build workflow is stale: its header and release guards still target APK 1.0.233 / code 232 with Web 659, and its pre-build feed guard expects APK 1.0.232 / code 231 with Web 659. Before a future release build, these must be deliberately updated to the actual 1.0.233 / 232 / Web 661 baseline and the approved next release 1.0.234 / 233; do not bulk-replace unrelated Web 659 checks.
+- Inspected the actual manual Backup/Restore code. `exportNotes()` creates the existing version-4 JSON and calls `DiaryAppActions.saveBackup()`; native `startDiaryBackupSave()` opens `ACTION_CREATE_DOCUMENT`; `onActivityResult()` writes the chosen file. `importNotes(e)` performs the full current restore, including Private Locker validation and merge. These paths remain untouched so far.
+- The current build workflow has JavaScript syntax and source guards plus Gradle APK build/signing checks, but no emulator/instrumentation/connected-device test step was found in the inspected workflow. A successful APK build alone cannot prove Android post-reinstall folder access or UI recovery behavior.
+- Android storage conclusion: app-private files and persisted SAF grants cannot be relied on after uninstall. Keep recovery copies separate in shared Downloads and plan a one-time SAF folder selection after reinstall where Android does not expose prior app-created Downloads files. Validate actual API-level behavior; do not promise automatic discovery until device/emulator evidence exists.
+- No source implementation has been committed. No APK has been built or published. Main, `latest.json`, Web Update 661, the manual backup/restore functions, and MUAZZIN remain unchanged.
