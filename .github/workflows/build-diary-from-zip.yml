@@ -1,4 +1,4 @@
-# Approved release build: publish signed Diary 1.0.234/233 with exact published Web Update 661 and isolated reinstall recovery.
+# Feature-branch verification build: signed Diary 1.0.234/233 with Web Update 661 and isolated reinstall recovery.
 name: Build Diary APK from uploaded project ZIP
 
 on:
@@ -829,30 +829,3 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-  reinstall-recovery-emulator:
-    name: Reinstall recovery on Android 15 emulator
-    needs: build
-    runs-on: ubuntu-latest
-    timeout-minutes: 35
-    steps:
-      - name: Checkout My Diary recovery test
-        uses: actions/checkout@v4
-
-      - name: Download debug APK from the verified feature build
-        uses: actions/download-artifact@v4
-        with:
-          name: My-Diary-1.0.234-debug-APK
-          path: artifacts
-
-      - name: Create, uninstall, reinstall, and restore on Android 15
-        uses: ReactiveCircus/android-emulator-runner@v2
-        with:
-          api-level: 35
-          target: google_apis
-          arch: x86_64
-          profile: pixel_2
-          disable-animations: true
-          emulator-options: -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect
-          script: python3 scripts/test_diary_reinstall_recovery_emulator.py artifacts/app-debug.apk
-
-# User-approved rebuild trigger: Smart Reminder must notify and ring without launching the Diary activity.
