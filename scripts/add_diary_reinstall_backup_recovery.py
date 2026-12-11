@@ -249,8 +249,6 @@ picker_result = r'''
             if (resultCode == Activity.RESULT_OK && data?.data != null) {
                 try {
                     val picked = data.data!!
-                    val flags = data.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION
-                    if (flags != 0) contentResolver.takePersistableUriPermission(picked, flags)
                     val raw = contentResolver.openInputStream(picked)?.use { stream ->
                         val bytes = stream.readBytes()
                         if (bytes.size > 50 * 1024 * 1024) throw IllegalArgumentException("File too large")
@@ -335,7 +333,7 @@ recovery_ui = r'''
       if(status&&window.MutationObserver){
         observer=new MutationObserver(function(){
           var message=String(status.textContent||'');
-          if(/\\| My Documents:/.test(message))finish(true);
+          if(/\| My Documents:/.test(message))finish(true);
           else if(message===((window.words&&window.words[window.currentLanguage]&&window.words[window.currentLanguage].invalidBackup)||'Invalid backup'))finish(false);
         });
         observer.observe(status,{childList:true,subtree:true,characterData:true});
@@ -345,7 +343,7 @@ recovery_ui = r'''
         transfer.items.add(new File([payload],'Diary-My-Notes-Backup.json',{type:'application/json'}));
         input.files=transfer.files;
         input.dispatchEvent(new Event('change',{bubbles:true}));
-        setTimeout(function(){if(!finished&&status&&/\\| My Documents:/.test(String(status.textContent||'')))finish(true);},1200);
+        setTimeout(function(){if(!finished&&status&&/\| My Documents:/.test(String(status.textContent||'')))finish(true);},1200);
       }catch(error){if(observer)observer.disconnect();alert('Backup restore start nahi ho saka: '+String(error&&error.message||error));}
     });
   }
