@@ -2784,3 +2784,12 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - **Interpretation:** If installed HTML SHA-256 exactly equals the live `webSha256`, the current web file is already identical to the published file even if the report shows a newer Web Update label; record that evidence and check whether the newer Web Update changed only metadata or actually changed HTML bytes. If hashes differ, “pehle se update hai” is not a valid conclusion until the updater's branch and result are explained. A saved version preference alone is not proof that the installed file is current.
 - After identifying the actual cause, add a dated incident note here with the evidence, root cause, narrowly scoped correction (if needed), verification, and user-confirmed phone-test status. Never invent a root cause in advance. Do not mark Phone Test PASS without the user's confirmation.
 - This is a **diagnostic/register rule only**. No updater code, web source, APK, user data, or Diary feature was changed by recording this rule.
+
+
+# User Retention / Cleanup Decision — Keep APK 1.0.233 + Web 660/661 — 2026-12-11
+
+- User explicitly confirmed the retained state is: original My Diary APK **1.0.233 / versionCode 232**, plus successful **Web Update 660** (My Udhaar Hisaab Backup + Restore) and **Web Update 661** (edited-note timestamp label). Both Web 660 and Web 661 were user-confirmed Check for Update PASS and Phone Test PASS; do not delete, roll back, or overwrite either.
+- Main `latest.json` remains APK 1.0.233 / code 232 / Web 661. `web-source/index.html` and `diary-web/index.html` remain byte-identical at Git blob SHA `97cc85037497373149bae7a4f928813113d0ff9c`.
+- APK build workflow remains intentionally disabled by its job-level `if: ${{ false }}` guard. Do not re-enable or build a newer APK unless the user explicitly changes this instruction.
+- User asked to discard later unfinished work where possible. PR #800 (reinstall recovery / APK 1.0.235 candidate) was closed unmerged per the user's instruction; it must not be merged or published. Its branch `feature/reinstall-backup-restore-2026-12-11` is retained as a safety/audit copy because this connector has no branch-delete operation. Workflow artifacts for later candidate builds could not be deleted with the available GitHub actions; do not claim they were deleted.
+- Do not erase Git history or unrelated older Web Update history. Keep the 1.0.233 APK and Web 660/661 as the approved retained state. Any further cleanup must preserve those exact assets and the live Web 661 feed.
