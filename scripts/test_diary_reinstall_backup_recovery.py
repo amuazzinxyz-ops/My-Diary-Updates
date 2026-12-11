@@ -88,7 +88,7 @@ class RecoveryContractTests(unittest.TestCase):
             "MY_DIARY_REINSTALL_RECOVERY_V1",
             "payloadSha256",
             "MediaStore.Downloads.EXTERNAL_CONTENT_URI",
-            "Download" + "s" + "/My Diary Recovery/",
+            'Environment.DIRECTORY_DOWNLOADS + "/My Diary Recovery/"',
         )
         for item in required:
             self.assertIn(item, KOTLIN)
