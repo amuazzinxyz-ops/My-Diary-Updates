@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Contract and regression checks for My Diary reinstall backup recovery."""
+"""Contract and regression checks for My Diary reinstall backup recovery.
+Executed by the feature-branch unsigned APK build before Gradle compilation.
+"""
 from pathlib import Path
 import hashlib
 import json
