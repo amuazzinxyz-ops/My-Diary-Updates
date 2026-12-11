@@ -123,8 +123,15 @@ bridge = r'''
                     contentResolver.delete(uri, null, null)
                     throw error
                 }
+                val recoveryId = diaryRecoveryId(envelope)
+                // This install already has the source data; suppress its own recovery copy.
+                // Android clears app-private preferences on uninstall, so a reinstall can discover it.
+                val prefs = getSharedPreferences("diary_reinstall_recovery_v1", android.content.Context.MODE_PRIVATE)
+                val handled = (prefs.getStringSet("handled_ids", emptySet()) ?: emptySet()).toMutableSet()
+                handled.add(recoveryId)
+                prefs.edit().putStringSet("handled_ids", handled).apply()
                 JSONObject().put("ok", true).put("fileName", filename)
-                    .put("id", diaryRecoveryId(envelope)).toString()
+                    .put("id", recoveryId).toString()
             } catch (error: Exception) {
                 android.util.Log.e("MyDiaryRecovery", "Recovery copy save failed", error)
                 JSONObject().put("ok", false).put("error", error.message ?: "save failed").toString()
@@ -373,7 +380,12 @@ recovery_ui = r'''
     try{
       var result=JSON.parse(bridge.scanReinstallRecoveryBackups()||'{}');
       if(result.items&&result.items.length){showPrompt(result.items[0],'media');return;}
-      if(!localStorage.getItem('diaryReinstallRecoveryNoBackupDismissed')){
+      // Existing installs should not be interrupted. A fresh install has lost app-private
+      // state (including this marker), so offer the SAF fallback once after reinstall.
+      var firstInstall=!localStorage.getItem('diaryRecoveryInstallSeen');
+      localStorage.setItem('diaryRecoveryInstallSeen','1');
+      if(result.accessible&&!firstInstall)return;
+      if(firstInstall&&!localStorage.getItem('diaryReinstallRecoveryNoBackupDismissed')){
         var fallback={id:'',exported:'',counts:{}};
         showPrompt(fallback,'none');
         var card=document.querySelector('#diaryReinstallRecoveryPrompt .diary-reinstall-recovery-card');
