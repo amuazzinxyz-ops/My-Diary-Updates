@@ -2797,3 +2797,13 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - **Interpretation:** If installed HTML SHA-256 exactly equals the live `webSha256`, the current web file is already identical to the published file even if the report shows a newer Web Update label; record that evidence and check whether the newer Web Update changed only metadata or actually changed HTML bytes. If hashes differ, “pehle se update hai” is not a valid conclusion until the updater's branch and result are explained. A saved version preference alone is not proof that the installed file is current.
 - After identifying the actual cause, add a dated incident note here with the evidence, root cause, narrowly scoped correction (if needed), verification, and user-confirmed phone-test status. Never invent a root cause in advance. Do not mark Phone Test PASS without the user's confirmation.
 - This is a **diagnostic/register rule only**. No updater code, web source, APK, user data, or Diary feature was changed by recording this rule.
+
+
+## My Diary reinstall Backup/Restore first-launch correction — 2026-12-11
+
+- User phone test of signed APK 1.0.234 failed: after uninstall/reinstall, app did not request folder permission and did not offer Restore. Do not mark recovery PASS.
+- Root cause: first-launch detection relied on Android package install/update timestamps, which did not trigger correctly on the user's device.
+- Corrected on feature branch `feature/reinstall-backup-restore-2026-12-11`: use app-private `install_seen` marker (persists through APK update, clears on uninstall); write marker only after SAF folder permission is granted; open SAF folder picker directly on first launch if no accessible recovery backup is found. Cancelling picker leaves marker unset so next launch retries.
+- Full signed build run #684 / `48807216133` SUCCESS; Debug build PASS, signed Release build PASS, original signing certificate fingerprint verified, publish step SKIPPED. New test APK: **1.0.235 / code 234**, package `com.personal.diaryapp`, signed artifact ID `16534929794`. Workflow: https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/48807216133
+- Main remains APK **1.0.233 / code 232 / Web Update 661**; Main/latest.json unchanged. Do not merge or publish until user phone test confirms permission picker, backup discovery, restore of all exported sections, and existing Manual Backup/Restore.
+- User should update over the currently installed test APK; do not ask for another uninstall. My Diary only; MUAZZIN untouched.
