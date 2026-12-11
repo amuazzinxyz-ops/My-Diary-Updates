@@ -22,6 +22,7 @@ concurrency:
 
 jobs:
   build:
+    if: ${{ false }} # APK builds intentionally disabled by user; keep web publishing workflows separate.
     runs-on: ubuntu-latest
     env:
       DIARY_RELEASE_READY: ${{ secrets.DIARY_KEYSTORE_BASE64 != '' && secrets.DIARY_KEY_ALIAS != '' && secrets.DIARY_KEY_PASSWORD != '' && secrets.DIARY_STORE_PASSWORD != '' }}
