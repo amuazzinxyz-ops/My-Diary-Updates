@@ -89,24 +89,30 @@ class RecoveryContractTests(unittest.TestCase):
             "validateDiaryRecoveryEnvelope(raw: String)",
             "MY_DIARY_REINSTALL_RECOVERY_V1",
             "payloadSha256",
-            "MediaStore.Downloads.EXTERNAL_CONTENT_URI",
-            'Environment.DIRECTORY_DOWNLOADS + "/My Diary Recovery/"',
+            "ACTION_OPEN_DOCUMENT_TREE",
+            "takePersistableUriPermission",
+            "scanDiaryRecoveryTree",
+            "DocumentsContract.buildChildDocumentsUriUsingTree",
+            "needsFolderAccess",
+            "Not a My Diary backup",
         )
         for item in required:
             self.assertIn(item, KOTLIN)
         # A recovery copy is already handled by the current install; app-private prefs
         # disappear on uninstall, allowing the new install to discover it.
         self.assertIn("handled.add(recoveryId)", KOTLIN)
+        self.assertIn('putString("tree_uri", tree.toString())', KOTLIN)
 
-    def test_prompt_uses_existing_restore_input_and_has_fallback_picker(self):
+    def test_prompt_uses_existing_restore_input_and_folder_picker(self):
         for item in (
             'id="diary-reinstall-recovery-v1"',
             "Purana Backup Mila Hai", "Restore Karein", "Doosra Backup Chunein",
             "bridge.pickReinstallRecoveryBackup()", "diaryMyNotesImportFile",
             "input.dispatchEvent(new Event('change',{bubbles:true}))",
             "window.__diaryRecoveryFilePicked",
-            "diaryRecoveryInstallSeen",
-            "if(result.accessible&&!firstInstall)return;",
+            "chooseReinstallRecoveryFolder",
+            "window.__diaryRecoveryFolderPicked",
+            "Folder Chunein",
         ):
             self.assertIn(item, HTML)
 

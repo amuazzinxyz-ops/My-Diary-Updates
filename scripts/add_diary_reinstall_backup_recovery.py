@@ -148,7 +148,7 @@ bridge = r'''
             while (stack.isNotEmpty() && inspected < 5000 && found.length() < 100) {
                 val (directory, depth) = stack.removeLast()
                 if (depth > 12) continue
-                val documentId = android.provider.DocumentsContract.getTreeDocumentId(directory)
+                val documentId = android.provider.DocumentsContract.getDocumentId(directory)
                 val children = android.provider.DocumentsContract.buildChildDocumentsUriUsingTree(directory, documentId)
                 val projection = arrayOf(android.provider.DocumentsContract.Document.COLUMN_DOCUMENT_ID, android.provider.DocumentsContract.Document.COLUMN_DISPLAY_NAME, android.provider.DocumentsContract.Document.COLUMN_MIME_TYPE)
                 contentResolver.query(children, projection, null, null, null)?.use { cursor ->
@@ -170,11 +170,16 @@ bridge = r'''
                                     if (bytes.size > 50 * 1024 * 1024) throw IllegalArgumentException("File too large")
                                     String(bytes, Charsets.UTF_8)
                                 } ?: continue
-                                val envelope = validateDiaryRecoveryEnvelope(raw)
-                                val recoveryId = diaryRecoveryId(envelope)
-                                val payload = JSONObject(envelope.getString("payloadJson"))
-                                val counts = envelope.optJSONObject("recordCounts") ?: recoveryCounts(payload)
-                                found.put(JSONObject().put("id", recoveryId).put("uri", child.toString()).put("fileName", name).put("exported", envelope.optString("exported")).put("savedAt", envelope.optString("savedAt")).put("counts", counts))
+                                val parsed = JSONObject(raw)
+                                val envelope = if (parsed.optString("marker") == "MY_DIARY_REINSTALL_RECOVERY_V1") validateDiaryRecoveryEnvelope(raw) else null
+                                val payload = if (envelope != null) JSONObject(envelope.getString("payloadJson")) else parsed
+                                if (payload.optString("app") != "Diary Saheb My Diary" || payload.optInt("version") != 4 || payload.optJSONArray("notes") == null) continue
+                                val digestInput = if (envelope != null) envelope.optString("payloadSha256") else java.security.MessageDigest.getInstance("SHA-256").digest(raw.toByteArray(Charsets.UTF_8)).joinToString("") { "%02x".format(it.toInt() and 0xff) }
+                                val exported = if (envelope != null) envelope.optString("exported") else payload.optString("exported")
+                                val savedAt = if (envelope != null) envelope.optString("savedAt") else exported
+                                val recoveryId = digestInput + "|" + savedAt
+                                val counts = envelope?.optJSONObject("recordCounts") ?: recoveryCounts(payload)
+                                found.put(JSONObject().put("id", recoveryId).put("uri", child.toString()).put("fileName", name).put("exported", exported).put("savedAt", savedAt).put("counts", counts))
                             } catch (invalid: Exception) { android.util.Log.d("MyDiaryRecovery", "Ignoring non-My-Diary JSON: " + name) }
                         }
                     }
@@ -218,7 +223,13 @@ bridge = r'''
                     if (bytes.size > 50 * 1024 * 1024) throw IllegalArgumentException("File too large")
                     String(bytes, Charsets.UTF_8)
                 } ?: throw java.io.IOException("Recovery file unavailable")
-                validateDiaryRecoveryEnvelope(raw).getString("payloadJson")
+                val parsed = JSONObject(raw)
+                if (parsed.optString("marker") == "MY_DIARY_REINSTALL_RECOVERY_V1") {
+                    validateDiaryRecoveryEnvelope(raw).getString("payloadJson")
+                } else {
+                    if (parsed.optString("app") != "Diary Saheb My Diary" || parsed.optInt("version") != 4 || parsed.optJSONArray("notes") == null) throw IllegalArgumentException("Not a My Diary backup")
+                    raw
+                }
             } catch (error: Exception) {
                 android.util.Log.e("MyDiaryRecovery", "Recovery file read failed", error)
                 ""
@@ -402,14 +413,14 @@ recovery_ui = r'''
     try{
       var result=JSON.parse(bridge.scanReinstallRecoveryBackups()||'{}');
       if(result.items&&result.items.length){showPrompt(result.items[0],'media');return;}
-      if(result.needsFolderAccess&&!localStorage.getItem('diaryRecoveryFolderPromptDismissed')){
+      if(result.needsFolderAccess){
         showPrompt({id:'',exported:'',counts:{}},'folder');
         var card=document.querySelector('#diaryReinstallRecoveryPrompt .diary-reinstall-recovery-card');
-        if(card){card.querySelector('h2').textContent='Mobile Mein Backup Dhoondein';card.querySelector('.diary-reinstall-recovery-date').textContent='Backup jis folder mein rakha hai, us folder ko ek baar chunein. My Diary uske andar backup khud scan karega.';card.querySelector('.diary-reinstall-recovery-counts').textContent='';card.querySelector('.diary-reinstall-recovery-restore').textContent='Folder Chunein';card.querySelector('.diary-reinstall-recovery-restore').onclick=function(){bridge.chooseReinstallRecoveryFolder();};card.querySelector('.diary-reinstall-recovery-pick').style.display='none';card.querySelector('.diary-reinstall-recovery-close').onclick=function(){localStorage.setItem('diaryRecoveryFolderPromptDismissed','1');removePrompt();};}
+        if(card){card.querySelector('h2').textContent='Mobile Mein Backup Dhoondein';card.querySelector('.diary-reinstall-recovery-date').textContent='Backup jis folder mein rakha hai, us folder ko ek baar chunein. My Diary uske andar backup khud scan karega.';card.querySelector('.diary-reinstall-recovery-counts').textContent='';card.querySelector('.diary-reinstall-recovery-restore').textContent='Folder Chunein';card.querySelector('.diary-reinstall-recovery-restore').onclick=function(){bridge.chooseReinstallRecoveryFolder();};card.querySelector('.diary-reinstall-recovery-pick').style.display='none';card.querySelector('.diary-reinstall-recovery-close').onclick=function(){removePrompt();};}
       }
     }catch(error){console.warn('My Diary recovery scan unavailable',error);}
   }
-  window.__diaryRecoveryFolderPicked=function(){localStorage.removeItem('diaryRecoveryFolderPromptDismissed');removePrompt();setTimeout(scan,250);};
+  window.__diaryRecoveryFolderPicked=function(){removePrompt();setTimeout(scan,250);};
 
   var style=document.createElement('style');style.id='diary-reinstall-recovery-v1-style';style.textContent='#diaryReinstallRecoveryPrompt{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(20,12,30,.58)}.diary-reinstall-recovery-card{position:relative;width:min(100%,420px);box-sizing:border-box;padding:22px 18px 18px;border:2px solid #d4af37;border-radius:18px;background:#fff;color:#21172d;box-shadow:0 12px 40px #0005;text-align:center}.diary-reinstall-recovery-card h2{margin:0 32px 12px;font-size:21px;color:#4b267c;font-weight:900}.diary-reinstall-recovery-card p{margin:8px 0;font-size:13px;line-height:1.5;overflow-wrap:anywhere}.diary-reinstall-recovery-card button{display:block;width:100%;min-height:42px;margin-top:10px;border:1px solid #9b7b32;border-radius:10px;background:linear-gradient(145deg,#fff4c9,#e8c65d);color:#302300;font-weight:900}.diary-reinstall-recovery-card .diary-reinstall-recovery-close{position:absolute;top:8px;right:8px;width:34px;min-height:34px;margin:0;padding:0;border:0;background:transparent;color:#49345f;font-size:27px}';document.head.appendChild(style);
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(scan,700);},{once:true});else setTimeout(scan,700);
