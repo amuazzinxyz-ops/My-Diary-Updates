@@ -7,8 +7,8 @@
   "sha256": "75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245",
   "releaseNotes": "My Diary 1.0.233: update over My Diary 1.0.232 / Web Update 659. Includes the exact current approved cumulative Diary web bundle through Web Update 659; rolled-back web changes are excluded. Preserves the existing native Smart Reminder schedules, widgets, app package identity, signing certificate, PINs, notes, photos, and saved data.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 659,
+  "webVersion": 660,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "19c3fcbd281489c5fb1ed1460e03e79fb5d85411ffb7636b4a29664b91bc7046",
-  "webReleaseNotes": "Web Update 659: In the six Me sections (Personal Calendar, Smart Reminder, My Kharcha, My Udhaar Hisab, My Documents, My Memories), tapping Lock Hataayein now focuses the current-PIN input immediately so the mobile keyboard can open without a second tap. PIN Badlein and other PIN entry flows are unchanged. No saved data or APK changed."
+  "webSha256": "b060d3a70a71d77bdc84db566911c4d79ca1b994da4fc748a2094174e9bc2264",
+  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
 }
