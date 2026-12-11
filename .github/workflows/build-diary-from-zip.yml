@@ -25,7 +25,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      DIARY_RELEASE_READY: ${{ github.ref == 'refs/heads/main' && secrets.DIARY_KEYSTORE_BASE64 != '' && secrets.DIARY_KEY_ALIAS != '' && secrets.DIARY_KEY_PASSWORD != '' && secrets.DIARY_STORE_PASSWORD != '' }}
+      DIARY_SIGNING_READY: ${{ secrets.DIARY_KEYSTORE_BASE64 != '' && secrets.DIARY_KEY_ALIAS != '' && secrets.DIARY_KEY_PASSWORD != '' && secrets.DIARY_STORE_PASSWORD != '' }}
+    DIARY_RELEASE_READY: ${{ github.ref == 'refs/heads/main' && secrets.DIARY_KEYSTORE_BASE64 != '' && secrets.DIARY_KEY_ALIAS != '' && secrets.DIARY_KEY_PASSWORD != '' && secrets.DIARY_STORE_PASSWORD != '' }}
     timeout-minutes: 20
     steps:
       - name: Checkout standalone Diary repository
@@ -44,7 +45,7 @@ jobs:
           echo "DIARY_STORE_PASSWORD present: $HAS_STORE_PASSWORD"
 
       - name: Validate supplied Diary signing keystore and alias
-        if: env.DIARY_RELEASE_READY == 'true'
+        if: env.DIARY_SIGNING_READY == 'true'
         env:
           DIARY_KEYSTORE_BASE64: ${{ secrets.DIARY_KEYSTORE_BASE64 }}
           DIARY_KEY_ALIAS: ${{ secrets.DIARY_KEY_ALIAS }}
@@ -609,7 +610,7 @@ jobs:
           PY
 
       - name: Fail closed unless source version matches the approved next Diary release
-        if: env.DIARY_RELEASE_READY == 'true'
+        if: env.DIARY_SIGNING_READY == 'true'
         working-directory: diary-project
         run: |
           python3 - <<'PY'
@@ -673,7 +674,7 @@ jobs:
           gradle_with_retry :app:assembleDebug
 
       - name: Build unsigned Release APK for private owner-side signing
-        if: env.DIARY_RELEASE_READY != 'true'
+        if: env.DIARY_SIGNING_READY != 'true'
         working-directory: diary-project
         run: |
           gradle_with_retry() {
@@ -795,7 +796,7 @@ jobs:
           git commit -m "Publish My Diary update 1.0.234"
           git push origin HEAD:main
       - name: Upload unsigned Release APK for private owner-side signing
-        if: env.DIARY_RELEASE_READY != 'true'
+        if: env.DIARY_SIGNING_READY != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: My-Diary-unsigned-Release-APK
@@ -804,7 +805,7 @@ jobs:
           retention-days: 14
 
       - name: Upload signed Release APK
-        if: env.DIARY_RELEASE_READY == 'true'
+        if: env.DIARY_SIGNING_READY == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: My-Diary-1.0.234-signed-APK
