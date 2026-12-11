@@ -193,6 +193,13 @@ bridge = r'''
             return output
         }
 
+        @JavascriptInterface fun isFreshDiaryInstall(): Boolean {
+            return try {
+                val info = packageManager.getPackageInfo(packageName, 0)
+                info.firstInstallTime == info.lastUpdateTime
+            } catch (_: Exception) { false }
+        }
+
         @JavascriptInterface fun scanReinstallRecoveryBackups(): String {
             val prefs = getSharedPreferences("diary_reinstall_recovery_v1", android.content.Context.MODE_PRIVATE)
             val treeText = prefs.getString("tree_uri", null)
@@ -398,7 +405,7 @@ recovery_ui = r'''
     if(!payload){alert('Backup file padh nahi saka. Doosri file chunein.');return;}
     try{
       var parsed=JSON.parse(payload);
-      if(parsed.app!=='Diary Saheb My Diary'||parsed.version!==4||!Array.isArray(parsed.notes))throw new Error('Invalid backup');
+      if(parsed.app!=='Diary Saheb My Diary'||!Array.isArray(parsed.notes))throw new Error('Invalid backup');
     }catch(_){alert('Backup file valid nahi hai.');return;}
     dispatchToExistingRestore(payload,candidate.id);
   }
@@ -415,7 +422,8 @@ recovery_ui = r'''
     try{
       var result=JSON.parse(bridge.scanReinstallRecoveryBackups()||'{}');
       if(result.items&&result.items.length){showPrompt(result.items[0],'media');return;}
-      if(result.needsFolderAccess){
+      var freshInstall=false;try{freshInstall=!!bridge.isFreshDiaryInstall();}catch(_){}
+      if(result.needsFolderAccess&&freshInstall){
         showPrompt({id:'',exported:'',counts:{}},'folder');
         var card=document.querySelector('#diaryReinstallRecoveryPrompt .diary-reinstall-recovery-card');
         if(card){card.querySelector('h2').textContent='Mobile Mein Backup Dhoondein';card.querySelector('.diary-reinstall-recovery-date').textContent='Backup jis folder mein rakha hai, us folder ko ek baar chunein. My Diary uske andar backup khud scan karega.';card.querySelector('.diary-reinstall-recovery-counts').textContent='';card.querySelector('.diary-reinstall-recovery-restore').textContent='Folder Chunein';card.querySelector('.diary-reinstall-recovery-restore').onclick=function(){bridge.chooseReinstallRecoveryFolder();};card.querySelector('.diary-reinstall-recovery-pick').style.display='none';card.querySelector('.diary-reinstall-recovery-close').onclick=function(){removePrompt();};}

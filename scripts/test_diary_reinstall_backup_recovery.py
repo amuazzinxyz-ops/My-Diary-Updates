@@ -92,6 +92,8 @@ class RecoveryContractTests(unittest.TestCase):
             "ACTION_OPEN_DOCUMENT_TREE",
             "takePersistableUriPermission",
             "scanDiaryRecoveryTree",
+            "isFreshDiaryInstall",
+            "info.firstInstallTime == info.lastUpdateTime",
             "DocumentsContract.buildChildDocumentsUriUsingTree",
             "getTreeDocumentId(root)",
             "buildDocumentUriUsingTree(root, rootDocumentId)",
@@ -116,6 +118,7 @@ class RecoveryContractTests(unittest.TestCase):
             "chooseReinstallRecoveryFolder",
             "window.__diaryRecoveryFolderPicked",
             "Folder Chunein",
+            "result.needsFolderAccess&&freshInstall",
         ):
             self.assertIn(item, HTML)
 
