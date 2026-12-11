@@ -118,7 +118,7 @@ class RecoveryContractTests(unittest.TestCase):
             "window.__diaryRecoveryFilePicked",
             "chooseReinstallRecoveryFolder",
             "window.__diaryRecoveryFolderPicked",
-            "Folder Chunein",
+            "bridge.chooseReinstallRecoveryFolder()",
             "result.needsFolderAccess&&freshInstall",
         ):
             self.assertIn(item, HTML)
