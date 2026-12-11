@@ -71,7 +71,7 @@ def main():
     time.sleep(4)
     run(["adb","shell","input","keyevent","4"],check=False)
     time.sleep(3)
-    names=run(["adb","shell","ls","-1",RECOVERY_DIR],check=False).splitlines()
+    names=run(["adb","shell",'ls -1 "'+RECOVERY_DIR+'"'],check=False).splitlines()
     files=[x.strip() for x in names if x.strip().startswith("My-Diary-Recovery-") and x.strip().endswith(".json")]
     if not files:
         raise RuntimeError("Recovery copy was not created in shared Downloads. ls output:\n"+ "\n".join(names))
