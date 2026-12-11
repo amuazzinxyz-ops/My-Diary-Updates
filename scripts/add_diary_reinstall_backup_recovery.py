@@ -44,7 +44,7 @@ outer = r'''
         if (payloadRaw.isBlank()) throw IllegalArgumentException("Recovery payload missing")
         val digest = java.security.MessageDigest.getInstance("SHA-256")
             .digest(payloadRaw.toByteArray(Charsets.UTF_8))
-            .joinToString("") { "%02x".format(it) }
+            .joinToString("") { "%02x".format(it.toInt() and 0xff) }
         if (!digest.equals(envelope.optString("payloadSha256"), ignoreCase = true)) {
             throw IllegalArgumentException("Recovery file integrity check failed")
         }
@@ -91,7 +91,7 @@ bridge = r'''
                 val savedAt = java.time.Instant.now().toString()
                 val digest = java.security.MessageDigest.getInstance("SHA-256")
                     .digest(content.toByteArray(Charsets.UTF_8))
-                    .joinToString("") { "%02x".format(it) }
+                    .joinToString("") { "%02x".format(it.toInt() and 0xff) }
                 val envelope = JSONObject()
                     .put("marker", "MY_DIARY_REINSTALL_RECOVERY_V1")
                     .put("packageName", "com.personal.diaryapp")
