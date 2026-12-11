@@ -200,7 +200,6 @@ bridge = r'''
             return try {
                 val prefs = getSharedPreferences("diary_reinstall_recovery_v1", android.content.Context.MODE_PRIVATE)
                 val alreadySeen = prefs.getBoolean("install_seen", false)
-                if (!alreadySeen) prefs.edit().putBoolean("install_seen", true).apply()
                 !alreadySeen
             } catch (_: Exception) { false }
         }
@@ -293,7 +292,7 @@ picker_result = r'''
                     val tree = data.data!!
                     val flags = data.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION
                     contentResolver.takePersistableUriPermission(tree, flags)
-                    getSharedPreferences("diary_reinstall_recovery_v1", android.content.Context.MODE_PRIVATE).edit().putString("tree_uri", tree.toString()).apply()
+                    getSharedPreferences("diary_reinstall_recovery_v1", android.content.Context.MODE_PRIVATE).edit().putString("tree_uri", tree.toString()).putBoolean("install_seen", true).apply()
                     webView.evaluateJavascript("window.__diaryRecoveryFolderPicked && window.__diaryRecoveryFolderPicked();", null)
                 } catch (error: Exception) { android.util.Log.e("MyDiaryRecovery", "Storage folder permission failed", error); Toast.makeText(this@MainActivity, "Folder access save nahi ho saka. Dobara chunein.", Toast.LENGTH_LONG).show() }
             }
@@ -429,9 +428,9 @@ recovery_ui = r'''
       if(result.items&&result.items.length){showPrompt(result.items[0],'media');return;}
       var freshInstall=false;try{freshInstall=!!bridge.isFreshDiaryInstall();}catch(_){}
       if(result.needsFolderAccess&&freshInstall){
-        showPrompt({id:'',exported:'',counts:{}},'folder');
-        var card=document.querySelector('#diaryReinstallRecoveryPrompt .diary-reinstall-recovery-card');
-        if(card){card.querySelector('h2').textContent='Mobile Mein Backup Dhoondein';card.querySelector('.diary-reinstall-recovery-date').textContent='Backup jis folder mein rakha hai, us folder ko ek baar chunein. My Diary uske andar backup khud scan karega.';card.querySelector('.diary-reinstall-recovery-counts').textContent='';card.querySelector('.diary-reinstall-recovery-restore').textContent='Folder Chunein';card.querySelector('.diary-reinstall-recovery-restore').onclick=function(){bridge.chooseReinstallRecoveryFolder();};card.querySelector('.diary-reinstall-recovery-pick').style.display='none';card.querySelector('.diary-reinstall-recovery-close').onclick=function(){removePrompt();};}
+        // Open Android's folder permission picker immediately on the first launch.
+        // If the user cancels, install_seen stays false and the request is retried next launch.
+        bridge.chooseReinstallRecoveryFolder();
       }
     }catch(error){console.warn('My Diary recovery scan unavailable',error);}
   }
