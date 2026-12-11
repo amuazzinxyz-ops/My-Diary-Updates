@@ -1,3 +1,14 @@
+## 2026-12-11 — Corrected requirement: find existing backups in the selected phone storage tree
+
+- User's explicit requirement is that a backup stored anywhere accessible on the phone is recognized by My Diary on the first launch after reinstall, then the app offers **Restore Karein**. The first implementation was too narrow because it only scanned `Downloads/My Diary Recovery`; that implementation is superseded and must not be treated as satisfying the requirement.
+- Current implementation now asks for a one-time Android Storage Access Framework folder grant on a fresh install, persists the selected tree URI, recursively scans that selected folder and its descendants (bounded depth/file count), and validates candidate content instead of trusting the filename. It recognizes both the new SHA-256 recovery envelope and existing manual My Diary JSON backups, including older versions accepted by the existing `importNotes(e)` restore pipeline.
+- A valid candidate is sorted by export timestamp and offered through **Purana Backup Mila Hai → Restore Karein**. Restore still dispatches to the existing hidden import input and existing `importNotes(e)` pipeline. Manual Backup save picker, manual Restore picker, and `importNotes(e)` remain unchanged; regression test compares the manual import function byte-for-byte.
+- Fresh-install guard prevents the folder permission prompt from appearing on ordinary app upgrades. A first install/reinstall triggers the one-time folder selection. Android scoped storage does not permit silent recursive access to arbitrary protected folders; the user must grant access to a parent folder through Android's picker. The app can scan that granted tree, but Android may prevent granting storage roots or protected locations such as Android/data. Do not promise access outside granted storage trees.
+- Final source commit: `66a9afb8333cb4a590740da03c389ead143b435d`. Feature branch: `feature/reinstall-backup-restore-2026-12-11`; safety branch unchanged: `backup/pre-reinstall-restore-feature-2026-12-11`.
+- Workflow run #678 / `48803524450`: recovery contract tests **8/8 PASS**; existing manual Backup/Restore preservation checks PASS; JavaScript syntax checks PASS; Debug APK build PASS; signed Release APK build PASS; signing certificate SHA-256 fingerprint matches the original supplied certificate `23a4e93f3c7911dce18389ea583548700c6ad6a3759707f1cd222d07e2408b5a`.
+- Signed candidate artifact: `My-Diary-1.0.234-signed-APK`, artifact ID `16534480129`; app identity `com.personal.diaryapp`, version `1.0.234`, versionCode `233`. This is a **test candidate only**. No release/publish/merge; Main `latest.json` remains unchanged at APK 1.0.233 / code 232 / Web 661. User phone test is still required. No emulator test was run; prior hosted Android 15 emulator boot failure was infrastructure-only.
+- My Diary only. MUAZZIN untouched.
+
 # My Diary — Reinstall Backup Recovery — Active Checkpoint
 
 Updated: 2026-12-11
