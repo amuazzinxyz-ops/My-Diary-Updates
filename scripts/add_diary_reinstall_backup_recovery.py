@@ -27,6 +27,7 @@ if kotlin.count(outer_anchor) != 1:
 
 outer = r'''
     private val DIARY_RECOVERY_PICKER_REQUEST_CODE = 7322
+    private val DIARY_RECOVERY_TREE_REQUEST_CODE = 7323
     private var pendingDiaryRecoveryPayload: String? = null
     private var pendingDiaryRecoveryId: String? = null
 
@@ -138,68 +139,77 @@ bridge = r'''
             }
         }
 
-        @JavascriptInterface fun scanReinstallRecoveryBackups(): String {
-            val result = JSONObject().put("accessible", false).put("items", org.json.JSONArray())
-            if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.Q) return result.toString()
-            return try {
-                val path = android.os.Environment.DIRECTORY_DOWNLOADS + "/My Diary Recovery/"
-                val projection = arrayOf(
-                    android.provider.MediaStore.MediaColumns._ID,
-                    android.provider.MediaStore.MediaColumns.DISPLAY_NAME,
-                    android.provider.MediaStore.MediaColumns.RELATIVE_PATH
-                )
-                val items = org.json.JSONArray()
-                val handled = getSharedPreferences("diary_reinstall_recovery_v1", android.content.Context.MODE_PRIVATE)
-                    .getStringSet("handled_ids", emptySet()) ?: emptySet()
-                contentResolver.query(
-                    android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI,
-                    projection,
-                    android.provider.MediaStore.MediaColumns.RELATIVE_PATH + "=? AND " +
-                        android.provider.MediaStore.MediaColumns.IS_PENDING + "=0",
-                    arrayOf(path),
-                    android.provider.MediaStore.MediaColumns.DATE_ADDED + " DESC"
-                )?.use { cursor ->
-                    val idCol = cursor.getColumnIndexOrThrow(android.provider.MediaStore.MediaColumns._ID)
-                    while (cursor.moveToNext() && items.length() < 100) {
-                        val contentUri = android.content.ContentUris.withAppendedId(
-                            android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI, cursor.getLong(idCol)
-                        )
-                        try {
-                            val raw = contentResolver.openInputStream(contentUri)?.use { stream ->
-                                val bytes = stream.readBytes()
-                                if (bytes.size > 50 * 1024 * 1024) throw IllegalArgumentException("File too large")
-                                String(bytes, Charsets.UTF_8)
-                            } ?: continue
-                            val envelope = validateDiaryRecoveryEnvelope(raw)
-                            val recoveryId = diaryRecoveryId(envelope)
-                            if (recoveryId in handled) continue
-                            val payload = JSONObject(envelope.getString("payloadJson"))
-                            val counts = envelope.optJSONObject("recordCounts") ?: recoveryCounts(payload)
-                            items.put(JSONObject()
-                                .put("id", recoveryId)
-                                .put("uri", contentUri.toString())
-                                .put("fileName", cursor.getString(cursor.getColumnIndexOrThrow(android.provider.MediaStore.MediaColumns.DISPLAY_NAME)))
-                                .put("exported", envelope.optString("exported"))
-                                .put("savedAt", envelope.optString("savedAt"))
-                                .put("counts", counts))
-                        } catch (invalid: Exception) {
-                            android.util.Log.w("MyDiaryRecovery", "Ignoring invalid recovery file", invalid)
+        private fun scanDiaryRecoveryTree(root: android.net.Uri): org.json.JSONArray {
+            val found = org.json.JSONArray()
+            val stack = java.util.ArrayDeque<Pair<android.net.Uri, Int>>()
+            val visited = HashSet<String>()
+            stack.add(root to 0)
+            var inspected = 0
+            while (stack.isNotEmpty() && inspected < 5000 && found.length() < 100) {
+                val (directory, depth) = stack.removeLast()
+                if (depth > 12) continue
+                val documentId = android.provider.DocumentsContract.getTreeDocumentId(directory)
+                val children = android.provider.DocumentsContract.buildChildDocumentsUriUsingTree(directory, documentId)
+                val projection = arrayOf(android.provider.DocumentsContract.Document.COLUMN_DOCUMENT_ID, android.provider.DocumentsContract.Document.COLUMN_DISPLAY_NAME, android.provider.DocumentsContract.Document.COLUMN_MIME_TYPE)
+                contentResolver.query(children, projection, null, null, null)?.use { cursor ->
+                    val idCol = cursor.getColumnIndexOrThrow(android.provider.DocumentsContract.Document.COLUMN_DOCUMENT_ID)
+                    val nameCol = cursor.getColumnIndexOrThrow(android.provider.DocumentsContract.Document.COLUMN_DISPLAY_NAME)
+                    val mimeCol = cursor.getColumnIndexOrThrow(android.provider.DocumentsContract.Document.COLUMN_MIME_TYPE)
+                    while (cursor.moveToNext() && inspected < 5000 && found.length() < 100) {
+                        inspected++
+                        val id = cursor.getString(idCol) ?: continue
+                        val name = cursor.getString(nameCol) ?: ""
+                        val mime = cursor.getString(mimeCol) ?: ""
+                        val child = android.provider.DocumentsContract.buildDocumentUriUsingTree(directory, id)
+                        if (mime == android.provider.DocumentsContract.Document.MIME_TYPE_DIR) {
+                            if (visited.add(id)) stack.add(child to (depth + 1))
+                        } else if (name.endsWith(".json", ignoreCase = true) || mime == "application/json" || mime == "text/json") {
+                            try {
+                                val raw = contentResolver.openInputStream(child)?.use { stream ->
+                                    val bytes = stream.readBytes()
+                                    if (bytes.size > 50 * 1024 * 1024) throw IllegalArgumentException("File too large")
+                                    String(bytes, Charsets.UTF_8)
+                                } ?: continue
+                                val envelope = validateDiaryRecoveryEnvelope(raw)
+                                val recoveryId = diaryRecoveryId(envelope)
+                                val payload = JSONObject(envelope.getString("payloadJson"))
+                                val counts = envelope.optJSONObject("recordCounts") ?: recoveryCounts(payload)
+                                found.put(JSONObject().put("id", recoveryId).put("uri", child.toString()).put("fileName", name).put("exported", envelope.optString("exported")).put("savedAt", envelope.optString("savedAt")).put("counts", counts))
+                            } catch (invalid: Exception) { android.util.Log.d("MyDiaryRecovery", "Ignoring non-My-Diary JSON: " + name) }
                         }
                     }
                 }
-                val sorted = (0 until items.length()).map { items.getJSONObject(it) }
-                    .sortedWith(compareByDescending<JSONObject> { it.optString("exported") }
-                        .thenByDescending { it.optString("savedAt") })
-                val sortedItems = org.json.JSONArray()
-                sorted.forEach { sortedItems.put(it) }
-                result.put("accessible", true).put("items", sortedItems)
-                result.toString()
+            }
+            val sorted = (0 until found.length()).map { found.getJSONObject(it) }.sortedWith(compareByDescending<JSONObject> { it.optString("exported") }.thenByDescending { it.optString("savedAt") })
+            val output = org.json.JSONArray()
+            sorted.forEach { output.put(it) }
+            return output
+        }
+
+        @JavascriptInterface fun scanReinstallRecoveryBackups(): String {
+            val prefs = getSharedPreferences("diary_reinstall_recovery_v1", android.content.Context.MODE_PRIVATE)
+            val treeText = prefs.getString("tree_uri", null)
+            if (treeText.isNullOrBlank()) return JSONObject().put("accessible", false).put("needsFolderAccess", true).put("items", org.json.JSONArray()).toString()
+            return try {
+                val all = scanDiaryRecoveryTree(android.net.Uri.parse(treeText))
+                val handled = prefs.getStringSet("handled_ids", emptySet()) ?: emptySet()
+                val pending = org.json.JSONArray()
+                for (i in 0 until all.length()) { val item = all.getJSONObject(i); if (item.optString("id") !in handled) pending.put(item) }
+                JSONObject().put("accessible", true).put("needsFolderAccess", false).put("items", pending).toString()
             } catch (error: Exception) {
-                android.util.Log.e("MyDiaryRecovery", "Recovery scan failed", error)
-                result.put("error", error.message ?: "scan failed").toString()
+                android.util.Log.e("MyDiaryRecovery", "Recovery tree scan failed", error)
+                JSONObject().put("accessible", false).put("needsFolderAccess", true).put("items", org.json.JSONArray()).put("error", error.message ?: "scan failed").toString()
             }
         }
 
+        @JavascriptInterface fun chooseReinstallRecoveryFolder() {
+            this@MainActivity.runOnUiThread {
+                try {
+                    val intent = android.content.Intent(android.content.Intent.ACTION_OPEN_DOCUMENT_TREE).apply { addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION or android.content.Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION) }
+                    startActivityForResult(intent, DIARY_RECOVERY_TREE_REQUEST_CODE)
+                } catch (error: Exception) { android.widget.Toast.makeText(this@MainActivity, "Storage folder picker nahi khul saka.", android.widget.Toast.LENGTH_LONG).show() }
+            }
+        }
         @JavascriptInterface fun readReinstallRecoveryBackup(uriText: String): String {
             return try {
                 val uri = android.net.Uri.parse(uriText)
@@ -252,6 +262,18 @@ result_anchor = '        if (requestCode != DIARY_BACKUP_REQUEST_CODE) return'
 if kotlin.count(result_anchor) != 1:
     raise SystemExit("BLOCKED: exact onActivityResult manual-backup dispatch anchor not found once")
 picker_result = r'''
+        if (requestCode == DIARY_RECOVERY_TREE_REQUEST_CODE) {
+            if (resultCode == Activity.RESULT_OK && data?.data != null) {
+                try {
+                    val tree = data.data!!
+                    val flags = data.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION
+                    contentResolver.takePersistableUriPermission(tree, flags)
+                    getSharedPreferences("diary_reinstall_recovery_v1", android.content.Context.MODE_PRIVATE).edit().putString("tree_uri", tree.toString()).apply()
+                    webView.evaluateJavascript("window.__diaryRecoveryFolderPicked && window.__diaryRecoveryFolderPicked();", null)
+                } catch (error: Exception) { android.util.Log.e("MyDiaryRecovery", "Storage folder permission failed", error); Toast.makeText(this@MainActivity, "Folder access save nahi ho saka. Dobara chunein.", Toast.LENGTH_LONG).show() }
+            }
+            return
+        }
         if (requestCode == DIARY_RECOVERY_PICKER_REQUEST_CODE) {
             if (resultCode == Activity.RESULT_OK && data?.data != null) {
                 try {
@@ -380,19 +402,15 @@ recovery_ui = r'''
     try{
       var result=JSON.parse(bridge.scanReinstallRecoveryBackups()||'{}');
       if(result.items&&result.items.length){showPrompt(result.items[0],'media');return;}
-      // Existing installs should not be interrupted. A fresh install has lost app-private
-      // state (including this marker), so offer the SAF fallback once after reinstall.
-      var firstInstall=!localStorage.getItem('diaryRecoveryInstallSeen');
-      localStorage.setItem('diaryRecoveryInstallSeen','1');
-      if(result.accessible&&!firstInstall)return;
-      if(firstInstall&&!localStorage.getItem('diaryReinstallRecoveryNoBackupDismissed')){
-        var fallback={id:'',exported:'',counts:{}};
-        showPrompt(fallback,'none');
+      if(result.needsFolderAccess&&!localStorage.getItem('diaryRecoveryFolderPromptDismissed')){
+        showPrompt({id:'',exported:'',counts:{}},'folder');
         var card=document.querySelector('#diaryReinstallRecoveryPrompt .diary-reinstall-recovery-card');
-        if(card){card.querySelector('h2').textContent='Purana Backup Dhoondein';card.querySelector('.diary-reinstall-recovery-date').textContent='Downloads mein saved recovery backup ko select karein.';card.querySelector('.diary-reinstall-recovery-counts').textContent='';card.querySelector('.diary-reinstall-recovery-restore').textContent='Backup Chunein';card.querySelector('.diary-reinstall-recovery-restore').onclick=function(){bridge.pickReinstallRecoveryBackup();};card.querySelector('.diary-reinstall-recovery-pick').style.display='none';card.querySelector('.diary-reinstall-recovery-close').onclick=function(){localStorage.setItem('diaryReinstallRecoveryNoBackupDismissed','1');removePrompt();};}
+        if(card){card.querySelector('h2').textContent='Mobile Mein Backup Dhoondein';card.querySelector('.diary-reinstall-recovery-date').textContent='Backup jis folder mein rakha hai, us folder ko ek baar chunein. My Diary uske andar backup khud scan karega.';card.querySelector('.diary-reinstall-recovery-counts').textContent='';card.querySelector('.diary-reinstall-recovery-restore').textContent='Folder Chunein';card.querySelector('.diary-reinstall-recovery-restore').onclick=function(){bridge.chooseReinstallRecoveryFolder();};card.querySelector('.diary-reinstall-recovery-pick').style.display='none';card.querySelector('.diary-reinstall-recovery-close').onclick=function(){localStorage.setItem('diaryRecoveryFolderPromptDismissed','1');removePrompt();};}
       }
     }catch(error){console.warn('My Diary recovery scan unavailable',error);}
   }
+  window.__diaryRecoveryFolderPicked=function(){localStorage.removeItem('diaryRecoveryFolderPromptDismissed');removePrompt();setTimeout(scan,250);};
+
   var style=document.createElement('style');style.id='diary-reinstall-recovery-v1-style';style.textContent='#diaryReinstallRecoveryPrompt{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(20,12,30,.58)}.diary-reinstall-recovery-card{position:relative;width:min(100%,420px);box-sizing:border-box;padding:22px 18px 18px;border:2px solid #d4af37;border-radius:18px;background:#fff;color:#21172d;box-shadow:0 12px 40px #0005;text-align:center}.diary-reinstall-recovery-card h2{margin:0 32px 12px;font-size:21px;color:#4b267c;font-weight:900}.diary-reinstall-recovery-card p{margin:8px 0;font-size:13px;line-height:1.5;overflow-wrap:anywhere}.diary-reinstall-recovery-card button{display:block;width:100%;min-height:42px;margin-top:10px;border:1px solid #9b7b32;border-radius:10px;background:linear-gradient(145deg,#fff4c9,#e8c65d);color:#302300;font-weight:900}.diary-reinstall-recovery-card .diary-reinstall-recovery-close{position:absolute;top:8px;right:8px;width:34px;min-height:34px;margin:0;padding:0;border:0;background:transparent;color:#49345f;font-size:27px}';document.head.appendChild(style);
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(scan,700);},{once:true});else setTimeout(scan,700);
 })();
