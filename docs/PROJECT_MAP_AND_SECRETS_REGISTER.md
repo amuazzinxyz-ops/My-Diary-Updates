@@ -1,3 +1,14 @@
+# My Diary — Reinstall Backup Recovery — Signed APK 1.0.234 Build PASS; Phone Test Pending — 2026-12-11
+
+- Active feature branch: `feature/reinstall-backup-restore-2026-12-11`; safety branch: `backup/pre-reinstall-restore-feature-2026-12-11`. Full implementation/checkpoint details are in `docs/ACTIVE_REINSTALL_BACKUP_CHECKPOINT.md`.
+- Recovery implementation is isolated from the existing manual Backup/Restore path. It writes a unique version-4 payload envelope into shared Downloads, validates package/schema/SHA-256, sorts backups by export/save time, and offers a SAF file-picker fallback. Existing `saveBackup()`, `startDiaryBackupSave()`, and `importNotes(e)` remain unchanged.
+- Current-install prompt lifecycle was corrected: newly saved recovery IDs are marked handled in app-private preferences; uninstall clears those preferences so a reinstall can discover the backup. `diaryRecoveryInstallSeen` prevents interrupting an existing install and permits a one-time SAF fallback on a fresh/reinstalled app.
+- Workflow run #673 / `48798626729`: 8 recovery contract/regression tests PASS; generated JavaScript syntax checks PASS; Debug and signed Release Gradle builds PASS; original signing certificate fingerprint verified. Signed APK is My Diary `1.0.234` / code `233`, package `com.personal.diaryapp`; APK SHA-256 `493f630106d437c7ed9c8e4d6ca543c847d547d0fbbe4554cb9a47916fafc229`. Artifact ID `16529496251`.
+- The optional hosted Android 15 emulator test was removed after the runner failed to boot the emulator before launching the test; this was infrastructure timeout, not a restore assertion. This follows the normal native-change flow: signed APK build, then user phone test.
+- Main remains APK `1.0.233` / code `232` / Web Update `661`; latest.json and published APK are unchanged. Main web source/mirror remain identical. No merge or publish has occurred. Phone test is required before release. My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — Edited Note Timestamp Label + Dark Bold Styling — Web Update 661 — Check for Update + Phone Test PASS — 2026-12-11
 
 - User requested the existing note-edit timestamp to read **“Note Badla gaya: [date and time]”** and appear dark black and bold. The existing timestamp value and save/update behavior remain unchanged; only its Roman Hindi label and scoped display styling were changed.
