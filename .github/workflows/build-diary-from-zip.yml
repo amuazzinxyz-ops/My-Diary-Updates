@@ -17,7 +17,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: my-diary-release-main
+  group: my-diary-release-${{ github.ref }}
   # A newer verified build may replace a stalled pre-publication build.
   cancel-in-progress: true
 
