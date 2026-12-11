@@ -1,4 +1,4 @@
-# Feature-branch verification build: signed Diary 1.0.234/233 with Web Update 661 and isolated reinstall recovery.
+# Feature-branch verification build: signed Diary 1.0.235/233 with Web Update 661 and isolated reinstall recovery.
 name: Build Diary APK from uploaded project ZIP
 
 on:
@@ -593,7 +593,7 @@ jobs:
       - name: Apply independent Diary Android identity
         run: python3 scripts/apply_diary_identity.py
 
-      - name: Set approved next Diary release version 1.0.234 (versionCode 233)
+      - name: Set approved next Diary release version 1.0.235 (versionCode 233)
         working-directory: diary-project
         run: |
           python3 - <<'PY'
@@ -601,12 +601,12 @@ jobs:
           from pathlib import Path
           p = Path("app/build.gradle.kts")
           s = p.read_text(encoding="utf-8")
-          s, code_count = re.subn(r'versionCode\s*=\s*\d+', 'versionCode = 233', s, count=1)
-          s, name_count = re.subn(r'versionName\s*=\s*"[^"]+"', 'versionName = "1.0.234"', s, count=1)
+          s, code_count = re.subn(r'versionCode\s*=\s*\d+', 'versionCode = 234', s, count=1)
+          s, name_count = re.subn(r'versionName\s*=\s*"[^"]+"', 'versionName = "1.0.235"', s, count=1)
           if code_count != 1 or name_count != 1:
               raise SystemExit("Could not safely set exactly one Android versionCode/versionName")
           p.write_text(s, encoding="utf-8")
-          print("Set Diary release versionName=1.0.234, versionCode=233")
+          print("Set Diary release versionName=1.0.235, versionCode=234")
           PY
 
       - name: Fail closed unless source version matches the approved next Diary release
@@ -628,8 +628,8 @@ jobs:
           name = one(r'versionName\s*=\s*"([^"]+)"', "versionName")
           if package != "com.personal.diaryapp" or meta.get("packageName") != package:
               raise SystemExit("BLOCKED: APK package and update metadata do not match")
-          if code != 233 or name != "1.0.234":
-              raise SystemExit(f"BLOCKED: expected approved APK version 1.0.234/233, found {name}/{code}")
+          if code != 234 or name != "1.0.235":
+              raise SystemExit(f"BLOCKED: expected approved APK version 1.0.235/233, found {name}/{code}")
           feed_version = (int(meta.get("versionCode", 0)), meta.get("versionName"))
           if feed_version != (232, "1.0.233") or int(meta.get("webVersion", 0)) != 661:
               raise SystemExit(f"BLOCKED: update feed must be the installed My Diary 1.0.233/232 baseline with Web Update 661 before building: {feed_version}")
@@ -757,7 +757,7 @@ jobs:
           echo "Release APK certificate matches the previously supplied SHA-256 fingerprint."
           rm -f app/diary-release.jks
 
-      - name: Publish verified Diary update 1.0.234 after release verification PASS
+      - name: Publish verified Diary update 1.0.235 after release verification PASS
         if: env.DIARY_RELEASE_READY == 'true'
         shell: bash
         run: |
@@ -766,7 +766,7 @@ jobs:
           test -s "$APK"
           SHA256="$(sha256sum "$APK" | awk '{print $1}')"
           cp "$APK" /tmp/My-Diary-verified.apk
-          printf '1.0.234\n233\n%s\n' "$SHA256" > /tmp/diary-release-version.txt
+          printf '1.0.235\n234\n%s\n' "$SHA256" > /tmp/diary-release-version.txt
           git fetch origin main
           git checkout -f -B diary-publish-main origin/main
           python3 - <<'PY'
@@ -783,17 +783,17 @@ jobs:
           meta["versionCode"] = int(lines[1])
           meta["apkUrl"] = "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/My-Diary.apk"
           meta["sha256"] = lines[2]
-          meta["releaseNotes"] = "My Diary 1.0.234: update over My Diary 1.0.233 / Web Update 661. Adds isolated uninstall/reinstall backup recovery in shared Downloads with integrity validation and a SAF fallback. Existing manual Backup/Restore, version-4 backup data, PINs, Private Locker, notes, photos, reminders, widgets, app identity, and saved data remain preserved."
+          meta["releaseNotes"] = "My Diary 1.0.235: update over My Diary 1.0.233 / Web Update 661. Adds isolated uninstall/reinstall backup recovery in shared Downloads with integrity validation and a SAF fallback. Existing manual Backup/Restore, version-4 backup data, PINs, Private Locker, notes, photos, reminders, widgets, app identity, and saved data remain preserved."
           meta["webSha256"] = hashlib.sha256(Path("web-source/index.html").read_bytes()).hexdigest()
           Path("latest.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           PY
           cp /tmp/My-Diary-verified.apk My-Diary.apk
-          cp /tmp/My-Diary-verified.apk My-Diary-1.0.234.apk
+          cp /tmp/My-Diary-verified.apk My-Diary-1.0.235.apk
           python3 -m json.tool latest.json >/dev/null
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add My-Diary.apk My-Diary-1.0.234.apk latest.json
-          git commit -m "Publish My Diary update 1.0.234"
+          git add My-Diary.apk My-Diary-1.0.235.apk latest.json
+          git commit -m "Publish My Diary update 1.0.235"
           git push origin HEAD:main
       - name: Upload unsigned Release APK for private owner-side signing
         if: env.DIARY_SIGNING_READY != 'true'
@@ -808,7 +808,7 @@ jobs:
         if: env.DIARY_SIGNING_READY == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: My-Diary-1.0.234-signed-APK
+          name: My-Diary-1.0.235-signed-APK
           path: diary-project/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 30
@@ -824,7 +824,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: My-Diary-1.0.234-debug-APK
+          name: My-Diary-1.0.235-debug-APK
           path: diary-project/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
