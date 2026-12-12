@@ -1,3 +1,14 @@
+# My Diary — Premium Note Share Artwork — PR #805 merged — Publisher Pending — 2026-12-12
+
+- User approved a refreshed premium diary-style design for the composed Note Share PNG. The change is limited to the artwork styling inside `shareNote()`: warm parchment background, subtle plum outer edge, dark plum masthead and footer, and restrained gold detailing.
+- Preserved the saved note title/body text, editor font and formatting, image crops/positions, saved panel geometry, optional attached photo, combined PNG output, filename `Diary-Diary-Note.png`, Android `DiaryNativeShare` bridge, Web Share, and download fallback. No note editor UI, save/edit logic, note data, PIN, native code, APK, or MUAZZIN files were changed.
+- Safety backup branch: `backup/pre-premium-note-share-web664-2026-12-12`, created from the pre-change Main baseline. Feature branch: `design/premium-note-share-web665-2026-12-12`. PR #805 merged to Main as `d513df13cbb4764be8b16c661f2f3d4c5f84d30b`.
+- Source and mirror are byte-identical at Git blob SHA `517cd63c9b10105625c683c7c85b8ae2c354a673`. Static diff inspection confirms only the share artwork block changed in each mirrored HTML file.
+- Web-only publisher workflow #973 / run `48939551679` was triggered by the Main merge and was still **in progress** at this register update. It has not yet been confirmed to publish. Main `latest.json` still advertises Web Update **664** at this point. Do not report Web Update 665 or Check for Update PASS until publisher success and feed checksum verification are confirmed.
+- APK remains My Diary **1.0.233 / versionCode 232**; no APK build or release was performed. **Phone Share test and user Check for Update confirmation are pending.** No Phone Test PASS is claimed.
+
+---
+
 # My Diary — New Note Save Verification Popup Wording — Web Update 664 — Check for Update PASS + Phone Test PASS — 2026-12-12
 
 - User explicitly confirmed **Check for Update PASS** and **Phone Test PASS** for Web Update **664** on 2026-12-12.
