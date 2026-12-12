@@ -10,5 +10,5 @@
   "webVersion": 668,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "fa7a0fed0dc4215d6788b884cc09c2752b043e5b5cdd6819b48bfec0d8984819",
-  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
+  "webReleaseNotes": "Header clock redesign: compact 3D digital clock replaces the plain time/date presentation. Shows live India time in 12-hour format with seconds and the full weekday/date. Keeps the existing 230px maximum width, padding, margins, font sizes, line heights, and one-second refresh. Header clock only; no APK or other Diary feature changed."
 }
