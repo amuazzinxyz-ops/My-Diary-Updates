@@ -324,7 +324,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
 #diaryHeaderButtonLayoutActions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
 #diaryHeaderButtonLayoutActions button{min-width:0;padding:7px 3px;font-size:11px}
 #diaryMyNotesPanel.diary-header-buttons-editing #diaryMyNotesHead{overflow:visible!important}
-#diaryMyNotesPanel.diary-header-buttons-editing #diaryDiaryMeBtn,#diaryMyNotesPanel.diary-header-buttons-editing #diaryMyNotesClose,#diaryMyNotesPanel.diary-header-buttons-editing #diaryMyNotesDigitalClock{outline:2px dashed #ffcf40;outline-offset:3px;touch-action:none;cursor:move}
+#diaryMyNotesPanel.diary-header-buttons-editing #diaryDiaryMeBtn,#diaryMyNotesPanel.diary-header-buttons-editing #diaryMyNotesClose{outline:2px dashed #ffcf40;outline-offset:3px;touch-action:none;cursor:move}
 .dark #diaryHeaderButtonLayoutEditor{background:#263a2b;color:#f5e9c4;border-color:#a98b3f}
 .dark #diaryHeaderButtonLayoutOpen,#diaryHeaderButtonLayoutEditor button,#diaryHeaderButtonLayoutEditor select{background:linear-gradient(145deg,#314b39,#243c2d);color:#fff0c4;border-color:#927638}
 </style>
@@ -4049,13 +4049,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
    }
    function apply(k){
     var v=layout[k],n=k==='me'?meWrap:k==='close'?close:diaryClockWrap;
-    if(k==='clock'){
-     diaryClockWrap.style.transform='scale('+v.size+')';
-     diaryClockWrap.style.transformOrigin=(v.x!==null&&v.y!==null)?'top left':'center center';
-     if(v.x!==null&&v.y!==null){diaryClockWrap.style.position='absolute';diaryClockWrap.style.left=v.x+'%';diaryClockWrap.style.top=v.y+'%';diaryClockWrap.style.right='auto';diaryClockWrap.style.margin='0';diaryClockWrap.style.zIndex='7';}
-     else{diaryClockWrap.style.removeProperty('position');diaryClockWrap.style.removeProperty('left');diaryClockWrap.style.removeProperty('top');diaryClockWrap.style.removeProperty('right');diaryClockWrap.style.margin='7px auto 0';diaryClockWrap.style.removeProperty('z-index');}
-     return;
-    }
+    if(k==='clock'){diaryClockWrap.style.transform='scale('+v.size+')';diaryClockWrap.style.transformOrigin='center center';return;}
     if(v.x!==null&&v.y!==null){n.style.left=v.x+'%';n.style.top=v.y+'%';if(k==='me')n.style.transform='none';else n.style.right='auto';}
     else{n.style.removeProperty('left');n.style.removeProperty('top');if(k==='me')n.style.removeProperty('transform');else n.style.removeProperty('right');}
     if(k==='me'){
@@ -4082,13 +4076,13 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
    var actions=el('div',{id:'diaryHeaderButtonLayoutActions'});actions.appendChild(saveBtn);actions.appendChild(reset);actions.appendChild(cancel);
    editor.appendChild(targetLabel);editor.appendChild(sizeLabel);editor.appendChild(size);editor.appendChild(move);editor.appendChild(actions);
    mePanel.insertBefore(openBtn,checkUpdatesBtn);mePanel.insertBefore(editor,checkUpdatesBtn);
-   function refresh(){size.max=selected==='clock'?'120':'160';size.value=String(Math.round(layout[selected].size*100));sizeValue.textContent=size.value+'%';move.disabled=false;move.textContent=editMode?'Position badalna band karein':'Position badalne ke liye';}
-   function setMode(on){editMode=!!on;panel.classList.toggle('diary-header-buttons-editing',editMode);meBtn.style.touchAction=editMode&&selected==='me'?'none':'';close.style.touchAction=editMode&&selected==='close'?'none':'';diaryClockWrap.style.touchAction=editMode&&selected==='clock'?'none':'';refresh();}
+   function refresh(){size.max=selected==='clock'?'120':'160';size.value=String(Math.round(layout[selected].size*100));sizeValue.textContent=size.value+'%';move.disabled=selected==='clock';move.textContent=selected==='clock'?'Clock sirf size badlega':editMode?'Position badalna band karein':'Position badalne ke liye';}
+   function setMode(on){editMode=!!on;panel.classList.toggle('diary-header-buttons-editing',editMode);meBtn.style.touchAction=editMode&&selected==='me'?'none':'';close.style.touchAction=editMode&&selected==='close'?'none':'';refresh();}
    panel.__diaryResetHeaderButtonMoveMode=function(){drag=null;setMode(false);};
    openBtn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();editor.hidden=!editor.hidden;if(!editor.hidden){target.value=selected;refresh();}else setMode(false);});
    target.addEventListener('change',function(){selected=(target.value==='me'||target.value==='close'||target.value==='clock')?target.value:'me';setMode(false);refresh();});
    size.addEventListener('input',function(){layout[selected].size=clamp((parseInt(size.value,10)||100)/100,.75,selected==='clock'?1.2:1.6);apply(selected);sizeValue.textContent=size.value+'%';});
-   move.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();setMode(!editMode);});
+   move.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(selected!=='clock')setMode(!editMode);});
    saveBtn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(save()){setMode(false);hint.textContent='Button ki position aur size save ho gayi.';}else hint.textContent='Phone storage mein save nahi ho saka.';});
    reset.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();layout[selected]={x:null,y:null,size:1};apply(selected);save();setMode(false);refresh();});
    cancel.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();load();applyAll();setMode(false);editor.hidden=true;});
@@ -4106,7 +4100,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
     layout[drag.key].x=h.width?x/h.width*100:0;layout[drag.key].y=h.height?y/h.height*100:0;apply(drag.key);e.preventDefault();e.stopPropagation();
    }
    function end(e){if(drag&&drag.id===e.pointerId){drag=null;e.preventDefault();e.stopPropagation();}}
-   [[meBtn,'me'],[close,'close'],[diaryClockWrap,'clock']].forEach(function(pair){var n=pair[0],k=pair[1];
+   [[meBtn,'me'],[close,'close']].forEach(function(pair){var n=pair[0],k=pair[1];
     n.addEventListener('pointerdown',function(e){start(n,k,e);});n.addEventListener('pointermove',function(e){moving(n,e);});n.addEventListener('pointerup',end);n.addEventListener('pointercancel',end);
     n.addEventListener('click',function(e){if(editMode){e.preventDefault();e.stopImmediatePropagation();}},true);
    });
