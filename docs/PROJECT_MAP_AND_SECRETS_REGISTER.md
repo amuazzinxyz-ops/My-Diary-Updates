@@ -1,3 +1,16 @@
+# My Diary — Button Set Karein Clock Spacer Live-Size Correction — Web Update 679 — Phone Test Pending — 2026-12-12
+
+- User reported that the Notes-page Clock still caused the full Diary heading background/border to shrink and the Clock to drop below its saved position after closing and reopening Diary. Web 678's one-time next-frame remeasurement had not solved the real-device issue; do not mark Web 678 as phone PASS.
+- Corrective root cause addressed: the saved Clock spacer could be measured while the detached/just-opened header was still settling, and a single frame was not reliable on mobile. The spacer now re-synchronizes its width and height with the actual Clock using `ResizeObserver` on the live header and Clock, and opening Diary waits two animation frames before remeasurement. Spacer style writes are skipped when dimensions have not changed.
+- Scope is only the Notes-page Clock layout preservation. Saved Clock coordinates and size, Button Set Karein selector/drag/Save/Reset, Me and × controls, heading design, notes, photos, PINs, and all unrelated Diary features remain unchanged.
+- Safety backup branch: `backup/pre-clock-spacer-live-resize-web679-2026-12-12`. Feature branch: `fix/clock-spacer-live-resize-web679-2026-12-12`. PR #826 merged to Main as `d34efd82c9ca7b3b76709fa6f4889dfe02af7a19`.
+- Source and mirror are byte-identical at Git blob SHA `3697841c76096c294a9bba05a121bf6061ff3af0`. Independently computed UTF-8 SHA-256: `8b8ea0ff512fefa9810f655956972f0de21901333aad6261159632329b02e7b4`; Main `latest.json` advertises Web Update **679** with this exact checksum.
+- Publisher workflow: no GitHub Actions run was returned for the connector-created Main commit, so no publisher workflow SUCCESS is claimed. The source, mirror, and feed were synchronized directly; post-commit re-fetch verification is still recorded separately below.
+- APK remains My Diary **1.0.233 / versionCode 232**, APK SHA-256 `75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245`; no APK build, signing, native Android change, or APK release. My Diary only; MUAZZIN untouched.
+- **Check for Update: pending user confirmation. Phone Test: pending user confirmation.** After applying Web 679, test: move Clock with Button Set Karein, Save, fully close Diary, reopen it, and confirm the full heading background/border retains its height and the Clock remains at the saved position.
+
+---
+
 # My Diary — Button Set Karein Option Tap Keeps Menu Open — Web Update 675 — Check for Update PASS — Phone Test PASS — 2026-12-12
 
 - User reported that tapping an option inside **Button Set Karein** caused the whole Me settings page to close. The Button Set Karein opening button itself had previously worked correctly and must remain unchanged.
