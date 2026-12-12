@@ -4051,13 +4051,26 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
      if(s&&s[k]){layout[k].x=Number.isFinite(s[k].x)?clamp(s[k].x,0,100):null;layout[k].y=Number.isFinite(s[k].y)?clamp(s[k].y,0,100):null;layout[k].size=Number.isFinite(s[k].size)?clamp(s[k].size,.75,k==='clock'?1.2:1.6):1;}
     });}catch(err){}
    }
+   var diaryClockLayoutSpacer=null;
    function apply(k){
     var v=layout[k],n=k==='me'?meWrap:k==='close'?close:diaryClockWrap;
     if(k==='clock'){
      diaryClockWrap.style.transform='scale('+v.size+')';
      diaryClockWrap.style.transformOrigin=(v.x!==null&&v.y!==null)?'top left':'center center';
-     if(v.x!==null&&v.y!==null){diaryClockWrap.style.position='absolute';diaryClockWrap.style.left=v.x+'%';diaryClockWrap.style.top=v.y+'%';diaryClockWrap.style.right='auto';diaryClockWrap.style.margin='0';diaryClockWrap.style.zIndex='7';}
-     else{diaryClockWrap.style.removeProperty('position');diaryClockWrap.style.removeProperty('left');diaryClockWrap.style.removeProperty('top');diaryClockWrap.style.removeProperty('right');diaryClockWrap.style.margin='7px auto 0';diaryClockWrap.style.removeProperty('z-index');}
+     if(v.x!==null&&v.y!==null){
+      /* Keep the clock's original flow space so dragging it never collapses or shifts the full Diary heading. */
+      if(!diaryClockLayoutSpacer){
+       diaryClockLayoutSpacer=el('div',{'aria-hidden':'true'});
+       diaryClockLayoutSpacer.style.cssText='display:block;flex:0 0 auto;box-sizing:border-box;visibility:hidden;pointer-events:none;margin:7px auto 0;';
+       diaryClockWrap.parentNode.insertBefore(diaryClockLayoutSpacer,diaryClockWrap);
+      }
+      diaryClockLayoutSpacer.style.width=diaryClockWrap.offsetWidth+'px';
+      diaryClockLayoutSpacer.style.height=diaryClockWrap.offsetHeight+'px';
+      diaryClockWrap.style.position='absolute';diaryClockWrap.style.left=v.x+'%';diaryClockWrap.style.top=v.y+'%';diaryClockWrap.style.right='auto';diaryClockWrap.style.margin='0';diaryClockWrap.style.zIndex='7';
+     }else{
+      if(diaryClockLayoutSpacer){diaryClockLayoutSpacer.remove();diaryClockLayoutSpacer=null;}
+      diaryClockWrap.style.removeProperty('position');diaryClockWrap.style.removeProperty('left');diaryClockWrap.style.removeProperty('top');diaryClockWrap.style.removeProperty('right');diaryClockWrap.style.margin='7px auto 0';diaryClockWrap.style.removeProperty('z-index');
+     }
      return;
     }
     if(v.x!==null&&v.y!==null){n.style.left=v.x+'%';n.style.top=v.y+'%';if(k==='me')n.style.transform='none';else n.style.right='auto';}
