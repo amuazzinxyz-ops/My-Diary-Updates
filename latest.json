@@ -10,5 +10,5 @@
   "webVersion": 674,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "f5071621e8940c011e3c5c26d3a04faf3e7e539187428632256c1e5ff5fbcc5b",
-  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
+  "webReleaseNotes": "The complete Me settings page now opens below the bottom border of the entire Diary heading, including the Clock. The Me button stays in its original position; panel contents, design, buttons, and settings are unchanged. Clock drag/size and Me/× controls are unchanged. No APK/native code changed."
 }
