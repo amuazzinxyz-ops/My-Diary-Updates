@@ -1,3 +1,14 @@
+# My Diary — Button Set Karein Clock Selection Fix — Web Update 671 — Phone Test Pending — 2026-12-12
+
+- User reported that selecting **Clock** in the existing **Button Set Karein** editor still left **Me** selected. Root cause: the target change handler explicitly mapped only `close` to × and mapped every other value (including `clock`) back to `me`.
+- Minimal fix: the handler now accepts all three valid values (`me`, `close`, `clock`) and preserves the selected target. The existing Clock size range (75%–120%), Save/Reset persistence, Clock fixed-position behavior, and Me/× controls are unchanged.
+- Safety backup branch: `backup/pre-clock-selection-fix-web670-2026-12-12`. Feature branch: `fix/clock-target-selection-web670-2026-12-12`. PR #812 merged as `96111abfd2710aea5deb859b09c2b945106bbfc2`.
+- Only `web-source/index.html` and `diary-web/index.html` changed; both are byte-identical at Git blob SHA `ec5940443e5d5169e8ce5a226791c9bc176a005b`. Diff is exactly one target-handler line in each mirrored file (1 addition, 1 deletion per file). The old faulty handler is absent and the corrected handler occurs once.
+- Web publisher workflow #987 / run `48969055477` completed **SUCCESS**. Main `latest.json` now advertises Web Update **671** with web SHA-256 `b6f20db612e0d453e454a371a75f456b6716ec370fa7bcdcde1df3ff0fec2127`; this independently matches the publisher-computed SHA-256. APK remains My Diary **1.0.233 / versionCode 232**, SHA-256 `75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245`; no APK build or native Android change.
+- **Check for Update: PENDING — user confirmation required. Phone Test: PENDING — user must confirm Clock can be selected, the slider resizes Clock (not Me), Save persists after reopening, Reset restores 100%, and Me/× controls remain correct. Do not mark PASS until user confirms.** My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — Note Share 3D Text Enhancement — Web Update 667 — Check for Update PASS + Phone Test PASS — 2026-12-12
 
 - User requested that Note Share receive a further visual improvement and specifically clarified that the scope is **Note Share only**, not the whole Diary.
