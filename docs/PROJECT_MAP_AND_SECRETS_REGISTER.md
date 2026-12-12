@@ -2930,3 +2930,13 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - APK remains My Diary `1.0.233` / versionCode `232`, SHA-256 `75e16b1665fa98e11543ac7447b0d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. No APK build or native Android change was made.
 - **Check for Update: PENDING — user must confirm Web Update 670 is received on phone. Phone Test: PENDING — verify Clock appears as third target, size slider changes the clock, Save retains it after reopening, Reset restores default, date remains fully visible, and Me/× controls plus other Diary functions remain unchanged. Do not mark PASS until user confirms.**
 
+
+
+# Button Set Karein Clock Target Selection Fix — Web Update 671 — Check for Update PASS / Phone Test PASS — 2026-12-12
+
+- User confirmed **Check for Update: PASS** and **Phone Test: PASS** on 2026-12-12 for Web Update **671**.
+- Fix: In the existing `Button Set Karein` editor, selecting `Clock` now selects the Clock target independently instead of falling back to `Me`. The Clock size slider (75%–120%), Save, Reset, and existing Me/× controls are retained.
+- Live Main `latest.json` was rechecked: `webVersion` **671**; web SHA-256 `b6f20db612e0d453e454a371a75f456b6716ec370fa7bcdcde1df3ff0fec2127`; release notes identify the Clock target-selection correction.
+- Rechecked Main web files: `web-source/index.html` and `diary-web/index.html` are byte-identical, both Git blob SHA `ec5940443e5d5169e8ce5a226791c9bc176a005b`.
+- APK remains **My Diary 1.0.233 / versionCode 232**, SHA-256 `75e16b1665fa98e11543ac7447b0d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. No APK build, native-code change, or APK release was performed.
+- Register-only documentation update; no app source, live feed, APK, saved data, or MUAZZIN was changed.
