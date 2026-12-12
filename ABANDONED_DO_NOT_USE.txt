@@ -1,0 +1,7 @@
+USER-REJECTED / ABANDONED WORK
+
+DO NOT USE, REOPEN, MERGE, PUBLISH, OR CONTINUE.
+
+This branch contains a candidate implementation that the user rejected. It is not part of the approved My Diary app. Retain this marker only to make the abandoned status unmistakable when this branch is inspected.
+
+Approved retained release remains APK 1.0.233 / versionCode 232 with Web Updates 660 and 661 on main.
