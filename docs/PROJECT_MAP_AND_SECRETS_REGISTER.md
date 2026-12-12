@@ -2813,3 +2813,14 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - No GitHub Releases were found. No branch matching 1.0.234 was found. Main continues to retain only the approved APK 1.0.233 and Web Updates 660/661.
 
 - No changes to Main source, `latest.json`, APK 1.0.233, Web 660/661, or MUAZZIN.
+
+# Note Edit Save Verification Popup — Web Update 663 — Phone Test PASS — 2026-12-12
+
+- User requested clearer wording for the existing note-save verification popup while retaining the complete before/storage/screen note-count check and report-copy action.
+- When an existing note is edited and saved successfully, the popup now displays: `Note Edit Save Ho Gaya.`, `Edit Karne Se Pehle Notes: N The`, `Storage Mein Ab Notes: N Hi Hain`, and `Screen Par Ab Notes: N Hain`, each on separate lines, followed by the `Report Copy Karein` button. For a newly created note, the success heading is `Note Save Ho Gaya.`. Save-failure wording remains unchanged.
+- Safety backup branch: `backup/pre-note-edit-save-popup-web662-2026-12-12`. Feature branch: `fix/note-edit-save-popup-clear-report-web663-2026-12-12`. PR #802 merged to Main as commit `1cc74ec3bb338ee6a38fc66a627df21a89fd7322`.
+- Only `web-source/index.html` was changed for the feature. Published `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `cfd6d7ebea736213d1361cb064aeb63fcca7bcfe`). Live `latest.json` advertises Web Update **663**, web SHA-256 `9cb53830176e147ec52df7b0b1e657edfe7c053b638374ec1696d304d87e47c5`.
+- Publish workflow run #971 (`48919196801`) completed successfully.
+- APK remains **My Diary 1.0.233 / versionCode 232**, SHA-256 `75e16b1665fa98e11543ac7447b0d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. No APK build or native-code change was made.
+- **Check for Update: PASS — user confirmed on 2026-12-12. Phone Test: PASS — user confirmed on 2026-12-12.**
+- Master Register updated to record this confirmed release. MUAZZIN was not touched.
