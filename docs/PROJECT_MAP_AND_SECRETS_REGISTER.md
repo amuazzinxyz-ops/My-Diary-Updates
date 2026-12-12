@@ -6,7 +6,7 @@
 - Safety backup branch: `backup/pre-purple-3d-share-borders-web665-2026-12-12`. Feature branch: `design/purple-3d-share-borders-web666-2026-12-12`. PR #806 merged to Main as `0da3411e48e6e43a72be1edd1a3372705fb06045`.
 - Source and mirror are byte-identical at Git blob SHA `1068acefe6e6f26f74cd45d69211ebd53d64d54c`. Both inline JavaScript blocks pass syntax parsing. Diff inspection confirms only the two mirrored HTML files changed.
 - Main `latest.json` advertises **Web Update 666**; verified web SHA-256 is `358a7b8bf39fec04feb909db302f8f5b4f8ed34b93b1497a5905a3607b7c08a2`. APK remains **1.0.233 / Code 232**, APK SHA-256 unchanged; no APK build/release.
-- Web publisher workflow #976 / run `48940072590` was still **in progress** at this register update. Do not claim publisher completion or phone PASS until confirmed. User must test Share on phone and confirm Check for Update / Phone Test.
+- Web publisher workflow #976 / run `48940072590` completed **SUCCESS**. Main feed Web Update 666 and its SHA-256 were re-fetched and verified after publishing. User must still test Share on phone and confirm Check for Update / Phone Test; no device PASS is claimed.
 
 ---
 
