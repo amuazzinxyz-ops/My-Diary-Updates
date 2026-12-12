@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 670,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "1ab3a4dcbcd30ce4a904998c579dfd26e0f352e2aeb19aff1d71e473e5a5a85a",
+  "webSha256": "48ee2de105bcbce19583a3fc11e3757234101cd930d99af5b91e745c206d4c26",
   "webReleaseNotes": "Header clock size control: adds Clock to the existing Button Set Karein editor so the 3D digital clock can be resized from 75% to 120%. The selected size is saved with the existing settings and can be restored with Reset. Clock position and header layout remain fixed; the existing Me and × button size/position controls are unchanged. Live India time, seconds, full date, and clock design remain. Only the Diary header clock control changed; no APK/native code or other Diary feature changed."
 }
