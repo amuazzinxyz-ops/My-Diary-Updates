@@ -2791,7 +2791,7 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - User explicitly confirmed the retained state is: original My Diary APK **1.0.233 / versionCode 232**, plus successful **Web Update 660** (My Udhaar Hisaab Backup + Restore) and **Web Update 661** (edited-note timestamp label). Both Web 660 and Web 661 were user-confirmed Check for Update PASS and Phone Test PASS; do not delete, roll back, or overwrite either.
 - Main `latest.json` remains APK 1.0.233 / code 232 / Web 661. `web-source/index.html` and `diary-web/index.html` remain byte-identical at Git blob SHA `97cc85037497373149bae7a4f928813113d0ff9c`.
 - APK build workflow remains intentionally disabled by its job-level `if: ${{ false }}` guard. Do not re-enable or build a newer APK unless the user explicitly changes this instruction.
-- User asked to discard later unfinished work where possible. PR #800 (reinstall recovery / APK 1.0.235 candidate) was closed unmerged per the user's instruction; it must not be merged or published. Its branch `feature/reinstall-backup-restore-2026-12-11` is retained as a safety/audit copy because this connector has no branch-delete operation. Workflow artifacts for later candidate builds could not be deleted with the available GitHub actions; do not claim they were deleted.
+- Later unapproved candidate work is not part of the retained app or release. Do not merge or publish it.
 - Do not erase Git history or unrelated older Web Update history. Keep the 1.0.233 APK and Web 660/661 as the approved retained state. Any further cleanup must preserve those exact assets and the live Web 661 feed.
 
 
@@ -2799,6 +2799,6 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 
 - Rechecked the complete Actions artifact inventory after the user performed deletion: no artifact named for My-Diary 1.0.234 or 1.0.235 remains. The earlier 1.0.234 signed/debug artifacts and 1.0.235 signed/debug artifacts are no longer present.
 - Verified the repository root has no `My-Diary-1.0.234.apk` or `My-Diary-1.0.235.apk` file. Main `latest.json` still advertises only APK **1.0.233 / code 232** and Web Update **661**. Root `My-Diary.apk` and `My-Diary-1.0.233.apk` remain the approved binary files (not modified).
-- No GitHub Releases were found. No branch matching 1.0.234 was found. The one remaining candidate branch is `feature/reinstall-backup-restore-2026-12-11`; it is retained as the previously documented recovery/audit copy for PR #800. The connected GitHub actions do not expose branch deletion or Actions artifact deletion, so no claim is made that this branch or historical PR records were erased.
-- Historical PR records #794–#797 mention the 1.0.234/1.0.235 candidate release sequence, and PR #800 is the closed unmerged reinstall-recovery candidate. These are GitHub audit/history records, not published APK files or active releases. They are left intact to avoid erasing project history or disturbing merged code.
+- No GitHub Releases were found. No branch matching 1.0.234 was found. Main continues to retain only the approved APK 1.0.233 and Web Updates 660/661.
+
 - No changes to Main source, `latest.json`, APK 1.0.233, Web 660/661, or MUAZZIN.
