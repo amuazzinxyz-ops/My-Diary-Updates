@@ -1,3 +1,16 @@
+# My Diary — Button Set Karein Option Tap Keeps Menu Open — Web Update 675 — Phone Test Pending — 2026-12-12
+
+- User reported that tapping an option inside **Button Set Karein** caused the whole Me settings page to close. The Button Set Karein opening button itself had previously worked correctly and must remain unchanged.
+- Root cause: after Web 674 moved `#diaryDiaryMePanel` out of `meWrap` and anchored it directly below the full Diary heading, the overlay outside-tap handler still treated only `meWrap` as inside. Taps on the Button Set Karein selector and controls bubbled to the overlay and closed the Me page.
+- Minimal fix: the outside-tap guard now also checks `!mePanel.contains(e.target)`. This keeps the entire Me settings page open when tapping Button Set Karein's target selector, size slider, Position, Save, Reset, and Band controls. The existing Button Set Karein opening button, editor UI, selected-target logic, size/position behavior, and Me/×/Clock controls remain unchanged.
+- Safety backup branch: `backup/pre-button-set-option-tap-menu-close-web675-2026-12-12`. Feature branch: `fix/button-set-option-tap-keeps-menu-open-web675-2026-12-12`. PR #820 merged to Main as `a38976425694cb864b4c832353c52a4dd0f03a9c`.
+- Only `web-source/index.html` and `diary-web/index.html` changed for the feature. They are byte-identical at Git blob SHA `a0d29e7d32946aa207b91827ead004890f79adea`; the corrected outside-tap guard occurs exactly once. No other feature files changed.
+- Web publisher workflow #995 / run `48973800290` completed SUCCESS. Because the PR included both mirrored HTML files, the publisher first repaired the stale checksum; the feed was then explicitly advanced to Web Update **675**. Publisher workflow #996 / run `48973894070` completed SUCCESS. Main `latest.json` advertises Web Update **675**, web SHA-256 `411dfab123b06399b2abb20018d7b7e947b984a47f5652fc74b496193b093e1b`, matching the publisher-computed checksum.
+- APK remains My Diary **1.0.233 / versionCode 232**, SHA-256 `75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245`; no APK build, signing, native Android change, or APK release. No notes, photos, PINs, saved data, unrelated Diary features, or MUAZZIN files changed.
+- **Check for Update: PENDING — user confirmation required. Phone Test: PENDING — user must confirm the Button Set Karein menu remains open while selecting Me/×/Clock, adjusting the slider, opening Position mode, and using Save/Reset/Band. Do not mark PASS until user confirms.** My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — Button Set Karein Clock Selection Fix — Web Update 671 — Phone Test Pending — 2026-12-12
 
 - User reported that selecting **Clock** in the existing **Button Set Karein** editor still left **Me** selected. Root cause: the target change handler explicitly mapped only `close` to × and mapped every other value (including `clock`) back to `me`.
