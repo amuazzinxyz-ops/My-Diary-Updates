@@ -10,5 +10,5 @@
   "webVersion": 673,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "e133bf750b9a60482fb82ecbca562b437bd64955b2e5255f67660f5e69ebfae8",
-  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
+  "webReleaseNotes": "The complete Me dropdown now opens 10px lower to make the Clock easier to reach and drag. Its design, contents, buttons, and settings remain unchanged. Clock size/drag controls and Me/× controls are unchanged. No APK/native code or unrelated Diary features changed."
 }
