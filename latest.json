@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 677,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "d3c26cfea5ae95949235a9b76eeb5bbfd895d2e03c7f0887819eba5be291a50b",
+  "webSha256": "418d068b77737b87be511351b7caddbb4bb4d53334b38c7fdbe363ab1e79e54c",
   "webReleaseNotes": "Button Set Karein: when the Diary is reopened after saving a moved Clock, the invisible layout spacer is now measured after the header is attached to the page. This keeps the full heading background at its proper height and the Clock aligned inside it. Saved Clock position and size, Me and × controls, and all other Diary features remain unchanged. Web-only update; no APK/native change."
 }
