@@ -7,8 +7,8 @@
   "sha256": "75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245",
   "releaseNotes": "My Diary 1.0.233: update over My Diary 1.0.232 / Web Update 659. Includes the exact current approved cumulative Diary web bundle through Web Update 659; rolled-back web changes are excluded. Preserves the existing native Smart Reminder schedules, widgets, app package identity, signing certificate, PINs, notes, photos, and saved data.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 674,
+  "webVersion": 675,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "411dfab123b06399b2abb20018d7b7e947b984a47f5652fc74b496193b093e1b",
-  "webReleaseNotes": "The complete Me settings page now opens below the bottom border of the entire Diary heading, including the Clock. The Me button stays in its original position; panel contents, design, buttons, and settings are unchanged. Clock drag/size and Me/× controls are unchanged. No APK/native code changed."
+  "webReleaseNotes": "Button Set Karein now stays open when you tap its option selector, size slider, Position, Save, Reset, or Band controls. Fixed the outside-tap check to recognise the complete Me settings page below the Diary heading. The Button Set Karein button and its existing design/controls are unchanged. Me/×/Clock controls and saved positions/sizes are preserved. No APK/native code changed."
 }
