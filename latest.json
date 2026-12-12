@@ -7,8 +7,8 @@
   "sha256": "75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245",
   "releaseNotes": "My Diary 1.0.233: update over My Diary 1.0.232 / Web Update 659. Includes the exact current approved cumulative Diary web bundle through Web Update 659; rolled-back web changes are excluded. Preserves the existing native Smart Reminder schedules, widgets, app package identity, signing certificate, PINs, notes, photos, and saved data.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 665,
+  "webVersion": 666,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "358a7b8bf39fec04feb909db302f8f5b4f8ed34b93b1497a5905a3607b7c08a2",
-  "webReleaseNotes": "Premium Note Share artwork: refined parchment, plum and gold diary styling. Existing note text, formatting, photos, saved image positions, and sharing behavior are preserved."
+  "webReleaseNotes": "Note Share borders: purple 3D effect applied to empty note boxes, note panels and photo frames. Border only; existing fills, note text, formatting, photos, image positions and sharing behavior are unchanged."
 }
