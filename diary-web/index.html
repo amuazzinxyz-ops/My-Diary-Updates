@@ -4080,7 +4080,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
    function setMode(on){editMode=!!on;panel.classList.toggle('diary-header-buttons-editing',editMode);meBtn.style.touchAction=editMode&&selected==='me'?'none':'';close.style.touchAction=editMode&&selected==='close'?'none':'';refresh();}
    panel.__diaryResetHeaderButtonMoveMode=function(){drag=null;setMode(false);};
    openBtn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();editor.hidden=!editor.hidden;if(!editor.hidden){target.value=selected;refresh();}else setMode(false);});
-   target.addEventListener('change',function(){selected=target.value==='close'?'close':'me';setMode(false);refresh();});
+   target.addEventListener('change',function(){selected=(target.value==='me'||target.value==='close'||target.value==='clock')?target.value:'me';setMode(false);refresh();});
    size.addEventListener('input',function(){layout[selected].size=clamp((parseInt(size.value,10)||100)/100,.75,selected==='clock'?1.2:1.6);apply(selected);sizeValue.textContent=size.value+'%';});
    move.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(selected!=='clock')setMode(!editMode);});
    saveBtn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(save()){setMode(false);hint.textContent='Button ki position aur size save ho gayi.';}else hint.textContent='Phone storage mein save nahi ho saka.';});
