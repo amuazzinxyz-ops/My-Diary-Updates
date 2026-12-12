@@ -2987,3 +2987,15 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - APK remains My Diary 1.0.233 / versionCode 232, SHA-256 75e16b1665fa98e11543ac7447b0d8dd1a25c22bc1cbc4a659b09ecea9fe2245. No APK build, signing, or release was performed.
 - Check for Update: PENDING — user confirmation required. Phone Test: PENDING — user must confirm the complete Me panel opens below the entire heading/Clock border, remains fully visible and usable, and the Clock can be selected and dragged without the panel covering it; confirm Me/× controls and all menu buttons remain unchanged. Do not mark PASS until user confirms.
 - Register records implementation and publishing status only; it does not claim device validation. My Diary only; MUAZZIN untouched.
+
+# Button Set Karein — Clock Drag Keeps Diary Heading Fixed — Web Update 676 — Check for Update PASS / Phone Test PASS — 2026-12-12
+
+- User confirmed the Clock drag correction worked with positive feedback and explicitly confirmed **Check for Update: PASS** on 2026-12-12. Record this as **Phone Test: PASS** based on the user's confirmation that the heading remains fixed while the Clock moves independently.
+- Root cause: when the Clock was dragged, setting it to `position:absolute` removed it from the header's normal layout flow and collapsed the space it had occupied. This caused the full Diary heading/border layout to shift.
+- Minimal fix: preserve the Clock's original flow space using an invisible, non-interactive spacer while the Clock has a saved/moved position; remove the spacer when the Clock is reset to its default position. The Clock itself remains independently movable.
+- Scope limited to the Clock's existing drag/layout handling in `web-source/index.html` and `diary-web/index.html`. The two mirrored HTML files are byte-identical (Git blob SHA `971244654ccb6eb5e361d2b6561ea79ce9844c1c`). The source SHA-256 is `5f271bc6cadbe40eebf4729ca18dda690f881d28c630337020770b485c3f4b9f`.
+- Safety backup branch: `backup/pre-clock-drag-heading-layout-web676-2026-12-12`. Feature branch: `fix/clock-drag-preserve-diary-heading-web676-2026-12-12`. PR #823 merged to Main as `f57268fe9e9133610897c45e17c84e9c33430cbb`.
+- Web publisher workflow #998 / run `48981656522` completed **SUCCESS**. Main `latest.json` advertises Web Update **676** with the same source SHA-256 above. Publisher confirmed the published mirror and checksum already matched the source. No APK build was performed.
+- APK remains **My Diary 1.0.233 / versionCode 232**, SHA-256 `75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. No native Android source, saved diary data, photos, PIN, Me/× controls, Clock design/size settings, unrelated Diary features, or MUAZZIN files were changed.
+- **Check for Update: PASS — user confirmed. Phone Test: PASS — user gave positive confirmation of the Clock/heading behavior.**
+- Register-only documentation update. My Diary only; MUAZZIN untouched.
