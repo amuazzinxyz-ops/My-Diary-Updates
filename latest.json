@@ -10,5 +10,5 @@
   "webVersion": 672,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "dd30438fca92d15f92955c6fbaafafa1f288e50a008bcea30520628208b081ba",
-  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
+  "webReleaseNotes": "Button Set Karein now lets you select Clock, drag it to a chosen position in the Diary header, and Save that position. Reset restores the default centered position. Clock size control (75%–120%) remains; Me and × position/size controls are unchanged. No APK/native code or unrelated Diary features changed."
 }
