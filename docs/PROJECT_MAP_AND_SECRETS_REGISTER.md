@@ -1,3 +1,13 @@
+# My Diary — Premium Note Share Artwork — Web Update 665 — Published; Phone Confirmation Not Recorded — 2026-12-12
+
+- Web Update **665** contains the premium Note Share artwork: warm parchment background, plum masthead/footer and subtle gold detailing.
+- PR #805 merged as `d513df13cbb4764be8b16c661f2f3d4c5f84d30b`. Source/mirror Git blob SHA: `517cd63c9b10105625c683c7c85b8ae2c354a673`.
+- Web publisher workflow #973 / run `48939551679` completed **SUCCESS**; follow-up publisher workflow #974 / run `48939595324` also completed **SUCCESS**. Main `latest.json` was verified at Web Update **665**, web SHA-256 `19b631db321008d41014c713d4118b99b450cf6015800211f31cc13f04fa835e`.
+- **Status distinction:** publishing/build verification passed. A separate user confirmation of Check for Update and Phone Test specifically for Web 665 is not recorded, so neither is marked PASS here. Web Update 666 is separately recorded below with the user's explicit Check for Update PASS and Phone Test PASS.
+- APK remains **My Diary 1.0.233 / versionCode 232**; no APK build/release. My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — Purple 3D Borders Only for Note Share — Web Update 666 — Check for Update PASS + Phone Test PASS — 2026-12-12
 
 - User explicitly confirmed **Check for Update PASS** and **Phone Test PASS** for Web Update **666** on 2026-12-12.
@@ -27,7 +37,7 @@
 - Preserved the saved note title/body text, editor font and formatting, image crops/positions, saved panel geometry, optional attached photo, combined PNG output, filename `Diary-Diary-Note.png`, Android `DiaryNativeShare` bridge, Web Share, and download fallback. No note editor UI, save/edit logic, note data, PIN, native code, APK, or MUAZZIN files were changed.
 - Safety backup branch: `backup/pre-premium-note-share-web664-2026-12-12`, created from the pre-change Main baseline. Feature branch: `design/premium-note-share-web665-2026-12-12`. PR #805 merged to Main as `d513df13cbb4764be8b16c661f2f3d4c5f84d30b`.
 - Source and mirror are byte-identical at Git blob SHA `517cd63c9b10105625c683c7c85b8ae2c354a673`. Static diff inspection confirms only the share artwork block changed in each mirrored HTML file.
-- Web-only publisher workflow #973 / run `48939551679` completed **SUCCESS**. The publish workflow initially retained Web 664 because the feature branch already contained the exact source/mirror pair; the feed was therefore explicitly advanced to Web Update **665** in a separate `latest.json` commit. Main `latest.json` now advertises Web 665 with web SHA-256 `19b631db321008d41014c713d4118b99b450cf6015800211f31cc13f04fa835e`; APK identity remains 1.0.233 / Code 232 and APK SHA-256 is unchanged. Source and mirror remain identical at blob SHA `517cd63c9b10105625c683c7c85b8ae2c354a673`. Publisher workflow #974 / run `48939595324` was still **in progress** at this register update; feed version and checksum have already been verified. Inline JavaScript syntax check passed for both script blocks. Phone Share test and user Check for Update confirmation remain pending; do not claim Phone Test PASS.
+- Web-only publisher workflow #973 / run `48939551679` completed **SUCCESS**. The publish workflow initially retained Web 664 because the feature branch already contained the exact source/mirror pair; the feed was therefore explicitly advanced to Web Update **665** in a separate `latest.json` commit. Main `latest.json` advertises Web 665 with web SHA-256 `19b631db321008d41014c713d4118b99b450cf6015800211f31cc13f04fa835e`; APK identity remains 1.0.233 / Code 232 and APK SHA-256 is unchanged. Source and mirror remain identical at blob SHA `517cd63c9b10105625c683c7c85b8ae2c354a673`. Follow-up publisher workflow #974 / run `48939595324` also completed **SUCCESS**. Inline JavaScript syntax checks passed for both script blocks. Phone Share test and user Check for Update confirmation remain unconfirmed; do not claim Phone Test PASS.
 - APK remains My Diary **1.0.233 / versionCode 232**; no APK build or release was performed. **Phone Share test and user Check for Update confirmation are pending.** No Phone Test PASS is claimed.
 
 ---
