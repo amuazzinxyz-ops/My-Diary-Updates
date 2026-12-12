@@ -1,3 +1,15 @@
+# My Diary — Note Share 3D Text Enhancement — Web Update 667 — Check for Update Pending / Phone Test Pending — 2026-12-12
+
+- User requested that Note Share receive a further visual improvement and specifically clarified that the scope is **Note Share only**, not the whole Diary.
+- Added restrained, crisp 3D depth and a light highlight to the composed Note Share PNG's note title, note body text, masthead and footer. The final text pass preserves the user's selected text colour, font, size, alignment, underline, line wrapping and saved image geometry. Existing parchment/plum/gold artwork and purple 3D borders remain.
+- No editor UI, note content/data, save/edit logic, PIN, native Android code, APK, other Diary features, or MUAZZIN files were changed. APK remains My Diary **1.0.233 / versionCode 232**; no APK build or release.
+- Safety backup branch: `backup/pre-note-share-3d-text-web666-2026-12-12`. Feature branch: `design/note-share-3d-text-web667-2026-12-12`. PR #807 merged to Main as `b2639f258d319a1f5574925f3571b9da0ea5a500`.
+- Source and mirror are byte-identical at Git blob SHA `6ce99b62c65127d99ee3080415f83a11a2493905`. Both inline JavaScript blocks passed syntax parsing. Diff review confirmed exactly the two mirrored HTML files changed, each with 18 additions and 4 deletions.
+- Web publisher workflow #977 / run `48942634648` completed **SUCCESS**. Main `latest.json` was advanced to Web Update **667**, with web SHA-256 `7790845bbac1234ac5837b4a351161e696fb765beb41ab4bf6f23cf086c18a50`. APK version and checksum remain unchanged.
+- **Check for Update: PENDING. Phone Test: PENDING.** Do not record PASS until the user confirms both on the phone. My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — Premium Note Share Artwork — Web Update 665 — Check for Update PASS + Phone Test PASS — 2026-12-12
 
 - Web Update **665** contains the premium Note Share artwork: warm parchment background, plum masthead/footer and subtle gold detailing.
