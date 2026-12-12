@@ -7,8 +7,8 @@
   "sha256": "75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245",
   "releaseNotes": "My Diary 1.0.233: update over My Diary 1.0.232 / Web Update 659. Includes the exact current approved cumulative Diary web bundle through Web Update 659; rolled-back web changes are excluded. Preserves the existing native Smart Reminder schedules, widgets, app package identity, signing certificate, PINs, notes, photos, and saved data.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 673,
+  "webVersion": 674,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "e133bf750b9a60482fb82ecbca562b437bd64955b2e5255f67660f5e69ebfae8",
-  "webReleaseNotes": "The complete Me dropdown now opens 10px lower to make the Clock easier to reach and drag. Its design, contents, buttons, and settings remain unchanged. Clock size/drag controls and Me/× controls are unchanged. No APK/native code or unrelated Diary features changed."
+  "webSha256": "f5071621e8940c011e3c5c26d3a04faf3e7e539187428632256c1e5ff5fbcc5b",
+  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
 }
