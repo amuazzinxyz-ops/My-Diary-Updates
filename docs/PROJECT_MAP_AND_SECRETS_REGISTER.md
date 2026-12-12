@@ -1,3 +1,14 @@
+# My Diary — Purple 3D Borders Only for Note Share — Web Update 666 — Check for Update PASS + Phone Test PASS — 2026-12-12
+
+- User explicitly confirmed **Check for Update PASS** and **Phone Test PASS** for Web Update **666** on 2026-12-12.
+- This confirms the purple-coloured 3D border treatment for the Note Share artwork: empty note boxes, title/body panels, attached-photo frame, outer page outline, masthead outline and footer outline. The effect changes **borders only**.
+- Existing panel/frame fills, note text, font and formatting, saved image crops/positions, panel dimensions, content colours, PNG filename `Diary-Diary-Note.png`, Android `DiaryNativeShare` bridge, Web Share and download fallback remain unchanged.
+- Release details: PR #806 merged as `0da3411e48e6e43a72be1edd1a3372705fb06045`; backup branch `backup/pre-purple-3d-share-borders-web665-2026-12-12`; source and mirror byte-identical at Git blob SHA `1068acefe6e6f26f74cd45d69211ebd53d64d54c`; Web publisher workflow #976 / run `48940072590` completed SUCCESS.
+- Main `latest.json` was rechecked and advertises Web Update **666**, web SHA-256 `358a7b8bf39fec04feb909db302f8f5b4f8ed34b93b1497a5905a3607b7c08a2`. APK remains **My Diary 1.0.233 / versionCode 232**, SHA-256 `75e16b1665fa98e11543ac7447b0d8dd1a25c22bc1cbc4a659b09ecea9fe2245`; no APK build or release was performed.
+- **Check for Update: PASS — user confirmed on 2026-12-12. Phone Test: PASS — user confirmed on 2026-12-12.** This records the user's explicit confirmation; no additional device observations are inferred. My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — Purple 3D Borders Only for Note Share — Web Update 666 — 2026-12-12
 
 - User requested purple-coloured 3D effect on all borders around empty note boxes and photo frames, **borders only**.
