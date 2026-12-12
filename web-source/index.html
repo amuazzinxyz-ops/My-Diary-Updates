@@ -4084,6 +4084,8 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
     else{close.style.width=(36*v.size)+'px';close.style.height=(36*v.size)+'px';close.style.fontSize=(25*v.size)+'px';}
    }
    function applyAll(){apply('me');apply('close');apply('clock');}
+   /* Re-measure the saved Clock spacer after the header is attached to the live document. */
+   panel.__diaryApplyClockLayout=function(){apply('clock');};
    function save(){try{localStorage.setItem(key,JSON.stringify(layout));return true;}catch(err){return false;}}
    load();applyAll();
    var openBtn=el('button',{id:'diaryHeaderButtonLayoutOpen',type:'button'},'↔ Button Set Karein');
@@ -4222,7 +4224,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
   list.style.display='none';
   var allNotesCloseBtn=el('button',{id:'diaryMyNotesAllNotesClose',type:'button','aria-label':'Band Karein'},'✕ Band Karein');allNotesCloseBtn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();list.__diaryAllNotesFullscreen=false;list.style.display='none';allNotesBtn.setAttribute('aria-expanded','false');allNotesBtn.style.display='';if(allNotesCloseBtn.parentNode)allNotesCloseBtn.parentNode.removeChild(allNotesCloseBtn);body.appendChild(list);setDiaryAllNotesFullscreen(false);});allNotesBtn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();showingTrash=false;showingFavouriteNotes=false;if(list.parentNode!==body)body.appendChild(list);allNotesBtn.style.display='';trashBtn.setAttribute('aria-expanded','false');var opening=list.style.display==='none';list.style.display=opening?'':'none';allNotesBtn.setAttribute('aria-expanded',opening?'true':'false');if(opening){list.__diaryAllNotesFullscreen=true;setDiaryAllNotesFullscreen(true);allNotesBtn.style.display='none';if(search.parentNode===body)body.insertBefore(allNotesCloseBtn,search);if(search.parentNode===body)body.insertBefore(list,search.nextSibling);renderList();}else{list.__diaryAllNotesFullscreen=false;setDiaryAllNotesFullscreen(false);if(allNotesCloseBtn.parentNode)allNotesCloseBtn.parentNode.removeChild(allNotesCloseBtn);allNotesBtn.style.display='';body.appendChild(list);}});
   body.appendChild(search);body.appendChild(tools);body.appendChild(editor);coverFormatControls.refresh();detailFormatControls.refresh();body.appendChild(status);body.appendChild(backup);body.appendChild(allNotesBtn);body.appendChild(list);
-  panel.appendChild(head);panel.appendChild(body);ov.appendChild(panel);document.body.appendChild(ov);setupDiaryStatusPopup(status,ov);
+  panel.appendChild(head);panel.appendChild(body);ov.appendChild(panel);document.body.appendChild(ov);window.requestAnimationFrame(function(){if(panel.__diaryApplyClockLayout)panel.__diaryApplyClockLayout();});setupDiaryStatusPopup(status,ov);
   applyDiaryFont();
   close.addEventListener('click',closeOverlay);
   ov.addEventListener('click',function(e){if(e.target===ov)closeOverlay();if(!meWrap.contains(e.target)&&!mePanel.contains(e.target)&&!worldClockModal.contains(e.target)&&!widgetSettingsModal.contains(e.target)&&!mePanel.hidden){if(panel.__diaryResetHeaderButtonMoveMode)panel.__diaryResetHeaderButtonMoveMode();mePanel.hidden=true;meBtn.setAttribute('aria-expanded','false');panel.classList.remove('diary-me-menu-open');}});
