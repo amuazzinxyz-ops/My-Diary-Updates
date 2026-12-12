@@ -1,11 +1,11 @@
-# My Diary — Backup Success Popup Wording — Web Update 662 — Phone Test Pending — 2026-12-12
+# My Diary — Backup Success Popup Wording — Web Update 662 — Check for Update PASS + Phone Test PASS — 2026-12-12
 
 - User requested changing the existing Roman Hindi backup success popup from **“Backup taiyar hai.”** to **“Backup Mobile Me Save Ho Gaya”**.
 - Minimal change: exactly one string in `web-source/index.html` was changed. The Android `saveBackup` success callback still displays the success message only when `saved` is true; the failure message, exception handling, browser-download fallback, and cancel/failure behavior were not changed. English and Hindi translations remain unchanged.
 - Safety backup branch: `backup/pre-backup-success-popup-text-web661-2026-12-12`. Feature branch: `fix/backup-saved-popup-wording-web662-2026-12-12`. PR #801 merged to Main as `ab5e4406626cb785d5219cdb5779e2df2e2b361d`; PR changed exactly one source file with 1 addition and 1 deletion.
 - Static verification: Main `web-source/index.html` and `diary-web/index.html` are byte-identical at Git blob SHA `942f8af3c7ea8d744c1dda8f870e4820243de50b`. Independently calculated UTF-8 SHA-256 is `dd268ec8689cd986be157e85a7cb84eca1ba86c7a395344da629cb91a8462ee4`, matching `latest.json`. The feed advertises **Web Update 662** and describes the new popup wording. Source inspection confirms the native success/failure callback remains unchanged apart from the localized success string.
 - APK remains My Diary **1.0.233 / versionCode 232**; no APK build, signing, or release was performed. No native code, saved data, PIN, other Diary features, or MUAZZIN files were changed.
-- **Phone Test: PENDING.** Do not record PASS until the user receives Web Update 662 through Me → Check for Update and confirms the backup popup on the phone. No phone-side result is claimed.
+- **User-confirmed result: PASS.** On 2026-12-12, the user explicitly confirmed **Check for Update PASS** and **Phone Test PASS** for Web Update 662. The user confirmed the update was received and tested on the phone; this records the user's confirmation.
 
 ---
 
