@@ -7,8 +7,8 @@
   "sha256": "75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245",
   "releaseNotes": "My Diary 1.0.233: update over My Diary 1.0.232 / Web Update 659. Includes the exact current approved cumulative Diary web bundle through Web Update 659; rolled-back web changes are excluded. Preserves the existing native Smart Reminder schedules, widgets, app package identity, signing certificate, PINs, notes, photos, and saved data.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 672,
+  "webVersion": 673,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "dd30438fca92d15f92955c6fbaafafa1f288e50a008bcea30520628208b081ba",
-  "webReleaseNotes": "Button Set Karein now lets you select Clock, drag it to a chosen position in the Diary header, and Save that position. Reset restores the default centered position. Clock size control (75%–120%) remains; Me and × position/size controls are unchanged. No APK/native code or unrelated Diary features changed."
+  "webSha256": "e133bf750b9a60482fb82ecbca562b437bd64955b2e5255f67660f5e69ebfae8",
+  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
 }
