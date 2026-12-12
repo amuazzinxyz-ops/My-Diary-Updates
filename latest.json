@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 676,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "5f271bc6cadbe40eebf4729ca18dda690f881d28c630337020770b485c3f4b9f",
+  "webSha256": "d3c26cfea5ae95949235a9b76eeb5bbfd895d2e03c7f0887819eba5be291a50b",
   "webReleaseNotes": "Button Set Karein: moving the Clock now preserves its original layout space, so only the Clock moves and the full Diary heading/border stays fixed. Clock design, size controls, saved positions, Me and × controls, and all other Diary features remain unchanged. No APK/native change."
 }
