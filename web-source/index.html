@@ -4784,18 +4784,26 @@ if(patternPanel)box.appendChild(patternPanel);
    var extraH=extra?Math.max(430,Math.ceil(photoShareHeight+80)):0,headerH=150,footerH=105;
    var H=headerH+coverH+gap+detailH+(extra?gap+extraH:0)+footerH+margin*2;
    var canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;var ctx=canvas.getContext('2d');
-   var bg=ctx.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#f7f0ff');bg.addColorStop(1,'#e7f0e8');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
-   /* Diary name is part of the composed image design, never a separate share caption. */
-   ctx.save();ctx.fillStyle='#fffaf0';ctx.strokeStyle='#c69a27';ctx.lineWidth=5;ctx.beginPath();ctx.roundRect(margin+90,margin+8,W-2*margin-180,112,30);ctx.fill();ctx.stroke();
-   ctx.fillStyle='#45266f';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='900 48px Arial, sans-serif';ctx.fillText('📒  '+(language()==='english'?'MY DIARY':language()==='hindi'?'मेरी डायरी':'MERI DIARY'),W/2,margin+64);
+   /* Premium journal-paper finish: a warm parchment field, quiet plum edge,
+      and restrained gold details. The note panels retain their saved geometry. */
+   var bg=ctx.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#fbf6eb');bg.addColorStop(.52,'#f4ecdc');bg.addColorStop(1,'#eee7d9');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+   ctx.save();ctx.strokeStyle='rgba(91,54,76,.22)';ctx.lineWidth=3;ctx.beginPath();ctx.roundRect(18,18,W-36,H-36,34);ctx.stroke();ctx.restore();
+   /* Diary masthead is artwork in the shared PNG, not a separate caption. */
+   ctx.save();
+   var mast=ctx.createLinearGradient(margin,margin+8,W-margin,margin+120);mast.addColorStop(0,'#3d263f');mast.addColorStop(1,'#65445c');
+   ctx.fillStyle=mast;ctx.strokeStyle='#c7a45b';ctx.lineWidth=4;ctx.beginPath();ctx.roundRect(margin+90,margin+8,W-2*margin-180,112,28);ctx.fill();ctx.stroke();
+   ctx.strokeStyle='rgba(235,211,157,.65)';ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(margin+101,margin+19,W-2*margin-202,90,21);ctx.stroke();
+   ctx.fillStyle='#f7e8c5';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='900 45px Georgia, serif';ctx.fillText((language()==='english'?'MY DIARY':language()==='hindi'?'मेरी डायरी':'MERI DIARY'),W/2,margin+64);
+   ctx.fillStyle='#d8bd83';ctx.font='22px Georgia, serif';ctx.fillText('✦',margin+132,margin+64);ctx.fillText('✦',W-margin-132,margin+64);
    ctx.restore();
    var y=margin+headerH;
    drawPanel(ctx,cover,margin,y,panelWidth,coverH,title,true,titleFieldStyle,n.coverColour,'title',null,{width:n.coverTextLayout&&n.coverTextLayout.fieldWidth,height:n.coverTextLayout&&n.coverTextLayout.fieldHeight});y+=coverH+gap;
    drawPanel(ctx,detail,margin,y,panelWidth,detailH,body||' ',false,bodyFieldStyle,n.detailColour);y+=detailH;
    if(extra){y+=gap;drawPanel(ctx,extra,margin,y,W-2*margin,extraH,'📷',false,null,n.photoColour,'attached',extraReferenceWidth,n.photoPreviewMetrics);y+=extraH;}
-   /* Bottom signature is also drawn into the PNG artwork itself. */
-   ctx.save();ctx.fillStyle='#45266f';ctx.strokeStyle='#c69a27';ctx.lineWidth=4;ctx.beginPath();ctx.roundRect(margin+125,H-margin-76,W-2*margin-250,62,22);ctx.fill();ctx.stroke();
-   ctx.fillStyle='#fffaf0';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='800 27px Arial, sans-serif';ctx.fillText('My Diary',W/2,H-margin-45);
+   /* A quiet signature plaque closes the page without competing with the note. */
+   ctx.save();var foot=ctx.createLinearGradient(margin,H-margin-76,W-margin,H-margin-14);foot.addColorStop(0,'#3d263f');foot.addColorStop(1,'#65445c');
+   ctx.fillStyle=foot;ctx.strokeStyle='#c7a45b';ctx.lineWidth=3;ctx.beginPath();ctx.roundRect(margin+125,H-margin-76,W-2*margin-250,62,20);ctx.fill();ctx.stroke();
+   ctx.fillStyle='#f7e8c5';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 26px Georgia, serif';ctx.fillText('My Diary',W/2,H-margin-45);
    ctx.restore();
    function canvasPngBlob(){return new Promise(function(resolve,reject){
     function fallback(){try{var url=canvas.toDataURL('image/png');var raw=atob(url.split(',')[1]||'');var bytes=new Uint8Array(raw.length);for(var bi=0;bi<raw.length;bi++)bytes[bi]=raw.charCodeAt(bi);resolve(new Blob([bytes],{type:'image/png'}));}catch(err){reject(err);}}
