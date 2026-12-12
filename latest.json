@@ -7,8 +7,8 @@
   "sha256": "75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245",
   "releaseNotes": "My Diary 1.0.233: update over My Diary 1.0.232 / Web Update 659. Includes the exact current approved cumulative Diary web bundle through Web Update 659; rolled-back web changes are excluded. Preserves the existing native Smart Reminder schedules, widgets, app package identity, signing certificate, PINs, notes, photos, and saved data.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 662,
+  "webVersion": 663,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "dd268ec8689cd986be157e85a7cb84eca1ba86c7a395344da629cb91a8462ee4",
-  "webReleaseNotes": "Web Update 662: Backup success popup now says “Backup Mobile Me Save Ho Gaya”. Existing save, cancel and failure behavior is unchanged."
+  "webSha256": "9cb53830176e147ec52df7b0b1e657edfe7c053b638374ec1696d304d87e47c5",
+  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
 }
