@@ -4039,16 +4039,17 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
   head.appendChild(close);
   /* User-adjustable Diary header buttons; Recently Deleted fullscreen keeps its own layout. */
   (function setupDiaryHeaderButtonLayout(){
-   var key='diaryHeaderButtonLayoutV1',layout={me:{x:null,y:null,size:1},close:{x:null,y:null,size:1}};
+   var key='diaryHeaderButtonLayoutV1',layout={me:{x:null,y:null,size:1},close:{x:null,y:null,size:1},clock:{x:null,y:null,size:1}};
    var editMode=false,selected='me',drag=null;
    function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
    function load(){
     try{var s=JSON.parse(localStorage.getItem(key)||'null');['me','close'].forEach(function(k){
-     if(s&&s[k]){layout[k].x=Number.isFinite(s[k].x)?clamp(s[k].x,0,100):null;layout[k].y=Number.isFinite(s[k].y)?clamp(s[k].y,0,100):null;layout[k].size=Number.isFinite(s[k].size)?clamp(s[k].size,.75,1.6):1;}
+     if(s&&s[k]){layout[k].x=Number.isFinite(s[k].x)?clamp(s[k].x,0,100):null;layout[k].y=Number.isFinite(s[k].y)?clamp(s[k].y,0,100):null;layout[k].size=Number.isFinite(s[k].size)?clamp(s[k].size,.75,k==='clock'?1.2:1.6):1;}
     });}catch(err){}
    }
    function apply(k){
-    var v=layout[k],n=k==='me'?meWrap:close;
+    var v=layout[k],n=k==='me'?meWrap:k==='close'?close:diaryClockWrap;
+    if(k==='clock'){diaryClockWrap.style.transform='scale('+v.size+')';diaryClockWrap.style.transformOrigin='center center';return;}
     if(v.x!==null&&v.y!==null){n.style.left=v.x+'%';n.style.top=v.y+'%';if(k==='me')n.style.transform='none';else n.style.right='auto';}
     else{n.style.removeProperty('left');n.style.removeProperty('top');if(k==='me')n.style.removeProperty('transform');else n.style.removeProperty('right');}
     if(k==='me'){
@@ -4066,7 +4067,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
    var editor=el('div',{id:'diaryHeaderButtonLayoutEditor',hidden:'hidden'});
    var targetLabel=el('label',{},'Button chunein');
    var target=el('select',{id:'diaryHeaderButtonLayoutTarget','aria-label':'Button chunein'});
-   target.appendChild(el('option',{value:'me'},'Me button'));target.appendChild(el('option',{value:'close'},'× button'));targetLabel.appendChild(target);
+   target.appendChild(el('option',{value:'me'},'Me button'));target.appendChild(el('option',{value:'close'},'× button'));target.appendChild(el('option',{value:'clock'},'Clock'));targetLabel.appendChild(target);
    var sizeLabel=el('label',{},'Size: '),sizeValue=el('strong',{},'100%');
    var size=el('input',{type:'range',min:'75',max:'160',step:'5',value:'100','aria-label':'Button size'});sizeLabel.appendChild(sizeValue);
    var move=el('button',{type:'button'},'Position badalne ke liye');
@@ -4075,13 +4076,13 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
    var actions=el('div',{id:'diaryHeaderButtonLayoutActions'});actions.appendChild(saveBtn);actions.appendChild(reset);actions.appendChild(cancel);
    editor.appendChild(targetLabel);editor.appendChild(sizeLabel);editor.appendChild(size);editor.appendChild(move);editor.appendChild(actions);
    mePanel.insertBefore(openBtn,checkUpdatesBtn);mePanel.insertBefore(editor,checkUpdatesBtn);
-   function refresh(){size.value=String(Math.round(layout[selected].size*100));sizeValue.textContent=size.value+'%';move.textContent=editMode?'Position badalna band karein':'Position badalne ke liye';}
+   function refresh(){size.max=selected==='clock'?'120':'160';size.value=String(Math.round(layout[selected].size*100));sizeValue.textContent=size.value+'%';move.disabled=selected==='clock';move.textContent=selected==='clock'?'Clock sirf size badlega':editMode?'Position badalna band karein':'Position badalne ke liye';}
    function setMode(on){editMode=!!on;panel.classList.toggle('diary-header-buttons-editing',editMode);meBtn.style.touchAction=editMode&&selected==='me'?'none':'';close.style.touchAction=editMode&&selected==='close'?'none':'';refresh();}
    panel.__diaryResetHeaderButtonMoveMode=function(){drag=null;setMode(false);};
    openBtn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();editor.hidden=!editor.hidden;if(!editor.hidden){target.value=selected;refresh();}else setMode(false);});
    target.addEventListener('change',function(){selected=target.value==='close'?'close':'me';setMode(false);refresh();});
-   size.addEventListener('input',function(){layout[selected].size=clamp((parseInt(size.value,10)||100)/100,.75,1.6);apply(selected);sizeValue.textContent=size.value+'%';});
-   move.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();setMode(!editMode);});
+   size.addEventListener('input',function(){layout[selected].size=clamp((parseInt(size.value,10)||100)/100,.75,selected==='clock'?1.2:1.6);apply(selected);sizeValue.textContent=size.value+'%';});
+   move.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(selected!=='clock')setMode(!editMode);});
    saveBtn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(save()){setMode(false);hint.textContent='Button ki position aur size save ho gayi.';}else hint.textContent='Phone storage mein save nahi ho saka.';});
    reset.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();layout[selected]={x:null,y:null,size:1};apply(selected);save();setMode(false);refresh();});
    cancel.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();load();applyAll();setMode(false);editor.hidden=true;});
