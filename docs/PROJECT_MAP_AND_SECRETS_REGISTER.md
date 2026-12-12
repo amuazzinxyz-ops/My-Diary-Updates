@@ -2940,3 +2940,15 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - Rechecked Main web files: `web-source/index.html` and `diary-web/index.html` are byte-identical, both Git blob SHA `ec5940443e5d5169e8ce5a226791c9bc176a005b`.
 - APK remains **My Diary 1.0.233 / versionCode 232**, SHA-256 `75e16b1665fa98e11543ac7447b0d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. No APK build, native-code change, or APK release was performed.
 - Register-only documentation update; no app source, live feed, APK, saved data, or MUAZZIN was changed.
+
+
+# Button Set Karein — Clock Drag Position Control — Web Update 672 — Phone Test Pending — 2026-12-12
+
+- User identified that Web Update 671 allowed the Clock target to be selected and resized but did not let the Clock be moved like the existing Me and × controls. Confirmed in Main source: Clock's move control was disabled, and the pointer-drag handler covered only Me and ×.
+- Implemented the missing Clock position control: selecting Clock now enables **Position badalne ke liye**; the Clock can be dragged by touch/pointer within the Diary header. Its x/y position is stored in the existing `diaryHeaderButtonLayoutV1` settings and restored on load. Save persists the position; Reset returns it to the default centered position. Existing Clock size control (75%–120%) remains.
+- Me and × drag/size behavior was not changed. The change is limited to the existing header layout editor and its Clock target handling. No note data, photos, PIN, native Android source, APK, unrelated Diary features, or MUAZZIN files were changed.
+- Safety backup branch: `backup/pre-clock-position-web672-register-2026-12-12`. Feature branch: `fix/clock-position-drag-button-set-web672-2026-12-12`. PR #814 merged to Main as `5b66ed9b57f4764addee2e5a8ed875e22effd301`.
+- Web publisher workflow #989 / run `48971134272` completed **SUCCESS**. Main `latest.json` advertises Web Update **672**, web SHA-256 `dd30438fca92d15f92955c6fbaafafa1f288e50a008bcea30520628208b081ba`. Main `web-source/index.html` and `diary-web/index.html` are identical at Git blob SHA `d9ef50514518d88791a9d64cc9149e3c80aba49f`.
+- APK remains **My Diary 1.0.233 / versionCode 232**, SHA-256 `75e16b1665fa98e11543ac7447b0d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. No APK build, signing, or release was performed.
+- **Check for Update: PENDING — user confirmation required. Phone Test: PENDING — user must confirm Clock can be dragged to a chosen position, Save retains it after reopening, Reset restores the default position, size adjustment remains functional, and Me/× controls remain unchanged. Do not mark PASS until user confirms.**
+- Register records implementation and publishing status only; it does not claim device validation. My Diary only; MUAZZIN untouched.
