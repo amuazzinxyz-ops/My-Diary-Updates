@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 675,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "411dfab123b06399b2abb20018d7b7e947b984a47f5652fc74b496193b093e1b",
+  "webSha256": "5f271bc6cadbe40eebf4729ca18dda690f881d28c630337020770b485c3f4b9f",
   "webReleaseNotes": "Button Set Karein now stays open when you tap its option selector, size slider, Position, Save, Reset, or Band controls. Fixed the outside-tap check to recognise the complete Me settings page below the Diary heading. The Button Set Karein button and its existing design/controls are unchanged. Me/×/Clock controls and saved positions/sizes are preserved. No APK/native code changed."
 }
