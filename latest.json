@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 678,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "418d068b77737b87be511351b7caddbb4bb4d53334b38c7fdbe363ab1e79e54c",
+  "webSha256": "8b8ea0ff512fefa9810f655956972f0de21901333aad6261159632329b02e7b4",
   "webReleaseNotes": "Button Set Karein: fixed the saved Clock heading-height issue on reopen. The Clock spacer is now measured on the next frame after the Diary overlay is opened and visible, not while the overlay is still hidden. The full heading background stays at its proper height and the Clock remains aligned at its saved position. Clock size, saved coordinates, Me and × controls, and all other Diary features remain unchanged. Web-only update; no APK/native change."
 }
