@@ -2999,3 +2999,15 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - APK remains **My Diary 1.0.233 / versionCode 232**, SHA-256 `75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. No native Android source, saved diary data, photos, PIN, Me/× controls, Clock design/size settings, unrelated Diary features, or MUAZZIN files were changed.
 - **Check for Update: PASS — user confirmed. Phone Test: PASS — user gave positive confirmation of the Clock/heading behavior.**
 - Register-only documentation update. My Diary only; MUAZZIN untouched.
+
+
+# Button Set Karein — Saved Clock Reopen Keeps Full Heading Height — Web Update 677 — Phone Test Pending — 2026-12-12
+
+- User reported that after moving the Clock and saving its position, closing and reopening My Diary made the heading background shrink and the Clock sit partly below it. Source inspection confirmed the cause: the initial saved-layout restore ran while the header was detached from the document, so the invisible Clock flow spacer was measured at zero width/height and stayed collapsed after attachment.
+- Minimal fix: expose a scoped Clock-layout reapply callback and invoke it on the next animation frame after the Diary overlay is attached to `document.body`. This remeasures the spacer at the Clock's rendered dimensions, preserving the full heading background and keeping the saved Clock aligned. Existing saved x/y/size values are retained; Me and × controls and unrelated Diary features are unchanged.
+- Safety backup branch: `backup/pre-clock-reopen-heading-height-web677-2026-12-12`. Feature branch: `fix/clock-reopen-heading-height-web677-2026-12-12`. PR #824 merged to Main as `148b508b55415be9ce1e6f29d6046bc879dfe015`.
+- Web publisher workflow #1000 / run `49008408227` completed **SUCCESS**. Main `latest.json` advertises Web Update **677**, SHA-256 `d3c26cfea5ae95949235a9b76eeb5bbfd895d2e03c7f0887819eba5be291a50b`. Publisher verified the source/mirror/checksum already match; no APK build was run.
+- Main `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `2404c77ddff4ca34fa9092030b57e33dcbcb6f3d`).
+- APK remains **My Diary 1.0.233 / versionCode 232**, SHA-256 `75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. No native Android source, APK, saved notes/photos, PIN, Me/× controls, or MUAZZIN files were changed.
+- **Check for Update: PENDING — user confirmation required. Phone Test: PENDING — user must confirm that after saving a moved Clock, fully closing and reopening Diary keeps the full heading background at its original height and the Clock fully inside the heading at its saved position; also confirm Clock size and Me/× controls remain normal. Do not mark PASS until confirmed.**
+- My Diary only; MUAZZIN untouched.
