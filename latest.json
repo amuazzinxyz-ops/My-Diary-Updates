@@ -10,5 +10,5 @@
   "webVersion": 662,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "dd268ec8689cd986be157e85a7cb84eca1ba86c7a395344da629cb91a8462ee4",
-  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
+  "webReleaseNotes": "Web Update 662: Backup success popup now says “Backup Mobile Me Save Ho Gaya”. Existing save, cancel and failure behavior is unchanged."
 }
