@@ -2952,3 +2952,14 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - APK remains **My Diary 1.0.233 / versionCode 232**, SHA-256 `75e16b1665fa98e11543ac7447b0d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. No APK build, signing, or release was performed.
 - **Check for Update: PENDING — user confirmation required. Phone Test: PENDING — user must confirm Clock can be dragged to a chosen position, Save retains it after reopening, Reset restores the default position, size adjustment remains functional, and Me/× controls remain unchanged. Do not mark PASS until user confirms.**
 - Register records implementation and publishing status only; it does not claim device validation. My Diary only; MUAZZIN untouched.
+
+
+# Me Menu Dropdown Downshift — Web Update 673 — Phone Test Pending — 2026-12-12
+
+- User clarified that the complete dropdown page opened by tapping the Diary Me button should continue opening exactly as before, with all its existing contents, design, buttons, and settings unchanged; only the dropdown itself should sit a few pixels lower so the Clock is easier to reach and drag.
+- Minimal change: moved the complete #diaryDiaryMePanel dropdown 10px lower by changing its offset from 8px to 18px below the Me button. No dropdown contents, dimensions, visual design, scroll behavior, or button actions were changed. No Clock drag/size logic, Me/× controls, note data, photos, PIN, native Android source, APK, unrelated Diary features, or MUAZZIN files were changed.
+- Safety backup branch: backup/pre-me-menu-downshift-web673-2026-12-12. Feature branch: fix/me-menu-downshift-clock-clearance-web673-2026-12-12. PR #816 merged to Main as 6c0926b5254b0a1ba5b26d099250fad714deeb28.
+- Web publisher workflow #991 / run 48972498038 completed SUCCESS. Main latest.json advertises Web Update 673, web SHA-256 e133bf750b9a60482fb82ecbca562b437bd64955b2e5255f67660f5e69ebfae8. Main web-source/index.html and diary-web/index.html are byte-identical at Git blob SHA 6ca348fefb798e53cb803d06a1a3f44d096d8a09; both contain the 10px dropdown offset.
+- APK remains My Diary 1.0.233 / versionCode 232, SHA-256 75e16b1665fa98e11543ac7447b0d8dd1a25c22bc1cbc4a659b09ecea9fe2245. No APK build, signing, or release was performed.
+- Check for Update: PENDING — user confirmation required. Phone Test: PENDING — user must confirm the Me dropdown still opens normally with all contents intact, is slightly lower, and leaves enough access to select and drag Clock; verify Me/× and other menu buttons remain unchanged. Do not mark PASS until user confirms.
+- Register records implementation and publishing status only; it does not claim device validation. My Diary only; MUAZZIN untouched.
