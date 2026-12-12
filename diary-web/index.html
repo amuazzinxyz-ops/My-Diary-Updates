@@ -4700,6 +4700,18 @@ if(patternPanel)box.appendChild(patternPanel);
    var left=x+(w-imageW)*(colour.posX/100),top=y+(h-imageH)*(colour.posY/100);
    ctx.drawImage(im,left,top,imageW,imageH);
   }
+  /* Share-only purple 3D outline. This helper paints strokes only; panel fills,
+     note colours, text, and saved image geometry are left untouched. */
+  function drawSharePurple3DBorder(ctx,x,y,w,h,lineWidth,radius){
+   lineWidth=Math.max(2,Number(lineWidth)||5);radius=Math.max(0,Number(radius)||0);
+   ctx.save();ctx.lineJoin='round';ctx.lineCap='round';
+   ctx.shadowColor='rgba(39,13,70,.55)';ctx.shadowBlur=3;ctx.shadowOffsetX=0;ctx.shadowOffsetY=5;
+   ctx.strokeStyle='#35134f';ctx.lineWidth=lineWidth+1;ctx.beginPath();ctx.roundRect(x,y,w,h,radius);ctx.stroke();ctx.restore();
+   ctx.save();ctx.lineJoin='round';ctx.lineCap='round';
+   var edge=ctx.createLinearGradient(x,y,x,y+h);edge.addColorStop(0,'#e2d1ff');edge.addColorStop(.22,'#a978dc');edge.addColorStop(.55,'#7540a8');edge.addColorStop(1,'#3d185f');
+   ctx.strokeStyle=edge;ctx.lineWidth=lineWidth;ctx.beginPath();ctx.roundRect(x,y,w,h,radius);ctx.stroke();ctx.restore();
+   ctx.save();ctx.strokeStyle='rgba(255,247,255,.72)';ctx.lineWidth=Math.max(1,lineWidth*.2);ctx.beginPath();ctx.roundRect(x+lineWidth*.32,y+lineWidth*.32,Math.max(1,w-lineWidth*.64),Math.max(1,h-lineWidth*.64),Math.max(0,radius-lineWidth*.3));ctx.stroke();ctx.restore();
+  }
   function drawAttachedImage(ctx,im,x,y,w,h,colour,referenceWidth,metrics){
    if(!im){drawImageCover(ctx,null,x,y,w,h,colour);return;}
    colour=cleanDiaryColour(colour);
@@ -4720,8 +4732,7 @@ if(patternPanel)box.appendChild(patternPanel);
    ctx.fillStyle=frameFill;ctx.fillRect(left,top,outerW*zoom,outerH*zoom);
    var imageLeft=left+(bL+padL+(contentW-drawW)/2)*zoom,imageTop=top+(bT+padT+(contentH-drawH)/2)*zoom;
    ctx.drawImage(im,imageLeft,imageTop,drawW*zoom,drawH*zoom);
-   ctx.strokeStyle=theme?theme.border:'#d4af37';ctx.lineWidth=Math.max(1,Math.max(bl,br,bt,bb)*ratio*zoom);ctx.strokeRect(left+ctx.lineWidth/2,top+ctx.lineWidth/2,Math.max(1,outerW*zoom-ctx.lineWidth),Math.max(1,outerH*zoom-ctx.lineWidth));
-   if(theme){ctx.strokeStyle=theme.accent;ctx.lineWidth=Math.max(1,2*ratio*zoom);ctx.strokeRect(left+8*ratio*zoom,top+8*ratio*zoom,Math.max(1,outerW*zoom-16*ratio*zoom),Math.max(1,outerH*zoom-16*ratio*zoom));}
+   drawSharePurple3DBorder(ctx,left,top,outerW*zoom,outerH*zoom,Math.max(1,Math.max(bl,br,bt,bb)*ratio*zoom),10*ratio*zoom);
    ctx.restore();
   }
   function drawPanel(ctx,im,x,y,w,h,caption,isTitle,fieldStyle,colour,imageMode,referenceWidth,photoMetrics,titleImageGeometry){
@@ -4754,7 +4765,7 @@ if(patternPanel)box.appendChild(patternPanel);
    if(fieldStyle&&isTitle)ty=y+Math.max(8,(h-lines.length*lineH)/2)+Math.max(0,(lineH-size)/2);
    if(!fieldStyle&&isTitle){var legacyTotal=lines.length*lineH;ty=y+Math.max(14,(h-legacyTotal)/2);}
    lines.forEach(function(line){ctx.fillText(line,tx,ty);if(fieldStyle&&fieldStyle.textDecoration==='underline'){var lw=ctx.measureText(line).width,ux=align==='right'?tx-lw:align==='center'?tx-lw/2:tx;ctx.beginPath();ctx.moveTo(ux,ty+lineH*.9);ctx.lineTo(ux+lw,ty+lineH*.9);ctx.lineWidth=Math.max(1,size/16);ctx.strokeStyle=fieldStyle.color||'#fff';ctx.stroke();}ty+=lineH;});
-   ctx.restore();ctx.strokeStyle=pamphlet?pamphlet.border:'#d7b64e';ctx.lineWidth=pamphlet?7:5;ctx.beginPath();ctx.roundRect(x,y,w,h,26);ctx.stroke();if(pamphlet){ctx.strokeStyle=pamphlet.accent;ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(x+12,y+12,w-24,h-24,19);ctx.stroke();ctx.font='900 28px Georgia,serif';ctx.fillStyle=pamphlet.accent;ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText(colour.template.indexOf('islamic')>=0?'۞':colour.template.indexOf('floral')>=0?'❀':colour.template.indexOf('nature')>=0?'❧':'✦',x+w/2,y+17);ctx.textBaseline='alphabetic';}
+   ctx.restore();drawSharePurple3DBorder(ctx,x,y,w,h,pamphlet?7:5,26);if(pamphlet){ctx.font='900 28px Georgia,serif';ctx.fillStyle=pamphlet.accent;ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText(colour.template.indexOf('islamic')>=0?'۞':colour.template.indexOf('floral')>=0?'❀':colour.template.indexOf('nature')>=0?'❧':'✦',x+w/2,y+17);ctx.textBaseline='alphabetic';}
   }
   Promise.all([loadImage(coverData),loadImage(detailData),loadImage(extraData)]).then(function(images){
    var cover=images[0],detail=images[1],extra=images[2],W=1080,margin=54,gap=34;
@@ -4787,12 +4798,13 @@ if(patternPanel)box.appendChild(patternPanel);
    /* Premium journal-paper finish: a warm parchment field, quiet plum edge,
       and restrained gold details. The note panels retain their saved geometry. */
    var bg=ctx.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#fbf6eb');bg.addColorStop(.52,'#f4ecdc');bg.addColorStop(1,'#eee7d9');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
-   ctx.save();ctx.strokeStyle='rgba(91,54,76,.22)';ctx.lineWidth=3;ctx.beginPath();ctx.roundRect(18,18,W-36,H-36,34);ctx.stroke();ctx.restore();
+   drawSharePurple3DBorder(ctx,18,18,W-36,H-36,5,34);
    /* Diary masthead is artwork in the shared PNG, not a separate caption. */
    ctx.save();
    var mast=ctx.createLinearGradient(margin,margin+8,W-margin,margin+120);mast.addColorStop(0,'#3d263f');mast.addColorStop(1,'#65445c');
-   ctx.fillStyle=mast;ctx.strokeStyle='#c7a45b';ctx.lineWidth=4;ctx.beginPath();ctx.roundRect(margin+90,margin+8,W-2*margin-180,112,28);ctx.fill();ctx.stroke();
-   ctx.strokeStyle='rgba(235,211,157,.65)';ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(margin+101,margin+19,W-2*margin-202,90,21);ctx.stroke();
+   ctx.fillStyle=mast;ctx.beginPath();ctx.roundRect(margin+90,margin+8,W-2*margin-180,112,28);ctx.fill();
+   drawSharePurple3DBorder(ctx,margin+90,margin+8,W-2*margin-180,112,6,28);
+   drawSharePurple3DBorder(ctx,margin+101,margin+19,W-2*margin-202,90,2,21);
    ctx.fillStyle='#f7e8c5';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='900 45px Georgia, serif';ctx.fillText((language()==='english'?'MY DIARY':language()==='hindi'?'मेरी डायरी':'MERI DIARY'),W/2,margin+64);
    ctx.fillStyle='#d8bd83';ctx.font='22px Georgia, serif';ctx.fillText('✦',margin+132,margin+64);ctx.fillText('✦',W-margin-132,margin+64);
    ctx.restore();
@@ -4802,7 +4814,8 @@ if(patternPanel)box.appendChild(patternPanel);
    if(extra){y+=gap;drawPanel(ctx,extra,margin,y,W-2*margin,extraH,'📷',false,null,n.photoColour,'attached',extraReferenceWidth,n.photoPreviewMetrics);y+=extraH;}
    /* A quiet signature plaque closes the page without competing with the note. */
    ctx.save();var foot=ctx.createLinearGradient(margin,H-margin-76,W-margin,H-margin-14);foot.addColorStop(0,'#3d263f');foot.addColorStop(1,'#65445c');
-   ctx.fillStyle=foot;ctx.strokeStyle='#c7a45b';ctx.lineWidth=3;ctx.beginPath();ctx.roundRect(margin+125,H-margin-76,W-2*margin-250,62,20);ctx.fill();ctx.stroke();
+   ctx.fillStyle=foot;ctx.beginPath();ctx.roundRect(margin+125,H-margin-76,W-2*margin-250,62,20);ctx.fill();
+   drawSharePurple3DBorder(ctx,margin+125,H-margin-76,W-2*margin-250,62,4,20);
    ctx.fillStyle='#f7e8c5';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 26px Georgia, serif';ctx.fillText('My Diary',W/2,H-margin-45);
    ctx.restore();
    function canvasPngBlob(){return new Promise(function(resolve,reject){
