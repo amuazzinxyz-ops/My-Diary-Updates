@@ -7,8 +7,8 @@
   "sha256": "75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245",
   "releaseNotes": "My Diary 1.0.233: update over My Diary 1.0.232 / Web Update 659. Includes the exact current approved cumulative Diary web bundle through Web Update 659; rolled-back web changes are excluded. Preserves the existing native Smart Reminder schedules, widgets, app package identity, signing certificate, PINs, notes, photos, and saved data.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 668,
+  "webVersion": 669,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "d4c1069728d692021f78289695ebe4f226ec9702e9d23665a1f2d3fcb93c5548",
-  "webReleaseNotes": "Header clock redesign: compact 3D digital clock replaces the plain time/date presentation. Shows live India time in 12-hour format with seconds and the full weekday/date. Keeps the existing 230px maximum width, padding, margins, font sizes, line heights, and one-second refresh. Header clock only; no APK or other Diary feature changed."
+  "webReleaseNotes": "Header clock width correction: keeps the compact 3D digital clock in the same header position, makes the clock panel responsive to the available header width, and reduces only the date line typography so “Saturday, 12 December 2026” stays fully visible without left/right clipping. Live India time, seconds, date text, and 3D styling remain. Header clock only; no APK or other Diary feature changed."
 }
