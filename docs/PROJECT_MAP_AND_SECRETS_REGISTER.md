@@ -2892,3 +2892,13 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - APK remains **My Diary 1.0.233 / versionCode 232**, SHA-256 `75e16b1665fa98e11543ac7447b0d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. No APK build or native-code change was made.
 - **Check for Update: PASS — user confirmed on 2026-12-12. Phone Test: PASS — user confirmed on 2026-12-12.**
 - Master Register updated to record this confirmed release. MUAZZIN was not touched.
+
+
+# Compact 3D Header Digital Clock — Web Update 668 — Phone Test Pending — 2026-12-12
+
+- User requested replacing the plain header time/date presentation with a compact 3D digital clock, while keeping it in exactly the same header space. The display remains two lines: live India time in 12-hour format with seconds, then weekday and full date.
+- Minimal scoped change: restyled only the existing `diaryMyNotesDigitalClock` wrapper/time/date. Preserved its existing 230px maximum width, margin, padding, gap, time/date font sizes, line heights, India timezone, and one-second refresh. Added a dark purple/gold 3D clock face, inset highlights, raised lower shadow, and gold outline without adding layout border thickness. No other Diary section, saved data, PIN, updater logic, native Android source, APK, or MUAZZIN was changed.
+- Safety backup branch: `backup/pre-3d-header-digital-clock-web667-2026-12-12`. Feature branch: `feature/3d-header-digital-clock-web668-2026-12-12`. PR #808 merged to Main as `3a520edb0e1ca7be5bb2701245b344e1939f1b4b`; PR diff was limited to `web-source/index.html` and `diary-web/index.html`, each 3 insertions / 3 deletions.
+- Web publisher workflow #980 / run ID `48961330122` completed **SUCCESS** and published **Web Update 668**. Live `latest.json`: webVersion `668`, web SHA-256 `fa7a0fed0dc4215d6788b884cc09c2752b043e5b5cdd6819b48bfec0d8984819`. Published `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `d5627e42bb5ad502535e4c767094749a239b938c`). A follow-up metadata-only update sets the exact Web 668 release description; it does not change the HTML bytes or version.
+- APK remains **My Diary 1.0.233 / versionCode 232**, SHA-256 `75e16b1665fa98e11543ac7447b0d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. No APK build, signing, or release was performed.
+- **Check for Update: PENDING — user must confirm on phone. Phone Test: PENDING — verify the new clock fits the exact previous header space and seconds/date remain visible. Do not mark PASS until user confirms.**
