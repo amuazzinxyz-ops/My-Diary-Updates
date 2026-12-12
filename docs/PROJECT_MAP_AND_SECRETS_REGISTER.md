@@ -2963,3 +2963,14 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - APK remains My Diary 1.0.233 / versionCode 232, SHA-256 75e16b1665fa98e11543ac7447b0d8dd1a25c22bc1cbc4a659b09ecea9fe2245. No APK build, signing, or release was performed.
 - Check for Update: PENDING — user confirmation required. Phone Test: PENDING — user must confirm the Me dropdown still opens normally with all contents intact, is slightly lower, and leaves enough access to select and drag Clock; verify Me/× and other menu buttons remain unchanged. Do not mark PASS until user confirms.
 - Register records implementation and publishing status only; it does not claim device validation. My Diary only; MUAZZIN untouched.
+
+
+# Me Settings Page Below Full Heading Border — Web Update 674 — Phone Test Pending — 2026-12-12
+
+- User clarified the complete page opened by the Me button must begin below the bottom border of the entire Diary heading, including the Clock; not merely be shifted a few pixels relative to the Me button.
+- Minimal structural adjustment: the full Me settings panel is now a direct child of the Diary heading instead of a child of the Me-button wrapper. It is positioned 8px below the heading's bottom border. The Me button remains in its original wrapper, so its own saved position/size controls remain intact. All panel contents, design, buttons, and settings remain unchanged. Clock drag/size logic, Me/× behavior, note data, photos, PIN, native Android source, APK, unrelated Diary features, and MUAZZIN were not changed.
+- Safety backup branch: backup/pre-me-menu-below-heading-border-web674-2026-12-12. Feature branch: fix/me-menu-below-heading-border-web674-2026-12-12. PR #818 merged to Main as 9a52c39d334cffb32b043242ea690aeb18e0bfc1.
+- Web publisher workflow #993 / run 48973178147 completed SUCCESS. Main latest.json advertises Web Update 674, web SHA-256 f5071621e8940c011e3c5c26d3a04faf3e7e539187428632256c1e5ff5fbcc5b. Main web-source/index.html and diary-web/index.html are identical at Git blob SHA 3e9cfd936e5eb895de9bfbcd7cdc65e29fd98eb1.
+- APK remains My Diary 1.0.233 / versionCode 232, SHA-256 75e16b1665fa98e11543ac7447b0d8dd1a25c22bc1cbc4a659b09ecea9fe2245. No APK build, signing, or release was performed.
+- Check for Update: PENDING — user confirmation required. Phone Test: PENDING — user must confirm the complete Me panel opens below the entire heading/Clock border, remains fully visible and usable, and the Clock can be selected and dragged without the panel covering it; confirm Me/× controls and all menu buttons remain unchanged. Do not mark PASS until user confirms.
+- Register records implementation and publishing status only; it does not claim device validation. My Diary only; MUAZZIN untouched.
