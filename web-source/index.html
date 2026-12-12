@@ -4020,7 +4020,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
   diaryPinBtn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();configureDiaryPin(true);});
   unlockDiaryBtn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();turnDiaryLockOff();});
   diaryLockSettingsBtn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();openDiaryLockSettings();});
-  meWrap.appendChild(meBtn);meWrap.appendChild(mePanel);head.appendChild(meWrap);
+  meWrap.appendChild(meBtn);head.appendChild(meWrap);head.appendChild(mePanel);
   meBtn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var opening=mePanel.hidden;mePanel.hidden=!opening;meBtn.setAttribute('aria-expanded',opening?'true':'false');panel.classList.toggle('diary-me-menu-open',opening);if(opening){mePanel.scrollTop=0;privateLockerRenderExternalControls();}});
   try{if(sessionStorage.getItem('diaryKeepMeOpenAfterUpdate')==='1'){sessionStorage.removeItem('diaryKeepMeOpenAfterUpdate');keepDiaryMeMenuOpen();if(sessionStorage.getItem('diaryShowUpdateReportAfterCheck')==='1'){sessionStorage.removeItem('diaryShowUpdateReportAfterCheck');window.setTimeout(function(){openDiaryUpdateReport();},180);}}}catch(_){ }
   head.appendChild(el('h2',{id:'diaryMyNotesHeading'},t('title')));
@@ -6342,6 +6342,12 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
  background:linear-gradient(145deg,#fff8df,#f1dfaa)!important;color:#49350b!important;
  font-size:14px!important;font-weight:1000!important;box-shadow:0 3px 0 #b99a4b,0 6px 12px #5d4a1d20!important;
 }
+</style>
+<style id="diary-me-menu-below-full-heading-border-web674">
+/* Anchor the entire Me settings page to the bottom edge of the complete Diary heading, below the Clock. */
+#diaryMyNotesHead{overflow:visible!important}
+#diaryMyNotesHead #diaryDiaryMePanel{left:12px!important;top:calc(100% + 8px)!important}
+@media(max-width:420px){#diaryMyNotesHead #diaryDiaryMePanel{left:9px!important}}
 </style>
 </body>
 </html>
