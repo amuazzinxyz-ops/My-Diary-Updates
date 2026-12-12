@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 666,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "358a7b8bf39fec04feb909db302f8f5b4f8ed34b93b1497a5905a3607b7c08a2",
+  "webSha256": "7790845bbac1234ac5837b4a351161e696fb765beb41ab4bf6f23cf086c18a50",
   "webReleaseNotes": "Note Share borders: purple 3D effect applied to empty note boxes, note panels and photo frames. Border only; existing fills, note text, formatting, photos, image positions and sharing behavior are unchanged."
 }
