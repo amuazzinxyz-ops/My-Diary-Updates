@@ -4712,6 +4712,20 @@ if(patternPanel)box.appendChild(patternPanel);
    ctx.strokeStyle=edge;ctx.lineWidth=lineWidth;ctx.beginPath();ctx.roundRect(x,y,w,h,radius);ctx.stroke();ctx.restore();
    ctx.save();ctx.strokeStyle='rgba(255,247,255,.72)';ctx.lineWidth=Math.max(1,lineWidth*.2);ctx.beginPath();ctx.roundRect(x+lineWidth*.32,y+lineWidth*.32,Math.max(1,w-lineWidth*.64),Math.max(1,h-lineWidth*.64),Math.max(0,radius-lineWidth*.3));ctx.stroke();ctx.restore();
   }
+  /* Crisp, restrained 3D lettering used only in the composed Note Share PNG.
+     Two tiny depth passes lift the glyphs; the final pass preserves the user's
+     exact text colour, font, alignment, size and formatting. */
+  function drawShare3DText(ctx,value,x,y,colour,depth){
+   depth=Math.max(1,Number(depth)||2);
+   ctx.save();
+   ctx.shadowColor='rgba(35,12,54,.24)';ctx.shadowBlur=depth*1.25;ctx.shadowOffsetX=0;ctx.shadowOffsetY=depth;
+   ctx.fillStyle='rgba(42,16,66,.72)';ctx.fillText(value,x,y);
+   ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetX=0;ctx.shadowOffsetY=0;
+   ctx.fillStyle='rgba(255,250,255,.48)';ctx.fillText(value,x-.65,y-.8);
+   ctx.fillStyle=colour;ctx.shadowColor='rgba(24,10,35,.20)';ctx.shadowBlur=1.2;ctx.shadowOffsetX=0;ctx.shadowOffsetY=1;
+   ctx.fillText(value,x,y);
+   ctx.restore();
+  }
   function drawAttachedImage(ctx,im,x,y,w,h,colour,referenceWidth,metrics){
    if(!im){drawImageCover(ctx,null,x,y,w,h,colour);return;}
    colour=cleanDiaryColour(colour);
@@ -4760,11 +4774,11 @@ if(patternPanel)box.appendChild(patternPanel);
     ctx.font='900 '+size+'px Arial, sans-serif';ctx.direction=rtl?'rtl':'ltr';ctx.textAlign=align;ctx.textBaseline='top';
     tx=rtl?x+w-insetR:x+insetL;ty=isTitle?y+Math.max(14,(h-lineH*3)/2):y+28;
    }
-   ctx.fillStyle=fieldStyle&&fieldStyle.color?fieldStyle.color:'#fff';ctx.shadowColor='#000';ctx.shadowBlur=5;ctx.shadowOffsetX=1;ctx.shadowOffsetY=1;
+   ctx.fillStyle=fieldStyle&&fieldStyle.color?fieldStyle.color:'#fff';
    var maxWidth=Math.max(20,w-insetL-insetR),lines=wrapLines(ctx,value,maxWidth,fieldStyle&&fieldStyle.tabSize);
    if(fieldStyle&&isTitle)ty=y+Math.max(8,(h-lines.length*lineH)/2)+Math.max(0,(lineH-size)/2);
    if(!fieldStyle&&isTitle){var legacyTotal=lines.length*lineH;ty=y+Math.max(14,(h-legacyTotal)/2);}
-   lines.forEach(function(line){ctx.fillText(line,tx,ty);if(fieldStyle&&fieldStyle.textDecoration==='underline'){var lw=ctx.measureText(line).width,ux=align==='right'?tx-lw:align==='center'?tx-lw/2:tx;ctx.beginPath();ctx.moveTo(ux,ty+lineH*.9);ctx.lineTo(ux+lw,ty+lineH*.9);ctx.lineWidth=Math.max(1,size/16);ctx.strokeStyle=fieldStyle.color||'#fff';ctx.stroke();}ty+=lineH;});
+   lines.forEach(function(line){drawShare3DText(ctx,line,tx,ty,ctx.fillStyle,Math.max(1.5,size*.045));if(fieldStyle&&fieldStyle.textDecoration==='underline'){var lw=ctx.measureText(line).width,ux=align==='right'?tx-lw:align==='center'?tx-lw/2:tx;ctx.beginPath();ctx.moveTo(ux,ty+lineH*.9);ctx.lineTo(ux+lw,ty+lineH*.9);ctx.lineWidth=Math.max(1,size/16);ctx.strokeStyle=fieldStyle.color||'#fff';ctx.stroke();}ty+=lineH;});
    ctx.restore();drawSharePurple3DBorder(ctx,x,y,w,h,pamphlet?7:5,26);if(pamphlet){ctx.font='900 28px Georgia,serif';ctx.fillStyle=pamphlet.accent;ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText(colour.template.indexOf('islamic')>=0?'۞':colour.template.indexOf('floral')>=0?'❀':colour.template.indexOf('nature')>=0?'❧':'✦',x+w/2,y+17);ctx.textBaseline='alphabetic';}
   }
   Promise.all([loadImage(coverData),loadImage(detailData),loadImage(extraData)]).then(function(images){
@@ -4805,7 +4819,7 @@ if(patternPanel)box.appendChild(patternPanel);
    ctx.fillStyle=mast;ctx.beginPath();ctx.roundRect(margin+90,margin+8,W-2*margin-180,112,28);ctx.fill();
    drawSharePurple3DBorder(ctx,margin+90,margin+8,W-2*margin-180,112,6,28);
    drawSharePurple3DBorder(ctx,margin+101,margin+19,W-2*margin-202,90,2,21);
-   ctx.fillStyle='#f7e8c5';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='900 45px Georgia, serif';ctx.fillText((language()==='english'?'MY DIARY':language()==='hindi'?'मेरी डायरी':'MERI DIARY'),W/2,margin+64);
+   ctx.fillStyle='#f7e8c5';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='900 45px Georgia, serif';drawShare3DText(ctx,(language()==='english'?'MY DIARY':language()==='hindi'?'मेरी डायरी':'MERI DIARY'),W/2,margin+64,'#f7e8c5',3);
    ctx.fillStyle='#d8bd83';ctx.font='22px Georgia, serif';ctx.fillText('✦',margin+132,margin+64);ctx.fillText('✦',W-margin-132,margin+64);
    ctx.restore();
    var y=margin+headerH;
@@ -4816,7 +4830,7 @@ if(patternPanel)box.appendChild(patternPanel);
    ctx.save();var foot=ctx.createLinearGradient(margin,H-margin-76,W-margin,H-margin-14);foot.addColorStop(0,'#3d263f');foot.addColorStop(1,'#65445c');
    ctx.fillStyle=foot;ctx.beginPath();ctx.roundRect(margin+125,H-margin-76,W-2*margin-250,62,20);ctx.fill();
    drawSharePurple3DBorder(ctx,margin+125,H-margin-76,W-2*margin-250,62,4,20);
-   ctx.fillStyle='#f7e8c5';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 26px Georgia, serif';ctx.fillText('My Diary',W/2,H-margin-45);
+   ctx.fillStyle='#f7e8c5';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 26px Georgia, serif';drawShare3DText(ctx,'My Diary',W/2,H-margin-45,'#f7e8c5',2.2);
    ctx.restore();
    function canvasPngBlob(){return new Promise(function(resolve,reject){
     function fallback(){try{var url=canvas.toDataURL('image/png');var raw=atob(url.split(',')[1]||'');var bytes=new Uint8Array(raw.length);for(var bi=0;bi<raw.length;bi++)bytes[bi]=raw.charCodeAt(bi);resolve(new Blob([bytes],{type:'image/png'}));}catch(err){reject(err);}}
