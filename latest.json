@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 669,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "d4c1069728d692021f78289695ebe4f226ec9702e9d23665a1f2d3fcb93c5548",
+  "webSha256": "1ab3a4dcbcd30ce4a904998c579dfd26e0f352e2aeb19aff1d71e473e5a5a85a",
   "webReleaseNotes": "Header clock width correction: keeps the compact 3D digital clock in the same header position, makes the clock panel responsive to the available header width, and reduces only the date line typography so “Saturday, 12 December 2026” stays fully visible without left/right clipping. Live India time, seconds, date text, and 3D styling remain. Header clock only; no APK or other Diary feature changed."
 }
