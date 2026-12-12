@@ -4093,7 +4093,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
    panel.__diaryApplyClockLayout=function(){
     apply('clock');
     if(!diaryClockLayoutObserver&&typeof window.ResizeObserver==='function'){
-     diaryClockLayoutObserver=new ResizeObserver(function(){apply('clock');});
+     diaryClockLayoutObserver=new window.ResizeObserver(function(){apply('clock');});
      diaryClockLayoutObserver.observe(head);
      diaryClockLayoutObserver.observe(diaryClockWrap);
     }
