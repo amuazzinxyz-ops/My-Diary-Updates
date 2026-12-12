@@ -4913,7 +4913,7 @@ if(patternPanel)box.appendChild(patternPanel);
   try{var cards=document.querySelectorAll('#diaryMyNotesList article.diary-my-note[data-diary-note-id]');for(var i=0;i<cards.length;i++)renderedIds.push(cards[i].getAttribute('data-diary-note-id'));}catch(e){}
   var report={at:new Date().toISOString(),writeOk:!!writeOk,beforeIds:beforeIds.slice(),storageIds:rawIds,renderedIds:renderedIds};
   try{localStorage.setItem(NOTE_SAVE_DIAGNOSTIC_KEY,JSON.stringify(report));}catch(e){}
-  if(status){status.textContent=writeOk?(isEdit?'Note Edit Save Ho Gaya.\n':'Note Save Ho Gaya.\n')+'Edit Karne Se Pehle Notes: '+beforeIds.length+' The\nStorage Mein Ab Notes: '+rawIds.length+' Hi Hain\nScreen Par Ab Notes: '+renderedIds.length+' Hain\n':t('storageSaveError');
+  if(status){status.textContent=writeOk?(isEdit?'Note Edit Save Ho Gaya.\nEdit Karne Se Pehle Notes: '+beforeIds.length+' The\nStorage Mein Ab Notes: '+rawIds.length+' Hi Hain\n':'Note Save Ho Gaya.\nSave Karne Se Pehle Notes : '+beforeIds.length+' The\nStorage Mein Ab Notes: '+rawIds.length+' Ho Gaye\n')+'Screen Par Ab Notes: '+renderedIds.length+' Hain\n':t('storageSaveError');
    var copy=el('button',{type:'button',class:'secondary'},'Report Copy Karein');copy.style.margin='6px 0 0 6px';copy.addEventListener('click',function(){var value='';try{value=localStorage.getItem(NOTE_SAVE_DIAGNOSTIC_KEY)||JSON.stringify(report);}catch(e){value=JSON.stringify(report);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(value).then(function(){status.setAttribute('data-diagnostic-copy','copied');},function(){window.prompt('Jaanch report copy karein',value);});}else{window.prompt('Jaanch report copy karein',value);}});status.appendChild(copy);
   }
  }
