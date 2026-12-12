@@ -1,3 +1,15 @@
+# My Diary — New Note Save Verification Popup Wording — Web Update 664 — Check for Update PASS + Phone Test PASS — 2026-12-12
+
+- User explicitly confirmed **Check for Update PASS** and **Phone Test PASS** for Web Update **664** on 2026-12-12.
+- User requested a clearer success report for creating a **new note**. The new-note branch now displays: `Note Save Ho Gaya.`, `Save Karne Se Pehle Notes : N The`, `Storage Mein Ab Notes: N Ho Gaye`, and `Screen Par Ab Notes: N Hain`, followed by the existing `Report Copy Karein` action.
+- The existing **old-note edit** wording remains unchanged: `Note Edit Save Ho Gaya.`, `Edit Karne Se Pehle Notes: N The`, `Storage Mein Ab Notes: N Hi Hain`, and `Screen Par Ab Notes: N Hain`. The report-copy action and save-failure behavior remain unchanged.
+- Safety backup branch: `backup/pre-new-note-save-wording-web663-2026-12-12`. Feature branch: `fix/new-note-save-wording-web664-2026-12-12`. PR #803 merged to Main as `3804a52360dd19827a7a2129475ec09752b90e20`; feature change was limited to `web-source/index.html` (1 addition, 1 deletion).
+- Web-only publisher workflow #972 / run `48920290606` completed **SUCCESS**. Post-publish verification confirmed `web-source/index.html` and `diary-web/index.html` are byte-identical at Git blob SHA `871998d11d1dac95fdb2bd6a0518dd4cbabdbcb4`. Live `latest.json` advertises **Web Update 664** with web SHA-256 `cf0f8befd455f304d7d65332f4afcd4a2b9e731787e0694ab9f2a32fa9e319db`.
+- APK remains My Diary **1.0.233 / versionCode 232**, SHA-256 `75e16b1665fa98e11543ac7447b0d8dd1a25c22bc1cbc4a659b09ecea9fe2245`; no APK build, signing, or release was performed. No native code, saved data, PINs, unrelated Diary features, or MUAZZIN files were changed.
+- **Check for Update: PASS — user confirmed on 2026-12-12. Phone Test: PASS — user confirmed on 2026-12-12.** This records the user's explicit confirmation; no additional device observations are inferred.
+
+---
+
 # My Diary — Backup Success Popup Wording — Web Update 662 — Check for Update PASS + Phone Test PASS — 2026-12-12
 
 - User requested changing the existing Roman Hindi backup success popup from **“Backup taiyar hai.”** to **“Backup Mobile Me Save Ho Gaya”**.
