@@ -7,8 +7,8 @@
   "sha256": "75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245",
   "releaseNotes": "My Diary 1.0.233: update over My Diary 1.0.232 / Web Update 659. Includes the exact current approved cumulative Diary web bundle through Web Update 659; rolled-back web changes are excluded. Preserves the existing native Smart Reminder schedules, widgets, app package identity, signing certificate, PINs, notes, photos, and saved data.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 677,
+  "webVersion": 678,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "418d068b77737b87be511351b7caddbb4bb4d53334b38c7fdbe363ab1e79e54c",
-  "webReleaseNotes": "Button Set Karein: when the Diary is reopened after saving a moved Clock, the invisible layout spacer is now measured after the header is attached to the page. This keeps the full heading background at its proper height and the Clock aligned inside it. Saved Clock position and size, Me and × controls, and all other Diary features remain unchanged. Web-only update; no APK/native change."
+  "webReleaseNotes": "Button Set Karein: fixed the saved Clock heading-height issue on reopen. The Clock spacer is now measured on the next frame after the Diary overlay is opened and visible, not while the overlay is still hidden. The full heading background stays at its proper height and the Clock remains aligned at its saved position. Clock size, saved coordinates, Me and × controls, and all other Diary features remain unchanged. Web-only update; no APK/native change."
 }
