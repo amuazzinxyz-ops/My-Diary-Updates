@@ -4224,7 +4224,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
   list.style.display='none';
   var allNotesCloseBtn=el('button',{id:'diaryMyNotesAllNotesClose',type:'button','aria-label':'Band Karein'},'✕ Band Karein');allNotesCloseBtn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();list.__diaryAllNotesFullscreen=false;list.style.display='none';allNotesBtn.setAttribute('aria-expanded','false');allNotesBtn.style.display='';if(allNotesCloseBtn.parentNode)allNotesCloseBtn.parentNode.removeChild(allNotesCloseBtn);body.appendChild(list);setDiaryAllNotesFullscreen(false);});allNotesBtn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();showingTrash=false;showingFavouriteNotes=false;if(list.parentNode!==body)body.appendChild(list);allNotesBtn.style.display='';trashBtn.setAttribute('aria-expanded','false');var opening=list.style.display==='none';list.style.display=opening?'':'none';allNotesBtn.setAttribute('aria-expanded',opening?'true':'false');if(opening){list.__diaryAllNotesFullscreen=true;setDiaryAllNotesFullscreen(true);allNotesBtn.style.display='none';if(search.parentNode===body)body.insertBefore(allNotesCloseBtn,search);if(search.parentNode===body)body.insertBefore(list,search.nextSibling);renderList();}else{list.__diaryAllNotesFullscreen=false;setDiaryAllNotesFullscreen(false);if(allNotesCloseBtn.parentNode)allNotesCloseBtn.parentNode.removeChild(allNotesCloseBtn);allNotesBtn.style.display='';body.appendChild(list);}});
   body.appendChild(search);body.appendChild(tools);body.appendChild(editor);coverFormatControls.refresh();detailFormatControls.refresh();body.appendChild(status);body.appendChild(backup);body.appendChild(allNotesBtn);body.appendChild(list);
-  panel.appendChild(head);panel.appendChild(body);ov.appendChild(panel);document.body.appendChild(ov);window.requestAnimationFrame(function(){if(panel.__diaryApplyClockLayout)panel.__diaryApplyClockLayout();});setupDiaryStatusPopup(status,ov);
+  panel.appendChild(head);panel.appendChild(body);ov.appendChild(panel);document.body.appendChild(ov);setupDiaryStatusPopup(status,ov);
   applyDiaryFont();
   close.addEventListener('click',closeOverlay);
   ov.addEventListener('click',function(e){if(e.target===ov)closeOverlay();if(!meWrap.contains(e.target)&&!mePanel.contains(e.target)&&!worldClockModal.contains(e.target)&&!widgetSettingsModal.contains(e.target)&&!mePanel.hidden){if(panel.__diaryResetHeaderButtonMoveMode)panel.__diaryResetHeaderButtonMoveMode();mePanel.hidden=true;meBtn.setAttribute('aria-expanded','false');panel.classList.remove('diary-me-menu-open');}});
@@ -5630,9 +5630,17 @@ if(patternPanel)box.appendChild(patternPanel);
    openOverlay();
   }catch(error){try{openOverlay();}catch(ignore){}}
  };
+ function refreshDiaryClockSpacerAfterOpen(overlay){
+  if(!overlay)return;
+  window.requestAnimationFrame(function(){
+   if(!overlay.classList.contains('open'))return;
+   var activePanel=document.getElementById('diaryMyNotesPanel');
+   if(activePanel&&activePanel.__diaryApplyClockLayout)activePanel.__diaryApplyClockLayout();
+  });
+ }
  function openDiaryPanel(){
   makeOverlay();var ov=document.getElementById('diaryMyNotesOverlay');
-  ov.classList.add('open');ov.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+  ov.classList.add('open');ov.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';refreshDiaryClockSpacerAfterOpen(ov);
   if(!diaryOverlayHistoryOpen){try{history.pushState({diaryOverlay:true},'',location.pathname+location.search+'#diary');diaryOverlayHistoryOpen=true;}catch(e){}}
   showingTrash=false;showingFavouriteNotes=false;var allBtn=document.getElementById('diaryMyNotesAllNotes');if(allBtn)allBtn.style.display='';var trashBtn=document.getElementById('diaryMyNotesTrash');if(trashBtn)trashBtn.setAttribute('aria-expanded','false');refreshLabels();newNote();renderList();
   document.getElementById('diaryMyNotesSearch').focus();
@@ -5641,7 +5649,7 @@ if(patternPanel)box.appendChild(patternPanel);
   var currentOverlay=document.getElementById('diaryMyNotesOverlay');if(!currentOverlay||currentOverlay.getAttribute('data-diary-startup-health-placeholder')==='true')makeOverlay();
   showingTrash=false;showingFavouriteNotes=true;
   var ov=document.getElementById('diaryMyNotesOverlay'),bodyEl=document.getElementById('diaryMyNotesBody'),list=document.getElementById('diaryMyNotesList'),allBtn=document.getElementById('diaryMyNotesAllNotes'),search=document.getElementById('diaryMyNotesSearch'),filterEl=document.getElementById('diaryMyNotesCategoryFilter'),trashBtn=document.getElementById('diaryMyNotesTrash');
-  if(ov){ov.classList.add('open');ov.setAttribute('aria-hidden','false');}
+  if(ov){ov.classList.add('open');ov.setAttribute('aria-hidden','false');refreshDiaryClockSpacerAfterOpen(ov);}
   document.body.style.overflow='hidden';
   if(list&&bodyEl&&list.parentNode!==bodyEl)bodyEl.appendChild(list);
   if(search)search.value='';
