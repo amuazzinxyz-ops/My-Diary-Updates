@@ -1,3 +1,16 @@
+# My Diary — Deleted Notes Bulk-Delete Button Wording — Web Update 683 — Phone Test Pending — 2026-12-13
+
+- User requested this exact text-only change in **🗑️ Delete Ki Huwi Note**: old button label **Chune hue hamesha ke liye mitaayein**; new button label **Hamesha Ke Liye Hataayein**.
+- Implemented only the bulk-delete button wording. Long-press selection, tap-to-toggle, selected-count toolbar, confirmation, bulk-delete behavior, individual Restore/Delete Forever, note preview, expiry, and PIN-locked preview were not changed.
+- Backup branch: `backup/pre-trash-button-label-web683-2026-12-13`. Feature branch: `fix/trash-button-label-web683-2026-12-13`. PR #836 merged to Main as `e9c9d48f3bd8d914dc6bfa719ea5f3ae1ebb3e61`.
+- Only `web-source/index.html`, `diary-web/index.html`, and `latest.json` changed. Main source and mirror were re-fetched and have identical Git blob SHA `46197effc516a44f7c179fcc0bee2b89c17854bc`. Old wording is absent; new wording occurs once in the bulk-delete button.
+- Main `latest.json` advertises Web Update **683**, web SHA-256 `4a8613864de61c84a1e59fba172343361a366b2746ec61fcff47ec6f4d029d61`. APK remains **1.0.233 / versionCode 232**, package `com.personal.diaryapp`; no APK build/change.
+- Repository verification: both mirrors match, manifest version and SHA match the edited bundle, and no push workflow run was returned for the merge commit. Do not claim publisher workflow PASS.
+- **Phone Check for Update / Phone Test: PENDING user confirmation.** Do not mark PASS until the user tests and confirms.
+- Web-only wording change. No selection/deletion logic, PIN, active notes, photos, saved data, native Android code, unrelated Diary features, or MUAZZIN changes.
+
+---
+
 # My Diary — Deleted Notes Long-Press Multi-Select — Web Update 682 — Check for Update PASS + Phone Test PASS — 2026-12-13
 
 - User approved adding multi-select to **🗑️ Delete Ki Huwi Note**. A 550ms long-press anywhere on a deleted-note card (excluding its individual Restore/Delete action buttons) enters selection mode and selects the held note. Pointer movement cancels the hold so normal scrolling remains usable.
