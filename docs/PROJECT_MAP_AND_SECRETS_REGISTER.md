@@ -3034,3 +3034,16 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - Web publisher workflow #1002 / run `49008963850` completed **SUCCESS**. Main `latest.json` advertises Web Update **678**, SHA-256 `418d068b77737b87be511351b7caddbb4bb4d53334b38c7fdbe363ab1e79e54c`. Main `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `7e60d97631cb888c8b5be22158c3e2c0ee27f87e`).
 - APK remains **My Diary 1.0.233 / versionCode 232**, SHA-256 `75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. Web-only change; no APK/native build or release. My Diary only; MUAZZIN untouched.
 - **Check for Update: PENDING — user confirmation required. Phone Test: PENDING — user must confirm that after saving a moved Clock and fully closing/reopening Diary, the heading background remains full-size and the Clock stays fully inside it at its saved position. Also confirm Clock size and Me/× controls remain normal. Do not mark PASS until confirmed.**
+
+
+
+# Button Set Karein — Saved Clock Keeps Full Diary Heading After Reopen — Web Update 679 — Check for Update PASS / Phone Test PASS — 2026-12-13
+
+- User confirmed on 2026-12-13: **Check for Update: PASS** and **Phone Test: PASS** for the latest Clock correction.
+- The correction addresses the saved Clock spacer measurement after Diary opens: the spacer is remeasured after the Diary overlay is visibly open and its layout has settled, preserving the full Diary heading background and the Clock's saved position when Diary is closed and reopened.
+- Main `latest.json` was checked live and advertises **Web Update 679**. Web SHA-256: `8b8ea0ff512fefa9810f655956972f0de21901333aad6261159632329b02e7b4`.
+- Main `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `3697841c76096c294a9bba05a121bf6061ff3af0`).
+- Web-only publisher workflow #1004 / run `49010134265` completed **SUCCESS** on 2026-12-12. The published update is Web 679, titled “Clock spacer correction”.
+- APK remains **My Diary 1.0.233 / versionCode 232**, SHA-256 `75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. No APK build, native Android change, or release was performed.
+- **Check for Update: PASS — user confirmed 2026-12-13. Phone Test: PASS — user confirmed 2026-12-13.**
+- Register-only documentation update. My Diary only; MUAZZIN untouched.
