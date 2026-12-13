@@ -1,3 +1,16 @@
+# My Diary — My Documents & My Memories Open/Download Buttons Match Edit/Favourite/Delete — Web Update 687 — Device Test Pending — 2026-12-13
+
+- User approved the exact layout in both **📁 My Documents** and **📒 My Memories**: **Kholein/Open** sits directly above **Edit**; **Download** (where the existing saved-image Download action is available) sits directly above **Hataayein**; **Favourite** remains centered between the two columns.
+- Reused the existing Edit/Favourite/Hataayein button styling and moved the existing Open/Download controls into the same action grid. Existing open handlers, document/image viewer behavior, Download/save handlers, status messages, and image preview click behavior are preserved. No new Download action was added for non-image files.
+- Only the mirrored web UI files were changed: `web-source/index.html` and `diary-web/index.html`. Both were re-fetched from Main and are byte-identical at Git blob SHA `004e3d422afe4269c3a6222d892aa15e6bba7ade`.
+- Web bundle UTF-8 SHA-256 independently calculated and rechecked: `a8d43bb1b4eba150ed85d75e96cb8e37bfd27c2aa07fe9ef5b7f11e37d6509ab`. Main `latest.json` now advertises **Web Update 687** with the same checksum and matching release notes.
+- Safety backup branch: `backup/pre-documents-memories-action-layout-web687-2026-12-13`. Feature branch: `fix/documents-memories-open-download-layout-web687-2026-12-13`. PR #849 merged to Main as `b21b562061c0ee1e3d8f8fe1d44c0ab8242d0dd2`.
+- Static source checks confirmed the Open and Download controls are placed in the shared action container in the intended order, the old separate action rows are removed, and the source/mirror/feed checksum match. No GitHub Actions workflow run was returned for the merge commit in this check; do not claim publisher-workflow PASS.
+- APK remains My Diary **1.0.233 / versionCode 232**, package `com.personal.diaryapp`; no APK built or changed. PINs, saved notes, photos, documents, memories, user data, native Android code, and unrelated Diary features were not intentionally changed. MUAZZIN untouched.
+- **Check for Update: pending user confirmation. Phone Test: pending user confirmation.** Ask the user to check both sections on the phone, confirm the Open/Edit and Download/Delete vertical alignment, then test Open and Download actions.
+
+---
+
 # My Diary — Private Locker Wapas Button Matches My Udhaar Hisab — Web Update 686 — Check for Update PASS / Phone Test PASS — 2026-12-13
 
 - User confirmed on 2026-12-13: **Check for Update: PASS** and **Phone Test: PASS** for Web Update **686**.
