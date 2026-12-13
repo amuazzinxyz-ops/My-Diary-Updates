@@ -6,7 +6,7 @@
 - Feature PR #839 merged as `52439c286c3aafab0286c3230f6a287e2e3a11b3`. Source and mirror are byte-identical at blob SHA `ff19c2ef085976c534b4b277bbdebeaad8180e2c`; exact old text count is 0 in both.
 - Web bundle SHA-256: `0c919baf5dc6d6c9a70ddbf03b33d1e56caea51495340b4e224c02ace350cb4e`. Publisher workflow run `49104517803` completed SUCCESS and repaired the manifest checksum. Manifest version is separately advanced to Web 684 in this release record.
 - APK remains My Diary `1.0.233` / versionCode `232`, package `com.personal.diaryapp`; no APK build or native changes. No notes, photos, PINs, or saved data changed. MUAZZIN untouched.
-- **Publisher/source/mirror/checksum: PASS. Check for Update and Phone Test: pending user confirmation.**
+- **Check for Update: PASS (user-confirmed). Phone Test: PASS (user-confirmed). Publisher/source/mirror/checksum: PASS.**
 # My Diary — Web 683 Re-applied from Web 682 — Deleted Notes Button Label — Publisher PASS / Phone Test Pending — 2026-12-13
 
 - User clarified the intended sequence: restore the exact user-confirmed Web 682 baseline first, then apply only the requested button-label change as Web 683.
