@@ -1,3 +1,17 @@
+# My Diary — World Clock Wapas Button Matches My Udhaar Hisab — Web Update 685 — Verification Pending — 2026-12-13
+
+- User approved matching the **🌍 World Clock** Wapas button to the existing **🤝 My Udhaar Hisab** Wapas button.
+- Changed only the World Clock Wapas button appearance: purple border, pale purple gradient background, rounded corners, compact 54px minimum width, 40px minimum height, matching padding and typography. Kept its existing header-grid position. Added a specific purple text-color exception so the World Clock modal's black-text rule does not override the button.
+- No changes to My Udhaar Hisab, other buttons, World Clock search/city/time logic, PIN, notes, photos, saved data, native Android code, or MUAZZIN.
+- Safety backup branch created before the edit: `backup/pre-world-clock-back-button-match-2026-12-13`.
+- Feature PR #843 merged to Main as `51cffbe2255e64c3e18c59af09b84f14adb85ff9`.
+- Main `web-source/index.html` and `diary-web/index.html` are byte-identical at Git blob SHA `1b69cc53c4d7403448ca1e9405bde338e6f487f9`. Old gold button style is absent; matching purple style and purple text exception are present in both.
+- Web bundle SHA-256: `ea97efdd2d8f2791b3e2956bd4f3f15820e2ab517ebb51ff6de08b37d8d6ef52`. Main `latest.json` is advanced to Web Update **685**; APK identity remains My Diary **1.0.233 / versionCode 232**, package `com.personal.diaryapp`.
+- Publisher workflow result: not yet available/verified. **Check for Update: pending user confirmation. Phone Test: pending user confirmation.** Do not mark PASS until confirmed.
+- No APK built or changed. MUAZZIN untouched.
+
+---
+
 # My Diary — World Clock Search Hint Removed — Web Update 684 — Check for Update PASS + Phone Test PASS — 2026-12-13
 
 - User requested removal of exactly this Roman Hindi World Clock search hint: **“Shehar, country ya uske doosre naam se search karein”**.
