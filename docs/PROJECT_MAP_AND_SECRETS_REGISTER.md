@@ -1,3 +1,15 @@
+# My Diary — Home Screen Widget Settings Wapas Button — Web Update 690 — Device Test Pending — 2026-12-13
+
+- User requested that the **🏠 Home Screen Widget Settings** heading row remove the right-side **✕** and instead show a left-side **Wapas** button matching the existing **🤝 My Udhaar Hisab** back-button styling, with the heading shifted slightly to the right.
+- Implemented only this header change: left-side **← Wapas** uses the existing Diary back-button class and matching purple border/gradient, dimensions and typography; the heading follows it with a small left gap. Wapas hides the Widget Settings modal and returns to the existing Me menu, preserving the former close action.
+- Widget option checkboxes, text-size choices, Save Settings, Add to Home Screen, settings storage/handlers, other Diary features, native Android, APK, PINs, notes/photos/data, and MUAZZIN were not changed.
+- Safety backup branch: `backup/pre-widget-settings-back-button-web690-2026-12-13`. Feature branch: `fix/widget-settings-back-button-web690-2026-12-13`. PR #852 merged to Main as `d54810cc74078f3c77cd4c4a59a91a833d455e23`.
+- Main `web-source/index.html` and `diary-web/index.html` are byte-identical at Git blob SHA `f1d97fe76477f10d1627bf51d2fb90c11fadbdb8`. Independently calculated UTF-8 SHA-256: `077ced19b8ab15f5193bb938a55be61b041e5177ebab98c32e68f49ae70265a3`. Main `latest.json` advertises Web Update **690** with this exact checksum. Static source checks confirm the old ✕ control/reference is absent, the Wapas control is present and wired to the prior close behavior, and source/mirror match.
+- No publisher workflow run was returned for the merge commit; publisher-workflow PASS is not claimed. No separate JavaScript/Android build or APK build was run.
+- APK remains My Diary **1.0.233 / versionCode 232**, package `com.personal.diaryapp`. **Check for Update: pending user confirmation. Phone Test: pending user confirmation.** Do not mark PASS until the user confirms both on the phone.
+
+---
+
 # My Diary — My Memories Edit/Favourite/Hataayein Button Text Colour Restored — Web Update 689 — Check for Update PASS — Phone Test PASS — 2026-12-13
 
 - User reported that the **Edit, Favourite, and Hataayein** button labels in **📒 My Memories** had turned black; requested their previous colours back. Root cause: the My Memories saved-card rule applies black text to every descendant, including action buttons.
