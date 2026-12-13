@@ -7,8 +7,8 @@
   "sha256": "75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245",
   "releaseNotes": "My Diary 1.0.233: update over My Diary 1.0.232 / Web Update 659. Includes the exact current approved cumulative Diary web bundle through Web Update 659; rolled-back web changes are excluded. Preserves the existing native Smart Reminder schedules, widgets, app package identity, signing certificate, PINs, notes, photos, and saved data.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 681,
+  "webVersion": 682,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "3aeb0a13b2acbf86ceecec9060ef2c55b144f77cef0bb05c75feecc1e819bc6b",
-  "webReleaseNotes": "Button Set Karein — Position mode now shows the yellow dashed outline only on the selected Me, ×, or Clock control. The other two controls remain unoutlined. Existing selected-control drag/touch-action, size, Save/Reset, and Clock behavior are preserved. Web-only."
+  "webReleaseNotes": "🗑️ Delete Ki Huwi Note: long-press a deleted note to open a Select option. The note is selected only after tapping Select. Then tap other notes to select or deselect them and permanently delete the selected notes together. Normal tap still opens note details; individual Restore and Delete Forever remain available. Web-only; APK unchanged."
 }
