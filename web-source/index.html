@@ -325,6 +325,8 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
 #diaryHeaderButtonLayoutActions button{min-width:0;padding:7px 3px;font-size:11px}
 #diaryMyNotesPanel.diary-header-buttons-editing #diaryMyNotesHead{overflow:visible!important}
 #diaryMyNotesPanel.diary-header-buttons-editing #diaryDiaryMeBtn,#diaryMyNotesPanel.diary-header-buttons-editing #diaryMyNotesClose,#diaryMyNotesPanel.diary-header-buttons-editing #diaryMyNotesDigitalClock{outline:2px dashed #ffcf40;outline-offset:3px;touch-action:none;cursor:move}
+/* The Clock has an inline default outline; override it only while Position mode is active. */
+#diaryMyNotesPanel.diary-header-buttons-editing #diaryMyNotesDigitalClock{outline:2px dashed #ffcf40!important;outline-offset:3px!important}
 .dark #diaryHeaderButtonLayoutEditor{background:#263a2b;color:#f5e9c4;border-color:#a98b3f}
 .dark #diaryHeaderButtonLayoutOpen,#diaryHeaderButtonLayoutEditor button,#diaryHeaderButtonLayoutEditor select{background:linear-gradient(145deg,#314b39,#243c2d);color:#fff0c4;border-color:#927638}
 </style>
