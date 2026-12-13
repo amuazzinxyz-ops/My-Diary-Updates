@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 686,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "0147c3895716d890deff0d9b61c417760dc21ff62d3eff092de2f8f492ada051",
+  "webSha256": "a8d43bb1b4eba150ed85d75e96cb8e37bfd27c2aa07fe9ef5b7f11e37d6509ab",
   "webReleaseNotes": "Private Locker: changed only the Wapas button appearance to match the existing My Udhaar Hisab Wapas button (purple border/background, rounded corners, compact sizing and typography). Existing position and all PIN/locker behavior preserved. Web-only; APK unchanged."
 }
