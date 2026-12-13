@@ -7,8 +7,8 @@
   "sha256": "75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245",
   "releaseNotes": "My Diary 1.0.233: update over My Diary 1.0.232 / Web Update 659. Includes the exact current approved cumulative Diary web bundle through Web Update 659; rolled-back web changes are excluded. Preserves the existing native Smart Reminder schedules, widgets, app package identity, signing certificate, PINs, notes, photos, and saved data.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 689,
+  "webVersion": 690,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "e00d04aac40921b98d1a8a62ff335e85bc0418b7537cfef28ac43991b99a095c",
-  "webReleaseNotes": "My Memories action-button text colour correction: restore the original Edit, Favourite, and Hataayein label colours while keeping saved-card text black. Selected Favourite retains its original dark-gold text. Web-only; APK unchanged."
+  "webSha256": "222dc54bc31d331facc3ae05e74a8e2d7f342a0b7f8eb4359150ca2d364e4199",
+  "webReleaseNotes": "Home Screen Widget Settings header: replace the right-side close (✕) with a left-side Wapas button matching My Udhaar Hisab; shift the heading slightly right. Widget settings and actions unchanged."
 }
