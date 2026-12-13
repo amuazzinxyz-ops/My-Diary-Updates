@@ -1,3 +1,16 @@
+# My Diary — Web 681 Rollback — Check for Update PASS + Phone Test PASS — 2026-12-13
+
+- User confirmed after restoring the approved Web 681 bundle: **Check for Update: PASS** and **Phone Test: PASS**.
+- Web 681 remains the only active web update in `latest.json`; no later web version was created.
+- Re-verified live update feed: `webVersion: 681`; advertised web SHA-256: `d1a83ba57d8ba4ce27bc37b6b607d0522995901e1ef4d3a6f2e8172e17e5a3e5`.
+- Re-verified `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `f7ea3f73b48203e94c3b882aee7e95a0594aec59`).
+- Web-only publisher workflow run `49088198756` completed successfully.
+- Safety backup remains `backup/pre-rollback-web681-2026-12-13`; Web 682–684 commits remain in recovery history but are withdrawn from the active update feed.
+- APK remains My Diary `1.0.233`, versionCode `232`; no APK build or change. No PIN, notes, photos, saved data, native code, or MUAZZIN changes.
+- **Final status for restored Web 681: Check for Update PASS; Phone Test PASS (user-confirmed).**
+
+---
+
 # My Diary — Rollback to Web Update 681 — Web 682–684 Withdrawn from Active Feed — 2026-12-13
 
 - User approved restoring **Web Update 681** as the only active/final web bundle because Web 681 is the last user-confirmed Check for Update PASS + Phone Test PASS. Web 681 is the selected-only yellow dashed outline in Button Set Karein.
