@@ -7,8 +7,8 @@
   "sha256": "75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245",
   "releaseNotes": "My Diary 1.0.233: update over My Diary 1.0.232 / Web Update 659. Includes the exact current approved cumulative Diary web bundle through Web Update 659; rolled-back web changes are excluded. Preserves the existing native Smart Reminder schedules, widgets, app package identity, signing certificate, PINs, notes, photos, and saved data.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 679,
+  "webVersion": 680,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "3220dfbaa51d128d97b09e1f1d583dca7c39fc2fc10216d48ebef36e0fe1ead4",
-  "webReleaseNotes": "Button Set Karein — Notes page Clock: keeps the saved Clock spacer synchronized with the live Diary heading using ResizeObserver and remeasures after the overlay layout settles across animation frames. This corrects the heading background shrinking and Clock dropping below its saved position after closing and reopening Diary. Existing Clock position/size, Me and × controls, notes, photos, PINs and other Diary features remain unchanged. Web-only; no APK/native change."
+  "webReleaseNotes": "Button Set Karein — Clock: show the same yellow dashed movement outline on the Clock that appears on the Me and × buttons while Position mode is active. The Clock's inline default outline is overridden only during Position mode. No change to Clock position/size behavior, heading layout, Me/× behavior, notes, photos, PINs, native APK, or other Diary functions. Web-only."
 }
