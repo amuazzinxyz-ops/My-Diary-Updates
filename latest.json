@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 683,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "4a8613864de61c84a1e59fba172343361a366b2746ec61fcff47ec6f4d029d61",
+  "webSha256": "0c919baf5dc6d6c9a70ddbf03b33d1e56caea51495340b4e224c02ace350cb4e",
   "webReleaseNotes": "Delete Ki Huwi Note: long-press a deleted-note card to enter multi-select (the held note is selected); tap other cards to select or deselect them, then permanently delete all selected notes together after confirmation. The bulk-delete button label is now “Hamesha Ke Liye Hataayein”. Normal tap still expands note details; individual Restore and Delete Forever remain available. Web-only; APK unchanged."
 }
