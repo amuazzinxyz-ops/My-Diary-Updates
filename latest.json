@@ -7,8 +7,8 @@
   "sha256": "75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245",
   "releaseNotes": "My Diary 1.0.233: update over My Diary 1.0.232 / Web Update 659. Includes the exact current approved cumulative Diary web bundle through Web Update 659; rolled-back web changes are excluded. Preserves the existing native Smart Reminder schedules, widgets, app package identity, signing certificate, PINs, notes, photos, and saved data.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 680,
+  "webVersion": 681,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "d1a83ba57d8ba4ce27bc37b6b607d0522995901e1ef4d3a6f2e8172e17e5a3e5",
-  "webReleaseNotes": "Button Set Karein — Clock: show the same yellow dashed movement outline on the Clock that appears on the Me and × buttons while Position mode is active. The Clock's inline default outline is overridden only during Position mode. No change to Clock position/size behavior, heading layout, Me/× behavior, notes, photos, PINs, native APK, or other Diary functions. Web-only."
+  "webReleaseNotes": "Button Set Karein — Position mode now shows the yellow dashed outline only on the selected Me, ×, or Clock control. The other two controls remain unoutlined. Existing selected-control drag/touch-action, size, Save/Reset, and Clock behavior are preserved. Web-only."
 }
