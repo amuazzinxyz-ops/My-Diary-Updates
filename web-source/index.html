@@ -5594,11 +5594,23 @@ if(patternPanel)box.appendChild(patternPanel);
    var forever=el('button',{type:'button',class:'diary-note-edit diary-note-delete'},t('deleteForever'));
    forever.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(!window.confirm(t('confirmDeleteForever')))return;var trash=readTrash();if(writeTrash(trash.filter(function(x){return x.id!==n.id}))) {delete selectedTrashIds[n.id];if(!Object.keys(selectedTrashIds).length)trashSelectionMode=false;renderList();}});
    actions.appendChild(restore);actions.appendChild(forever);details.appendChild(actions);
-   var longPressTimer=null;
+   var longPressTimer=null,longPressStartX=0,longPressStartY=0;
    function clearTrashLongPress(){if(longPressTimer!==null){clearTimeout(longPressTimer);longPressTimer=null;}}
    function isTrashActionTarget(target){return !!(target&&target.closest&&target.closest('.diary-trash-actions'));}
-   card.addEventListener('pointerdown',function(e){if(isTrashActionTarget(e.target)||(e.pointerType==='mouse'&&e.button!==0))return;clearTrashLongPress();longPressTimer=setTimeout(function(){longPressTimer=null;trashLongPressSuppressUntil=Date.now()+900;showTrashActionMenu(n,card);},550);});
-   ['pointerup','pointercancel','pointerleave'].forEach(function(type){card.addEventListener(type,clearTrashLongPress);});
+   function startTrashLongPress(e){
+    if(isTrashActionTarget(e.target)||(e.pointerType==='mouse'&&e.button!==0))return;
+    if(longPressTimer!==null)return;
+    var point=e.touches&&e.touches.length?e.touches[0]:e;
+    longPressStartX=Number(point.clientX)||0;longPressStartY=Number(point.clientY)||0;
+    longPressTimer=setTimeout(function(){longPressTimer=null;trashLongPressSuppressUntil=Date.now()+900;showTrashActionMenu(n,card);},550);
+   }
+   card.addEventListener('pointerdown',startTrashLongPress);
+   card.addEventListener('touchstart',startTrashLongPress,{passive:true});
+   card.addEventListener('pointerup',clearTrashLongPress);
+   card.addEventListener('touchend',clearTrashLongPress,{passive:true});
+   card.addEventListener('touchcancel',clearTrashLongPress,{passive:true});
+   card.addEventListener('pointermove',function(e){if(longPressTimer===null)return;if(Math.abs(e.clientX-longPressStartX)>12||Math.abs(e.clientY-longPressStartY)>12)clearTrashLongPress();});
+   card.addEventListener('touchmove',function(e){if(longPressTimer===null||!e.touches.length)return;var point=e.touches[0];if(Math.abs(point.clientX-longPressStartX)>12||Math.abs(point.clientY-longPressStartY)>12)clearTrashLongPress();},{passive:true});
    card.addEventListener('contextmenu',function(e){if(isTrashActionTarget(e.target))return;e.preventDefault();clearTrashLongPress();trashLongPressSuppressUntil=Date.now()+900;showTrashActionMenu(n,card);});
    toggle.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(Date.now()<trashLongPressSuppressUntil)return;if(trashSelectionMode){toggleTrashSelection(n.id);return;}var opening=details.hidden;details.hidden=!opening;card.classList.toggle('expanded',opening);toggle.setAttribute('aria-expanded',opening?'true':'false');});
    card.appendChild(toggle);card.appendChild(details);list.appendChild(card);
