@@ -5528,7 +5528,7 @@ if(patternPanel)box.appendChild(patternPanel);
    var toolbar=el('div',{class:'diary-trash-bulk-toolbar'});
    toolbar.style.cssText='position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px;padding:10px;border:1px solid #c9ddce;border-radius:12px;background:#f0f7f1;box-shadow:0 2px 7px rgba(31,72,44,.08);';
    toolbar.appendChild(el('strong',null,countSelected()+' select kiye'));
-   var bulk=el('button',{type:'button',class:'diary-note-edit diary-note-delete'},'Chune hue hamesha ke liye mitaayein');
+   var bulk=el('button',{type:'button',class:'diary-note-edit diary-note-delete'},'Hamesha Ke Liye Hataayein');
    bulk.style.cssText='flex:1 1 190px;min-height:40px;';bulk.disabled=countSelected()===0;
    bulk.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var ids=Object.keys(selected).filter(function(k){return !!selected[k]}).map(function(k){return k.slice(3)});if(!ids.length)return;if(!window.confirm('Kya chuni hui '+ids.length+' notes ko hamesha ke liye delete kar dein?'))return;var trash=readTrash(),keep=trash.filter(function(x){return ids.indexOf(String(x.id))===-1;});if(writeTrash(keep)){list.__trashSelectedIds=Object.create(null);list.__trashSelectionMode=false;renderList();}});
    var cancel=el('button',{type:'button',class:'diary-note-edit'},'✕ Radd Karein');
