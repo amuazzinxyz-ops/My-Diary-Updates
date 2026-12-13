@@ -1,3 +1,15 @@
+# My Diary — Rollback to Web Update 681 — Web 682–684 Withdrawn from Active Feed — 2026-12-13
+
+- User approved restoring **Web Update 681** as the only active/final web bundle because Web 681 is the last user-confirmed Check for Update PASS + Phone Test PASS. Web 681 is the selected-only yellow dashed outline in Button Set Karein.
+- Safety backup created before rollback: branch `backup/pre-rollback-web681-2026-12-13`, verified at pre-rollback Main commit `31c2d3abe43a97c9c154a360f0ad5c46b134c6d7`. This preserves the complete pre-rollback state, including the Web 682–684 files and history, for recovery/audit.
+- Restored `web-source/index.html` and `diary-web/index.html` to the exact Web 681 published bytes (Git blob SHA `f7ea3f73b48203e94c3b882aee7e95a0594aec59`); the two mirrors are byte-identical.
+- Restored `latest.json` to the Web 681 manifest: `webVersion: 681`, SHA-256 `d1a83ba57d8ba4ce27bc37b6b607d0522995901e1ef4d3a6f2e8172e17e5a3e5`, and the Web 681 release notes. APK identity remains My Diary `1.0.233`, versionCode `232`, package `com.personal.diaryapp`, APK SHA-256 `75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245`.
+- Web Updates **682, 683 and 684 are withdrawn from the active update feed**. Their commits and feature/backup branches are retained as audit/recovery history; they are not deleted destructively. The pre-rollback backup branch remains available.
+- The installed native updater checks the advertised web checksum against the installed HTML and downloads when they differ; restoring Web 681's checksum/content therefore requests the exact Web 681 bundle without changing the APK. This rollback does not claim a new phone test; the restored bytes are the same Web 681 build the user previously confirmed PASS.
+- No APK build, APK change, PIN/note/photo/data change, native code change, or MUAZZIN change. After rollback, verify Main `latest.json`, both HTML mirrors, checksum, and this register entry before declaring repository rollback complete.
+
+---
+
 # My Diary — Web 684 Update Delivery Failed on Phone — Native Updater Repair Required — 2026-12-13
 
 - Web Update **684** is present in live `latest.json` (web SHA-256 `eac3d563dc0dc7c04f22a26abd04bdcce5e4eecf2727d41d8c84b70e51d6c354`) and the publisher workflow #1017 / run `49086072389` completed successfully. This confirms repository publication only; it does **not** confirm phone installation.

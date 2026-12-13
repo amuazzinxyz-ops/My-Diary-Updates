@@ -1199,7 +1199,6 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
   return diaryPreparePromise;
  }
  var showingTrash=false;
- var selectedTrashIds=Object.create(null),trashSelectionMode=false,trashLongPressSuppressUntil=0,trashActionMenuOutsideHandler=null;
  var showingFavouriteNotes=false;
  var words={
   roman:{cancelSelection:'Chune se bahar',formatCoverHeading:'Naam ka design',formatTextHeading:'Likhai ka design',fontSizeLabel:'Likhai ka size',fontFamilyLabel:'Likhai ka font',boldLabel:'Mota',italicLabel:'Tirchha',underlineLabel:'Neeche lakeer',textColourLabel:'Likhai ka rang',deleteSelected:'Chune hue hataayein',attachedPhoto:'Diary ki lagi hui photo',button:'Meri Diary',sub:'Apne Notes Likhne Aur Search Karne Yaha Tap Kare',title:'Meri Diary',search:'Apne notes search karein…',newNote:'＋ Naya Note',noteTitle:'Note Ka Naam Likhein',noteBody:'Yahan Apni Note Likhein',save:'💾 Save Karein',clear:'Naya Note',allNotes:'📚 Sab Notes',fontSize:'Likhai ka size',diaryPin:'🔐 Diary PIN Tala',favouriteNameTitle:'Favourite Name (Secret)',favouriteNamePrompt:'Apna secret favourite naam likhein',favouriteNameSave:'Naam Save Karein',favouriteNameWrong:'Favourite Name galat hai. Dobara likhein.',favouriteNameRequired:'Pehle Diary PIN Tala mein Favourite Name set karein.',diaryLockSettings:'🔐 Set Diary Lock',diaryLockSwitch:'Diary Lock',diaryLockSwitchHint:'ON karne par 4 digit PIN set hoga aur Diary protected rahegi.',fingerprintSwitch:'Enable Fingerprint',fingerprintSwitchHint:'ON karne par phone ke fingerprint sensor se Diary khul sakegi.',fingerprintUnavailable:'Is phone par fingerprint sensor ya registered fingerprint available nahi hai.',fingerprintNeedLock:'Pehle Diary Lock ON karke PIN set karein.',fingerprintUnlock:'👆 Fingerprint se kholein',fingerprintCancelled:'Fingerprint cancel hua. PIN se khol sakte hain.',fingerprintFailed:'Fingerprint match nahi hua. Dobara koshish karein ya PIN daalein.',patternSwitch:'Pattern Lock',patternSwitchHint:'ON karne par 3×3 dots jod kar Diary khulegi.',patternSet:'Naya Pattern Banayein',patternConfirm:'Pattern Dobara Banayein',patternEnter:'Pattern se Diary kholein',patternHint:'Kam se kam 4 dots ko jod kar pattern banayein.',patternNeedDots:'Kam se kam 4 dots jodein.',patternMismatch:'Pattern match nahi hua. Dobara banayein.',patternWrong:'Pattern galat hai. Dobara koshish karein.',patternUsePin:'🔢 PIN se kholein',patternUsePattern:'🔵 Pattern se kholein',patternNeedLock:'Pehle Diary Lock ON karke PIN set karein.',lockSettingsTitle:'Diary Lock Settings',lockSettingsSaved:'Settings save ho gayi.',lockSettingsClose:'Band Karein',lockDiaryNow:'🔒 Diary Lock Karein',pinNote:'📌 Note Pin Karein',unpinNote:'📍 Note se Pin Hataayein',shareNote:'📤 Note Share Karein',addPhoto:'🖼️ Photo Lagayein',coverImage:'🖼️ Note ka Cover Photo',coverText:'Image par likhein…',detailImage:'🖼️ Tafseel ki Photo',detailText:'Details image par likhein…',removePhoto:'Photo Hataayein',photoTooLarge:'Photo chhoti nahi ho saki. Doosri photo chunein.',photoAdded:'Photo attach ho gayi.',diaryPinSet:'Diary PIN set ho gaya.',diaryPinWrong:'Diary PIN galat hai.',diaryPinNeed:'4 digit PIN zaroori hai.',diaryPinConfirm:'Diary PIN dobara daalein',diaryPinEnter:'Diary kholne ke liye PIN daalein',diaryUnlock:'🔓 Diary Kholein',diaryForgotPin:'❓ PIN Bhool Gaye?',diaryForgotConfirm:'Kya naya PIN bana kar purane PIN ki jagah rakh dein?',diaryLockOff:'🔓 Diary Lock Band Karein',diaryNoLock:'Diary Lock abhi set nahi hai.',diaryLockOffConfirm:'Kya Diary ka PIN Lock band karna hai?',diaryLockRemoved:'Diary Lock band ho gaya.',recentlyDeleted:'🗑️ Delete Ki Huwi Note',restoreItem:'↩️ Wapas Laayein',deleteForever:'Hamesha ke liye mitaayein',emptyTrash:'Haal hi mein hataaye gaye notes mein koi note nahi hai.',confirmRestore:'Kya is note ko wapas Diary mein laayein?',confirmDeleteForever:'Kya is note ko hamesha ke liye delete kar dein?',expiresIn:'30 din ke andar automatically delete hoga.',remove:'Note Hataayein',confirmDelete:'Kya is note ko delete karna hai?',empty:'Abhi koi note save nahi hai.',noMatch:'Is lafz se koi note nahi mila.',saved:'Note save ho gaya.',needText:'Pehle kuch likhein.',edit:'Kholein',editAction:'✏️ Badlein',deleteAction:'🗑️ Hataayein',date:'Note Badla gaya',category:'Note ki kism',export:'⬇ Backup Banayein',import:'⬆ Backup Wapas Laayein',favourite:'⭐ Pasandida',makeFavourite:'⭐ Favourite Karo',removeFavourite:'☆ Favourite Hataayein',copyAction:'📋 Nakal Karein',lockAction:'🔒 Tala Lagayein',unlockAction:'🔓 Tala Kholein',forgotPin:'❓ PIN Bhool Gaye?',lockOff:'🔓 Tala Band Karein',unlockSubmit:'Kholein',newPinShown:'Aapka naya PIN:',copyPin:'PIN Copy Karein',pinCopied:'PIN copy ho gaya.',pinPrompt:'4 ankon ka PIN daalein',pinSet:'Naya 4 ankon ka PIN banayein',pinConfirm:'PIN dobara daalein',pinWrong:'PIN galat hai.',pinMismatch:'PIN match nahi hua.',pinNeed:'4 digit PIN zaroori hai.',pinUnavailable:'Is browser mein PIN lock ki suvidha nahi hai.',recoveryPrompt:'Apna banaya hua recovery code daalein',recoveryPinPrompt:'Upar dikhaya gaya 4 ankon ka PIN daalein',recoveryVerify:'Tasdeeq Karein',recoverySet:'Apna recovery code banayein (kam se kam 4 characters)',recoveryConfirm:'Recovery code dobara daalein',recoveryNeed:'Recovery code kam se kam 4 characters ka hona chahiye.',recoveryMismatch:'Recovery code match nahi hua.',recoverySaved:'Aapka recovery code save ho gaya. Ise yaad rakhein.',recoveryTitle:'Apna recovery code sambhal kar rakhein. PIN bhoolne par isi se naya PIN banega:',recoveryWrong:'Recovery code galat hai.',autoLocked:'1 minute baad note khud lock ho gaya.',closeLabel:'Band karein',discardDraftConfirm:'Ab tak likha hua mita kar band karein?',categoryLabel:'Note ki Kism',allCategories:'Sabhi Kismein',catGeneral:'Aam',catPersonal:'Zaati',catDeeni:'Deeni',catWork:'Kaam',catImportant:'Zaroori',storageUnavailable:'Phone mein jagah istemal nahi ho pa rahi.',storageSaveError:'Phone ki jagah bhar gayi hai ya istemal nahi ho rahi. Note save nahi hua.',storageDeleteError:'Phone mein jagah istemal nahi ho pa rahi. Note delete nahi hua.',favouriteError:'Phone mein jagah istemal nahi ho pa rahi. Pasandida note badal nahi saka.',pinRecordMissing:'Is note ka PIN record nahi mila.',noPinLock:'Is note par PIN lock nahi hai.',pinSaveError:'Naya PIN save nahi ho saka.',pinCreateError:'Naya PIN banane mein dikkat hui.',recoveryCodePrompt:'Apna code daalein',lockOffConfirm:'Kya is note ka PIN lock band kar dein?',codeWrong:'Code galat hai. Apna code daalein.',codeVerifyError:'Code verify nahi ho saka.',pinPopupHeading:'Aapka naya PIN:',copyPinButton:'PIN Copy Karein',copyPinDone:'PIN Copy Ho Gaya ✓',copyPinFailed:'Copy nahi hua — PIN ko select karke copy karein',copyFailed:'Copy nahi ho saka.',backupReady:'Backup Mobile Me Save Ho Gaya',restoreCount:'notes wapas laaye gaye.',invalidBackup:'Backup file galat hai ya restore nahi ho saki.',okButton:'Theek hai',untitled:'Bina naam ka note',copyStatus:'Copy ho gaya.',categoryValue:function(v){return ({general:'Aam',personal:'Zaati',deeni:'Deeni',work:'Kaam',important:'Zaroori'})[v]||v;}},
@@ -5520,69 +5519,19 @@ if(patternPanel)box.appendChild(patternPanel);
   /* Re-apply selected size after every list rebuild. */
   applyDiaryFont();
  }
- function closeTrashActionMenu(){
-  if(trashActionMenuOutsideHandler){document.removeEventListener('pointerdown',trashActionMenuOutsideHandler,true);trashActionMenuOutsideHandler=null;}
-  var menu=document.getElementById('diaryTrashActionMenu');if(menu)menu.remove();
- }
- function showTrashActionMenu(n,card){
-  closeTrashActionMenu();if(!card||!card.getBoundingClientRect)return;
-  var panel=el('div',{id:'diaryTrashActionMenu',role:'menu','aria-label':'Deleted note actions'});
-  panel.style.cssText='position:fixed;z-index:10060;display:flex;align-items:center;gap:5px;box-sizing:border-box;max-width:calc(100vw - 16px);padding:6px;border:1px solid #d6ad42;border-radius:12px;background:linear-gradient(145deg,#fffdf5,#f1e8ff);box-shadow:0 7px 22px rgba(0,0,0,.28);';
-  var select=el('button',{type:'button',role:'menuitem'},language()==='english'?'Select':language()==='hindi'?'चुनें':'Select Karein');
-  select.style.cssText='min-height:40px;padding:8px 16px;border:0;border-radius:8px;background:linear-gradient(145deg,#fff,#eadcff);color:#3e285e;font-size:14px;font-weight:900;cursor:pointer;touch-action:manipulation;';
-  select.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();closeTrashActionMenu();toggleTrashSelection(n.id);});
-  var cancel=el('button',{type:'button',role:'menuitem'},t('cancelSelection'));
-  cancel.style.cssText='min-height:40px;padding:8px 12px;border:0;border-radius:8px;background:#f3f0f5;color:#574c60;font-size:13px;font-weight:800;cursor:pointer;touch-action:manipulation;';
-  cancel.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();closeTrashActionMenu();});
-  panel.appendChild(select);panel.appendChild(cancel);document.body.appendChild(panel);
-  var rect=card.getBoundingClientRect(),w=panel.offsetWidth||180,h=panel.offsetHeight||54;
-  var left=Math.max(8,Math.min(rect.left+(rect.width-w)/2,window.innerWidth-w-8));
-  var top=rect.bottom+6;if(top+h>window.innerHeight-8)top=rect.top-h-6;
-  panel.style.left=left+'px';panel.style.top=Math.max(8,Math.min(top,window.innerHeight-h-8))+'px';
-  trashActionMenuOutsideHandler=function(e){if(!panel.contains(e.target))closeTrashActionMenu();};
-  document.addEventListener('pointerdown',trashActionMenuOutsideHandler,true);
- }
- function toggleTrashSelection(id){
-  if(!trashSelectionMode)trashSelectionMode=true;
-  if(selectedTrashIds[id])delete selectedTrashIds[id];else selectedTrashIds[id]=true;
-  if(!Object.keys(selectedTrashIds).length)trashSelectionMode=false;
-  renderList();
- }
- function deleteSelectedTrashForever(){
-  var ids=Object.keys(selectedTrashIds);if(!ids.length)return;
-  if(!window.confirm(t('confirmDeleteForever')+' ('+ids.length+')'))return;
-  var trash=readTrash(),remaining=trash.filter(function(n){return !selectedTrashIds[n.id]});
-  if(!writeTrash(remaining)){var status=document.getElementById('diaryMyNotesStatus');if(status)status.textContent=t('storageDeleteError');return;}
-  selectedTrashIds=Object.create(null);trashSelectionMode=false;renderList();
- }
  function renderTrashList(list){
   var items=readTrash();
-  if(!items.length){selectedTrashIds=Object.create(null);trashSelectionMode=false;closeTrashActionMenu();list.appendChild(el('p',{class:'diary-my-note'},t('emptyTrash')));return;}
+  if(!items.length){list.appendChild(el('p',{class:'diary-my-note'},t('emptyTrash')));return;}
   items.sort(function(a,b){return (b.deletedAt||0)-(a.deletedAt||0)});
-  var selectedCount=Object.keys(selectedTrashIds).length;
-  if(trashSelectionMode&&selectedCount){
-   var toolbar=el('div',{class:'diary-trash-selection-toolbar'});
-   toolbar.style.cssText='display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px;margin:0 0 10px;border:1px solid #a77be5;border-radius:11px;background:linear-gradient(145deg,#fff,#f0e7ff);box-shadow:0 2px 0 #9a72d0;';
-   var count=el('strong',null,selectedCount+' '+(language()==='english'?'selected':language()==='hindi'?'चुने गए':'chune gaye'));
-   count.style.cssText='flex:1 1 auto;font-size:13px;font-weight:900;color:#3e285e;';
-   var deleteMany=el('button',{type:'button',class:'diary-note-edit diary-note-delete'},'🗑️ '+t('deleteSelected')+' ('+selectedCount+')');
-   deleteMany.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();deleteSelectedTrashForever();});
-   var cancel=el('button',{type:'button',class:'diary-note-edit'},t('cancelSelection'));
-   cancel.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();selectedTrashIds=Object.create(null);trashSelectionMode=false;renderList();});
-   toolbar.appendChild(count);toolbar.appendChild(deleteMany);toolbar.appendChild(cancel);list.appendChild(toolbar);
-  }
   items.forEach(function(n){
-   var isSelected=!!selectedTrashIds[n.id];
-   var card=el('article',{class:'diary-my-note diary-trash-note'+(isSelected?' diary-trash-selected':'')});
-   var body=String(n.body||'').trim(),savedTitle=String(n.title||'').trim();
+   var card=el('article',{class:'diary-my-note diary-trash-note'});
+   var body=String(n.body||'').trim();
+   var savedTitle=String(n.title||'').trim();
    var firstLine=body.split(/\r?\n/).map(function(line){return line.trim()}).filter(Boolean)[0]||'';
-   var visibleName=savedTitle||firstLine||t('untitled');if(visibleName.length>100)visibleName=visibleName.slice(0,97)+'…';
-   var toggle=el('button',{type:'button',class:'diary-trash-name','aria-expanded':'false'});
-   toggle.style.cssText='display:flex;align-items:center;gap:9px;width:100%;text-align:left;font:inherit;font-weight:800;color:inherit;background:transparent;border:0;padding:7px 2px;cursor:pointer;touch-action:pan-y;';
-   var marker=el('span',{class:'diary-trash-selection-marker','aria-hidden':'true'},isSelected?'☑':'☐');
-   marker.style.cssText='display:'+(trashSelectionMode?'inline-flex':'none')+';flex:0 0 23px;width:23px;align-items:center;justify-content:center;font-size:21px;font-weight:900;color:#6330b8;user-select:none;-webkit-user-select:none;';
-   var name=el('span',{class:'diary-trash-visible-name'},visibleName);name.style.cssText='min-width:0;flex:1 1 auto;text-align:left;';
-   toggle.appendChild(marker);toggle.appendChild(name);
+   var visibleName=savedTitle||firstLine||t('untitled');
+   if(visibleName.length>100)visibleName=visibleName.slice(0,97)+'…';
+   var toggle=el('button',{type:'button',class:'diary-trash-name','aria-expanded':'false'},visibleName);
+   toggle.style.cssText='display:block;width:100%;text-align:left;font:inherit;font-weight:800;color:inherit;background:transparent;border:0;padding:5px 2px;cursor:pointer;';
    var details=el('div',{class:'diary-trash-details'});details.hidden=true;
    if(n.pinLock){details.appendChild(el('div',{class:'diary-note-full'},'🔒 '+t('pinPrompt')));}
    else if(body){var preview=body.length>220?body.slice(0,217)+'…':body;details.appendChild(el('div',{class:'diary-note-full'},preview));}
@@ -5590,29 +5539,11 @@ if(patternPanel)box.appendChild(patternPanel);
    details.appendChild(el('small',null,t('expiresIn')+' '+left+' '+(language()==='hindi'?'दिन':language()==='english'?'days':'din')));
    var actions=el('div',{class:'diary-trash-actions'});actions.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-top:7px;';
    var restore=el('button',{type:'button',class:'diary-note-edit'},t('restoreItem'));
-   restore.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(!window.confirm(t('confirmRestore')))return;var trash=readTrash(),saved=read();if(saved.some(function(x){return x.id===n.id})){window.alert(t('storageUnavailable'));return;}saved.unshift(Object.assign({},n));delete saved[0].deletedAt;if(!write(saved))return;writeTrash(trash.filter(function(x){return x.id!==n.id}));delete selectedTrashIds[n.id];if(!Object.keys(selectedTrashIds).length)trashSelectionMode=false;renderList();});
+   restore.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(!window.confirm(t('confirmRestore')))return;var trash=readTrash(),saved=read();if(saved.some(function(x){return x.id===n.id})){window.alert(t('storageUnavailable'));return;}saved.unshift(Object.assign({},n));delete saved[0].deletedAt;if(!write(saved))return;writeTrash(trash.filter(function(x){return x.id!==n.id}));renderList();});
    var forever=el('button',{type:'button',class:'diary-note-edit diary-note-delete'},t('deleteForever'));
-   forever.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(!window.confirm(t('confirmDeleteForever')))return;var trash=readTrash();if(writeTrash(trash.filter(function(x){return x.id!==n.id}))) {delete selectedTrashIds[n.id];if(!Object.keys(selectedTrashIds).length)trashSelectionMode=false;renderList();}});
+   forever.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(!window.confirm(t('confirmDeleteForever')))return;var trash=readTrash();if(writeTrash(trash.filter(function(x){return x.id!==n.id})))renderList();});
    actions.appendChild(restore);actions.appendChild(forever);details.appendChild(actions);
-   var longPressTimer=null,longPressStartX=0,longPressStartY=0;
-   function clearTrashLongPress(){if(longPressTimer!==null){clearTimeout(longPressTimer);longPressTimer=null;}}
-   function isTrashActionTarget(target){return !!(target&&target.closest&&target.closest('.diary-trash-actions'));}
-   function startTrashLongPress(e){
-    if(isTrashActionTarget(e.target)||(e.pointerType==='mouse'&&e.button!==0))return;
-    if(longPressTimer!==null)return;
-    var point=e.touches&&e.touches.length?e.touches[0]:e;
-    longPressStartX=Number(point.clientX)||0;longPressStartY=Number(point.clientY)||0;
-    longPressTimer=setTimeout(function(){longPressTimer=null;trashLongPressSuppressUntil=Date.now()+900;showTrashActionMenu(n,card);},550);
-   }
-   card.addEventListener('pointerdown',startTrashLongPress);
-   card.addEventListener('touchstart',startTrashLongPress,{passive:true});
-   card.addEventListener('pointerup',clearTrashLongPress);
-   card.addEventListener('touchend',clearTrashLongPress,{passive:true});
-   card.addEventListener('touchcancel',clearTrashLongPress,{passive:true});
-   card.addEventListener('pointermove',function(e){if(longPressTimer===null)return;if(Math.abs(e.clientX-longPressStartX)>12||Math.abs(e.clientY-longPressStartY)>12)clearTrashLongPress();});
-   card.addEventListener('touchmove',function(e){if(longPressTimer===null||!e.touches.length)return;var point=e.touches[0];if(Math.abs(point.clientX-longPressStartX)>12||Math.abs(point.clientY-longPressStartY)>12)clearTrashLongPress();},{passive:true});
-   card.addEventListener('contextmenu',function(e){if(isTrashActionTarget(e.target))return;e.preventDefault();clearTrashLongPress();trashLongPressSuppressUntil=Date.now()+900;showTrashActionMenu(n,card);});
-   toggle.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(Date.now()<trashLongPressSuppressUntil)return;if(trashSelectionMode){toggleTrashSelection(n.id);return;}var opening=details.hidden;details.hidden=!opening;card.classList.toggle('expanded',opening);toggle.setAttribute('aria-expanded',opening?'true':'false');});
+   toggle.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var opening=details.hidden;details.hidden=!opening;card.classList.toggle('expanded',opening);toggle.setAttribute('aria-expanded',opening?'true':'false');});
    card.appendChild(toggle);card.appendChild(details);list.appendChild(card);
   });
  }
@@ -6456,12 +6387,6 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
 #diaryMyNotesHead{overflow:visible!important}
 #diaryMyNotesHead #diaryDiaryMePanel{left:12px!important;top:calc(100% + 8px)!important}
 @media(max-width:420px){#diaryMyNotesHead #diaryDiaryMePanel{left:9px!important}}
-</style>
-
-<style id="web682-trash-select-menu">
-/* Only Recently Deleted: show a long-press action menu first, then selection state. */
-#diaryMyNotesList .diary-trash-note.diary-trash-selected{border:2px solid #7540b8!important;background:linear-gradient(145deg,#f7f0ff,#e9dcff)!important;box-shadow:inset 0 1px 0 #fff,0 3px 0 #9a72d0!important}
-#diaryMyNotesList .diary-trash-selection-toolbar button{min-height:36px;padding:7px 10px;font-size:12px;font-weight:900}
 </style>
 </body>
 </html>
