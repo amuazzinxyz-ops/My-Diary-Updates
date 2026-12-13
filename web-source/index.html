@@ -5541,6 +5541,7 @@ if(patternPanel)box.appendChild(patternPanel);
   items.forEach(function(n){
    var key='id:'+String(n.id),isSelected=!!selected[key];
    var card=el('article',{class:'diary-my-note diary-trash-note'+(isSelected?' diary-trash-selected':'')});
+   if(isSelected){card.style.border='2px solid #c58b24';card.style.background='linear-gradient(145deg,#fffdf5 0%,#fff4d6 100%)';}
    var body=String(n.body||'').trim();
    var savedTitle=String(n.title||'').trim();
    var firstLine=body.split(/\r?\n/).map(function(line){return line.trim()}).filter(Boolean)[0]||'';
