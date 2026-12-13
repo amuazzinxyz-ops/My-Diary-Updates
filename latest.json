@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 690,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "e40b640024a78060590391f2206d266c3a9a518fe5bb7160b74ae13b3f13ade1",
+  "webSha256": "eda3c56a06b6e92d44d1a51103498aa8f22921abf4abc91e87e4210117c5828d",
   "webReleaseNotes": "Home Screen Widget Settings header: replace the right-side close (✕) with a left-side Wapas button matching My Udhaar Hisab; shift the heading slightly right. Widget settings and actions unchanged."
 }
