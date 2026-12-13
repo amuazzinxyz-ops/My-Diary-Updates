@@ -1,3 +1,17 @@
+# My Diary — Deleted Notes Long-Press Multi-Select — Web Update 682 — Phone Test Pending — 2026-12-13
+
+- User approved adding multi-select to **🗑️ Delete Ki Huwi Note**. A 550ms long-press anywhere on a deleted-note card (excluding its individual Restore/Delete action buttons) enters selection mode and selects the held note. Pointer movement cancels the hold so normal scrolling remains usable.
+- In selection mode, tapping another deleted-note card toggles its selection. A sticky toolbar shows the selected count, **Chune hue hamesha ke liye mitaayein**, and **Radd Karein**. Bulk deletion asks for confirmation and filters only the selected IDs from the trash store; it does not modify active Diary notes. Individual Restore and Delete Forever remain available.
+- Normal tap on the note title still expands/collapses the note preview. The existing 30-day expiry display and PIN-locked note preview behavior remain.
+- Safety backup branch: `backup/pre-trash-multiselect-web682-2026-12-13`. Feature branch: `fix/trash-longpress-multiselect-web682-2026-12-13`. PR #835 merged to Main as `d4fd841651605964008369097bec0c0eb48238e4`.
+- Only `web-source/index.html`, `diary-web/index.html`, and `latest.json` changed in the PR. Source and mirror re-fetched from Main are byte-identical at Git blob SHA `93bae972ec11b9967e571757d280bbd44e90fbb1`.
+- Main `latest.json` advertises Web Update **682**, web SHA-256 `7dd2c50e37b2ca3b0ad1eea2d4cee6f56537147f5f54812fdfeaf87b37052efa`, with release notes for deleted-note multi-select. Manifest retains APK My Diary **1.0.233 / versionCode 232**, package `com.personal.diaryapp`, APK SHA-256 `75e16b1665fa98e11543ac7447b0d8dd1a25c22bc1cbc4a659b09ecea9fe2245`.
+- Static checks: both HTML mirrors identical; inline JavaScript syntax parse passed; checked that long-press selection, tap-to-toggle, confirmed bulk deletion, individual Restore, individual Delete Forever, and exclusion of action buttons are present. No push workflow run was returned for the merge commit; do not claim publisher-workflow PASS.
+- Web-only. No APK build/change, native Android code, PIN, active notes, photos, unrelated Diary features, or MUAZZIN changes.
+- **Check for Update: pending user confirmation. Phone Test: pending user confirmation. Do not mark PASS until user confirms on the phone.**
+
+---
+
 # My Diary — Web 681 Rollback — Check for Update PASS + Phone Test PASS — 2026-12-13
 
 - User confirmed after restoring the approved Web 681 bundle: **Check for Update: PASS** and **Phone Test: PASS**.
