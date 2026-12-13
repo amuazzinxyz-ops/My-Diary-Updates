@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 681,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "d1a83ba57d8ba4ce27bc37b6b607d0522995901e1ef4d3a6f2e8172e17e5a3e5",
+  "webSha256": "da8b2cb345a0d86382be63e3c6b859ac75ab1019178378ce1d4bb782b9879793",
   "webReleaseNotes": "Button Set Karein — Position mode now shows the yellow dashed outline only on the selected Me, ×, or Clock control. The other two controls remain unoutlined. Existing selected-control drag/touch-action, size, Save/Reset, and Clock behavior are preserved. Web-only."
 }
