@@ -1,3 +1,15 @@
+# My Diary — Web 684 Update Delivery Failed on Phone — Native Updater Repair Required — 2026-12-13
+
+- Web Update **684** is present in live `latest.json` (web SHA-256 `eac3d563dc0dc7c04f22a26abd04bdcce5e4eecf2727d41d8c84b70e51d6c354`) and the publisher workflow #1017 / run `49086072389` completed successfully. This confirms repository publication only; it does **not** confirm phone installation.
+- User tested **Check for Update** and reported the exact failure: `Diary update nahi ho saka`; reason: `/data/user/0/com.personal.diaryapp/files/diary-web/index.html.part: open failed: ENOENT (No such file or directory)`. The dialog stated notes, photos and PIN data were not touched.
+- **Check for Update / phone installation: FAIL. Phone Test for Web 684: NOT PASS.** Do not describe Web 684 as installed or working on the phone.
+- Audited current `scripts/add_online_diary_updates.py`: its generated native Kotlin updater checks `if (!dir.exists() && !dir.mkdirs())`, then opens `diary-web/index.html.part`. This does not validate that an already-existing `diary-web` path is actually a directory, and there is no visible serialization guard around concurrent update attempts. The observed ENOENT is consistent with a missing/non-directory parent at file-open time; exact on-device filesystem state is not available, so do not claim that sub-cause is proven.
+- The repair belongs in the native updater generator and requires a newly signed APK; a web-only update cannot change the installed APK's Kotlin updater. Current `.github/workflows/build-diary-from-zip.yml` has the build job explicitly disabled with `if: ${{ false }}` (recorded user instruction: APK builds intentionally disabled). Do not silently enable/build/publish an APK. Preserve package `com.personal.diaryapp`, signing identity, existing user data and all current app features. Before any APK build, obtain explicit user approval to enable the required native repair build, then follow the existing release guards.
+- Keep the current Web 684 feed and payload unchanged while diagnosing/fixing the native delivery path. No Web 685 version bump as a workaround. My Diary only; MUAZZIN untouched.
+- Master Register correction: this failure record supersedes the prior Web 683 “latest” heading for current status. APK baseline remains **1.0.233 / versionCode 232**; Web 684 is published but not successfully installed on the phone.
+
+---
+
 # My Diary — Deleted Notes Full-Card Long-Press Select — Web Update 683 — Publisher PASS / Phone Test Pending — 2026-12-13
 
 - User requested multi-select in 🗑️ **Delete Ki Huwi Note**. Root cause: the 550ms long-press handlers were attached only to the note-title toggle, not the full deleted-note card.
