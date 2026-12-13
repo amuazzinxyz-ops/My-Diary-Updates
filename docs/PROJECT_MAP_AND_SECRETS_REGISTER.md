@@ -1,3 +1,16 @@
+# My Diary — Button Set Karein Clock Position Dashed Outline — Web Update 680 — Check for Update PASS / Phone Test PASS — 2026-12-13
+
+- User explicitly confirmed **Check for Update: PASS** and **Phone Test: PASS** for Web Update **680** on 2026-12-13.
+- Fix: while **Position badalne ke liye** mode is active, the Clock now displays the same yellow dashed movement outline already shown on the Me and × controls. The Clock's inline default outline is overridden only during Position mode; outside that mode its normal outline remains.
+- Minimal scope: only the narrowly scoped Clock outline CSS override was added to `web-source/index.html` and `diary-web/index.html`. No position/size logic, heading layout, Me/× behavior, notes, photos, PINs, native APK, or unrelated Diary functions were changed.
+- Safety backup branch: `backup/pre-clock-position-outline-fix-web679-2026-12-13`. Feature branch: `fix/clock-position-outline-inline-style-web680-2026-12-13`. PR #827 merged to Main as `00e297e5dbfd48ff81089f9ed75c9c8fbafb490c`.
+- Source and mirror are byte-identical at Git blob SHA `45b3f24ad0c324a8c3642d3e29a9e6dcf7a0814b`. Main `latest.json` advertises Web Update **680**, web SHA-256 `3220dfbaa51d128d97b09e1f1d583dca7c39fc2fc10216d48ebef36e0fe1ead4`.
+- Web publisher workflow #1006 / run `49074555817` completed **SUCCESS**. Post-publish verification confirmed Web 680, the Clock override in source, and identical source/mirror files.
+- APK remains **My Diary 1.0.233 / versionCode 232**, SHA-256 `75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. No APK build, signing, native Android change, or APK release was performed. My Diary only; MUAZZIN untouched.
+- **Check for Update: PASS — user confirmed 2026-12-13. Phone Test: PASS — user confirmed 2026-12-13.**
+
+---
+
 # My Diary — Button Set Karein Clock Spacer Live-Size Correction — Web Update 679 — Phone Test Pending — 2026-12-12
 
 - User reported that the Notes-page Clock still caused the full Diary heading background/border to shrink and the Clock to drop below its saved position after closing and reopening Diary. Web 678's one-time next-frame remeasurement had not solved the real-device issue; do not mark Web 678 as phone PASS.
