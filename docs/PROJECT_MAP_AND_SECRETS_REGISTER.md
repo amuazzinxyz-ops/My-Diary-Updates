@@ -6,7 +6,7 @@
 - Safety backup branch: `backup/pre-private-locker-back-button-match-web686-2026-12-13`.
 - Feature branch: `fix/private-locker-back-button-match-udhaar-web686-2026-12-13`. Source and mirror are byte-identical at Git blob SHA `3866fc93b40865736193d6bb842ebf1cedf34501`.
 - Web bundle SHA-256: `0147c3895716d890deff0d9b61c417760dc21ff62d3eff092de2f8f492ada051`. Main `latest.json` is prepared for Web Update **686**; APK remains My Diary **1.0.233 / versionCode 232**, package `com.personal.diaryapp`.
-- Publisher workflow: pending after merge. Check for Update: pending user confirmation. Phone Test: pending user confirmation. Do not mark PASS until each is confirmed.
+- Publisher workflow run `49112227263` / run #1027: **SUCCESS**. Verification log confirms the source bundle, published mirror, and advertised SHA-256 already match; no mirror rewrite was needed. Check for Update: pending user confirmation. Phone Test: pending user confirmation. Do not mark user-test PASS until confirmed.
 - No APK built or changed. MUAZZIN untouched.
 
 ---
