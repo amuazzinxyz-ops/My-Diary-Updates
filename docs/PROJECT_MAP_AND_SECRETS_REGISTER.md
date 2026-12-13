@@ -1,13 +1,12 @@
-# My Diary — Deleted Notes Bulk-Delete Button Wording — Web Update 683 — Phone Test Pending — 2026-12-13
+# My Diary — Web 683 Re-applied from Web 682 — Deleted Notes Button Label — Publisher Running / Phone Test Pending — 2026-12-13
 
-- User requested this exact text-only change in **🗑️ Delete Ki Huwi Note**: old button label **Chune hue hamesha ke liye mitaayein**; new button label **Hamesha Ke Liye Hataayein**.
-- Implemented only the bulk-delete button wording. Long-press selection, tap-to-toggle, selected-count toolbar, confirmation, bulk-delete behavior, individual Restore/Delete Forever, note preview, expiry, and PIN-locked preview were not changed.
-- Backup branch: `backup/pre-trash-button-label-web683-2026-12-13`. Feature branch: `fix/trash-button-label-web683-2026-12-13`. PR #836 merged to Main as `e9c9d48f3bd8d914dc6bfa719ea5f3ae1ebb3e61`.
-- Only `web-source/index.html`, `diary-web/index.html`, and `latest.json` changed. Main source and mirror were re-fetched and have identical Git blob SHA `46197effc516a44f7c179fcc0bee2b89c17854bc`. Old wording is absent; new wording occurs once in the bulk-delete button.
-- Main `latest.json` advertises Web Update **683**, web SHA-256 `4a8613864de61c84a1e59fba172343361a366b2746ec61fcff47ec6f4d029d61`. APK remains **1.0.233 / versionCode 232**, package `com.personal.diaryapp`; no APK build/change.
-- Repository verification: both mirrors match, manifest version and SHA match the edited bundle, and no push workflow run was returned for the merge commit. Do not claim publisher workflow PASS.
-- **Phone Check for Update / Phone Test: PENDING user confirmation.** Do not mark PASS until the user tests and confirms.
-- Web-only wording change. No selection/deletion logic, PIN, active notes, photos, saved data, native Android code, unrelated Diary features, or MUAZZIN changes.
+- User clarified the intended sequence: restore the exact user-confirmed Web 682 baseline first, then apply only the requested button-label change as Web 683.
+- With safety backup branch `backup/pre-trash-button-label-web683-2026-12-13` retained, PR #837 temporarily withdrew the prior Web 683 feed and restored the exact Web 682 files/feed. Merge commit: `e144be09554104360ada322758f7653c1f030451`. The diff restored the original Web 682 button wording and Web 682 checksum/feed.
+- Starting from that restored Web 682 Main state, reapplied the exact wording-only change in PR #838: old **Chune hue hamesha ke liye mitaayein** → new **Hamesha Ke Liye Hataayein**. PR #838 merged as `1827401966ef517714125f680e06d2582b5e9519`.
+- Final Main `web-source/index.html` and `diary-web/index.html` are identical at Git blob SHA `46197effc516a44f7c179fcc0bee2b89c17854bc`. Old wording count is 0; new wording count is 1. Only the intended button label differs from Web 682.
+- Main `latest.json` advertises Web Update **683** with web SHA-256 `4a8613864de61c84a1e59fba172343361a366b2746ec61fcff47ec6f4d029d61`. Publisher workflow #1022 / run `49097548993` was **IN PROGRESS** at register update; do not claim publisher PASS until it completes successfully.
+- APK remains My Diary **1.0.233 / versionCode 232**, package `com.personal.diaryapp`; no APK build/change. Web-only wording change; selection/deletion logic, PIN, notes, photos, saved data, native Android code, unrelated Diary features, and MUAZZIN are untouched.
+- **Check for Update / Phone Test: PENDING user confirmation.** Do not mark PASS until user tests and confirms.
 
 ---
 
