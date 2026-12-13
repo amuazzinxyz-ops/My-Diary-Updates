@@ -4,7 +4,7 @@
 - Added a narrowly scoped exception for the three action buttons only: Edit and Hataayein, plus unselected Favourite, return to the original red-brown label colour `#7d2424`; selected Favourite retains its original dark-gold label colour `#382700`.
 - Saved image/card text remains black and bold. My Documents, button sizes/layout, Open/Download, actions, favourites logic, saved images/data, PINs, native Android, other Diary features, and MUAZZIN are unchanged.
 - Safety backup branch: `backup/pre-web689-mymemories-button-text-colour-2026-12-13`. Feature branch: `fix/mymemories-action-button-text-colour-web689-2026-12-13`.
-- Web Update 688 is the starting baseline. Web 689 changes only the My Memories action-button label colour exception in both mirrored web files. No APK build or native change.
+- Web Update 688 is the starting baseline. Web 689 changes only the My Memories action-button label colour exception in both mirrored web files. Source and mirror are byte-identical at Git blob SHA `6a0a7a372207e9db160e382f008064a83ec97b5f`; independently computed UTF-8 SHA-256 is `e00d04aac40921b98d1a8a62ff335e85bc0418b7537cfef28ac43991b99a095c`. Main `latest.json` advertises Web 689 with this exact checksum. No APK build or native change.
 - **Check for Update: pending. Phone Test: pending.** Do not claim PASS until the user verifies the update and tests it.
 
 ---
