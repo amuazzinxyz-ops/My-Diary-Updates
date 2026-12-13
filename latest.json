@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 688,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "50353172987c088991997ff59c787ff604da453021a5adb51b6725945c30bae9",
+  "webSha256": "bff1c865c5deeedf6d4cb5fe050c6af2f22230ed7d73edfa88496ad903338156",
   "webReleaseNotes": "My Documents and My Memories button-size correction: restore the original Edit, Favourite, and Hataayein button sizes exactly as before Web 687. Keep Kholein above Edit and Download above Hataayein; only Kholein and Download are sized to match the existing buttons. Existing handlers preserved. Web-only; APK unchanged."
 }
