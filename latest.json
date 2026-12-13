@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 683,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "d815905e6a4a94bce7faafcd673f88f99c234cdd24b55dc6af67c0aae2089cd5",
+  "webSha256": "eac3d563dc0dc7c04f22a26abd04bdcce5e4eecf2727d41d8c84b70e51d6c354",
   "webReleaseNotes": "🗑️ Delete Ki Huwi Note: long-press anywhere on a deleted-note card to open the action menu. The note is selected only after tapping Select Karein. Then tap other notes to select or deselect them and permanently delete the selected notes together. Normal tap still opens note details; individual Restore and Delete Forever remain available. Web-only; APK unchanged."
 }
