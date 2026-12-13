@@ -3160,3 +3160,11 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - Web 684 did not install on the user's phone. Exact reported error: `/data/user/0/com.personal.diaryapp/files/diary-web/index.html.part: open failed: ENOENT (No such file or directory)`. Phone Test remains FAIL / not PASS.
 - Source inspection confirms the native updater only creates `diary-web` when `!dir.exists()`, then immediately opens `index.html.part`. It does not verify `dir.isDirectory()` and has no single-flight guard around concurrent downloads. These are source-level weaknesses consistent with the error, **not proof of the exact on-device filesystem condition**.
 - A web-only payload cannot modify this already-installed Kotlin updater. With the user's no-APK instruction, do not claim the native ENOENT is fixed, do not bump the web version as a pretend fix, and do not change unrelated code. Keep Web 684 as published-but-not-installed until a genuinely APK-free path is demonstrated.
+
+# My Diary — Web Update 683 — Check for Update PASS / Phone Test PASS — 2026-12-13
+
+- User explicitly confirmed: **Check for Update: PASS** and **Phone Test: PASS** for Web Update **683**.
+- Confirmed live Main latest.json advertises Web Update 683; web SHA-256: 4a8613864de61c84a1e59fba172343361a366b2746ec61fcff47ec6f4d029d61.
+- APK remains My Diary **1.0.233 / versionCode 232**; no APK build or change.
+- This confirmation applies to Web 683's button-label change in **🗑️ Delete Ki Huwi Note**: **Hamesha Ke Liye Hataayein**. No additional feature change is recorded.
+- My Diary only; MUAZZIN untouched.
