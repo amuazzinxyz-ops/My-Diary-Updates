@@ -7,8 +7,8 @@
   "sha256": "75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245",
   "releaseNotes": "My Diary 1.0.233: update over My Diary 1.0.232 / Web Update 659. Includes the exact current approved cumulative Diary web bundle through Web Update 659; rolled-back web changes are excluded. Preserves the existing native Smart Reminder schedules, widgets, app package identity, signing certificate, PINs, notes, photos, and saved data.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 684,
+  "webVersion": 685,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "ea97efdd2d8f2791b3e2956bd4f3f15820e2ab517ebb51ff6de08b37d8d6ef52",
-  "webReleaseNotes": "World Clock: removed only the Roman Hindi search hint “Shehar, country ya uske doosre naam se search karein”. No other World Clock text or behavior changed. Web-only; APK unchanged."
+  "webReleaseNotes": "World Clock: changed only the Wapas button appearance to match the existing My Udhaar Hisab Wapas button (purple border/background, rounded corners, compact sizing and typography). Existing position and all other behavior preserved. Web-only; APK unchanged."
 }
