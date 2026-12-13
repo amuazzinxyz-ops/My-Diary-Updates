@@ -1,3 +1,15 @@
+# My Diary — Home Screen Widget Settings Heading Fits on One Line — Web Update 691 — Device Test Pending — 2026-12-13
+
+- User requested that the **🏠 Home Screen Widget Settings** heading remain on **one line** and become slightly smaller so the ending “ing” in **Settings** is not clipped. Set only the heading text to **12px** and retained `white-space:nowrap`; the full heading remains left-aligned after the existing Wapas button.
+- Existing **← Wapas** button, widget settings/options, save actions, Add to Home Screen, handlers, storage, and all unrelated Diary features are unchanged. Only the heading typography/one-line fit was adjusted.
+- Safety backup branch: `backup/pre-widget-title-fit-web691-2026-12-13`. Feature branch: `fix/widget-settings-title-fit-web691-2026-12-13`. PR #853 merged. Main publisher workflow run **49137935408** / run #1034: **SUCCESS**; job #151155936218 completed successfully, including “Verify and publish HTML bundle without rebuilding APK”.
+- Main `web-source/index.html` and `diary-web/index.html` are byte-identical at Git blob SHA `0b3edf5a6d7adc7c5b8bab508b8544aa5f0c3c98`. Exact CSS verified in both: `.diary-home-widget-head strong{flex:1 1 0;min-width:0;margin-left:4px;text-align:left;white-space:nowrap;font-size:12px;line-height:1.2;font-weight:1000;color:#4b267c}`.
+- Independently calculated SHA-256 from the exact UTF-8 source bytes: `eda3c56a06b6e92d44d1a51103498aa8f22921abf4abc91e87e4210117c5828d`. Main `latest.json` now advertises **Web Update 691** with this exact checksum and matching release notes. Metadata update commit: `0187ff91dde54395b10d48c416914de9f6706be5`.
+- APK remains My Diary **1.0.233 / versionCode 232**, package `com.personal.diaryapp`; APK fields in `latest.json` were preserved. **No APK built or changed.** Native Android, PINs, notes, photos, saved data, and MUAZZIN untouched.
+- **Check for Update: pending user confirmation. Phone Test: pending user confirmation.** Do not mark PASS until the user confirms on the phone.
+
+---
+
 # My Diary — Home Screen Widget Settings Wapas Button — Web Update 690 — Device Test Pending — 2026-12-13
 
 - User requested that the **🏠 Home Screen Widget Settings** heading row remove the right-side **✕** and instead show a left-side **Wapas** button matching the existing **🤝 My Udhaar Hisab** back-button styling, with the heading shifted slightly to the right.
