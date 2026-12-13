@@ -7,7 +7,7 @@
 - Feature PR #843 merged to Main as `51cffbe2255e64c3e18c59af09b84f14adb85ff9`.
 - Main `web-source/index.html` and `diary-web/index.html` are byte-identical at Git blob SHA `1b69cc53c4d7403448ca1e9405bde338e6f487f9`. Old gold button style is absent; matching purple style and purple text exception are present in both.
 - Web bundle SHA-256: `ea97efdd2d8f2791b3e2956bd4f3f15820e2ab517ebb51ff6de08b37d8d6ef52`. Main `latest.json` is advanced to Web Update **685**; APK identity remains My Diary **1.0.233 / versionCode 232**, package `com.personal.diaryapp`.
-- Publisher workflow result: not yet available/verified. **Check for Update: pending user confirmation. Phone Test: pending user confirmation.** Do not mark PASS until confirmed.
+- Publisher workflow run `49111105658` / run #1026: **SUCCESS**; bundle verification/publish job PASS. **Check for Update: pending user confirmation. Phone Test: pending user confirmation.** Do not mark user-test PASS until confirmed.
 - No APK built or changed. MUAZZIN untouched.
 
 ---
