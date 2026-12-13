@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 679,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "8b8ea0ff512fefa9810f655956972f0de21901333aad6261159632329b02e7b4",
+  "webSha256": "3220dfbaa51d128d97b09e1f1d583dca7c39fc2fc10216d48ebef36e0fe1ead4",
   "webReleaseNotes": "Button Set Karein — Notes page Clock: keeps the saved Clock spacer synchronized with the live Diary heading using ResizeObserver and remeasures after the overlay layout settles across animation frames. This corrects the heading background shrinking and Clock dropping below its saved position after closing and reopening Diary. Existing Clock position/size, Me and × controls, notes, photos, PINs and other Diary features remain unchanged. Web-only; no APK/native change."
 }
