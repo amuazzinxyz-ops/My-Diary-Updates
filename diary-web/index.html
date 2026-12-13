@@ -5596,9 +5596,10 @@ if(patternPanel)box.appendChild(patternPanel);
    actions.appendChild(restore);actions.appendChild(forever);details.appendChild(actions);
    var longPressTimer=null;
    function clearTrashLongPress(){if(longPressTimer!==null){clearTimeout(longPressTimer);longPressTimer=null;}}
-   toggle.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'&&e.button!==0)return;clearTrashLongPress();longPressTimer=setTimeout(function(){longPressTimer=null;trashLongPressSuppressUntil=Date.now()+900;showTrashActionMenu(n,card);},550);});
-   ['pointerup','pointercancel','pointerleave'].forEach(function(type){toggle.addEventListener(type,clearTrashLongPress);});
-   toggle.addEventListener('contextmenu',function(e){e.preventDefault();trashLongPressSuppressUntil=Date.now()+900;showTrashActionMenu(n,card);});
+   function isTrashActionTarget(target){return !!(target&&target.closest&&target.closest('.diary-trash-actions'));}
+   card.addEventListener('pointerdown',function(e){if(isTrashActionTarget(e.target)||(e.pointerType==='mouse'&&e.button!==0))return;clearTrashLongPress();longPressTimer=setTimeout(function(){longPressTimer=null;trashLongPressSuppressUntil=Date.now()+900;showTrashActionMenu(n,card);},550);});
+   ['pointerup','pointercancel','pointerleave'].forEach(function(type){card.addEventListener(type,clearTrashLongPress);});
+   card.addEventListener('contextmenu',function(e){if(isTrashActionTarget(e.target))return;e.preventDefault();clearTrashLongPress();trashLongPressSuppressUntil=Date.now()+900;showTrashActionMenu(n,card);});
    toggle.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(Date.now()<trashLongPressSuppressUntil)return;if(trashSelectionMode){toggleTrashSelection(n.id);return;}var opening=details.hidden;details.hidden=!opening;card.classList.toggle('expanded',opening);toggle.setAttribute('aria-expanded',opening?'true':'false');});
    card.appendChild(toggle);card.appendChild(details);list.appendChild(card);
   });
