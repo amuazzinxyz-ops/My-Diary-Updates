@@ -3101,3 +3101,11 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - APK remains **My Diary 1.0.233 / versionCode 232**, SHA-256 `75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. No APK build, native Android change, or release was performed.
 - **Check for Update: PASS — user confirmed 2026-12-13. Phone Test: PASS — user confirmed 2026-12-13.**
 - Register-only documentation update. My Diary only; MUAZZIN untouched.
+
+
+## Correction — updater ENOENT diagnosis and no-APK constraint — 2026-12-13
+
+- User explicitly reiterates: **do not build an APK**. Do not request APK approval again or imply that Web 685 can repair installed native Kotlin code.
+- Web 684 did not install on the user's phone. Exact reported error: `/data/user/0/com.personal.diaryapp/files/diary-web/index.html.part: open failed: ENOENT (No such file or directory)`. Phone Test remains FAIL / not PASS.
+- Source inspection confirms the native updater only creates `diary-web` when `!dir.exists()`, then immediately opens `index.html.part`. It does not verify `dir.isDirectory()` and has no single-flight guard around concurrent downloads. These are source-level weaknesses consistent with the error, **not proof of the exact on-device filesystem condition**.
+- A web-only payload cannot modify this already-installed Kotlin updater. With the user's no-APK instruction, do not claim the native ENOENT is fixed, do not bump the web version as a pretend fix, and do not change unrelated code. Keep Web 684 as published-but-not-installed until a genuinely APK-free path is demonstrated.
