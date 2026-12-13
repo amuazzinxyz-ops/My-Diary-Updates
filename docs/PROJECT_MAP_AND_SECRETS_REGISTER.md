@@ -1,3 +1,18 @@
+# My Diary — Deleted Notes Full-Card Long-Press Select — Web Update 683 — Publisher PASS / Phone Test Pending — 2026-12-13
+
+- User requested multi-select in 🗑️ **Delete Ki Huwi Note**. Root cause: the 550ms long-press handlers were attached only to the note-title toggle, not the full deleted-note card.
+- Fix: move the existing long-press gesture to the entire deleted-note card. Long-press anywhere on the card opens the existing action menu; the note is selected only after tapping **Select Karein**. Subsequent taps toggle selection. The Restore/Delete Forever action area is excluded from long-press handling.
+- Preserved normal title tap/expand, the existing Select menu, selection toggling, bulk delete, individual Restore, and individual Delete Forever. No unrelated Diary features or native Android code changed.
+- Verified backup branch: `backup/pre-trash-card-longpress-web682-2026-12-13`; its source blob SHA matched the pre-edit Main source `4862923209987c741ce28af4bb83f4f4a54082a8`.
+- Feature branch: `fix/trash-card-longpress-select-web683-2026-12-13`. PR #833 merged to Main as `062592a7c0df857590efe880591be1be40e7961f`.
+- Only `web-source/index.html` and `diary-web/index.html` changed for the feature; both re-fetch identically at Git blob SHA `68420e33e069a2df3dc4f6d1fe5ada5cd3ec8543`.
+- Main `latest.json` advertises Web Update **683**, with web SHA-256 `d815905e6a4a94bce7faafcd673f88f99c234cdd24b55dc6af67c0aae2089cd5`. Feed and both mirrored files were re-fetched and verified.
+- Publisher workflow #1014 / run `49084658382` completed **SUCCESS**. Manifest publish/verification workflow #1015 / run `49084716623` completed **SUCCESS**; its log confirms the source, mirror, and advertised checksum match, so no extra mirror rewrite was needed.
+- APK remains **My Diary 1.0.233 / versionCode 232**, SHA-256 `75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. Web-only; no APK build or native changes. My Diary only; MUAZZIN untouched.
+- **Publisher/source/mirror/feed verification: PASS. Check for Update: pending user confirmation. Phone Test: pending user confirmation.** Test on phone: open Delete Ki Huwi Note, long-press different areas of a deleted-note card, confirm Select menu appears; tap Select and verify selection; tap another note to toggle it; verify Restore and Delete Forever still work individually.
+
+---
+
 # My Diary — Button Set Karein Selected-Only Position Outline — Web Update 681 — Check for Update PASS / Phone Test PASS — 2026-12-13
 
 - User explicitly confirmed on 2026-12-13: **Check for Update: PASS** and **Phone Test: PASS** for Web Update **681**.
