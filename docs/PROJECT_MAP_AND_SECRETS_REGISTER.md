@@ -1,4 +1,4 @@
-# My Diary — Web 683 Re-applied from Web 682 — Deleted Notes Button Label — Publisher Running / Phone Test Pending — 2026-12-13
+# My Diary — Web 683 Re-applied from Web 682 — Deleted Notes Button Label — Publisher PASS / Phone Test Pending — 2026-12-13
 
 - User clarified the intended sequence: restore the exact user-confirmed Web 682 baseline first, then apply only the requested button-label change as Web 683.
 - With safety backup branch `backup/pre-trash-button-label-web683-2026-12-13` retained, PR #837 temporarily withdrew the prior Web 683 feed and restored the exact Web 682 files/feed. Merge commit: `e144be09554104360ada322758f7653c1f030451`. The diff restored the original Web 682 button wording and Web 682 checksum/feed.
