@@ -1,3 +1,17 @@
+# My Diary — Restore Original Edit/Favourite/Hataayein Button Sizes — Web Update 688 — Device Test Pending — 2026-12-13
+
+- User pointed out that Web 687 had unintentionally changed the original button dimensions. Corrected immediately in Web 688.
+- In both **📁 My Documents** and **📒 My Memories**, the original **Edit, Favourite, and Hataayein** sizes/spacing are preserved/restored; the layout remains **Kholein above Edit**, **Download above Hataayein**, and **Favourite centered**.
+- Only **Kholein/Open** and **Download** are explicitly sized to match the existing record-action buttons (36px minimum height, 6px 11px padding, 13px text, matching border/background). No width/height/padding/font-size overrides are applied to the existing Edit/Favourite/Hataayein controls by the Web 688 CSS.
+- Existing open/download handlers and action availability remain unchanged. No new Download action added for non-image files.
+- PR #850 merged to Main as `e108b2de09bc1941895fab609f94a43abffd7507`. Backup branch: `backup/pre-web688-restore-original-action-button-sizes-2026-12-13`. Feature branch: `fix/restore-original-documents-memories-button-sizes-web688-2026-12-13`.
+- `web-source/index.html` and `diary-web/index.html` are byte-identical at Git blob SHA `a17c5c78d7aef638ff2c57a49b791f5a94209847`. UTF-8 SHA-256: `bff1c865c5deeedf6d4cb5fe050c6af2f22230ed7d73edfa88496ad903338156`; Main `latest.json` advertises Web Update **688** and this checksum.
+- Static verification confirms the requested two-row placement is preserved, only Open/Download receive size styling, and source/mirror match. No publisher workflow or physical phone test is claimed here.
+- APK remains My Diary **1.0.233 / versionCode 232**; no APK built or changed. Native Android, PINs, saved notes/photos/documents/memories/data, unrelated Diary features, and MUAZZIN untouched.
+- **Check for Update: pending user confirmation. Phone Test: pending user confirmation.** Ask user to verify both sections and test Open/Download.
+
+---
+
 # My Diary — My Documents & My Memories Open/Download Buttons Match Edit/Favourite/Delete — Web Update 687 — Device Test Pending — 2026-12-13
 
 - User approved the exact layout in both **📁 My Documents** and **📒 My Memories**: **Kholein/Open** sits directly above **Edit**; **Download** (where the existing saved-image Download action is available) sits directly above **Hataayein**; **Favourite** remains centered between the two columns.
