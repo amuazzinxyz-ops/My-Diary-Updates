@@ -1,13 +1,15 @@
-# My Diary — Private Locker Wapas Button Matches My Udhaar Hisab — Web Update 686 — Publisher / Phone Test Pending — 2026-12-13
+# My Diary — Private Locker Wapas Button Matches My Udhaar Hisab — Web Update 686 — Check for Update PASS / Phone Test PASS — 2026-12-13
 
-- User requested that the **🔐 Private Locker** Wapas button match the existing **🤝 My Udhaar Hisab** Wapas button.
+- User confirmed on 2026-12-13: **Check for Update: PASS** and **Phone Test: PASS** for Web Update **686**.
+- User-requested change: the **🔐 Private Locker** Wapas button matches the existing **🤝 My Udhaar Hisab** Wapas button.
 - Changed only the Private Locker Wapas button's appearance to match the approved purple style: purple border, pale purple gradient background, rounded corners, 54px minimum width, 40px minimum height, matching padding and typography. Kept the existing Private Locker header position/transform.
 - Private Locker PIN setup/change/verification, lock state, encrypted storage, content, other controls, My Udhaar Hisab, other Diary features, saved notes/photos/data, native Android code, and MUAZZIN are unchanged.
 - Safety backup branch: `backup/pre-private-locker-back-button-match-web686-2026-12-13`.
 - Feature branch: `fix/private-locker-back-button-match-udhaar-web686-2026-12-13`. Source and mirror are byte-identical at Git blob SHA `3866fc93b40865736193d6bb842ebf1cedf34501`.
-- Web bundle SHA-256: `0147c3895716d890deff0d9b61c417760dc21ff62d3eff092de2f8f492ada051`. Main `latest.json` is prepared for Web Update **686**; APK remains My Diary **1.0.233 / versionCode 232**, package `com.personal.diaryapp`.
-- Publisher workflow run `49112227263` / run #1027: **SUCCESS**. Verification log confirms the source bundle, published mirror, and advertised SHA-256 already match; no mirror rewrite was needed. Check for Update: pending user confirmation. Phone Test: pending user confirmation. Do not mark user-test PASS until confirmed.
-- No APK built or changed. MUAZZIN untouched.
+- Web bundle SHA-256: `0147c3895716d890deff0d9b61c417760dc21ff62d3eff092de2f8f492ada051`. Main `latest.json` advertises Web Update **686**; APK remains My Diary **1.0.233 / versionCode 232**, package `com.personal.diaryapp`.
+- Publisher workflow run `49112227263` / run #1027: **SUCCESS**. Verification log confirms the source bundle, published mirror, and advertised SHA-256 match; no mirror rewrite was needed.
+- **Check for Update: PASS — user confirmed 2026-12-13. Phone Test: PASS — user confirmed 2026-12-13.**
+- No APK built or changed. Register-only update; MUAZZIN untouched.
 
 ---
 
