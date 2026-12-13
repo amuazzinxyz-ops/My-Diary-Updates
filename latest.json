@@ -7,8 +7,8 @@
   "sha256": "75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245",
   "releaseNotes": "My Diary 1.0.233: update over My Diary 1.0.232 / Web Update 659. Includes the exact current approved cumulative Diary web bundle through Web Update 659; rolled-back web changes are excluded. Preserves the existing native Smart Reminder schedules, widgets, app package identity, signing certificate, PINs, notes, photos, and saved data.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 687,
+  "webVersion": 688,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "a8d43bb1b4eba150ed85d75e96cb8e37bfd27c2aa07fe9ef5b7f11e37d6509ab",
-  "webReleaseNotes": "My Documents and My Memories: match Kholein/Open and Download buttons to the existing Edit/Favourite/Hataayein button style. Kholein is directly above Edit; Download (where available for saved images) is directly above Hataayein, with Favourite centered between. Existing open/download behavior preserved. Web-only; APK unchanged."
+  "webSha256": "50353172987c088991997ff59c787ff604da453021a5adb51b6725945c30bae9",
+  "webReleaseNotes": "My Documents and My Memories button-size correction: restore the original Edit, Favourite, and Hataayein button sizes exactly as before Web 687. Keep Kholein above Edit and Download above Hataayein; only Kholein and Download are sized to match the existing buttons. Existing handlers preserved. Web-only; APK unchanged."
 }
