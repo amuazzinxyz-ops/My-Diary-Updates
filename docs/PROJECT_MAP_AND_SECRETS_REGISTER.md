@@ -1,3 +1,17 @@
+# My Diary — Button Set Karein Selected-Only Position Outline — Web Update 681 — Check for Update PASS / Phone Test PASS — 2026-12-13
+
+- User explicitly confirmed on 2026-12-13: **Check for Update: PASS** and **Phone Test: PASS** for Web Update **681**.
+- Fix: in **Button Set Karein → Position badalne ke liye**, the yellow dashed outline now appears only around the currently selected control. Selecting **Me** outlines only Me; selecting **×** outlines only ×; selecting **Clock** outlines only Clock. The other two controls do not show the outline.
+- Minimal implementation: replaced the shared all-three outline selector with a selected-control CSS class and update that class when Position mode is entered/changed. Existing selected-target drag/touch-action handling, size controls, Save/Reset behavior, Clock behavior, and other Me/× controls remain unchanged.
+- Safety backup branch: `backup/pre-selected-only-button-outline-web680-2026-12-13`. Feature branch: `fix/selected-only-button-outline-web681-2026-12-13`. PR #828 merged to Main as `cb68c826e5dbabb851a54e0e4fbef7f1d23ae111`.
+- Only mirrored files `web-source/index.html` and `diary-web/index.html` changed for the feature. They are byte-identical at Git blob SHA `f7ea3f73b48203e94c3b882aee7e95a0594aec59`. Verified selected-only CSS and class logic are present, and the old all-three outline selector is absent.
+- Main `latest.json` advertises Web Update **681**, web SHA-256 `d1a83ba57d8ba4ce27bc37b6b607d0522995901e1ef4d3a6f2e8172e17e5a3e5`. Post-publish re-fetch verified the advertised version/checksum and identical source/mirror.
+- Web publisher workflow #1008 / run `49075198386` completed **SUCCESS**. No APK build or native Android changes were made.
+- APK remains **My Diary 1.0.233 / versionCode 232**, SHA-256 `75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. No notes, photos, PINs, saved data, unrelated Diary features, or MUAZZIN files were changed.
+- **Check for Update: PASS — user confirmed 2026-12-13. Phone Test: PASS — user confirmed 2026-12-13.** My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — Button Set Karein Clock Position Dashed Outline — Web Update 680 — Check for Update PASS / Phone Test PASS — 2026-12-13
 
 - User explicitly confirmed **Check for Update: PASS** and **Phone Test: PASS** for Web Update **680** on 2026-12-13.
