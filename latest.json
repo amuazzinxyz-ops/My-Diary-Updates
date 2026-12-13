@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 680,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "3220dfbaa51d128d97b09e1f1d583dca7c39fc2fc10216d48ebef36e0fe1ead4",
+  "webSha256": "d1a83ba57d8ba4ce27bc37b6b607d0522995901e1ef4d3a6f2e8172e17e5a3e5",
   "webReleaseNotes": "Button Set Karein — Clock: show the same yellow dashed movement outline on the Clock that appears on the Me and × buttons while Position mode is active. The Clock's inline default outline is overridden only during Position mode. No change to Clock position/size behavior, heading layout, Me/× behavior, notes, photos, PINs, native APK, or other Diary functions. Web-only."
 }
