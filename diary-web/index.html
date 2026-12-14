@@ -4034,7 +4034,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
   meWrap.appendChild(meBtn);head.appendChild(meWrap);head.appendChild(mePanel);
   meBtn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var opening=mePanel.hidden;mePanel.hidden=!opening;meBtn.setAttribute('aria-expanded',opening?'true':'false');panel.classList.toggle('diary-me-menu-open',opening);if(opening){mePanel.scrollTop=0;privateLockerRenderExternalControls();}});
   try{if(sessionStorage.getItem('diaryKeepMeOpenAfterUpdate')==='1'){sessionStorage.removeItem('diaryKeepMeOpenAfterUpdate');keepDiaryMeMenuOpen();if(sessionStorage.getItem('diaryShowUpdateReportAfterCheck')==='1'){sessionStorage.removeItem('diaryShowUpdateReportAfterCheck');window.setTimeout(function(){openDiaryUpdateReport();},180);}}}catch(_){ }
-  var diaryMyNotesHeading=el('h2',{id:'diaryMyNotesHeading'},t('title'));head.appendChild(diaryMyNotesHeading);
+  head.appendChild(el('h2',{id:'diaryMyNotesHeading'},t('title')));
   var diaryClockWrap=el('div',{id:'diaryMyNotesDigitalClock'});
   var diaryClockTime=el('div',{id:'diaryMyNotesClockTime'});
   var diaryClockDate=el('div',{id:'diaryMyNotesClockDate'});
@@ -4070,7 +4070,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
     if(diaryClockLayoutSpacer.style.height!==spacerHeight)diaryClockLayoutSpacer.style.height=spacerHeight;
    }
    function apply(k){
-    var v=layout[k],n=k==='me'?meWrap:k==='close'?close:k==='title'?diaryMyNotesHeading:diaryClockWrap;
+    var v=layout[k],n=k==='me'?meWrap:k==='close'?close:k==='title'?document.getElementById('diaryMyNotesHeading'):diaryClockWrap;
     if(k==='title'){
      var tx=v.x===null?0:head.clientWidth*v.x/100,ty=v.y===null?0:head.clientHeight*v.y/100;
      n.style.transform='translate('+tx+'px,'+ty+'px) scale('+v.size+')';n.style.transformOrigin='center center';return;
@@ -4129,7 +4129,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
    editor.appendChild(targetLabel);editor.appendChild(sizeLabel);editor.appendChild(size);editor.appendChild(move);editor.appendChild(actions);
    mePanel.insertBefore(openBtn,checkUpdatesBtn);mePanel.insertBefore(editor,checkUpdatesBtn);
    function refresh(){size.max=selected==='clock'?'120':'160';size.value=String(Math.round(layout[selected].size*100));sizeValue.textContent=size.value+'%';move.disabled=false;move.textContent=editMode?'Position badalna band karein':'Position badalne ke liye';}
-   function setMode(on){editMode=!!on;var titleNode=diaryMyNotesHeading;[meBtn,close,diaryClockWrap,titleNode].forEach(function(node){node.classList.remove('diary-header-button-selected');});var active=selected==='me'?meBtn:selected==='close'?close:selected==='title'?titleNode:diaryClockWrap;if(editMode)active.classList.add('diary-header-button-selected');panel.classList.toggle('diary-header-buttons-editing',editMode);meBtn.style.touchAction=editMode&&selected==='me'?'none':'';close.style.touchAction=editMode&&selected==='close'?'none':'';diaryClockWrap.style.touchAction=editMode&&selected==='clock'?'none':'';titleNode.style.touchAction=editMode&&selected==='title'?'none':'';refresh();}
+   function setMode(on){editMode=!!on;var titleNode=document.getElementById('diaryMyNotesHeading');[meBtn,close,diaryClockWrap,titleNode].forEach(function(node){node.classList.remove('diary-header-button-selected');});var active=selected==='me'?meBtn:selected==='close'?close:selected==='title'?titleNode:diaryClockWrap;if(editMode)active.classList.add('diary-header-button-selected');panel.classList.toggle('diary-header-buttons-editing',editMode);meBtn.style.touchAction=editMode&&selected==='me'?'none':'';close.style.touchAction=editMode&&selected==='close'?'none':'';diaryClockWrap.style.touchAction=editMode&&selected==='clock'?'none':'';titleNode.style.touchAction=editMode&&selected==='title'?'none':'';refresh();}
    panel.__diaryResetHeaderButtonMoveMode=function(){drag=null;setMode(false);};
    openBtn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();editor.hidden=!editor.hidden;if(!editor.hidden){target.value=selected;refresh();}else setMode(false);});
    target.addEventListener('change',function(){selected=(target.value==='me'||target.value==='close'||target.value==='clock'||target.value==='title')?target.value:'me';setMode(false);refresh();});
@@ -4152,7 +4152,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
     if(drag.key==='title'){layout.title.x=h.width?clamp(drag.baseX+dx/h.width*100,-100,100):0;layout.title.y=h.height?clamp(drag.baseY+dy/h.height*100,-100,100):0;}else{layout[drag.key].x=h.width?x/h.width*100:0;layout[drag.key].y=h.height?y/h.height*100:0;}apply(drag.key);e.preventDefault();e.stopPropagation();
    }
    function end(e){if(drag&&drag.id===e.pointerId){drag=null;e.preventDefault();e.stopPropagation();}}
-   [[meBtn,'me'],[close,'close'],[diaryClockWrap,'clock'],[diaryMyNotesHeading,'title']].forEach(function(pair){var n=pair[0],k=pair[1];
+   [[meBtn,'me'],[close,'close'],[diaryClockWrap,'clock'],[document.getElementById('diaryMyNotesHeading'),'title']].forEach(function(pair){var n=pair[0],k=pair[1];
     n.addEventListener('pointerdown',function(e){start(n,k,e);});n.addEventListener('pointermove',function(e){moving(n,e);});n.addEventListener('pointerup',end);n.addEventListener('pointercancel',end);
     n.addEventListener('click',function(e){if(editMode){e.preventDefault();e.stopImmediatePropagation();}},true);
    });
