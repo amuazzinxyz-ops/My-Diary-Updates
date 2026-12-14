@@ -1,3 +1,18 @@
+# My Diary — Clock Opening Partial-Line Guard — Web Update 700 Published — Device Test Pending — 2026-12-14
+
+- User clarified the only defect is the existing digital Clock inside the My Diary panel briefly appearing as a thick/partial line before fully rendering. All other buttons are already correct and must remain untouched. This is not the separate World Clock.
+- Main Register and live Main files were checked first. Before the fix, Web Update was 699; APK remained My Diary 1.0.233 / versionCode 232 / package com.personal.diaryapp. Main source and mirror were byte-identical at blob SHA bc1e6e885dbada5ae19384118385a7f9b57f06b9.
+- Source inspection found the Web 699 opening gate's measurable-dimensions check existed only inside the saved absolute-position branch. The default Clock layout could therefore be revealed before its complete box had usable dimensions. The correction moves a shared measurement gate ahead of both default and saved-position branches: the header must have measurable width/height and the Clock box must be at least 100px wide and 36px high before reveal. Existing Clock appearance, size/position storage, transform, saved-position spacer, Button Set Karein, Meri Diary heading, Me and × controls are unchanged.
+- Only the existing Clock opening/layout code in web-source/index.html and synchronized diary-web/index.html changed. No other buttons/features, notes/photos/PIN/data, native Android, APK, or MUAZZIN files changed.
+- Safety backup branch: backup/pre-clock-measurement-guard-web699-2026-12-14. Fix branch: fix/clock-default-measurement-guard-web700-2026-12-14. PR #871 merged to Main as ee0bf0b951e7e18e3343f9f9dc37544f1752d4df.
+- Publisher run #1052 / 49303083447 completed SUCCESS but only repaired the stale checksum for Web 699 because source and mirror were already synchronized. The established source-only publisher-trigger procedure was followed in PR #872, merged as ac479f331eea2a7519ef20814e53b4294ad2a204.
+- Standard web publisher workflow #1053 / run ID 49303253251 completed SUCCESS and prepared Web Update 700. Publisher log reports SHA-256 237c5cd99d870bbfa359b0eff720c025f472c169e4a13df50a3db01bc98dfed9.
+- Post-publication Main verification: latest.json advertises webVersion 700 and the same SHA-256. web-source/index.html and diary-web/index.html are byte-identical at Git blob SHA cd23ce988d45383b64e67812a3c04f7c3d06cd87; both contain the shared complete-measurement guard. latest.json remains valid and preserves APK feed fields.
+- APK remains My Diary 1.0.233 / versionCode 232, APK SHA-256 75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245. No APK build, native change, signing, or release.
+- Publication/source/mirror/checksum verification: PASS. Check for Update: pending user confirmation. Phone Test: pending user confirmation. Ask user to install Web 700, close and reopen Diary several times, and verify the Clock appears fully from the first moment with no thick/partial line; verify saved Clock position/size and all other buttons remain unchanged. Do not claim device PASS until user confirms.
+
+---
+
 # My Diary — Clock Opening Flash Fix — Web Update 699 Published — Device Test Pending — 2026-12-14
 
 - User clarified that the actual defect is the existing **digital Clock inside the My Diary panel** briefly showing a thick/partial line before fully appearing when Diary opens/reopens. Do not change the Meri Diary heading or the separate 🌍 World Clock.
