@@ -1,3 +1,15 @@
+# My Diary — Clock First-Paint Correction Merged, Publication Pending — 2026-12-14
+
+- User confirmed Web 697 installed but the Clock still flashes a thick/partial line before fully appearing. Web 697 did not resolve the issue; do not mark it fixed.
+- Root cause in current source: `makeOverlay()` constructs the Diary header while the overlay is `display:none`. The header therefore has zero dimensions during the initial `load();applyAll()` saved-layout restoration. The Clock's outline/shadow could be painted before its real saved position was applied after opening.
+- Clock-only correction in PR #882: initialize only the Clock as `visibility:hidden`; while its header is detached or has no measurable dimensions, keep it hidden. Once the overlay is opened and the header is connected/measurable, synchronously apply the existing saved x/y/size layout and reveal the Clock in the same opening task. No timer, animation-frame wait, new UI, or changes to clock content/styling, saved settings, Button Set Karein, or unrelated features.
+- Backup branch: `backup/pre-clock-first-paint-web697-2026-12-14`. Feature branch: `fix/clock-first-paint-visibility-web698-2026-12-14`. PR #882 merged to Main as `a441e15d37799283fd5536281e05400f84b1626c`.
+- Static validation: both inline JavaScript blocks parsed successfully. No real browser/device test has been run.
+- **Publication is pending:** Main `latest.json` still advertises Web Update 697; the source/mirror synchronization and publisher workflow have not yet been run. Do not tell the user to Check for Update until the publisher has completed successfully and the feed, mirror, and checksum have been verified.
+- APK remains My Diary 1.0.233 / versionCode 232 / package com.personal.diaryapp. No APK build or release. My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — Clock Normal-Flow Immediate Display — Web Update 697 Published — Device Test Pending — 2026-12-14
 
 - User clarified the Clock must appear immediately like the Meri Diary heading; its existing clock/date function is already correct and must remain unchanged.
