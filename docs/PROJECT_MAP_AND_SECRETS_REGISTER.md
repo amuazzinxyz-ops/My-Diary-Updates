@@ -1,3 +1,16 @@
+# My Diary — Clock Opening Flash Fix — Web Update 698 Published — Device Test Pending — 2026-12-14
+
+- User reported that when closing and reopening My Diary, the Clock briefly showed a thick/partial line before fully appearing. The targeted Web 698 correction adds an opening-readiness gate: each Diary open resets readiness and keeps a saved-position Clock hidden; after the existing two-animation-frame layout-settling step, readiness is enabled and the saved Clock layout is applied. ResizeObserver callbacks during the opening window cannot reveal the Clock prematurely.
+- Scope is limited to the existing Clock opening/layout logic in `web-source/index.html` and the synchronized `diary-web/index.html`. Preserved Clock appearance, saved x/y/size, Button Set Karein, Meri Diary heading, Me and × controls, notes/photos/PINs/data, reminders/widgets, native Android, APK, and MUAZZIN.
+- Pre-edit safety backup: `backup/pre-clock-opening-flash-web697-2026-12-14` (known-good Web 697 baseline). Additional pre-publisher-trigger Main backup: `backup/pre-web698-publisher-trigger-2026-12-14`.
+- Feature branch: `fix/clock-opening-flash-web698-2026-12-14`. PR #867 merged to Main as `4bfadf4954cbed5ae482be9efdbb688eba4cca8b`.
+- Standard publisher-trigger branch: `publish/web698-standard-trigger-2026-12-14`. PR #868 merged to Main as `59f6b8f93a8748b1ce91356de6d9d3d57cb9b853`. The first publisher run #1048 / run ID `49299678565` succeeded but only synchronized the checksum because source and mirror already matched; the established publisher-trigger procedure was then followed. Standard publisher workflow #1049 / run ID `49299949220` completed **SUCCESS** and published **Web Update 698**.
+- Post-publish Main verification: `web-source/index.html` and `diary-web/index.html` are byte-identical at Git blob SHA `a9bd79c5a6b6e65dcf467c261d7ecef77d0a8443`. Independently calculated exact UTF-8 SHA-256 is `d23e8f598283bb41f1ddb18acc28c0f652ded2ce75f3ebdcecce28dedbe65562`; it matches live `latest.json.webSha256`. Live `latest.json` advertises `webVersion: 698`. Both inline JavaScript blocks passed syntax compilation (2/2).
+- APK remains **My Diary 1.0.233 / versionCode 232**, package `com.personal.diaryapp`, APK SHA-256 `75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. **No APK build, native Android change, signing, or release.** My Diary only; MUAZZIN untouched.
+- **Publication/source/mirror/checksum/JavaScript syntax verification: PASS. Check for Update: pending user confirmation. Phone Test: pending user confirmation.** Do not mark device tests PASS until the user confirms Web 698 installs and the Clock opens without the partial/thick-line flash, while its saved position/size and the Meri Diary heading, Me and × controls remain correct.
+
+---
+
 # My Diary — Clock Opening Flash Fixed — Web Update 697 Published — Device Test Pending — 2026-12-14
 
 - User reported that when closing and reopening My Diary, the digital Clock briefly showed only a thin line before the full Clock appeared. Diagnosis: the saved absolute Clock layout was first applied while the Diary panel/header was detached and had zero layout dimensions; the later open-time measurement then corrected it, causing the visible flash.
