@@ -5705,10 +5705,8 @@ if(patternPanel)box.appendChild(patternPanel);
    if(activePanel&&activePanel.__diaryFinishClockOpening)activePanel.__diaryFinishClockOpening();
    else if(activePanel&&activePanel.__diaryApplyClockLayout)activePanel.__diaryApplyClockLayout();
   }
-  /* The overlay may still be settling its mobile height for the first frame. */
-  window.requestAnimationFrame(function(){
-   window.requestAnimationFrame(measureAfterLayout);
-  });
+  /* The overlay is already open here; measure and apply the Clock immediately. */
+  measureAfterLayout();
  }
  function openDiaryPanel(){
   makeOverlay();var ov=document.getElementById('diaryMyNotesOverlay');
