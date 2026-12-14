@@ -3463,3 +3463,13 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - APK remains **My Diary 1.0.233 / versionCode 232**, package `com.personal.diaryapp`, APK SHA-256 unchanged: `75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. No APK build, native change, signing, or release.
 - **Publication metadata/source/mirror verification: PASS. Check for Update: PENDING. Phone Test: PENDING.** User must confirm the heading retains the original colour, matches the Clock's 3D button appearance, remains on one line/not clipped, and Clock/heading controls behave as before. Do not mark user-side tests PASS until confirmed.
 - My Diary only; MUAZZIN untouched.
+
+
+# My Diary — Direct Restore Attempt to Web Update 696 — 2026-12-14
+
+- User requested trying the exact previously confirmed Web Update **696** number first, before using a new rollback delivery number. This is a deliberate direct-version rollback attempt; do not silently convert it to Web 704.
+- Restored bundle source is the exact Web 696 published source blob `e3c97557a77cb02d33a83aad2020683fd3f259da`, previously verified by publisher workflow #1045 / run `49293931500` with SHA-256 `fec4aeb59bfc754991afe3da2b0796084253d9355e91da090240749433dee84b`. Both `web-source/index.html` and `diary-web/index.html` are set to this same blob.
+- The update feed is deliberately set to `webVersion: 696` and the exact Web 696 checksum. The normal publisher workflow should detect that source, mirror, and checksum already match and skip auto-incrementing the number.
+- Safety backup branch: `backup/pre-direct-web696-rollback-web703-2026-12-14` (pre-change Main commit `7ee9ad998f31bfbb57fad45e35d0554278a0bb43`). Work branch: `rollback/direct-web696-restore-2026-12-14`.
+- **Publication and device update result: PENDING.** This direct lower-number attempt may not be offered to phones already on a higher webVersion. Do not mark Check for Update or Phone Test PASS. If the user's phone does not receive Web 696, use the user's approved fallback: publish the same exact Web 696 bundle under the next new delivery number.
+- APK remains My Diary 1.0.233 / versionCode 232; no APK build. My Diary only; MUAZZIN untouched.
