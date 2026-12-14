@@ -5698,17 +5698,7 @@ if(patternPanel)box.appendChild(patternPanel);
  }
  function openDiaryPanel(){
   makeOverlay();var ov=document.getElementById('diaryMyNotesOverlay');
-  var panel=document.getElementById('diaryMyNotesPanel');
-  /* Measure the saved Clock flow-space before the overlay's first visible frame. */
-  ov.style.visibility='hidden';
-  ov.classList.add('open');
-  if(panel){
-   panel.getBoundingClientRect();
-   if(panel.__diaryApplyClockLayout)panel.__diaryApplyClockLayout();
-   if(panel.__diaryApplyTitleLayout)panel.__diaryApplyTitleLayout();
-  }
-  ov.style.removeProperty('visibility');
-  ov.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';refreshDiaryClockSpacerAfterOpen(ov);
+  ov.classList.add('open');ov.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';refreshDiaryClockSpacerAfterOpen(ov);
   if(!diaryOverlayHistoryOpen){try{history.pushState({diaryOverlay:true},'',location.pathname+location.search+'#diary');diaryOverlayHistoryOpen=true;}catch(e){}}
   showingTrash=false;showingFavouriteNotes=false;var allBtn=document.getElementById('diaryMyNotesAllNotes');if(allBtn)allBtn.style.display='';var trashBtn=document.getElementById('diaryMyNotesTrash');if(trashBtn)trashBtn.setAttribute('aria-expanded','false');refreshLabels();newNote();renderList();
   document.getElementById('diaryMyNotesSearch').focus();
@@ -6676,5 +6666,3 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
 </style>
 
 <!-- Web 696 publisher trigger: publish the verified Meri Diary heading layout persistence and yellow selection fix. -->
-
-<!-- Web 697: Clock first-frame spacer measurement fix; no visual change. -->
