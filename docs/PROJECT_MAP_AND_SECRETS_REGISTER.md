@@ -1,3 +1,16 @@
+# My Diary — Clock Opening Flash Fixed — Web Update 697 Published — Device Test Pending — 2026-12-14
+
+- User reported that when closing and reopening My Diary, the digital Clock briefly showed only a thin line before the full Clock appeared. Diagnosis: the saved absolute Clock layout was first applied while the Diary panel/header was detached and had zero layout dimensions; the later open-time measurement then corrected it, causing the visible flash.
+- Minimal fix in PR #865: when a saved Clock position is present but the header or Clock has no measurable dimensions, keep only the Clock temporarily hidden and defer applying its absolute position. After the Diary opens and real dimensions are available, apply the existing saved position/size and reveal the Clock. When no custom Clock position is saved, clear the temporary visibility override.
+- Preserved Clock design/colour, saved position and size values, Button Set Karein behavior, Meri Diary heading, Me and × controls, all other features/data/PINs/photos, native Android, APK, and MUAZZIN.
+- Safety backup branch: `backup/pre-clock-opening-flash-web696-2026-12-14`. Feature branch: `fix/clock-opening-flash-web697-2026-12-14`. PR #865 merged to Main as `70dddd60d3bfa57446e4d6c8c51d954daead67a3`.
+- Both inline JavaScript blocks passed syntax compilation (2/2). Main source and mirror were published byte-identically at Git blob SHA `fb9f5f6dab7ffecb53f242d2b4858437b96f8027`.
+- Publisher-trigger PR #866 merged as `0b3a7b6e6b14edbf750fa0b1d2ae88000aeca0db`. Standard publisher workflow #1047 / run ID `49296542709` completed **SUCCESS** and published **Web Update 697** with SHA-256 `4cb0b7102eb241c286edd18a0f5d72fc7263428ef5f27fbc5b9ef785e1ae790e`. Live Main `latest.json` is valid and advertises Web 697 with this exact publisher-calculated checksum; source and mirror are byte-identical.
+- APK remains **My Diary 1.0.233 / versionCode 232**, package `com.personal.diaryapp`, APK SHA-256 `75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. **No APK build, native Android change, or release.** My Diary only; MUAZZIN untouched.
+- **Publication/source/mirror/checksum/JavaScript syntax verification: PASS. Check for Update: pending user confirmation. Phone Test: pending user confirmation.** Do not mark device tests PASS until the user confirms that Web 697 installs and the Clock opens without the partial-line flash, while its saved position and other controls remain correct.
+
+---
+
 # My Diary — Meri Diary Position Persistence and Yellow Selection Outline — Web Update 696 — Check for Update PASS / Phone Test PASS — 2026-12-14
 
 - User explicitly confirmed on 2026-12-14: **Check for Update: PASS** and **Phone Test: PASS** for Web Update **696**. User verified that the Meri Diary heading can be selected in Button Set Karein with the yellow dashed outline, its saved position remains after closing and reopening Diary, and the existing controls continue to work as expected.
