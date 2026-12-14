@@ -1,3 +1,15 @@
+# My Diary — Meri Diary Position Persistence and Yellow Selection Outline — Web Update 696 — Check for Update PASS / Phone Test PASS — 2026-12-14
+
+- User explicitly confirmed on 2026-12-14: **Check for Update: PASS** and **Phone Test: PASS** for Web Update **696**. User verified that the Meri Diary heading can be selected in Button Set Karein with the yellow dashed outline, its saved position remains after closing and reopening Diary, and the existing controls continue to work as expected.
+- The targeted fix reapplies the saved Meri Diary heading layout after the Diary panel has opened and the header has measurable dimensions. The selected-heading CSS rule has higher specificity so the yellow dashed editor outline is visible over the heading's decorative 3D styling. The existing Me, ×, and Clock logic, layout storage key/schema, and saved settings were left unchanged.
+- Safety backup branch: `backup/pre-web696-phone-pass-register-2026-12-14`. Feature branch: `fix/meri-diary-layout-persistence-outline-2026-12-14`. PR #862 merged to Main as `ee8a3326ea5570693b103fd740675f33211fac30`. Publisher-trigger PR #864 merged as `256a0224f518c9292df0345f025f0ff7e0d70ed8`.
+- Standard web publisher workflow #1045 / run ID `49293931500` completed **SUCCESS**. Publisher log reports **Web Update 696** and SHA-256 `fec4aeb59bfc754991afe3da2b0796084253d9355e91da090240749433dee84b`.
+- Main `web-source/index.html` and `diary-web/index.html` are byte-identical at Git blob SHA `e3c97557a77cb02d33a83aad2020683fd3f259da`. Both inline JavaScript blocks passed syntax compilation. Live Main `latest.json` is valid JSON and advertises Web 696 with the same SHA-256.
+- APK remains **My Diary 1.0.233 / versionCode 232**, package `com.personal.diaryapp`, APK SHA-256 `75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. **No APK build, native Android change, or release.** My Diary only; MUAZZIN untouched.
+- **Publication/source/mirror/checksum verification: PASS. Check for Update: PASS — user confirmed. Phone Test: PASS — user confirmed on 2026-12-14.** Register updated after the user's confirmation.
+
+---
+
 # My Diary — Web Update 695 — Check for Update PASS / Phone Test PASS — 2026-12-14
 
 - User explicitly confirmed on 2026-12-14: **Check for Update: PASS** and **Phone Test: PASS** for the latest published **Web Update 695** (Meri Diary heading selectable in Button Set Karein; startup rollback correction).
