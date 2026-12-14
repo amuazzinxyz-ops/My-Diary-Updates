@@ -4079,7 +4079,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
      diaryClockWrap.style.transform='scale('+v.size+')';
      diaryClockWrap.style.transformOrigin=(v.x!==null&&v.y!==null)?'top left':'center center';
      if(v.x!==null&&v.y!==null){
-      /* Only a saved absolute position needs opening-time measurement; keep the default Clock visible immediately. */
+      /* Apply a saved absolute position immediately; synchronize its spacer once the opened header has dimensions. */
       /* The saved percentage position is resolved by CSS against the live header; do not delay visibility for JS measurements. */
       /* Keep the clock's original flow space so dragging it never collapses or shifts the full Diary heading. */
       if(!diaryClockLayoutSpacer){
