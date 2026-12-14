@@ -10,13 +10,6 @@
 
 ---
 
-- Live Main `latest.json` remains at `webVersion: 696`, with Web SHA-256 `fec4aeb59bfc754991afe3da2b0796084253d9355e91da090240749433dee84b`.
-- Main `web-source/index.html` and `diary-web/index.html` remain the exact matching Web 696 bundle (Git blob SHA `e3c97557a77cb02d33a83aad2020683fd3f259da`). Restore PR #883 was merged; publisher workflow #1064 / run `49322968713` completed SUCCESS.
-- APK remains **My Diary 1.0.233 / versionCode 232**, package `com.personal.diaryapp`; no APK build or change. No app source change was made for this confirmation—this is a register-only update.
-- Safety backup branch for this documentation change: `backup/pre-register-phone-confirmation-20261214`. My Diary only; MUAZZIN untouched.
-
----
-
 # My Diary — Meri Diary Position Persistence and Yellow Selection Outline — Web Update 696 — Check for Update PASS / Phone Test PASS — 2026-12-14
 
 - User explicitly confirmed on 2026-12-14: **Check for Update: PASS** and **Phone Test: PASS** for Web Update **696**. User verified that the Meri Diary heading can be selected in Button Set Karein with the yellow dashed outline, its saved position remains after closing and reopening Diary, and the existing controls continue to work as expected.
