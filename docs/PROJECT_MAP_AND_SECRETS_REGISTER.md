@@ -1,3 +1,17 @@
+# My Diary — Meri Diary Heading Added to Button Set Karein — Web Update 694 — Publication SUCCESS / User Tests Pending — 2026-12-14
+
+- User requested that the existing **Meri Diary** heading be added as a selectable target inside the existing **Button Set Karein** control, so its size and position can be adjusted using the same editor already used for Me, ×, and Clock.
+- Implemented the heading as an independent fourth target, with its own saved size and x/y position under the existing `diaryHeaderButtonLayoutV1` storage key. Existing Me, ×, and Clock options and saved settings remain backward-compatible. Negative title offsets are preserved on reload. No unrelated feature or UI was intentionally changed.
+- Safety backup branch: `backup/pre-meri-diary-button-set-web694-2026-12-14` (pre-feature Main baseline). Additional publisher-recovery backup: `backup/pre-web694-publisher-version-fix-2026-12-14`.
+- Feature branch: `fix/meri-diary-button-set-web694-2026-12-14`. PR #858 merged to Main as `72ac45ad046b46d4e2828f57950edde95c2e396e`.
+- The first publisher run #1040 / run ID `49282338410` succeeded but only repaired the checksum because both source and mirror had already been changed together; it correctly did **not** increment Web Version 693. A publisher-only follow-up PR #859 was merged as `b04558659fc53515e241b0f3c23ee920dde85975`, allowing the established publisher to detect the source/mirror difference and publish the new version.
+- Standard web publisher workflow #1041 / run ID `49282624876` completed **SUCCESS**. Main `latest.json` now advertises **Web Update 694**, SHA-256 `c239959f585e9b4c37f3d82da32126aa6278b0d000ad0d57e771b90978076f08`. Publisher log independently reports the same checksum and “Prepared web-only update 694”.
+- Main `web-source/index.html` and `diary-web/index.html` are byte-identical at Git blob SHA `1bc6c57638f63aaf9a28f4a2d0266051283f5b96`; both contain the Meri Diary target. Live `latest.json` is valid JSON and advertises Web 694 with the publisher-calculated checksum.
+- APK remains **My Diary 1.0.233 / versionCode 232**, package `com.personal.diaryapp`, APK SHA-256 unchanged: `75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. **No APK build, native Android change, signing, or release.** My Diary only; MUAZZIN untouched.
+- **Publication/source/mirror/checksum verification: PASS. Check for Update: PENDING. Phone Test: PENDING.** User must confirm that Meri Diary appears as a fourth target, can be resized/moved/saved and remains set after closing/reopening; also confirm Me, ×, Clock controls still work normally and existing heading/Clock appearance is preserved. Do not mark user-side tests PASS until confirmed.
+
+---
+
 # My Diary — Meri Diary Clock-Matched 3D Button — Web Update 693 — Check for Update PASS / Phone Test PASS — 2026-12-14
 
 - User confirmed on 2026-12-14: **Check for Update: PASS** and **Phone Test: PASS** for Web Update **693**. The “Meri Diary” heading retains its original text colour and now has the raised 3D button finish matching the existing Clock. User gave positive feedback: “Good 👍 👍 👍”.
