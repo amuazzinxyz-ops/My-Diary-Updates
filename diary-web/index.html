@@ -4079,6 +4079,12 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
      diaryClockWrap.style.transform='scale('+v.size+')';
      diaryClockWrap.style.transformOrigin=(v.x!==null&&v.y!==null)?'top left':'center center';
      if(v.x!==null&&v.y!==null){
+      /* A saved absolute position cannot be measured while the overlay is detached/closed.
+         Keep the clock hidden until the opened header and clock have real dimensions. */
+      if(!head.clientWidth||!head.clientHeight||!diaryClockWrap.offsetWidth||!diaryClockWrap.offsetHeight){
+       diaryClockWrap.style.visibility='hidden';
+       return;
+      }
       /* Keep the clock's original flow space so dragging it never collapses or shifts the full Diary heading. */
       if(!diaryClockLayoutSpacer){
        diaryClockLayoutSpacer=el('div',{'aria-hidden':'true'});
@@ -4087,8 +4093,10 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
       }
       syncDiaryClockSpacer();
       diaryClockWrap.style.position='absolute';diaryClockWrap.style.left=v.x+'%';diaryClockWrap.style.top=v.y+'%';diaryClockWrap.style.right='auto';diaryClockWrap.style.margin='0';diaryClockWrap.style.zIndex='7';
+      diaryClockWrap.style.visibility='visible';
      }else{
       if(diaryClockLayoutSpacer){diaryClockLayoutSpacer.remove();diaryClockLayoutSpacer=null;}
+      diaryClockWrap.style.removeProperty('visibility');
       diaryClockWrap.style.removeProperty('position');diaryClockWrap.style.removeProperty('left');diaryClockWrap.style.removeProperty('top');diaryClockWrap.style.removeProperty('right');diaryClockWrap.style.margin='7px auto 0';diaryClockWrap.style.removeProperty('z-index');
      }
      return;
@@ -6666,3 +6674,5 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
 </style>
 
 <!-- Web 696 publisher trigger: publish the verified Meri Diary heading layout persistence and yellow selection fix. -->
+
+<!-- Publisher trigger: publish the approved Clock opening flash fix as the next web update. -->
