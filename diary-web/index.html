@@ -4054,12 +4054,12 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
   head.appendChild(close);
   /* User-adjustable Diary header buttons; Recently Deleted fullscreen keeps its own layout. */
   (function setupDiaryHeaderButtonLayout(){
-   var key='diaryHeaderButtonLayoutV1',layout={me:{x:null,y:null,size:1},close:{x:null,y:null,size:1},clock:{x:null,y:null,size:1}};
+   var key='diaryHeaderButtonLayoutV1',layout={me:{x:null,y:null,size:1},close:{x:null,y:null,size:1},clock:{x:null,y:null,size:1},title:{x:null,y:null,size:1}};
    var editMode=false,selected='me',drag=null;
    function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
    function load(){
-    try{var s=JSON.parse(localStorage.getItem(key)||'null');['me','close','clock'].forEach(function(k){
-     if(s&&s[k]){layout[k].x=Number.isFinite(s[k].x)?clamp(s[k].x,0,100):null;layout[k].y=Number.isFinite(s[k].y)?clamp(s[k].y,0,100):null;layout[k].size=Number.isFinite(s[k].size)?clamp(s[k].size,.75,k==='clock'?1.2:1.6):1;}
+    try{var s=JSON.parse(localStorage.getItem(key)||'null');['me','close','clock','title'].forEach(function(k){
+     if(s&&s[k]){var min=k==='title'?-100:0;layout[k].x=Number.isFinite(s[k].x)?clamp(s[k].x,min,100):null;layout[k].y=Number.isFinite(s[k].y)?clamp(s[k].y,min,100):null;layout[k].size=Number.isFinite(s[k].size)?clamp(s[k].size,.75,k==='clock'?1.2:1.6):1;}
     });}catch(err){}
    }
    var diaryClockLayoutSpacer=null,diaryClockLayoutObserver=null;
@@ -4070,7 +4070,11 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
     if(diaryClockLayoutSpacer.style.height!==spacerHeight)diaryClockLayoutSpacer.style.height=spacerHeight;
    }
    function apply(k){
-    var v=layout[k],n=k==='me'?meWrap:k==='close'?close:diaryClockWrap;
+    var v=layout[k],n=k==='me'?meWrap:k==='close'?close:k==='title'?document.getElementById('diaryMyNotesHeading'):diaryClockWrap;
+    if(k==='title'){
+     var tx=v.x===null?0:head.clientWidth*v.x/100,ty=v.y===null?0:head.clientHeight*v.y/100;
+     n.style.transform='translate('+tx+'px,'+ty+'px) scale('+v.size+')';n.style.transformOrigin='center center';return;
+    }
     if(k==='clock'){
      diaryClockWrap.style.transform='scale('+v.size+')';
      diaryClockWrap.style.transformOrigin=(v.x!==null&&v.y!==null)?'top left':'center center';
@@ -4099,7 +4103,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
     }
     else{close.style.width=(36*v.size)+'px';close.style.height=(36*v.size)+'px';close.style.fontSize=(25*v.size)+'px';}
    }
-   function applyAll(){apply('me');apply('close');apply('clock');}
+   function applyAll(){apply('me');apply('close');apply('clock');apply('title');}
    /* Keep the saved Clock's original flow-space spacer matched to the live header size. */
    panel.__diaryApplyClockLayout=function(){
     apply('clock');
@@ -4115,7 +4119,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
    var editor=el('div',{id:'diaryHeaderButtonLayoutEditor',hidden:'hidden'});
    var targetLabel=el('label',{},'Button chunein');
    var target=el('select',{id:'diaryHeaderButtonLayoutTarget','aria-label':'Button chunein'});
-   target.appendChild(el('option',{value:'me'},'Me button'));target.appendChild(el('option',{value:'close'},'× button'));target.appendChild(el('option',{value:'clock'},'Clock'));targetLabel.appendChild(target);
+   target.appendChild(el('option',{value:'me'},'Me button'));target.appendChild(el('option',{value:'close'},'× button'));target.appendChild(el('option',{value:'clock'},'Clock'));target.appendChild(el('option',{value:'title'},'Meri Diary'));targetLabel.appendChild(target);
    var sizeLabel=el('label',{},'Size: '),sizeValue=el('strong',{},'100%');
    var size=el('input',{type:'range',min:'75',max:'160',step:'5',value:'100','aria-label':'Button size'});sizeLabel.appendChild(sizeValue);
    var move=el('button',{type:'button'},'Position badalne ke liye');
@@ -4125,10 +4129,10 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
    editor.appendChild(targetLabel);editor.appendChild(sizeLabel);editor.appendChild(size);editor.appendChild(move);editor.appendChild(actions);
    mePanel.insertBefore(openBtn,checkUpdatesBtn);mePanel.insertBefore(editor,checkUpdatesBtn);
    function refresh(){size.max=selected==='clock'?'120':'160';size.value=String(Math.round(layout[selected].size*100));sizeValue.textContent=size.value+'%';move.disabled=false;move.textContent=editMode?'Position badalna band karein':'Position badalne ke liye';}
-   function setMode(on){editMode=!!on;[meBtn,close,diaryClockWrap].forEach(function(node){node.classList.remove('diary-header-button-selected');});var active=selected==='me'?meBtn:selected==='close'?close:diaryClockWrap;if(editMode)active.classList.add('diary-header-button-selected');panel.classList.toggle('diary-header-buttons-editing',editMode);meBtn.style.touchAction=editMode&&selected==='me'?'none':'';close.style.touchAction=editMode&&selected==='close'?'none':'';diaryClockWrap.style.touchAction=editMode&&selected==='clock'?'none':'';refresh();}
+   function setMode(on){editMode=!!on;var titleNode=document.getElementById('diaryMyNotesHeading');[meBtn,close,diaryClockWrap,titleNode].forEach(function(node){node.classList.remove('diary-header-button-selected');});var active=selected==='me'?meBtn:selected==='close'?close:selected==='title'?titleNode:diaryClockWrap;if(editMode)active.classList.add('diary-header-button-selected');panel.classList.toggle('diary-header-buttons-editing',editMode);meBtn.style.touchAction=editMode&&selected==='me'?'none':'';close.style.touchAction=editMode&&selected==='close'?'none':'';diaryClockWrap.style.touchAction=editMode&&selected==='clock'?'none':'';titleNode.style.touchAction=editMode&&selected==='title'?'none':'';refresh();}
    panel.__diaryResetHeaderButtonMoveMode=function(){drag=null;setMode(false);};
    openBtn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();editor.hidden=!editor.hidden;if(!editor.hidden){target.value=selected;refresh();}else setMode(false);});
-   target.addEventListener('change',function(){selected=(target.value==='me'||target.value==='close'||target.value==='clock')?target.value:'me';setMode(false);refresh();});
+   target.addEventListener('change',function(){selected=(target.value==='me'||target.value==='close'||target.value==='clock'||target.value==='title')?target.value:'me';setMode(false);refresh();});
    size.addEventListener('input',function(){layout[selected].size=clamp((parseInt(size.value,10)||100)/100,.75,selected==='clock'?1.2:1.6);apply(selected);sizeValue.textContent=size.value+'%';});
    move.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();setMode(!editMode);});
    saveBtn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(save()){setMode(false);hint.textContent='Button ki position aur size save ho gayi.';}else hint.textContent='Phone storage mein save nahi ho saka.';});
@@ -4137,7 +4141,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
    function start(node,k,e){
     if(!editMode||selected!==k|| (e.button!==undefined&&e.button!==0)||panel.classList.contains('diary-trash-fullscreen'))return;
     var h=head.getBoundingClientRect(),b=node.getBoundingClientRect();
-    drag={key:k,id:e.pointerId,x:e.clientX,y:e.clientY,left:b.left-h.left,top:b.top-h.top,moved:false};
+    drag={key:k,id:e.pointerId,x:e.clientX,y:e.clientY,left:b.left-h.left,top:b.top-h.top,baseX:layout[k].x||0,baseY:layout[k].y||0,moved:false};
     try{node.setPointerCapture(e.pointerId);}catch(err){}e.preventDefault();e.stopPropagation();
    }
    function moving(node,e){
@@ -4145,10 +4149,10 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
     var h=head.getBoundingClientRect(),b=node.getBoundingClientRect(),dx=e.clientX-drag.x,dy=e.clientY-drag.y;
     if(Math.abs(dx)+Math.abs(dy)>3)drag.moved=true;if(!drag.moved)return;
     var x=clamp(drag.left+dx,0,Math.max(0,h.width-b.width)),y=clamp(drag.top+dy,0,Math.max(0,h.height-b.height));
-    layout[drag.key].x=h.width?x/h.width*100:0;layout[drag.key].y=h.height?y/h.height*100:0;apply(drag.key);e.preventDefault();e.stopPropagation();
+    if(drag.key==='title'){layout.title.x=h.width?clamp(drag.baseX+dx/h.width*100,-100,100):0;layout.title.y=h.height?clamp(drag.baseY+dy/h.height*100,-100,100):0;}else{layout[drag.key].x=h.width?x/h.width*100:0;layout[drag.key].y=h.height?y/h.height*100:0;}apply(drag.key);e.preventDefault();e.stopPropagation();
    }
    function end(e){if(drag&&drag.id===e.pointerId){drag=null;e.preventDefault();e.stopPropagation();}}
-   [[meBtn,'me'],[close,'close'],[diaryClockWrap,'clock']].forEach(function(pair){var n=pair[0],k=pair[1];
+   [[meBtn,'me'],[close,'close'],[diaryClockWrap,'clock'],[document.getElementById('diaryMyNotesHeading'),'title']].forEach(function(pair){var n=pair[0],k=pair[1];
     n.addEventListener('pointerdown',function(e){start(n,k,e);});n.addEventListener('pointermove',function(e){moving(n,e);});n.addEventListener('pointerup',end);n.addEventListener('pointercancel',end);
     n.addEventListener('click',function(e){if(editMode){e.preventDefault();e.stopImmediatePropagation();}},true);
    });
@@ -6472,6 +6476,7 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
 </style>
 
 </body>
+<!-- Publisher trigger: publish Meri Diary Button Set Karein as a new web version. -->
 </html>
 <!-- Web Update 251: Personal Calendar uses Gregorian dates only; no Hijri date labels. -->
 <!-- SHA-256 release verification refresh 2026-11-12 -->
