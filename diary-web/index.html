@@ -4059,7 +4059,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
    function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
    function load(){
     try{var s=JSON.parse(localStorage.getItem(key)||'null');['me','close','clock','title'].forEach(function(k){
-     if(s&&s[k]){layout[k].x=Number.isFinite(s[k].x)?clamp(s[k].x,0,100):null;layout[k].y=Number.isFinite(s[k].y)?clamp(s[k].y,0,100):null;layout[k].size=Number.isFinite(s[k].size)?clamp(s[k].size,.75,k==='clock'?1.2:1.6):1;}
+     if(s&&s[k]){var min=k==='title'?-100:0;layout[k].x=Number.isFinite(s[k].x)?clamp(s[k].x,min,100):null;layout[k].y=Number.isFinite(s[k].y)?clamp(s[k].y,min,100):null;layout[k].size=Number.isFinite(s[k].size)?clamp(s[k].size,.75,k==='clock'?1.2:1.6):1;}
     });}catch(err){}
    }
    var diaryClockLayoutSpacer=null,diaryClockLayoutObserver=null;
