@@ -1,3 +1,17 @@
+# My Diary — Default Diary Clock Immediate Visibility — Web Update 702 Published — Device Test Pending — 2026-12-14
+
+- User confirmed Web 701 did not solve the roughly two-second delay. Do not claim the Clock issue is fixed until the user confirms on the phone.
+- Reviewed the exact preceding Web 698/699/700/701 changes and the current source before editing. Confirmed the actual regression: Web 698 hid the Clock only when a saved absolute/custom position needed opening-time measurement. Web 699 changed the guard to hide every Clock layout and made the opening-begin callback hide it unconditionally. Web 700 moved the 100×36px measurement guard outside the saved-position branch, so the default Clock also waited. Web 701 removed the two-frame wait but left both universal hiding gates in place; this explains why the delay persisted.
+- Web 702 restores the Web 698 behavior for the default Clock: the default Clock is no longer hidden while the Diary panel opens and does not wait for the opening-ready/dimension gate. The readiness and 100×36px measurement guard remain only for a saved custom absolute position, where measurement is required. The immediate open-time measurement and existing ResizeObserver remain. Clock style, colour, size/position values, saved-position spacer, Button Set Karein, Meri Diary heading, Me and × controls are unchanged.
+- Only `web-source/index.html` and synchronized `diary-web/index.html` changed. No other buttons/features, notes/photos/PIN/data, native Android, APK, or MUAZZIN files changed.
+- Safety backup of pre-fix Web 701 Main: `backup/pre-clock-default-visible-web701-2026-12-14`. Fix branch: `fix/clock-default-show-immediately-web702-2026-12-14`. PR #876 merged to Main as `b9c3cec00bec17b3df82a7ff1ab8c6e7a59c8b54`.
+- The established source-only publisher-trigger procedure was followed in PR #877, merged as `ba2309522c2ce3cfdb95bf0220003aca57b5463f`. Standard publisher workflow #1057 / run ID `49308126527` completed SUCCESS and prepared Web Update 702.
+- Publisher log reports Web 702 SHA-256 `c5012c682e38cc7453510f7729048413417fb312bf13b6ab64e42e1827a5773c`. Post-publication Main verification: `latest.json` advertises `webVersion: 702` and this exact SHA-256; `web-source/index.html` and `diary-web/index.html` are byte-identical at Git blob SHA `db38c715840921f6066647cd0271569ea9d3711c`.
+- APK remains My Diary 1.0.233 / versionCode 232 / package `com.personal.diaryapp`, APK SHA-256 `75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. No APK build, native change, signing, or release.
+- Publication/source/mirror/checksum verification: PASS. Check for Update: pending user confirmation. Phone Test: pending user confirmation. Ask user to install Web 702, close and reopen Diary several times, and confirm the default Clock appears immediately and fully, without the two-second wait or partial-line flash. Verify saved custom Clock position and all other buttons remain unchanged. Do not claim device PASS until user confirms.
+
+---
+
 # My Diary — Clock Appears Immediately on Diary Open — Web Update 701 Published — Device Test Pending — 2026-12-14
 
 - User reported that the existing digital Clock appeared about two seconds after opening the Diary panel; the earlier thick/partial-line flash had already stopped. All other buttons were correct and must remain untouched. This is the Diary header Clock, not 🌍 World Clock.
