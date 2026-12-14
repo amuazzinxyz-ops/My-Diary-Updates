@@ -4105,6 +4105,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
    }
    function applyAll(){apply('me');apply('close');apply('clock');apply('title');}
    /* Keep the saved Clock's original flow-space spacer matched to the live header size. */
+   panel.__diaryApplyTitleLayout=function(){apply('title');};
    panel.__diaryApplyClockLayout=function(){
     apply('clock');
     if(!diaryClockLayoutObserver&&typeof window.ResizeObserver==='function'){
@@ -5687,6 +5688,7 @@ if(patternPanel)box.appendChild(patternPanel);
   function measureAfterLayout(){
    if(!overlay.classList.contains('open'))return;
    var activePanel=document.getElementById('diaryMyNotesPanel');
+   if(activePanel&&activePanel.__diaryApplyTitleLayout)activePanel.__diaryApplyTitleLayout();
    if(activePanel&&activePanel.__diaryApplyClockLayout)activePanel.__diaryApplyClockLayout();
   }
   /* The overlay may still be settling its mobile height for the first frame. */
@@ -6652,3 +6654,15 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
 <!-- Web 693 publisher trigger: clock-matched Meri Diary heading; mirror intentionally synchronized by publisher workflow. -->
 
 <!-- Web 695 publish trigger: startup null-reference fix is included above. -->
+
+<style id="web696-meri-diary-layout-persistence-selection">
+/* Reapply saved heading offsets only after the Diary header has real dimensions. Also let the yellow edit outline override the heading's decorative gold outline. */
+#diaryMyNotesPanel.diary-header-buttons-editing #diaryMyNotesHeading.diary-header-button-selected{
+ outline:2px dashed #ffcf40!important;
+ outline-offset:3px!important;
+ touch-action:none!important;
+ cursor:move!important;
+}
+</style>
+
+<!-- Web 696 publisher trigger: publish the verified Meri Diary heading layout persistence and yellow selection fix. -->
