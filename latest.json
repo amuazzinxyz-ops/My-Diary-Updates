@@ -7,8 +7,8 @@
   "sha256": "75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245",
   "releaseNotes": "My Diary 1.0.233: update over My Diary 1.0.232 / Web Update 659. Includes the exact current approved cumulative Diary web bundle through Web Update 659; rolled-back web changes are excluded. Preserves the existing native Smart Reminder schedules, widgets, app package identity, signing certificate, PINs, notes, photos, and saved data.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 697,
+  "webVersion": 698,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "91a9c5a8d6ace98e3b7a5f9743a3f2b6723da4cc8b53ce2d6f6c95d813be428c",
+  "webSha256": "d23e8f598283bb41f1ddb18acc28c0f652ded2ce75f3ebdcecce28dedbe65562",
   "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
 }
