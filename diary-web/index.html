@@ -5706,8 +5706,7 @@ if(patternPanel)box.appendChild(patternPanel);
    var activeHead=document.getElementById('diaryMyNotesHead');
    var activeClock=document.getElementById('diaryMyNotesDigitalClock');
    var headWidth=activeHead?activeHead.clientWidth:0,headHeight=activeHead?activeHead.clientHeight:0;
-   var clockRect=activeClock?activeClock.getBoundingClientRect():null;
-   var clockWidth=clockRect?clockRect.width:0,clockHeight=clockRect?clockRect.height:0;
+   var clockWidth=activeClock?activeClock.offsetWidth:0,clockHeight=activeClock?activeClock.offsetHeight:0;
    var measurable=headWidth>0&&headHeight>0&&clockWidth>=100&&clockHeight>=36;
    if(measurable){
     if(Math.abs(clockWidth-previousClockWidth)<0.5&&Math.abs(clockHeight-previousClockHeight)<0.5)stableMeasurements++;
