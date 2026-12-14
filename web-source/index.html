@@ -4078,15 +4078,14 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
     if(k==='clock'){
      /* Keep every Clock layout hidden until the Diary opening layout has settled, including the default (non-custom-position) layout. */
      if(!diaryClockOpeningReady){diaryClockWrap.style.visibility='hidden';return;}
+     /* Do not reveal a partially measured Clock: wait until the opened header and the complete Clock box have usable dimensions in both default and saved-position layouts. */
+     if(!head.clientWidth||!head.clientHeight||diaryClockWrap.offsetWidth<100||diaryClockWrap.offsetHeight<36){
+      diaryClockWrap.style.visibility='hidden';
+      return;
+     }
      diaryClockWrap.style.transform='scale('+v.size+')';
      diaryClockWrap.style.transformOrigin=(v.x!==null&&v.y!==null)?'top left':'center center';
      if(v.x!==null&&v.y!==null){
-      /* A saved absolute position cannot be measured while the overlay is detached/closed.
-         Keep the clock hidden until the opened header and clock have real dimensions. */
-      if(!head.clientWidth||!head.clientHeight||!diaryClockWrap.offsetWidth||!diaryClockWrap.offsetHeight){
-       diaryClockWrap.style.visibility='hidden';
-       return;
-      }
       /* Keep the clock's original flow space so dragging it never collapses or shifts the full Diary heading. */
       if(!diaryClockLayoutSpacer){
        diaryClockLayoutSpacer=el('div',{'aria-hidden':'true'});
