@@ -1,11 +1,12 @@
-# My Diary — Web 694 Immediate Rollback Root Cause Fixed — Publication Pending — 2026-12-14
+# My Diary — Web 694 Immediate Rollback Root Cause Fixed — Web Update 695 Published — Device Tests Pending — 2026-12-14
 
 - User reported that Web 694 installed and then immediately rolled back during startup.
 - **Root cause confirmed from the actual JavaScript execution order:** `makeOverlay()` builds the Diary panel and its `head` while detached from the document. The Meri Diary heading was appended to that detached `head`, but the new Button Set Karein setup then called `document.getElementById('diaryMyNotesHeading')` before the panel was attached. A detached element is not returned by `document.getElementById`; the result was `null`. Initial `applyAll()` then attempted `n.style.transform`, throwing a startup TypeError and causing Android's startup recovery to roll the update back.
 - Minimal correction in PR #860: retain the heading as `var diaryMyNotesHeading=el(...)` and use that direct element reference in the title apply, selection, touch-action and pointer-list code. Applied identically to `web-source/index.html` and `diary-web/index.html`. No changes to Me, ×, Clock behavior, storage key/schema, native Android, APK, notes, photos, saved data, or MUAZZIN.
 - Safety backup branch: `backup/pre-web694-startup-null-fix-2026-12-14`. Fix branch: `fix/web694-heading-detached-node-2026-12-14`. PR #860 merged to Main as `12c13e657909837d727dda86687dbe3e2f4ebb0d`.
 - Verification on the fix branch: source and mirror byte-identical, shared Git blob SHA `01ebc38ea1690fbfb90dcd7d9d4ce4ba47f676a4`; both inline JavaScript blocks pass syntax compilation; no detached `document.getElementById('diaryMyNotesHeading')` lookups remain.
-- **Publication of corrected web bundle: PENDING. Check for Update: PENDING. Phone Test: PENDING.** Do not claim PASS until the corrected bundle is published and user confirms device update plus Meri Diary size/position/save/reopen and existing Me, ×, Clock controls.
+- Standard publisher workflow #1043 / run ID `49286963889` completed **SUCCESS**. Published **Web Update 695** with SHA-256 `9ae7dadc2bc1f5d6558c0489433661ef676febd8f7ba5b4a267110b5e4f093f9`. Main `web-source/index.html` and `diary-web/index.html` are byte-identical at Git blob SHA `a27ca4cd5b1605aba06ebc98c90b818badc2f4e8`; live `latest.json` advertises Web 695 and the same publisher checksum. APK feed fields remain 1.0.233 / versionCode 232 / SHA-256 `75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245`.
+- **Publication/source/mirror/manifest verification: PASS. Check for Update: PENDING. Phone Test: PENDING.** Do not claim device PASS until the user confirms Check for Update and Meri Diary size/position/save/reopen plus existing Me, ×, Clock controls.
 - APK remains My Diary 1.0.233 / versionCode 232, package `com.personal.diaryapp`. **No APK build or native Android change.** My Diary only; MUAZZIN untouched.
 
 ---
