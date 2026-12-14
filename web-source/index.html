@@ -4036,6 +4036,8 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
   try{if(sessionStorage.getItem('diaryKeepMeOpenAfterUpdate')==='1'){sessionStorage.removeItem('diaryKeepMeOpenAfterUpdate');keepDiaryMeMenuOpen();if(sessionStorage.getItem('diaryShowUpdateReportAfterCheck')==='1'){sessionStorage.removeItem('diaryShowUpdateReportAfterCheck');window.setTimeout(function(){openDiaryUpdateReport();},180);}}}catch(_){ }
   var diaryMyNotesHeading=el('h2',{id:'diaryMyNotesHeading'},t('title'));head.appendChild(diaryMyNotesHeading);
   var diaryClockWrap=el('div',{id:'diaryMyNotesDigitalClock'});
+  /* Keep the Clock unpainted until its first real, visible layout is ready. */
+  diaryClockWrap.style.visibility='hidden';
   var diaryClockTime=el('div',{id:'diaryMyNotesClockTime'});
   var diaryClockDate=el('div',{id:'diaryMyNotesClockDate'});
   diaryClockWrap.style.cssText='display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin:7px auto 0;padding:4px 8px 2px;width:calc(100% - 20px);max-width:230px;box-sizing:border-box;min-width:0;overflow:hidden;color:#FFFFFF;background:linear-gradient(145deg,#251b38 0%,#493568 58%,#302044 100%);border-radius:11px;outline:1px solid #d5b45c;outline-offset:-1px;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -2px 0 rgba(0,0,0,.28),0 3px 0 #a98235,0 5px 8px rgba(0,0,0,.24);';
@@ -4070,9 +4072,14 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
      n.style.transform='translate('+tx+'px,'+ty+'px) scale('+v.size+')';n.style.transformOrigin='center center';return;
     }
     if(k==='clock'){
-     /* Keep the Clock in normal document flow like the Meri Diary heading.
-        Translate its painted box to the saved coordinates instead of taking it
-        out of flow and measuring a temporary spacer after the panel opens. */
+     /* The header is built while its overlay is display:none. Do not paint the
+        Clock's outline/shadow from zero-size detached measurements. Wait until
+        the real header is connected and measurable, then position and reveal it
+        in this same synchronous opening task (no timer or animation-frame wait). */
+     if(!head.isConnected||!head.clientWidth||!head.clientHeight){
+      diaryClockWrap.style.visibility='hidden';
+      return;
+     }
      diaryClockWrap.style.margin='7px auto 0';
      if(v.x!==null&&v.y!==null){
       var clockX=head.clientWidth*v.x/100-diaryClockWrap.offsetLeft;
@@ -4089,6 +4096,7 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
       diaryClockWrap.style.transformOrigin='center center';
       diaryClockWrap.style.removeProperty('z-index');
      }
+     diaryClockWrap.style.visibility='visible';
      return;
     }
     if(v.x!==null&&v.y!==null){n.style.left=v.x+'%';n.style.top=v.y+'%';if(k==='me')n.style.transform='none';else n.style.right='auto';}
