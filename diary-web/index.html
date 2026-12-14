@@ -5695,11 +5695,14 @@ if(patternPanel)box.appendChild(patternPanel);
  };
  function refreshDiaryClockSpacerAfterOpen(overlay){
   if(!overlay)return;
+  var openingPanel=document.getElementById('diaryMyNotesPanel');
+  if(openingPanel&&openingPanel.__diaryBeginClockOpening)openingPanel.__diaryBeginClockOpening();
   function measureAfterLayout(){
    if(!overlay.classList.contains('open'))return;
    var activePanel=document.getElementById('diaryMyNotesPanel');
    if(activePanel&&activePanel.__diaryApplyTitleLayout)activePanel.__diaryApplyTitleLayout();
-   if(activePanel&&activePanel.__diaryApplyClockLayout)activePanel.__diaryApplyClockLayout();
+   if(activePanel&&activePanel.__diaryFinishClockOpening)activePanel.__diaryFinishClockOpening();
+   else if(activePanel&&activePanel.__diaryApplyClockLayout)activePanel.__diaryApplyClockLayout();
   }
   /* The overlay may still be settling its mobile height for the first frame. */
   window.requestAnimationFrame(function(){
