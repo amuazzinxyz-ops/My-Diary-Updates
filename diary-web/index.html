@@ -4036,8 +4036,6 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
   try{if(sessionStorage.getItem('diaryKeepMeOpenAfterUpdate')==='1'){sessionStorage.removeItem('diaryKeepMeOpenAfterUpdate');keepDiaryMeMenuOpen();if(sessionStorage.getItem('diaryShowUpdateReportAfterCheck')==='1'){sessionStorage.removeItem('diaryShowUpdateReportAfterCheck');window.setTimeout(function(){openDiaryUpdateReport();},180);}}}catch(_){ }
   var diaryMyNotesHeading=el('h2',{id:'diaryMyNotesHeading'},t('title'));head.appendChild(diaryMyNotesHeading);
   var diaryClockWrap=el('div',{id:'diaryMyNotesDigitalClock'});
-  /* Keep the Clock unpainted until its first real, visible layout is ready. */
-  diaryClockWrap.style.visibility='hidden';
   var diaryClockTime=el('div',{id:'diaryMyNotesClockTime'});
   var diaryClockDate=el('div',{id:'diaryMyNotesClockDate'});
   diaryClockWrap.style.cssText='display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin:7px auto 0;padding:4px 8px 2px;width:calc(100% - 20px);max-width:230px;box-sizing:border-box;min-width:0;overflow:hidden;color:#FFFFFF;background:linear-gradient(145deg,#251b38 0%,#493568 58%,#302044 100%);border-radius:11px;outline:1px solid #d5b45c;outline-offset:-1px;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -2px 0 rgba(0,0,0,.28),0 3px 0 #a98235,0 5px 8px rgba(0,0,0,.24);';
@@ -4064,7 +4062,13 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
      if(s&&s[k]){var min=k==='title'?-100:0;layout[k].x=Number.isFinite(s[k].x)?clamp(s[k].x,min,100):null;layout[k].y=Number.isFinite(s[k].y)?clamp(s[k].y,min,100):null;layout[k].size=Number.isFinite(s[k].size)?clamp(s[k].size,.75,k==='clock'?1.2:1.6):1;}
     });}catch(err){}
    }
-   var diaryClockLayoutObserver=null;
+   var diaryClockLayoutSpacer=null,diaryClockLayoutObserver=null;
+   function syncDiaryClockSpacer(){
+    if(!diaryClockLayoutSpacer||!diaryClockWrap.parentNode)return;
+    var spacerWidth=diaryClockWrap.offsetWidth+'px',spacerHeight=diaryClockWrap.offsetHeight+'px';
+    if(diaryClockLayoutSpacer.style.width!==spacerWidth)diaryClockLayoutSpacer.style.width=spacerWidth;
+    if(diaryClockLayoutSpacer.style.height!==spacerHeight)diaryClockLayoutSpacer.style.height=spacerHeight;
+   }
    function apply(k){
     var v=layout[k],n=k==='me'?meWrap:k==='close'?close:k==='title'?diaryMyNotesHeading:diaryClockWrap;
     if(k==='title'){
@@ -4072,31 +4076,21 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
      n.style.transform='translate('+tx+'px,'+ty+'px) scale('+v.size+')';n.style.transformOrigin='center center';return;
     }
     if(k==='clock'){
-     /* The header is built while its overlay is display:none. Do not paint the
-        Clock's outline/shadow from zero-size detached measurements. Wait until
-        the real header is connected and measurable, then position and reveal it
-        in this same synchronous opening task (no timer or animation-frame wait). */
-     if(!head.isConnected||!head.clientWidth||!head.clientHeight){
-      diaryClockWrap.style.visibility='hidden';
-      return;
-     }
-     diaryClockWrap.style.margin='7px auto 0';
+     diaryClockWrap.style.transform='scale('+v.size+')';
+     diaryClockWrap.style.transformOrigin=(v.x!==null&&v.y!==null)?'top left':'center center';
      if(v.x!==null&&v.y!==null){
-      var clockX=head.clientWidth*v.x/100-diaryClockWrap.offsetLeft;
-      var clockY=head.clientHeight*v.y/100-diaryClockWrap.offsetTop;
-      diaryClockWrap.style.position='relative';
-      diaryClockWrap.style.left='auto';diaryClockWrap.style.top='auto';diaryClockWrap.style.right='auto';
-      diaryClockWrap.style.transform='translate('+clockX+'px,'+clockY+'px) scale('+v.size+')';
-      diaryClockWrap.style.transformOrigin='top left';
-      diaryClockWrap.style.zIndex='7';
+      /* Keep the clock's original flow space so dragging it never collapses or shifts the full Diary heading. */
+      if(!diaryClockLayoutSpacer){
+       diaryClockLayoutSpacer=el('div',{'aria-hidden':'true'});
+       diaryClockLayoutSpacer.style.cssText='display:block;flex:0 0 auto;box-sizing:border-box;visibility:hidden;pointer-events:none;margin:7px auto 0;';
+       diaryClockWrap.parentNode.insertBefore(diaryClockLayoutSpacer,diaryClockWrap);
+      }
+      syncDiaryClockSpacer();
+      diaryClockWrap.style.position='absolute';diaryClockWrap.style.left=v.x+'%';diaryClockWrap.style.top=v.y+'%';diaryClockWrap.style.right='auto';diaryClockWrap.style.margin='0';diaryClockWrap.style.zIndex='7';
      }else{
-      diaryClockWrap.style.removeProperty('position');
-      diaryClockWrap.style.removeProperty('left');diaryClockWrap.style.removeProperty('top');diaryClockWrap.style.removeProperty('right');
-      diaryClockWrap.style.transform='scale('+v.size+')';
-      diaryClockWrap.style.transformOrigin='center center';
-      diaryClockWrap.style.removeProperty('z-index');
+      if(diaryClockLayoutSpacer){diaryClockLayoutSpacer.remove();diaryClockLayoutSpacer=null;}
+      diaryClockWrap.style.removeProperty('position');diaryClockWrap.style.removeProperty('left');diaryClockWrap.style.removeProperty('top');diaryClockWrap.style.removeProperty('right');diaryClockWrap.style.margin='7px auto 0';diaryClockWrap.style.removeProperty('z-index');
      }
-     diaryClockWrap.style.visibility='visible';
      return;
     }
     if(v.x!==null&&v.y!==null){n.style.left=v.x+'%';n.style.top=v.y+'%';if(k==='me')n.style.transform='none';else n.style.right='auto';}
@@ -5690,12 +5684,17 @@ if(patternPanel)box.appendChild(patternPanel);
   }catch(error){try{openOverlay();}catch(ignore){}}
  };
  function refreshDiaryClockSpacerAfterOpen(overlay){
-  /* Apply saved offsets synchronously after the overlay becomes visible.
-     The Clock remains in normal flow, so no post-paint spacer measurement is needed. */
-  if(!overlay||!overlay.classList.contains('open'))return;
-  var activePanel=document.getElementById('diaryMyNotesPanel');
-  if(activePanel&&activePanel.__diaryApplyTitleLayout)activePanel.__diaryApplyTitleLayout();
-  if(activePanel&&activePanel.__diaryApplyClockLayout)activePanel.__diaryApplyClockLayout();
+  if(!overlay)return;
+  function measureAfterLayout(){
+   if(!overlay.classList.contains('open'))return;
+   var activePanel=document.getElementById('diaryMyNotesPanel');
+   if(activePanel&&activePanel.__diaryApplyTitleLayout)activePanel.__diaryApplyTitleLayout();
+   if(activePanel&&activePanel.__diaryApplyClockLayout)activePanel.__diaryApplyClockLayout();
+  }
+  /* The overlay may still be settling its mobile height for the first frame. */
+  window.requestAnimationFrame(function(){
+   window.requestAnimationFrame(measureAfterLayout);
+  });
  }
  function openDiaryPanel(){
   makeOverlay();var ov=document.getElementById('diaryMyNotesOverlay');
@@ -6667,5 +6666,3 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
 </style>
 
 <!-- Web 696 publisher trigger: publish the verified Meri Diary heading layout persistence and yellow selection fix. -->
-
-<!-- Web 698 publisher retrigger: preserve existing Clock first-paint fix; no additional UI change. -->
