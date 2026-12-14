@@ -5698,17 +5698,37 @@ if(patternPanel)box.appendChild(patternPanel);
   if(!overlay)return;
   var openingPanel=document.getElementById('diaryMyNotesPanel');
   if(openingPanel&&openingPanel.__diaryBeginClockOpening)openingPanel.__diaryBeginClockOpening();
+  var previousClockWidth=0,previousClockHeight=0,stableMeasurements=0,measurementAttempts=0;
   function measureAfterLayout(){
    if(!overlay.classList.contains('open'))return;
    var activePanel=document.getElementById('diaryMyNotesPanel');
    if(activePanel&&activePanel.__diaryApplyTitleLayout)activePanel.__diaryApplyTitleLayout();
+   var activeHead=document.getElementById('diaryMyNotesHead');
+   var activeClock=document.getElementById('diaryMyNotesDigitalClock');
+   var headWidth=activeHead?activeHead.clientWidth:0,headHeight=activeHead?activeHead.clientHeight:0;
+   var clockRect=activeClock?activeClock.getBoundingClientRect():null;
+   var clockWidth=clockRect?clockRect.width:0,clockHeight=clockRect?clockRect.height:0;
+   var measurable=headWidth>0&&headHeight>0&&clockWidth>=100&&clockHeight>=36;
+   if(measurable){
+    if(Math.abs(clockWidth-previousClockWidth)<0.5&&Math.abs(clockHeight-previousClockHeight)<0.5)stableMeasurements++;
+    else stableMeasurements=0;
+    previousClockWidth=clockWidth;previousClockHeight=clockHeight;
+    if(stableMeasurements>=1){
+     if(activePanel&&activePanel.__diaryFinishClockOpening)activePanel.__diaryFinishClockOpening();
+     else if(activePanel&&activePanel.__diaryApplyClockLayout)activePanel.__diaryApplyClockLayout();
+     return;
+    }
+   }else{
+    stableMeasurements=0;previousClockWidth=0;previousClockHeight=0;
+   }
+   /* Check each rendered frame; reveal only after the complete Clock box has stable dimensions. */
+   measurementAttempts++;
+   if(measurementAttempts<180){window.requestAnimationFrame(measureAfterLayout);return;}
+   /* Bounded fallback: the existing ResizeObserver continues guarding later layout changes. */
    if(activePanel&&activePanel.__diaryFinishClockOpening)activePanel.__diaryFinishClockOpening();
    else if(activePanel&&activePanel.__diaryApplyClockLayout)activePanel.__diaryApplyClockLayout();
   }
-  /* The overlay may still be settling its mobile height for the first frame. */
-  window.requestAnimationFrame(function(){
-   window.requestAnimationFrame(measureAfterLayout);
-  });
+  window.requestAnimationFrame(measureAfterLayout);
  }
  function openDiaryPanel(){
   makeOverlay();var ov=document.getElementById('diaryMyNotesOverlay');
