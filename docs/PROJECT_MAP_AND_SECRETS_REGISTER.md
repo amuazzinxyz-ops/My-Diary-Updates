@@ -1,3 +1,11 @@
+# My Diary — Web Update 695 — Check for Update PASS / Phone Test PASS — 2026-12-14
+
+- User explicitly confirmed on 2026-12-14: **Check for Update: PASS** and **Phone Test: PASS** for the latest published **Web Update 695** (Meri Diary heading selectable in Button Set Karein; startup rollback correction).
+- This records the user's device-test confirmation. Publication/source/mirror/checksum verification and the startup root-cause fix remain as documented in the immediately following Web 695 entry below.
+- APK remains **My Diary 1.0.233 / versionCode 232**, package `com.personal.diaryapp`; no APK build or native Android change. My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — Web 694 Immediate Rollback Root Cause Fixed — Web Update 695 Published — Device Tests Pending — 2026-12-14
 
 - User reported that Web 694 installed and then immediately rolled back during startup.
