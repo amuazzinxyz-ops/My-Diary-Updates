@@ -1,4 +1,14 @@
-# My Diary — Meri Diary Heading Added to Button Set Karein — Web Update 694 — Publication SUCCESS / User Tests Pending — 2026-12-14
+# My Diary — Web 694 Immediate Rollback Root Cause Fixed — Publication Pending — 2026-12-14
+
+- User reported that Web 694 installed and then immediately rolled back during startup.
+- **Root cause confirmed from the actual JavaScript execution order:** `makeOverlay()` builds the Diary panel and its `head` while detached from the document. The Meri Diary heading was appended to that detached `head`, but the new Button Set Karein setup then called `document.getElementById('diaryMyNotesHeading')` before the panel was attached. A detached element is not returned by `document.getElementById`; the result was `null`. Initial `applyAll()` then attempted `n.style.transform`, throwing a startup TypeError and causing Android's startup recovery to roll the update back.
+- Minimal correction in PR #860: retain the heading as `var diaryMyNotesHeading=el(...)` and use that direct element reference in the title apply, selection, touch-action and pointer-list code. Applied identically to `web-source/index.html` and `diary-web/index.html`. No changes to Me, ×, Clock behavior, storage key/schema, native Android, APK, notes, photos, saved data, or MUAZZIN.
+- Safety backup branch: `backup/pre-web694-startup-null-fix-2026-12-14`. Fix branch: `fix/web694-heading-detached-node-2026-12-14`. PR #860 merged to Main as `12c13e657909837d727dda86687dbe3e2f4ebb0d`.
+- Verification on the fix branch: source and mirror byte-identical, shared Git blob SHA `01ebc38ea1690fbfb90dcd7d9d4ce4ba47f676a4`; both inline JavaScript blocks pass syntax compilation; no detached `document.getElementById('diaryMyNotesHeading')` lookups remain.
+- **Publication of corrected web bundle: PENDING. Check for Update: PENDING. Phone Test: PENDING.** Do not claim PASS until the corrected bundle is published and user confirms device update plus Meri Diary size/position/save/reopen and existing Me, ×, Clock controls.
+- APK remains My Diary 1.0.233 / versionCode 232, package `com.personal.diaryapp`. **No APK build or native Android change.** My Diary only; MUAZZIN untouched.
+
+---
 
 - User requested that the existing **Meri Diary** heading be added as a selectable target inside the existing **Button Set Karein** control, so its size and position can be adjusted using the same editor already used for Me, ×, and Clock.
 - Implemented the heading as an independent fourth target, with its own saved size and x/y position under the existing `diaryHeaderButtonLayoutV1` storage key. Existing Me, ×, and Clock options and saved settings remain backward-compatible. Negative title offsets are preserved on reload. No unrelated feature or UI was intentionally changed.
