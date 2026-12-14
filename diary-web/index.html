@@ -4034,7 +4034,9 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
   meWrap.appendChild(meBtn);head.appendChild(meWrap);head.appendChild(mePanel);
   meBtn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var opening=mePanel.hidden;mePanel.hidden=!opening;meBtn.setAttribute('aria-expanded',opening?'true':'false');panel.classList.toggle('diary-me-menu-open',opening);if(opening){mePanel.scrollTop=0;privateLockerRenderExternalControls();}});
   try{if(sessionStorage.getItem('diaryKeepMeOpenAfterUpdate')==='1'){sessionStorage.removeItem('diaryKeepMeOpenAfterUpdate');keepDiaryMeMenuOpen();if(sessionStorage.getItem('diaryShowUpdateReportAfterCheck')==='1'){sessionStorage.removeItem('diaryShowUpdateReportAfterCheck');window.setTimeout(function(){openDiaryUpdateReport();},180);}}}catch(_){ }
-  head.appendChild(el('h2',{id:'diaryMyNotesHeading'},t('title')));
+  var diaryHeadingTitle=el('h2',{id:'diaryMyNotesHeading'},t('title'));
+  diaryHeadingTitle.style.cssText='color:#b8860b;font-weight:900;letter-spacing:.2px;text-shadow:0 1px 0 #fff4c2,0 2px 0 #e2c16b,0 3px 0 #9b7415,0 4px 5px rgba(55,35,12,.38);';
+  head.appendChild(diaryHeadingTitle);
   var diaryClockWrap=el('div',{id:'diaryMyNotesDigitalClock'});
   var diaryClockTime=el('div',{id:'diaryMyNotesClockTime'});
   var diaryClockDate=el('div',{id:'diaryMyNotesClockDate'});
