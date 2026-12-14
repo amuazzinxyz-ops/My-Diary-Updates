@@ -3511,3 +3511,12 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - Safety backup branch: `backup/pre-direct-web696-rollback-web703-2026-12-14` (pre-change Main commit `7ee9ad998f31bfbb57fad45e35d0554278a0bb43`). Work branch: `rollback/direct-web696-restore-2026-12-14`.
 - **Publication and device update result: PENDING.** This direct lower-number attempt may not be offered to phones already on a higher webVersion. Do not mark Check for Update or Phone Test PASS. If the user's phone does not receive Web 696, use the user's approved fallback: publish the same exact Web 696 bundle under the next new delivery number.
 - APK remains My Diary 1.0.233 / versionCode 232; no APK build. My Diary only; MUAZZIN untouched.
+
+
+# My Diary — Direct Restore Web Update 696 — Restore Prepared / Phone Test Pending — 2026-12-14
+
+- User reported the Clock opening flash/line remained unresolved and explicitly requested removing the newer Web Updates and restoring the exact previously confirmed Web Update **696** directly.
+- Current newer delivery Web 698 (including the attempted Clock first-paint correction) is being removed from the live source/feed by restoring the exact Web 696 HTML bundle; this is a direct lower-number restore, **not** a new incremented Web version. The exact restored source and mirror are the previously verified Git blob `e3c97557a77cb02d33a83aad2020683fd3f259da`; the Web 696 SHA-256 is `fec4aeb59bfc754991afe3da2b0796084253d9355e91da090240749433dee84b`.
+- The restored manifest keeps My Diary package `com.personal.diaryapp`, APK `1.0.233` / versionCode `232`, and APK SHA-256 unchanged. It advertises `webVersion: 696` and the exact Web 696 checksum. No APK build or native changes.
+- Safety backup branch: `backup/pre-direct-web696-restore-web698-2026-12-14` at pre-restore Main commit `3373762fba0e1f3e9900c6aee779834ed3e9e547`. Restore branch: `rollback/direct-web696-restore-web698-2026-12-14`.
+- Restore is prepared for review/publication. Do not claim live restore or Check for Update / Phone Test PASS until PR merge, publisher workflow, live Main source/mirror/feed/SHA verification, and user device confirmation are complete. My Diary only; MUAZZIN untouched.
