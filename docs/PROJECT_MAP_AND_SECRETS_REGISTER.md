@@ -1,3 +1,17 @@
+# My Diary — Clock Normal-Flow Immediate Display — Web Update 697 Published — Device Test Pending — 2026-12-14
+
+- User clarified the Clock must appear immediately like the Meri Diary heading; its existing clock/date function is already correct and must remain unchanged.
+- Root cause addressed in the Clock-only layout code: the old saved-position implementation removed the Clock from normal document flow, inserted an invisible spacer, measured that spacer, and reapplied its position after the overlay opened. This introduced a separate delayed measurement/layout path.
+- Correction: keep the Clock in normal document flow, like the heading, and translate only its painted box to the saved x/y coordinates. Apply the saved position synchronously immediately after the overlay receives its open class. The existing saved x/y/size values, Button Set Karein drag/resize/reset logic, clock time/date, and visual styling are preserved.
+- Safety backup branch: `backup/pre-clock-flow-layout-web696-2026-12-14`. Feature branch: `fix/clock-normal-flow-immediate-web697-2026-12-14`. PR #881 merged to Main as `709542321639f96ab59d0888fb7701daaae720e7`.
+- Static validation: main JavaScript block parsed successfully. PR changed only `web-source/index.html`; standard publisher synchronized `diary-web/index.html`.
+- Publisher workflow #1061 / run `49318202262` completed SUCCESS. Published Web Update **697** with SHA-256 `9e5647d8e5c15e238c815013e73b7e90e268f1316a943ecf40c6ec026d4abf85`.
+- Post-publication Main verification: `latest.json` advertises `webVersion: 697` and the same SHA-256; `web-source/index.html` and `diary-web/index.html` are byte-identical at blob SHA `911fc5f77bd2f559c1cf9101f0bed832ab182360`.
+- APK remains My Diary **1.0.233 / versionCode 232**, package `com.personal.diaryapp`, SHA-256 `75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. **No APK build, native change, signing, or release.** No MUAZZIN files changed.
+- **Publication/source/mirror/checksum/JavaScript syntax: PASS. Check for Update: PENDING. Phone Test: PENDING.** User must confirm the Clock appears fully from the first moment when closing/reopening Diary, with no line/flash/delay. Also verify Button Set Karein saved position, size, drag, and reset still work and all other buttons remain unchanged. Do not claim device PASS until user confirms.
+
+---
+
 # My Diary — Direct Restore to Web Update 696 — Check for Update PASS / Phone Test PASS — 2026-12-14
 
 - User explicitly confirmed **Check for Update: PASS** and **Phone Test: PASS** after the direct restore to Web Update **696**.
