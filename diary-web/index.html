@@ -4062,7 +4062,13 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
      if(s&&s[k]){var min=k==='title'?-100:0;layout[k].x=Number.isFinite(s[k].x)?clamp(s[k].x,min,100):null;layout[k].y=Number.isFinite(s[k].y)?clamp(s[k].y,min,100):null;layout[k].size=Number.isFinite(s[k].size)?clamp(s[k].size,.75,k==='clock'?1.2:1.6):1;}
     });}catch(err){}
    }
-   var diaryClockLayoutObserver=null;
+   var diaryClockLayoutSpacer=null,diaryClockLayoutObserver=null;
+   function syncDiaryClockSpacer(){
+    if(!diaryClockLayoutSpacer||!diaryClockWrap.parentNode)return;
+    var spacerWidth=diaryClockWrap.offsetWidth+'px',spacerHeight=diaryClockWrap.offsetHeight+'px';
+    if(diaryClockLayoutSpacer.style.width!==spacerWidth)diaryClockLayoutSpacer.style.width=spacerWidth;
+    if(diaryClockLayoutSpacer.style.height!==spacerHeight)diaryClockLayoutSpacer.style.height=spacerHeight;
+   }
    function apply(k){
     var v=layout[k],n=k==='me'?meWrap:k==='close'?close:k==='title'?diaryMyNotesHeading:diaryClockWrap;
     if(k==='title'){
@@ -4070,24 +4076,20 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
      n.style.transform='translate('+tx+'px,'+ty+'px) scale('+v.size+')';n.style.transformOrigin='center center';return;
     }
     if(k==='clock'){
-     /* Keep the Clock in normal document flow like the Meri Diary heading.
-        Translate its painted box to the saved coordinates instead of taking it
-        out of flow and measuring a temporary spacer after the panel opens. */
-     diaryClockWrap.style.margin='7px auto 0';
+     diaryClockWrap.style.transform='scale('+v.size+')';
+     diaryClockWrap.style.transformOrigin=(v.x!==null&&v.y!==null)?'top left':'center center';
      if(v.x!==null&&v.y!==null){
-      var clockX=head.clientWidth*v.x/100-diaryClockWrap.offsetLeft;
-      var clockY=head.clientHeight*v.y/100-diaryClockWrap.offsetTop;
-      diaryClockWrap.style.position='relative';
-      diaryClockWrap.style.left='auto';diaryClockWrap.style.top='auto';diaryClockWrap.style.right='auto';
-      diaryClockWrap.style.transform='translate('+clockX+'px,'+clockY+'px) scale('+v.size+')';
-      diaryClockWrap.style.transformOrigin='top left';
-      diaryClockWrap.style.zIndex='7';
+      /* Keep the clock's original flow space so dragging it never collapses or shifts the full Diary heading. */
+      if(!diaryClockLayoutSpacer){
+       diaryClockLayoutSpacer=el('div',{'aria-hidden':'true'});
+       diaryClockLayoutSpacer.style.cssText='display:block;flex:0 0 auto;box-sizing:border-box;visibility:hidden;pointer-events:none;margin:7px auto 0;';
+       diaryClockWrap.parentNode.insertBefore(diaryClockLayoutSpacer,diaryClockWrap);
+      }
+      syncDiaryClockSpacer();
+      diaryClockWrap.style.position='absolute';diaryClockWrap.style.left=v.x+'%';diaryClockWrap.style.top=v.y+'%';diaryClockWrap.style.right='auto';diaryClockWrap.style.margin='0';diaryClockWrap.style.zIndex='7';
      }else{
-      diaryClockWrap.style.removeProperty('position');
-      diaryClockWrap.style.removeProperty('left');diaryClockWrap.style.removeProperty('top');diaryClockWrap.style.removeProperty('right');
-      diaryClockWrap.style.transform='scale('+v.size+')';
-      diaryClockWrap.style.transformOrigin='center center';
-      diaryClockWrap.style.removeProperty('z-index');
+      if(diaryClockLayoutSpacer){diaryClockLayoutSpacer.remove();diaryClockLayoutSpacer=null;}
+      diaryClockWrap.style.removeProperty('position');diaryClockWrap.style.removeProperty('left');diaryClockWrap.style.removeProperty('top');diaryClockWrap.style.removeProperty('right');diaryClockWrap.style.margin='7px auto 0';diaryClockWrap.style.removeProperty('z-index');
      }
      return;
     }
@@ -5682,12 +5684,17 @@ if(patternPanel)box.appendChild(patternPanel);
   }catch(error){try{openOverlay();}catch(ignore){}}
  };
  function refreshDiaryClockSpacerAfterOpen(overlay){
-  /* Apply saved offsets synchronously after the overlay becomes visible.
-     The Clock remains in normal flow, so no post-paint spacer measurement is needed. */
-  if(!overlay||!overlay.classList.contains('open'))return;
-  var activePanel=document.getElementById('diaryMyNotesPanel');
-  if(activePanel&&activePanel.__diaryApplyTitleLayout)activePanel.__diaryApplyTitleLayout();
-  if(activePanel&&activePanel.__diaryApplyClockLayout)activePanel.__diaryApplyClockLayout();
+  if(!overlay)return;
+  function measureAfterLayout(){
+   if(!overlay.classList.contains('open'))return;
+   var activePanel=document.getElementById('diaryMyNotesPanel');
+   if(activePanel&&activePanel.__diaryApplyTitleLayout)activePanel.__diaryApplyTitleLayout();
+   if(activePanel&&activePanel.__diaryApplyClockLayout)activePanel.__diaryApplyClockLayout();
+  }
+  /* The overlay may still be settling its mobile height for the first frame. */
+  window.requestAnimationFrame(function(){
+   window.requestAnimationFrame(measureAfterLayout);
+  });
  }
  function openDiaryPanel(){
   makeOverlay();var ov=document.getElementById('diaryMyNotesOverlay');
