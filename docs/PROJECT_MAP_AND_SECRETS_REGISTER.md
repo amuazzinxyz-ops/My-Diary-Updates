@@ -1,3 +1,15 @@
+# My Diary — Direct Restore to Web Update 696 — Check for Update PASS / Phone Test PASS — 2026-12-14
+
+- User explicitly confirmed **Check for Update: PASS** and **Phone Test: PASS** after the direct restore to Web Update **696**.
+- The confirmed phone result applies to the exact previously approved Web 696 bundle; no Web 697–703 changes are included in the active feed or restored bundle.
+- Live Main `latest.json` advertises `webVersion: 696` and `webSha256: fec4aeb59bfc754991afe3da2b0796084253d9355e91da090240749433dee84b`.
+- The exact Web 696 source blob is `e3c97557a77cb02d33a83aad2020683fd3f259da`. The restored `web-source/index.html` and `diary-web/index.html` are the same exact Web 696 content, as verified after publication.
+- Safety backup of the pre-rollback Web 703 Main state remains: `backup/pre-direct-web696-rollback-web703-2026-12-14`. Rollback PR #880 was merged; publisher workflow #1060 / run `49312344479` completed SUCCESS.
+- APK remains **My Diary 1.0.233 / versionCode 232**, package `com.personal.diaryapp`; no APK build or APK change. My Diary only; MUAZZIN untouched.
+- **Check for Update: PASS — user confirmed 2026-12-14. Phone Test: PASS — user confirmed 2026-12-14.** Register documentation only; no further app changes were made.
+
+---
+
 # My Diary — Saved-Position Diary Clock Immediate Visibility — Web Update 703 Published — Device Test Pending — 2026-12-14
 
 - User confirmed the Clock had been moved and saved through **Button Set Karein**. Web 702 did not solve the delay because its remaining opening-readiness and measurable-dimensions gate still hid the saved custom-position Clock. The user had already confirmed Web 701 did not solve the same delay.
