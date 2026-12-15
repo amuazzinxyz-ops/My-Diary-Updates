@@ -1,13 +1,13 @@
-# My Diary — Current Verified State — Web Update 699 — Check for Update PENDING / Phone Test PENDING — 2026-12-15
+# My Diary — Current Verified State — Web Update 699 — Check for Update PASS / Phone Test PASS — 2026-12-15
 
-- Current published web release: **Web Update 699**. Repository/source/mirror/feed verification is complete; the user's in-app **Check for Update** and phone test are still pending.
+- Current published web release: **Web Update 699**. User confirmed **Check for Update: PASS** and **Phone Test: PASS** on 2026-12-15.
 - Previous Web Update 698 remains user-confirmed **Check for Update: PASS / Phone Test: PASS** on 2026-12-15.
 - Live `latest.json` advertises `webVersion: 699` and SHA-256 `3dc2603d8b662b8702b4a938a98d2204d80ca16ac8c3b96a7e2c4ad81ec3e0fe`.
 - `web-source/index.html` and `diary-web/index.html` are byte-identical at Git blob SHA `17328ddd1aaa0bd34b5a053ee8aecc7a73fa5db5`; the independently calculated UTF-8 SHA-256 matches `latest.json.webSha256`.
 - Exact requested change: only the wrong-temporary-PIN message call inside Note `forgotPin(n)` now displays **“Note PIN galat hai.”** The Diary master-PIN `diaryPinWrong` translation and its other call sites remain unchanged. No other Note popup, Favourite Name flow, or feature was changed.
 - Feature PR **#894** merged as `05c308f117953395d02808da1d27dddaa4086b10`. Standard publisher-trigger PR **#895** merged as `4d8c514e2bcffc3c8241aa3af7f288d20584b96c`. Safety backup branch: `backup/pre-note-pin-error-wording-web698-2026-12-15`.
 - APK remains **My Diary 1.0.233 / versionCode 232**, package `com.personal.diaryapp`; APK SHA-256 remains `75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. **No APK build or change.** My Diary only; MUAZZIN untouched.
-- **Repository/source/mirror/feed verification: PASS. Check for Update: PENDING. Phone Test: PENDING.** Do not mark device tests PASS until the user confirms the Note recovery wrong-PIN popup on the phone and confirms other flows remain normal.
+- **Repository/source/mirror/feed verification: PASS. Check for Update: PASS. Phone Test: PASS.** User confirmed the Web 699 update and phone test on 2026-12-15.
 - Older verified feature history is retained below for continuity; this is the current handover/release state.
 
 ---
