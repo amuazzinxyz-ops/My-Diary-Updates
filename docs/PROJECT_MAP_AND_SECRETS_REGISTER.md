@@ -1,3 +1,17 @@
+# My Diary — Web Update 711 — Clock Date/Time Immediate First Display — Check for Update PASS / Phone Test PASS — 2026-12-15
+
+- User explicitly confirmed on 2026-12-15: **Check for Update: PASS** and **Phone Test: PASS** for Web Update **711**.
+- Exact Clock issue fixed: the initial `updateDiaryHeaderClock()` call previously ran while the Diary header was still detached from the document. Its `document.body.contains()` guard returned before filling the time/date, so the first visible update waited for the next one-second interval. The immediate initial call now populates the detached Clock nodes synchronously; the interval retains the document-attachment check and clears itself after the overlay is removed.
+- Scope: only the Clock first-update timing in `web-source/index.html`. Clock time/date formatting, timezone, one-second refresh, layout, existing interval cleanup, all other buttons/features, PINs, notes, photos, saved data, and native Android code were preserved. My Diary only; MUAZZIN untouched.
+- Safety backup branch: `backup/pre-clock-detached-first-update-web710-2026-12-15`. Feature branch: `fix/clock-initial-update-before-dom-attach-web711-2026-12-15`. PR **#924** merged to Main as `95466515bcb122b5062091d26d2551df2d372d9d`.
+- Web-only publisher workflow **#1093 / run ID `49611277784`** completed **SUCCESS**. Publisher commit: `75b6f13`. Publisher log reports Web Update **711** and SHA-256 `0ae10cc0d47871250ef7a15166fb5021a7b8dcddd687be9fe1d75b82881da073`.
+- Live Main `latest.json` was verified to advertise `webVersion: 711` and the same `webSha256`. Main `web-source/index.html` and `diary-web/index.html` are byte-for-byte identical at Git blob SHA `f4569f2fb0f5653fb98e062c77bbff4e1b46268b`. Publisher log confirms it copied the source to the mirror, updated the feed, and pushed successfully.
+- APK remains **My Diary 1.0.233 / versionCode 232**, package `com.personal.diaryapp`, APK SHA-256 `75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. **No APK build, native Android change, signing, or release was performed.**
+- **Check for Update: PASS — user confirmed 2026-12-15. Phone Test: PASS — user confirmed 2026-12-15.** Register-only documentation update after user confirmation.
+- Register safety backup before this edit: `backup/register-before-web711-phone-pass-2026-12-15`.
+
+---
+
 # My Diary — Web Update 708 — Clock First-Paint Height Reserve — Phone Test Pending — 2026-12-15
 
 - Correction to the earlier Web 707 entry: the Clock fix itself was merged in PR **#916** as commit `417b6161a0279a89a4b0700c931331d2c752df28`. That merge triggered the normal web publisher. I then unnecessarily merged a second publisher-trigger PR **#917** (`a2c7b1eae61bd8ffbae6968519dd025f22d3892f`), which triggered the publisher again and incremented the manifest from Web 707 to **Web 708**. This duplicate trigger was unnecessary and was my process error.
