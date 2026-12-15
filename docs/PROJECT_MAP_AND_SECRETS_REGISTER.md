@@ -3464,3 +3464,13 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - Main `latest.json` advertises `webVersion: 698` and the same SHA-256. Main `web-source/index.html` and `diary-web/index.html` are byte-identical at Git blob SHA `077a45efabf15fc106f4213ef47882627790018a`. JavaScript parse check passed for both inline script blocks.
 - APK remains **My Diary 1.0.233 / versionCode 232**, package `com.personal.diaryapp`, APK SHA-256 `75e16b1665fa98e11543ac7447b0d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. **No APK build, native change, signing, or release.** My Diary only; MUAZZIN untouched.
 - **Publication: PASS. Check for Update: PENDING. Phone Test: PENDING.** User should confirm Web 698 installs and that only the wrong Note PIN message appears centered in the Note-style popup, closes correctly, and returns focus to the PIN field. Do not mark user-side tests PASS until the user confirms.
+
+
+# My Diary — Private Locker Entry Card Stable Horizontal Layout — Web Update 706 — Phone Test Pending — 2026-12-15
+
+- User reported that Private Locker entry cards appeared to shift left/right after the Web 705 button-width correction. Historical comparison against Web 696 confirmed the earlier responsive action-row sizing: three equal flex buttons with `flex:1 1 0`, `min-width:0`, `max-width:100%`, wrapping labels, and a full-width action row.
+- Restored that responsive sizing only inside `privateLockerShowEntries()`: action row uses the historical full-width, equal-width three-button layout; button labels can wrap rather than forcing intrinsic-width overflow. Kept the current requested button order **Edit Karein → Favourite → Hataayein**, current labels, colours, handlers, and long-press menu.
+- No entry-card outer layout, card width/margins, content, sorting, search, filters, data/encryption, PIN, other features, or native Android files changed.
+- Safety backup branch: `backup/pre-entry-card-stable-web705-2026-12-15` (pre-edit Main snapshot). Feature branch: `fix/private-locker-entry-card-stable-layout-web706-2026-12-15`.
+- **Publication: PENDING. Check for Update: PENDING. Phone Test: PENDING.** Do not report success until the Web 706 publisher result and user's phone confirmation are available.
+- APK remains **My Diary 1.0.233 / versionCode 232**, package `com.personal.diaryapp`. No APK build or native Android changes. My Diary only; MUAZZIN untouched.
