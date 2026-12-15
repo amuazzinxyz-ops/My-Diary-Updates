@@ -1,3 +1,14 @@
+# My Diary — Private Locker Button Width Reverted to Original Intrinsic Sizing — Web Update 704 — Device Test Pending — 2026-12-15
+
+- User reported that after Web 704, Private Locker's right edge appeared clipped and the entry card shifted left/right. Review of the exact Web 701 backup versus Web 704 source found the only intervening code change in the three Private Locker action button styles: explicit `width:max-content` and `max-width:100%` had been added.
+- Corrected only those three Private Locker action-button style strings by restoring their pre-Web-704 sizing declarations: removed explicit `width:max-content` and restored `max-width:none`; retained the original `inline-flex`, `flex:0 0 auto`, `min-width:0`, label text, order, height, padding, colours, borders, and handlers. This returns each button to its original intrinsic label-based width. No entry-card layout, position, width, saved data, PIN/encryption, or other feature code was edited.
+- Pre-correction backup branch: `backup/pre-private-locker-width-revert-web704-2026-12-15`. Feature branch: `fix/private-locker-label-width-safe-web704-2026-12-15`. PR **#906** merged as `20650775cf4c531003ab700c620237ec194dde25`.
+- Publisher run **#1083 / 49514638782** completed **SUCCESS**. It kept the existing Web Update number **704** and repaired the published checksum to match the corrected source (mirror was already byte-identical). New `latest.json.webSha256`: `92899edb70860eddf3ff203ab58380a94305aa5a7ac01939e385075ff89dd56c`. Source and mirror are byte-identical at blob SHA `8c59badd88514a77bd06d110a0473dafa3f5af01`.
+- APK unchanged: **My Diary 1.0.233 / versionCode 232**, package `com.personal.diaryapp`, APK SHA-256 `75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. No APK build. My Diary only; MUAZZIN untouched.
+- **Targeted source diff: exactly three Private Locker button style declarations. Source/mirror/checksum/feed/publisher: PASS. Check for Update and Phone Test: PENDING user confirmation.** Do not mark phone test PASS until the user verifies on-device.
+
+---
+
 # My Diary — Private Locker Buttons Auto-Size to Label — Web Update 704 — Device Test Pending — 2026-12-15
 
 - Follow-up requested: each Private Locker action button must automatically adjust its width to its own displayed name.
