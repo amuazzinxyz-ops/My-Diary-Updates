@@ -3378,3 +3378,15 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - **Publication metadata/source/mirror verification: PASS. Check for Update: PENDING. Phone Test: PENDING.** User must confirm the heading retains the original colour, matches the Clock's 3D button appearance, remains on one line/not clipped, and Clock/heading controls behave as before. Do not mark user-side tests PASS until confirmed.
 - My Diary only; MUAZZIN untouched.
 
+
+
+# Note Lock — Wrong-PIN Inline Feedback — Web Update 697 — Check for Update PASS / Phone Test PASS — 2026-12-15
+
+- User confirmed on 2026-12-15: **Check for Update: PASS** and **Phone Test: PASS** for Web Update **697**.
+- The change fixes the wrong-PIN feedback for Note Lock by using the existing inline status element directly. PIN verification behavior and the existing Note Lock UI are preserved; no new popup or visible UI was added.
+- Live Main `latest.json` was checked: `webVersion` is **697** and `webSha256` is `76f177ca3a32b9182cda4c9cfb4da16396b3c777e1fc0f2a98a51c1d9954b131`.
+- Main `web-source/index.html` and `diary-web/index.html` are byte-identical at Git blob SHA `7d1926da198bd8797235d36d9efc67025c97eafc`. Both include the existing Web 696 heading-selection correction and the Note Lock update trigger; no mirror mismatch was found.
+- The immediately preceding Note Lock change commit is `5f2a0679baf9b2c11cbb6cf68b10b90cdd92d81b`; publication was followed by the Web 697 manifest update. This register records user-side PASS from the user's explicit confirmation; it does not claim an independently witnessed phone session.
+- APK remains **My Diary 1.0.233 / versionCode 232**, package `com.personal.diaryapp`, APK SHA-256 `75e16b1665fa98e11543ac7447b0d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. **No APK build, native Android change, signing, or release was performed.**
+- Safety backup branch for this register-only update: `backup/pre-register-web697-phone-pass-2026-12-15`; its register blob was verified identical to Main before editing.
+- Register-only documentation update. My Diary only; MUAZZIN untouched.
