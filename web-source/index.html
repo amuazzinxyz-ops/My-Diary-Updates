@@ -4043,14 +4043,13 @@ body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fbf8ff,#eee4ff
   diaryClockDate.style.cssText='display:block;width:100%;max-width:100%;box-sizing:border-box;text-align:center;font-size:clamp(9px,3vw,11px);font-weight:800;letter-spacing:.15px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:clip;color:#fff;text-shadow:0 1px 0 rgba(255,255,255,.55),0 2px 0 #9b7736,0 3px 1px rgba(0,0,0,.38);';
   diaryClockWrap.appendChild(diaryClockTime);diaryClockWrap.appendChild(diaryClockDate);
   function updateDiaryHeaderClock(){
-   if(!document.body.contains(diaryClockWrap)){window.clearInterval(diaryHeaderClockTimer);return;}
    var now=new Date();
    diaryClockTime.textContent=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}).format(now);
    diaryClockDate.textContent=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',weekday:'long',day:'2-digit',month:'long',year:'numeric'}).format(now);
   }
   head.appendChild(diaryClockWrap);
   updateDiaryHeaderClock();
-  var diaryHeaderClockTimer=window.setInterval(updateDiaryHeaderClock,1000);
+  var diaryHeaderClockTimer=window.setInterval(function(){if(!document.body.contains(diaryClockWrap)){window.clearInterval(diaryHeaderClockTimer);return;}updateDiaryHeaderClock();},1000);
   var close=el('button',{id:'diaryMyNotesClose',type:'button','aria-label':t('closeLabel')},'×');
   head.appendChild(close);
   /* User-adjustable Diary header buttons; Recently Deleted fullscreen keeps its own layout. */
