@@ -1,3 +1,16 @@
+# My Diary — Private Locker Buttons Auto-Size to Label — Web Update 704 — Device Test Pending — 2026-12-15
+
+- Follow-up requested: each Private Locker action button must automatically adjust its width to its own displayed name.
+- Changed only the three Private Locker visible action button style strings: explicit `width:max-content`, `max-width:100%`, and intrinsic content width; retained the existing order **Edit Karein → Favourite → Hataayein**, 36px minimum height, 13px bold font, 6px 11px padding, borders, colours, spacing, and click handlers.
+- The three target buttons were verified to contain the label-based width rule. Personal Calendar source/rendering, Private Locker encryption, PIN flows, saved data, action handlers, long-press menu, and unrelated functions were not changed.
+- Pre-change backup: `backup/pre-private-locker-label-width-web701-2026-12-15`. Feature branch: `fix/private-locker-label-auto-width-web701-2026-12-15`. Feature PR **#901** merged as `e3d65bf8b819448142018d3b2d92e148a053fe94`.
+- Publisher trigger PRs **#902**, **#903**, and **#904** were used to avoid Main-ref push races; final publisher run **#1082 / 49513330224** completed **SUCCESS**. Publish commit is the workflow's Web Update 704 commit.
+- Live `latest.json` advertises **Web Update 704** with SHA-256 `f4f6d84c543f5e177e8d4e57d75b7c65a0cccf813898adec305be62ac1998636`. `web-source/index.html` and `diary-web/index.html` are byte-identical at Git blob SHA `deb56a2881a059a1b4ab9ef7d71e2357f4020d91`.
+- APK unchanged: **My Diary 1.0.233 / versionCode 232**, package `com.personal.diaryapp`, APK SHA-256 `75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. No APK build. My Diary only; MUAZZIN untouched.
+- **Scoped source verification: PASS. Source/mirror/checksum/feed: PASS. Publisher workflow: PASS. Check for Update: PENDING user confirmation. Phone Test: PENDING user confirmation.** Do not mark phone test PASS until user confirms.
+
+---
+
 # My Diary — Private Locker Buttons Match Personal Calendar — Web Update 701 — Device Test Pending — 2026-12-15
 
 - User requested that only the visible action buttons on **Private Locker** match **Personal Calendar** in order and appearance.
