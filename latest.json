@@ -7,8 +7,8 @@
   "sha256": "75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245",
   "releaseNotes": "My Diary 1.0.233: update over My Diary 1.0.232 / Web Update 659. Includes the exact current approved cumulative Diary web bundle through Web Update 659; rolled-back web changes are excluded. Preserves the existing native Smart Reminder schedules, widgets, app package identity, signing certificate, PINs, notes, photos, and saved data.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 706,
+  "webVersion": 707,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "57813387a8f6cb1c2d9af3b970c323c1470f883289ba631ca3a9d26d5328dee5",
-  "webReleaseNotes": "Private Locker entry cards restored to the stable responsive horizontal layout: Edit Karein, Favourite, and Hataayein share the row evenly without shifting the card. No other feature changes."
+  "webSha256": "d753e8dd8d4ec2ae373cc46c69570379ac71c052dd07b5f112145ba1b360908e",
+  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
 }
