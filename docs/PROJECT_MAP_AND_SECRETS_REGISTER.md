@@ -1,9 +1,9 @@
-# My Diary — Current Verified State — Web Update 696 — Check for Update PASS / Phone Test PASS — 2026-12-14
+# My Diary — Current Verified State — Web Update 698 — Check for Update PASS / Phone Test PASS — 2026-12-15
 
-- Current approved live web release: **Web Update 696**.
-- User confirmed **Check for Update: PASS** and **Phone Test: PASS** on 2026-12-14.
-- Live `latest.json` advertises `webVersion: 696` and SHA-256 `fec4aeb59bfc754991afe3da2b0796084253d9355e91da090240749433dee84b`.
-- `web-source/index.html` and `diary-web/index.html` are the same exact approved Web 696 bundle (Git blob SHA `e3c97557a77cb02d33a83aad2020683fd3f259da`).
+- Current approved live web release: **Web Update 698**.
+- User confirmed **Check for Update: PASS** and **Phone Test: PASS** on 2026-12-15.
+- Live `latest.json` advertises `webVersion: 698` and SHA-256 `a661f0da5de9349cddcfad61526b9ff63aafb818fa8a7c0380bb55892a0920ad`.
+- `web-source/index.html` and `diary-web/index.html` are the same exact approved Web 698 bundle (Git blob SHA `077a45efabf15fc106f4213ef47882627790018a`).
 - APK remains **My Diary 1.0.233 / versionCode 232**, package `com.personal.diaryapp`; no APK build or change.
 - Safety backup for this register cleanup: `backup/pre-clean-web696-main-20261214`. My Diary only; MUAZZIN untouched.
 - Older verified feature history is retained below for continuity; this is the current handover/release state.
@@ -3392,7 +3392,15 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - Register-only documentation update. My Diary only; MUAZZIN untouched.
 
 
-# My Diary — Note Wrong-PIN Centered Popup — Web Update 698 — Publication PASS / Phone Test PENDING — 2026-12-15
+# My Diary — Note Wrong-PIN Centered Popup — Web Update 698 — Check for Update PASS / Phone Test PASS — 2026-12-15
+
+- User explicitly confirmed on 2026-12-15: **Check for Update: PASS** and **Phone Test: PASS** for Web Update **698**.
+- The Note-only wrong-PIN feedback now appears in the centered purple/gold Note-style popup; the user confirms the update and phone test passed. This records the user's device confirmation and does not imply an independently witnessed phone session.
+- Publication verification remains: live Main `latest.json` advertises Web 698 with SHA-256 `a661f0da5de9349cddcfad61526b9ff63aafb818fa8a7c0380bb55892a0920ad`; `web-source/index.html` and `diary-web/index.html` are byte-identical at Git blob SHA `077a45efabf15fc106f4213ef47882627790018a`.
+- APK remains **My Diary 1.0.233 / versionCode 232**, package `com.personal.diaryapp`; no APK build or native Android change. My Diary only; MUAZZIN untouched.
+- Safety backup branch for this register-only update: `backup/pre-register-web698-phone-pass-2026-12-15`; its register blob was verified identical to Main before editing.
+- **Check for Update: PASS — user confirmed 2026-12-15. Phone Test: PASS — user confirmed 2026-12-15.** Register-only documentation update.
+
 
 - User requested a Note-only correction: the wrong Note Lock PIN feedback now appears in a centered popup matching the existing purple/gold centered error-popup style. The popup uses the existing Close label and restores focus to the Note PIN input after dismissal.
 - Checked the Note flow before editing: the Favourite/Secret Name wrong-name flow the user mentioned does not exist inside Note. No Favourite Name or Diary PIN flow was changed.
