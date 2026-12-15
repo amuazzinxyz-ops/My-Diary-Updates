@@ -1,3 +1,16 @@
+# My Diary — Private Locker Buttons Match Personal Calendar — Web Update 701 — Device Test Pending — 2026-12-15
+
+- User requested that only the visible action buttons on **Private Locker** match **Personal Calendar** in order and appearance.
+- Updated Private Locker visible action row to **✏️ Edit Karein → ⭐ Favourite → 🗑️ Hataayein**, matching Personal Calendar's 36px minimum button height, 13px bold typography, 6px 11px padding, 1px border, 9px radius, spacing, row alignment, and active Favourite appearance.
+- Scope is limited to the Private Locker visible entry action row. Personal Calendar's original rendering code is unchanged. Private Locker button handlers, encrypted storage/encryption, editing/deletion/favourite logic, long-press menu, PIN flows, and all unrelated functions were left unchanged.
+- Pre-change safety backup branch: `backup/pre-private-locker-calendar-buttons-web700-2026-12-15`. Feature branch: `fix/private-locker-calendar-action-buttons-web700-2026-12-15`. Feature PR **#898** merged as `51f1e5cf4c34c17efcd10eee6efd967986689709`.
+- Publisher-trigger PR **#899** merged as `03688bef3ae5a7a25b7e2ba262d20de0dcf87121`. The first publisher attempt failed because it tried to push against an older Main ref while the trigger PR was merging; the subsequent publisher run **#1078 / 49512499843** completed **SUCCESS** and published **Web Update 701**. Publish commit: `836a371`.
+- Main `web-source/index.html` and `diary-web/index.html` are byte-identical at Git blob SHA `3c1cb3fc7e8eaeeb5f7b4710e5a8679faa14bafc`. Publisher-calculated SHA-256: `6ca861caee762c0a91d73bd228274a67b8230d6843e0c7773791cf5cdc6d68e1`. Live `latest.json` advertises `webVersion: 701` and the same checksum.
+- APK remains **My Diary 1.0.233 / versionCode 232**, package `com.personal.diaryapp`, SHA-256 unchanged: `75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. **No APK build or native change.** My Diary only; MUAZZIN untouched.
+- **Source/feature-scope/mirror/feed/checksum/publisher verification: PASS. Check for Update: PENDING user confirmation. Phone Test: PENDING user confirmation.** Do not mark device tests PASS until the user verifies Web 701 on the phone.
+
+---
+
 # My Diary — Current Verified State — Web Update 700 — Check for Update PASS / Phone Test PASS — 2026-12-15
 
 - Current published web release: **Web Update 700**. User confirmed **Check for Update: PASS** and **Phone Test: PASS** on 2026-12-15.
