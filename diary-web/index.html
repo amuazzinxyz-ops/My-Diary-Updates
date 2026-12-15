@@ -5192,7 +5192,7 @@ if(patternPanel)box.appendChild(patternPanel);
      askFourDigitPinAutomatically(t('recoveryPinPrompt')).then(function(entered){
       if(entered===null)return;
       if(String(entered)!==pin){
-       showDiaryErrorMessage(t('diaryPinWrong'),askAgain);
+       showDiaryErrorMessage('Note PIN galat hai.',askAgain);
        return;
       }
       var saltBytes=new Uint8Array(16);crypto.getRandomValues(saltBytes);
