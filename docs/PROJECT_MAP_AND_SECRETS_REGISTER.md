@@ -1,4 +1,19 @@
-# My Diary — Current Verified State — Web Update 699 — Check for Update PASS / Phone Test PASS — 2026-12-15
+# My Diary — Current Verified State — Web Update 700 — Check for Update PASS / Phone Test PASS — 2026-12-15
+
+- Current published web release: **Web Update 700**. User confirmed **Check for Update: PASS** and **Phone Test: PASS** on 2026-12-15.
+- Live `latest.json` advertises `webVersion: 700` and SHA-256 `64276dac53f5f320cc8532100227e8a4e7fc9f61b78ea25eb364f328498cf5dc`.
+- `web-source/index.html` and `diary-web/index.html` are byte-identical at Git blob SHA `61326b0b4c8b37eddfdf904ee62cffe595032ca9`; publisher log independently calculated the UTF-8 SHA-256 above and wrote it to `latest.json`.
+- Exact requested change: only when using a Note's **Tala Band Karein** action and entering a wrong PIN, the PIN-entry dialog closes and a centered Note-style popup displays exactly **“Note PIN Galat Hai”** with the existing **“Band Karein”** close control. Closing the message reopens the PIN prompt; the Note lock remains active until the correct PIN is entered.
+- The shared PIN prompt helper gained an optional invalid-PIN callback; only this Note lock-off call supplies it. Existing callers retain their prior inline wrong-PIN behavior. Diary master PIN, ordinary Note unlock, Note Forgot PIN/recovery, Favourite Name, other Note popups, and unrelated functions were not changed.
+- Feature PR **#896** merged as `86711bbcdfff02831e0de16ae4d22984a1106125`. Publisher-trigger PR **#897** merged as `d07b6462e03f2c19191af45afea3ef3a0496edbf`. Web-only publisher run **49474197492** completed **SUCCESS**; publish commit `46f277f`.
+- Safety backup branch for the pre-change source/mirror: `backup/pre-note-lockoff-popup-web699-2026-12-15`. Register backup before this update: `backup/register-before-web700-phone-pass-2026-12-15`.
+- APK remains **My Diary 1.0.233 / versionCode 232**, package `com.personal.diaryapp`; APK SHA-256 remains `75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. **No APK build or change.** My Diary only; MUAZZIN untouched.
+- **Repository/source/mirror/feed verification: PASS. Publisher workflow: PASS. Check for Update: PASS. Phone Test: PASS.** User confirmed Web 700 and phone test on 2026-12-15.
+- Previous verified release history is retained below for continuity; this is the current handover/release state.
+
+---
+
+
 
 - Current published web release: **Web Update 699**. User confirmed **Check for Update: PASS** and **Phone Test: PASS** on 2026-12-15.
 - Previous Web Update 698 remains user-confirmed **Check for Update: PASS / Phone Test: PASS** on 2026-12-15.
