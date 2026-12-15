@@ -3390,3 +3390,15 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - APK remains **My Diary 1.0.233 / versionCode 232**, package `com.personal.diaryapp`, APK SHA-256 `75e16b1665fa98e11543ac7447b0d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. **No APK build, native Android change, signing, or release was performed.**
 - Safety backup branch for this register-only update: `backup/pre-register-web697-phone-pass-2026-12-15`; its register blob was verified identical to Main before editing.
 - Register-only documentation update. My Diary only; MUAZZIN untouched.
+
+
+# My Diary — Note Wrong-PIN Centered Popup — Web Update 698 — Publication PASS / Phone Test PENDING — 2026-12-15
+
+- User requested a Note-only correction: the wrong Note Lock PIN feedback now appears in a centered popup matching the existing purple/gold centered error-popup style. The popup uses the existing Close label and restores focus to the Note PIN input after dismissal.
+- Checked the Note flow before editing: the Favourite/Secret Name wrong-name flow the user mentioned does not exist inside Note. No Favourite Name or Diary PIN flow was changed.
+- Only the Note-scoped `showNotePinInlineError()` helper was changed. PIN comparison/hash verification, unlock state, timers, recovery, saved notes/data, common popup helper, and all non-Note features were left unchanged.
+- Safety backup branch: `backup/pre-note-wrong-pin-popup-web697-2026-12-15`; verified the pre-edit source/mirror and Register were backed up before changes. Feature PR #892 merged as `90ac7a97a9c24636a34b0d6d921394a7439d901a`. Publisher-trigger PR #893 merged as `2bce9297fa8e6b08fd20c78d73e75fb96c37028f`.
+- Web-only publisher workflow #1072 / run `49448124207` completed **SUCCESS**. Published Web Update **698** with SHA-256 `a661f0da5de9349cddcfad61526b9ff63aafb818fa8a7c0380bb55892a0920ad`.
+- Main `latest.json` advertises `webVersion: 698` and the same SHA-256. Main `web-source/index.html` and `diary-web/index.html` are byte-identical at Git blob SHA `077a45efabf15fc106f4213ef47882627790018a`. JavaScript parse check passed for both inline script blocks.
+- APK remains **My Diary 1.0.233 / versionCode 232**, package `com.personal.diaryapp`, APK SHA-256 `75e16b1665fa98e11543ac7447b0d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. **No APK build, native change, signing, or release.** My Diary only; MUAZZIN untouched.
+- **Publication: PASS. Check for Update: PENDING. Phone Test: PENDING.** User should confirm Web 698 installs and that only the wrong Note PIN message appears centered in the Note-style popup, closes correctly, and returns focus to the PIN field. Do not mark user-side tests PASS until the user confirms.
