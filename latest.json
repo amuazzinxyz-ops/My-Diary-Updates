@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 705,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "57813387a8f6cb1c2d9af3b970c323c1470f883289ba631ca3a9d26d5328dee5",
+  "webSha256": "92899edb70860eddf3ff203ab58380a94305aa5a7ac01939e385075ff89dd56c",
   "webReleaseNotes": "Private Locker action buttons restored to original label-based sizing; no entry-card layout or other feature changes."
 }
