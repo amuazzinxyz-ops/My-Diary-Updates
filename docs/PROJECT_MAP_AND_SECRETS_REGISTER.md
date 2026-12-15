@@ -1,3 +1,15 @@
+# My Diary — Web Update 707 — Clock First-Paint Height Reserve — Phone Test Pending — 2026-12-15
+
+- User reported that when My Diary opened, the existing Clock appeared briefly as a thin horizontal line and then expanded into its full time/date panel, shifting the header. Two user screenshots showed the before/after states.
+- Reviewed the Master Register, live Main `latest.json`, and current Web 706 source/mirror before editing. Baseline was Web 706; APK remained **1.0.233 / versionCode 232**, package `com.personal.diaryapp`.
+- Changed only the existing `diaryClockWrap.style.cssText` declaration in `web-source/index.html`: added `min-height:48px;flex-shrink:0` to reserve the existing Clock wrapper's height before its time/date text paints. No clock content, colors, typography, saved position/size, heading, Me/× controls, other buttons, app data, PIN, notes, photos, native Android, or MUAZZIN files were changed.
+- Pre-change backup branch: `backup/pre-clock-height-reserve-web706-2026-12-15`. Feature PR **#916** merged as `417b6161a0279a89a4b0700c931331d2c752df28`. Publisher-trigger PR **#917** merged as `a2c7b1eae61bd8ffbae6968519dd025f22d3892f`.
+- Live Main `latest.json` now advertises **Web Update 707** with `webSha256: d753e8dd8d4ec2ae373cc46c69570379ac71c052dd07b5f112145ba1b360908e`. `web-source/index.html` contains the single non-rendering Web 707 publisher marker; after removing that final HTML comment, it is byte-for-byte identical to `diary-web/index.html`. Both served source and mirror contain the Clock height reserve. The publisher updated the release feed; no APK build or native release was performed.
+- **Source/published mirror/feed: verified. Check for Update and Phone Test: PENDING user confirmation.** Do not claim the Clock issue is fixed on-device until the user checks Web 707 and confirms the first opening frame is correct. If the phone test fails, stop and investigate/rollback rather than altering unrelated features.
+- My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — Web Update 706 — Check for Update PASS / Phone Test PASS — 2026-12-15
 
 - User explicitly confirmed on 2026-12-15: **Check for Update: PASS** and **Phone Test: PASS** for Web Update **706**. User reported that after checking again, the update appeared, installed, and the requested Private Locker entry-card layout worked correctly.
