@@ -10,5 +10,5 @@
   "webVersion": 696,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "76f177ca3a32b9182cda4c9cfb4da16396b3c777e1fc0f2a98a51c1d9954b131",
-  "webReleaseNotes": "Approved web release: exact Web Update 696 bundle. Check for Update and Phone Test were confirmed PASS on 2026-12-14. APK and saved Diary data remain unchanged."
+  "webReleaseNotes": "Publishing the isolated Note Lock wrong-PIN inline feedback fix; APK unchanged."
 }
