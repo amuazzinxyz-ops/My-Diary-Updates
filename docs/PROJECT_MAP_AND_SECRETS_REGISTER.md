@@ -1,14 +1,13 @@
-# My Diary — Web Update 707 — Clock First-Paint Height Reserve — Phone Test Pending — 2026-12-15
+# My Diary — Web Update 708 — Clock First-Paint Height Reserve — Phone Test Pending — 2026-12-15
 
-- User reported that when My Diary opened, the existing Clock appeared briefly as a thin horizontal line and then expanded into its full time/date panel, shifting the header. Two user screenshots showed the before/after states.
-- Reviewed the Master Register, live Main `latest.json`, and current Web 706 source/mirror before editing. Baseline was Web 706; APK remained **1.0.233 / versionCode 232**, package `com.personal.diaryapp`.
-- Changed only the existing `diaryClockWrap.style.cssText` declaration in `web-source/index.html`: added `min-height:48px;flex-shrink:0` to reserve the existing Clock wrapper's height before its time/date text paints. No clock content, colors, typography, saved position/size, heading, Me/× controls, other buttons, app data, PIN, notes, photos, native Android, or MUAZZIN files were changed.
-- Pre-change backup branch: `backup/pre-clock-height-reserve-web706-2026-12-15`. Feature PR **#916** merged as `417b6161a0279a89a4b0700c931331d2c752df28`. Publisher-trigger PR **#917** merged as `a2c7b1eae61bd8ffbae6968519dd025f22d3892f`.
-- Live Main `latest.json` now advertises **Web Update 707** with `webSha256: d753e8dd8d4ec2ae373cc46c69570379ac71c052dd07b5f112145ba1b360908e`. `web-source/index.html` contains the single non-rendering Web 707 publisher marker; after removing that final HTML comment, it is byte-for-byte identical to `diary-web/index.html`. Both served source and mirror contain the Clock height reserve. The publisher updated the release feed; no APK build or native release was performed.
-- **Source/published mirror/feed: verified. Check for Update and Phone Test: PENDING user confirmation.** Do not claim the Clock issue is fixed on-device until the user checks Web 707 and confirms the first opening frame is correct. If the phone test fails, stop and investigate/rollback rather than altering unrelated features.
-- My Diary only; MUAZZIN untouched.
+- Correction to the earlier Web 707 entry: the Clock fix itself was merged in PR **#916** as commit `417b6161a0279a89a4b0700c931331d2c752df28`. That merge triggered the normal web publisher. I then unnecessarily merged a second publisher-trigger PR **#917** (`a2c7b1eae61bd8ffbae6968519dd025f22d3892f`), which triggered the publisher again and incremented the manifest from Web 707 to **Web 708**. This duplicate trigger was unnecessary and was my process error.
+- Publisher commit `adb54d83274319ee976cd9fd9da31980583a44a0` changed the feed from Web 707 to Web 708 and synchronized the mirror. It did not add another app feature or a second Clock code change. Current live Main `latest.json` advertises `webVersion: 708` and `webSha256: a1e4bd7b6c763183e7ae8836606b62a3894dfdf5ef3dcd8209d5b1d80459cbf7`.
+- Current `web-source/index.html` and `diary-web/index.html` are byte-for-byte identical (blob `9dbaf3684eb7376ba246817e791660b69c95ecbd`). Both contain the single Clock wrapper height reservation `min-height:48px;flex-shrink:0`; there is no second functional Clock edit in Web 708.
+- The original scoped fix remains exactly one CSS declaration change in the existing `diaryClockWrap.style.cssText`: reserve 48px minimum height and prevent flex shrinking. No Clock content/design/settings, other buttons/features, PINs, notes, photos, saved data, native Android, APK, or MUAZZIN changes.
+- Backup branch: `backup/pre-clock-height-reserve-web706-2026-12-15`. No further publisher trigger or version increment should be created for this same change.
+- **Current release to test is Web 708, not Web 707.** Check for Update and Phone Test remain **PENDING user confirmation**. Do not record PASS until user confirms the phone behavior.
+- APK remains **1.0.233 / versionCode 232**. My Diary only; MUAZZIN untouched.
 
----
 
 # My Diary — Web Update 706 — Check for Update PASS / Phone Test PASS — 2026-12-15
 
