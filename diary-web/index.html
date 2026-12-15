@@ -5130,7 +5130,7 @@ if(patternPanel)box.appendChild(patternPanel);
   if(!input||!input.parentNode)return;
   var status=input.parentNode.querySelector('[data-note-pin-error]');
   if(!status){status=document.createElement('div');status.setAttribute('data-note-pin-error','');status.setAttribute('role','alert');status.style.cssText='display:block;margin:7px 0 2px;padding:9px 11px;border:1px solid #c65b5b;border-radius:9px;background:#fff0f0;color:#8b2020;font-size:14px;font-weight:900;text-align:center;';input.insertAdjacentElement('afterend',status);}
-  privateLockerSetStatus(status,String(message||''));
+  status.textContent=String(message||'');
  }
  function unlockWithEnteredPin(n,input){
   var pin=String(input.value||'').trim();if(!validPin(pin)){window.alert(t('pinNeed'));input.dataset.autoSubmitted='0';input.focus();return;}
