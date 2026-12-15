@@ -5222,8 +5222,11 @@ if(patternPanel)box.appendChild(patternPanel);
    }
    return false;
   }
-  /* A wrong PIN is reported inside this same PIN field; the lock remains on. */
-  askFourDigitPinAutomatically(t('pinPrompt'),matchesPin).then(function(entered){
+  /* Only this Note lock-off flow uses a centered wrong-PIN popup; other PIN prompts keep their existing inline feedback. */
+  function askToTurnLockOff(){
+   askFourDigitPinAutomatically(t('pinPrompt'),matchesPin,function wrongNoteLockOffPin(){
+    showDiaryErrorMessage('Note PIN Galat Hai',askToTurnLockOff);
+   }).then(function(entered){
    if(entered===null)return;
    var all=read(),target=all.find(function(x){return x.id===n.id;});
    if(!target||!target.pinLock)return;
@@ -5232,7 +5235,9 @@ if(patternPanel)box.appendChild(patternPanel);
    delete target.pinLock;
    if(!write(all)){window.alert(t('storageUnavailable'));return;}
    delete unlockedNotes[n.id];clearUnlockTimer(n.id);expandedNoteId=n.id;renderList();
-  });
+   });
+  }
+  askToTurnLockOff();
  }
  function requestUnlock(n){
   var pin=window.prompt(t('pinPrompt'));if(pin===null)return;
@@ -5248,7 +5253,7 @@ if(patternPanel)box.appendChild(patternPanel);
    unlockedNotes[n.id]=true;expandedNoteId=n.id;startUnlockTimer(current);renderList();
   }).catch(function(){window.alert(t('pinUnavailable'));});
  }
- function askFourDigitPinAutomatically(title,validator){
+ function askFourDigitPinAutomatically(title,validator,onInvalid){
   return new Promise(function(resolve){
    var shade=document.createElement('div');shade.style.cssText='position:fixed;inset:0;z-index:2147483647;background:rgba(0,0,0,.68);display:flex;align-items:center;justify-content:center;padding:20px;';
    var box=document.createElement('div');box.style.cssText='position:relative;width:min(340px,100%);background:#fff;color:#2e2044;border:2px solid #8c62c5;border-radius:16px;padding:20px;box-shadow:0 12px 36px rgba(0,0,0,.35);text-align:center;';
@@ -5272,6 +5277,7 @@ if(patternPanel)box.appendChild(patternPanel);
     Promise.resolve().then(function(){return validator(value);}).then(function(ok){
      checking=false;input.disabled=false;
      if(ok){finish(value);return;}
+     if(typeof onInvalid==='function'){finish(null);onInvalid();return;}
      input.value='';input.style.borderColor='#c0392b';showInlineError(t('codeWrong'));
     }).catch(function(){
      checking=false;input.disabled=false;input.value='';input.style.borderColor='#c0392b';showInlineError(t('codeVerifyError'));
