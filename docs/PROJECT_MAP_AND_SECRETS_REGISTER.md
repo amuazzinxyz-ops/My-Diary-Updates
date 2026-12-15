@@ -1,3 +1,15 @@
+# My Diary — Restored Exact Web 705 After Web 706 Comparison — Publisher PASS / Device Test Pending — 2026-12-15
+
+- User requested one controlled return to Web 705 to confirm whether the Private Locker layout issue was caused by Web 706. The live manifest had said Web 705 while Main source had already contained Web 706's responsive entry-card change; this mismatch was identified before the restore.
+- Compared the exact Web 705 source at commit `afdd5da09fc01698c4fa4063c7a5ba61c607ad79` with Web 706's Main source. Web 706 had changed only the Private Locker entry action row/button sizing in `privateLockerShowEntries()`: from three equal responsive buttons to intrinsic-width buttons with nowrap labels and changed row gap/margins. This was the specific difference to test.
+- Restored the exact three Web 705 files from commit `afdd5da09fc01698c4fa4063c7a5ba61c607ad79`: `web-source/index.html`, `diary-web/index.html`, and `latest.json`. No other application source, data, PIN, encryption, APK, or native Android file was changed.
+- Before restore, backup branch: `backup/pre-restore-web705-after-web706-2026-12-15`. Web 706 remains in Git history at commit `7435847b6d1804edf5f18e0ddd7cd45e28ffb767`; it has not been deleted.
+- Restore PR **#911** merged as `476af479a44fbb8d30ab233c6272de0674844ab5`. Publisher run **#1086 / 49533480633** completed **SUCCESS**. Live manifest again advertises `webVersion: 705` and `webSha256: 92899edb70860eddf3ff203ab58380a94305aa5a7ac01939e385075ff89dd56c`. Main source and mirror are byte-identical at Git blob SHA `8c59badd88514a77bd06d110a0473dafa3f5af01`.
+- APK unchanged: **My Diary 1.0.233 / versionCode 232**, package `com.personal.diaryapp`; no APK build or native change. My Diary only; MUAZZIN untouched.
+- **Web 705 source/mirror/manifest/publisher: PASS. Check for Update and Phone Test: PENDING user confirmation.** After the user checks the app, compare the actual Private Locker card position against the earlier state. If Web 705 is confirmed stable and Web 706 was the cause, only then decide whether to restore 706 or revise its scoped layout change. Do not mark device test PASS until user confirms.
+
+---
+
 # My Diary — Private Locker Button Width Reverted to Original Intrinsic Sizing — Web Update 705 — Device Test Pending — 2026-12-15
 
 - User reported that after Web 704, Private Locker's right edge appeared clipped and the entry card shifted left/right. Review of the exact Web 701 backup versus Web 704 source found the only intervening code change in the three Private Locker action button styles: explicit `width:max-content` and `max-width:100%` had been added.
