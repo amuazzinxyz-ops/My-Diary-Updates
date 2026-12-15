@@ -3519,3 +3519,14 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - Safety backup branch: `backup/pre-entry-card-stable-web705-2026-12-15` (pre-edit Main snapshot). Feature branch: `fix/private-locker-entry-card-stable-layout-web706-2026-12-15`.
 - **Publication: PENDING. Check for Update: PENDING. Phone Test: PENDING.** Do not report success until the Web 706 publisher result and user's phone confirmation are available.
 - APK remains **My Diary 1.0.233 / versionCode 232**, package `com.personal.diaryapp`. No APK build or native Android changes. My Diary only; MUAZZIN untouched.
+
+
+# My Diary — Clock Date/Time First Paint — Web Update 709 — Phone Test Pending — 2026-12-15
+
+- User reported that the Clock wrapper opens immediately but its date and time text both appear after approximately 1–2 seconds.
+- Inspected the actual Clock initializer in `web-source/index.html`. The existing `updateDiaryHeaderClock()` synchronously formats both the India time and date; previously the wrapper was appended to the header before this first update. Changed only the order: run the existing first update before appending the wrapper, so the first rendered Clock box is populated. Existing timezone, date/time formats, text, styles, one-second refresh interval, and removal behavior are unchanged.
+- Feature PR #920 merged as `bab71d2a354e83862636fd54e5e7da06520e48ff`. Changed only `web-source/index.html` (2 additions, 1 deletion). Safety backup branch: `backup/pre-clock-first-text-before-append-web708-2026-12-15`, preserving the pre-edit Web 708 source.
+- Web-only publisher workflow run #1090 / run ID `49608422530` completed **SUCCESS**. Main `latest.json` advertises Web Update **709**, SHA-256 `d9d368fbefb657ae5bd22388b044b717a8043300e34b457c3d13850a4e57f337`.
+- Main `web-source/index.html` and `diary-web/index.html` are byte-identical at Git blob SHA `14d93bb891d1e9553ce8e280886aec01d1c53c7d`. Manifest and both mirrored files were checked after publication. Workflow publish job completed successfully.
+- **Publication: PASS. Check for Update: PENDING. Phone Test: PENDING.** User must test on the phone that the Clock date and time are visible immediately when it opens. Do not mark either user-side test PASS until explicitly confirmed.
+- APK remains **My Diary 1.0.233 / versionCode 232**, package `com.personal.diaryapp`. No APK build, native Android change, signing, or release. My Diary only; MUAZZIN untouched.
