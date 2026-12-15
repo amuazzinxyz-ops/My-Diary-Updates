@@ -1,3 +1,14 @@
+# My Diary — Web 706 Reactivated After Web 705 Device Check — Publisher PASS / Phone Confirmation Pending — 2026-12-15
+
+- User reported that returning to Web 705 did not resolve the observed Private Locker layout problem and asked to restore the Web 706 solution. Reactivated the exact Web 706 source that was already in Main before the controlled Web 705 test; no new layout redesign was introduced.
+- Restored the Web 706 version of `privateLockerShowEntries()`: full-width responsive action row with three equal flex buttons (`flex:1 1 0`), wrapping labels, and the established row spacing. Existing order **Edit Karein → Favourite → Hataayein**, labels, colors, handlers, long-press menu, entry data, encryption, PINs, and all other features remain as they were in Web 706.
+- Updated only `web-source/index.html`, `diary-web/index.html`, and `latest.json`. Feed now advertises `webVersion:706` with the previously verified Web 706 checksum `57813387a8f6cb1c2d9af3b970c323c1470f883289ba631ca3a9d26d5328dee5`.
+- Web 705 preserved in backup branch: `backup/pre-reactivate-web706-after-web705-test-2026-12-15`. Web 706 restore PR **#913** merged as `9ec46fca6b3eb1196edc5ba8cc4e54abbe2bca6c`. Publisher run **#1087 / 49534073354** completed **SUCCESS**. Live `latest.json` confirms Web 706; source and mirror are byte-identical at Git blob SHA `684d2d9f88729cb06b853b33f3e23b94b61f5178`.
+- APK unchanged: **My Diary 1.0.233 / versionCode 232**, package `com.personal.diaryapp`; no APK build/native changes. My Diary only; MUAZZIN untouched.
+- **Web 706 source/mirror/feed/publisher: PASS.** Check for Update and phone confirmation of the restored layout remain pending user confirmation. Do not claim device test PASS until user confirms.
+
+---
+
 # My Diary — Restored Exact Web 705 After Web 706 Comparison — Publisher PASS / Device Test Pending — 2026-12-15
 
 - User requested one controlled return to Web 705 to confirm whether the Private Locker layout issue was caused by Web 706. The live manifest had said Web 705 while Main source had already contained Web 706's responsive entry-card change; this mismatch was identified before the restore.
