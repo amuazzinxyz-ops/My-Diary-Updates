@@ -1,3 +1,15 @@
+# My Diary — Move Header Hide/Show and Heading BG Colour to Bottom of Me Menu — Web Update 724 — Publication PASS / Check for Update PENDING / Phone Test PENDING — 2026-12-17
+
+- User requested that “☷ Header Hide / Show” and “🎨 Heading BG Colour” should appear together at the bottom with the other Me-menu buttons, rather than beside/before the “↔ Button Set Karein” editor. Moved both buttons and their existing option panels to the bottom of the Me menu, after the existing “Recently Deleted” button.
+- “↔ Button Set Karein” and its editor remain in their original position. Its click handler, controls, save/reset/cancel behavior, and layout logic are unchanged. Both moved controls retain their original labels, styles, event handlers, settings, saved values, hide/show behavior, colour palette, and reset/close behavior. Placement-only change.
+- Before editing, read this Master Register and verified Main latest.json: Web Update 723; My Diary APK 1.0.233 / versionCode 232, package com.personal.diaryapp. Main web-source/index.html and diary-web/index.html were byte-identical at Git blob SHA a7b2fe11fd5911e8aadbfd1081bef26559fa51aa.
+- Pre-edit safety backup branch: `backup/pre-move-header-controls-to-me-menu-bottom-web723-2026-12-17`. Feature PR #951 merged as `95f397573a2be2e45ace54a1365127f5fc8ce789`. Publisher run #1114 / 49889767403 completed SUCCESS but only repaired the Web 723 checksum; it did not publish Web 724 because source and mirror had both already been updated together. Not counted as publication.
+- Publication correction PR #952 restored `diary-web/index.html` to the exact Web 723 safety-backup bytes. Publisher-trigger PR #953 added only an inert HTML comment to the source. Web-only publisher workflow run #1115 / 49890171261 completed SUCCESS and reported Web Update 724, SHA-256 `f480628872b0bb5657a9001ef2dc82236040af432e48ec313638e6d9c4ad04fe`.
+- Live Main latest.json advertises `webVersion: 724` and the same SHA-256. Main web-source/index.html and diary-web/index.html are byte-identical at Git blob SHA `014db0f6e83dfa69a5c4c4b875e282e93a15705f`. Verified both controls and their panels are appended after Recently Deleted; old before-editor insertions are absent; Button Set Karein editor insertion remains unchanged.
+- APK remains My Diary 1.0.233 / versionCode 232, package com.personal.diaryapp, APK SHA-256 `75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. No APK build, native Android edit, signing, or APK publication. My Diary only; MUAZZIN untouched.
+- **Publication: PASS. Check for Update: PENDING user confirmation. Phone Test: PENDING user confirmation.** Do not mark device tests PASS until the user confirms Web 724 installs and both controls appear together at the bottom of the Me menu while Button Set Karein and existing functions continue working.
+---
+
 # My Diary — Heading BG Colour Button — Web Update 723 — Publication PASS / Check for Update PASS / Phone Test PASS — 2026-12-17
 
 - User requested that the new standalone heading background colour button label fit on **one line** and remain within the existing button width.
