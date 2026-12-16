@@ -10,5 +10,5 @@
   "webVersion": 716,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "e73eb77c0807bbb98d538f5a1e05779f3be4d17a69151acbd512d6c0baf769b1",
-  "webReleaseNotes": "Both Note font-family dropdowns auto-adjust to the selected font name while keeping the dropdown in its original toolbar row. On narrow screens, the toolbar scrolls horizontally rather than moving the dropdown."
+  "webReleaseNotes": "Restore the Note font dropdown to its original toolbar position while retaining automatic width based on the selected font name."
 }
