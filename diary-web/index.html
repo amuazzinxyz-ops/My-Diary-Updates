@@ -840,7 +840,7 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
 </style>
 <style id="diary-text-formatting-controls">
 #diaryMyNotesEditor .diary-diary-format-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:5px 0 10px;padding:8px;border:1px solid #e1d5a8;border-radius:11px;background:linear-gradient(145deg,#fffdf5,#f5f0ff)}
-#diaryMyNotesEditor .diary-diary-format-tools.diary-family-wide{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;}
+
 #diaryMyNotesEditor .diary-diary-format-heading{flex:1 0 100%;font-size:12px;color:#50317b;font-weight:900}
 #diaryMyNotesEditor .diary-diary-format-tools input[type=range]{width:105px;max-width:32%;accent-color:#8a5ac8}
 #diaryMyNotesEditor .diary-diary-format-size{font-size:12px;font-weight:900;color:#50317b;min-width:38px}
@@ -1792,7 +1792,7 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
   sizeToggle.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var opening=sizePanel.style.display==='none';sizePanel.style.display=opening?'flex':'none';sizeToggle.setAttribute('aria-expanded',opening?'true':'false');});
   var family=el('select',{'aria-label':t('fontFamilyLabel')});
   DIARY_TEXT_FONT_OPTIONS.forEach(function(v){family.appendChild(el('option',{value:v[0]},v[1]));});
-  function fitFamily(){var selected=family.options[family.selectedIndex],label=selected?selected.text:family.value,canvas=document.createElement('canvas'),ctx=canvas.getContext&&canvas.getContext('2d'),cs=window.getComputedStyle(family);if(ctx){ctx.font=cs.font||'12px Arial';}var measured=ctx?ctx.measureText(label).width:label.length*7;var available=(wrap.parentElement&&wrap.parentElement.clientWidth)||document.documentElement.clientWidth||320;var maxWidth=Math.max(70,Math.min(available-24,280)),targetWidth=Math.min(maxWidth,Math.max(70,Math.ceil(measured+30)));family.style.width=targetWidth+'px';wrap.classList.toggle('diary-family-wide',targetWidth>130);}
+  function fitFamily(){var selected=family.options[family.selectedIndex],label=selected?selected.text:family.value,canvas=document.createElement('canvas'),ctx=canvas.getContext&&canvas.getContext('2d'),cs=window.getComputedStyle(family);if(ctx){ctx.font=cs.font||'12px Arial';}var measured=ctx?ctx.measureText(label).width:label.length*7;var available=(wrap.parentElement&&wrap.parentElement.clientWidth)||document.documentElement.clientWidth||320;var maxWidth=Math.max(70,Math.min(available-24,280)),targetWidth=Math.min(maxWidth,Math.max(70,Math.ceil(measured+30)));family.style.width=targetWidth+'px';}
   var bold=el('button',{type:'button','aria-pressed':'true','aria-label':t('boldLabel')},'B'),italic=el('button',{type:'button','aria-pressed':'false','aria-label':t('italicLabel')},'I'),underline=el('button',{type:'button','aria-pressed':'false','aria-label':t('underlineLabel')},'U'),color=el('input',{type:'color','aria-label':t('textColourLabel'),value:'#172033'});
   var emphasis=el('span',{class:'diary-format-emphasis-buttons'});emphasis.appendChild(bold);emphasis.appendChild(italic);emphasis.appendChild(underline);
 
