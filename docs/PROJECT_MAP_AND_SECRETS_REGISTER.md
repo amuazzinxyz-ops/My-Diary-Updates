@@ -1,3 +1,16 @@
+# My Diary — Button Set Karein Editor Isolation — New Web Update 724 — Publication PASS / Check for Update PENDING / Phone Test PENDING — 2026-12-17
+
+- User clarified that tapping ↔ Button Set Karein must open only its own editor; ☷ Header Hide / Show and 🎨 Heading BG Colour are independent controls and must not appear as part of that editor.
+- Root cause in verified Web 723: the two independent buttons and their panels were inserted immediately before the Button Set Karein editor. Although their click handlers were independent, their visual placement made them appear grouped with the editor.
+- Changed only four DOM insertion anchors in web-source/index.html: moved the Header Hide / Show button/panel and Heading BG Colour button/panel to after the Button Set Karein editor (before the existing Check for Update button). The resulting order is: Button Set Karein → its editor → Header Hide / Show → Heading BG Colour → Check for Update. The editor opener/handler, editor controls, both independent control handlers, and each panel's hidden/expanded behavior remain unchanged.
+- This new Web Update 724 was built exclusively from the exact verified Web 723 source; no code or files from the previously removed/problematic Web 724 were used. The pre-edit Web 723 source and mirror were byte-identical at blob SHA a7b2fe11fd5911e8aadbfd1081bef26559fa51aa.
+- Safety backup branch: backup/pre-button-set-editor-isolation-web723-2026-12-17 (preserves the exact pre-edit Web 723 source and mirror). Feature branch: fix/button-set-editor-isolation-web723-2026-12-17. Feature PR #960 merged as 86cc05d41af443bbe312fb0f836a8c336d22c2b9; only web-source/index.html changed in the feature merge (4 additions, 4 deletions).
+- Static checks PASS: both inline JavaScript blocks parse; expected DOM insertion order is present; the old insertion anchors are absent; the three separate click handlers and hidden-panel CSS remain present. No APK, native Android, PIN, notes, photos, or saved Diary data changed.
+- Web-only publisher workflow #1118 / run ID 49896821079 completed SUCCESS and published new Web Update 724 with SHA-256 bd06f89f3183c9bc98fc9082525ebdff2e442ad539a45d8e8f2abedbf68f1888. Post-publish Main latest.json advertises webVersion: 724 and that SHA-256. Main web-source/index.html and diary-web/index.html are byte-identical at Git blob SHA b3dae9449ef165ec76b0b87c807a2086fc9c2f9d. Publisher log confirms the SHA-256 and web-only publication.
+- APK remains My Diary 1.0.233 / versionCode 232, package com.personal.diaryapp, APK SHA-256 75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245. No APK build, signing, native Android change, or APK publication. My Diary only; MUAZZIN untouched.
+- Publication: PASS. Check for Update: PENDING. Phone Test: PENDING. Do not record user-side PASS until the user explicitly confirms the update and tests the Button Set Karein editor plus both independent controls on the phone.
+
+---
 # My Diary — Restore Verified Web Update 723 and Remove Web 724 — Check for Update PASS / Phone Test PASS — 2026-12-17
 
 - User requested removal of problematic Web Update 724 and restoration of Web Update 723 only.
