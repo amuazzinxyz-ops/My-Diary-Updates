@@ -4347,7 +4347,9 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
    var actions=el('div',{id:'diaryHeaderButtonLayoutActions'});actions.appendChild(saveBtn);actions.appendChild(reset);actions.appendChild(cancel);
    editor.appendChild(targetLabel);editor.appendChild(sizeLabel);editor.appendChild(size);editor.appendChild(move);editor.appendChild(actions);
    mePanel.insertBefore(openBtn,checkUpdatesBtn);mePanel.insertBefore(editor,checkUpdatesBtn);
-   var visibilityWrap=el('div',{id:'diaryHeaderButtonVisibilityControls',style:'display:grid;gap:8px;margin:8px 0 10px;padding:10px;border:1px solid #d8c6eb;border-radius:12px;background:linear-gradient(145deg,#fff,#faf7ff);'});
+   var visibilityBtn=el('button',{id:'diaryHeaderVisibilityOpen',type:'button','aria-expanded':'false'},'☷ Header Hide / Show');
+   visibilityBtn.style.cssText='display:flex;align-items:center;justify-content:flex-start;box-sizing:border-box;width:100%;min-height:36px;margin:6px 0;padding:8px 10px;border:1px solid #b99a4b;border-radius:9px;background:linear-gradient(145deg,#fffdf4,#f4ecd2);color:#49350b;font-size:14px;font-weight:900;text-align:left;';
+   var visibilityWrap=el('div',{id:'diaryHeaderButtonVisibilityControls',hidden:'hidden',style:'display:none;gap:8px;margin:6px 0 10px;padding:10px;border:1px solid #d8c6eb;border-radius:12px;background:linear-gradient(145deg,#fff,#faf7ff);'});
    visibilityWrap.appendChild(el('strong',{},'Header Hide / Show'));
    function addVisibilityToggle(which,node,labelText){
     var row=el('label',{style:'display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:36px;font-weight:900;'});
@@ -4374,7 +4376,14 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
    }
    addVisibilityToggle('clock',diaryClockWrap,'Clock Button');
    addVisibilityToggle('title',diaryMyNotesHeading,'Meri Diary Button');
-   mePanel.insertBefore(visibilityWrap,checkUpdatesBtn);
+   mePanel.insertBefore(visibilityBtn,editor);
+   mePanel.insertBefore(visibilityWrap,editor);
+   visibilityBtn.addEventListener('click',function(e){
+    e.preventDefault();e.stopPropagation();
+    visibilityWrap.hidden=!visibilityWrap.hidden;
+    visibilityWrap.style.display=visibilityWrap.hidden?'none':'grid';
+    visibilityBtn.setAttribute('aria-expanded',visibilityWrap.hidden?'false':'true');
+   });
    function refresh(){size.max=selected==='clock'?'120':'160';size.value=String(Math.round(layout[selected].size*100));sizeValue.textContent=size.value+'%';move.disabled=false;move.textContent=editMode?'Position badalna band karein':'Position badalne ke liye';}
    function setMode(on){editMode=!!on;var titleNode=diaryMyNotesHeading;[meBtn,close,diaryClockWrap,titleNode].forEach(function(node){node.classList.remove('diary-header-button-selected');});var active=selected==='me'?meBtn:selected==='close'?close:selected==='title'?titleNode:diaryClockWrap;if(editMode)active.classList.add('diary-header-button-selected');panel.classList.toggle('diary-header-buttons-editing',editMode);meBtn.style.touchAction=editMode&&selected==='me'?'none':'';close.style.touchAction=editMode&&selected==='close'?'none':'';diaryClockWrap.style.touchAction=editMode&&selected==='clock'?'none':'';titleNode.style.touchAction=editMode&&selected==='title'?'none':'';refresh();}
    panel.__diaryResetHeaderButtonMoveMode=function(){drag=null;setMode(false);};
