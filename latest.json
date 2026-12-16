@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 719,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "9298ca91c8b3d356eed283dcf06549b01dd59ecf0fed6d0411e33a3cc742704d",
+  "webSha256": "9b564df826f21d6dd05feaba1409961bf74a997a281741f1461b55b4211164c0",
   "webReleaseNotes": "Add a separate Header Hide / Show button directly below ↔ Button Set Karein. Clock Button and Meri Diary switches open under this separate button; Me and × Close remain visible."
 }
