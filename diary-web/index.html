@@ -4377,8 +4377,8 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
    }
    addVisibilityToggle('clock',diaryClockWrap,'Clock Button');
    addVisibilityToggle('title',diaryMyNotesHeading,'Meri Diary Button');
-   mePanel.insertBefore(visibilityBtn,checkUpdatesBtn);
-   mePanel.insertBefore(visibilityWrap,checkUpdatesBtn);
+   mePanel.insertBefore(visibilityBtn,editor);
+   mePanel.insertBefore(visibilityWrap,editor);
    visibilityBtn.addEventListener('click',function(e){
     e.preventDefault();e.stopPropagation();
     visibilityWrap.hidden=!visibilityWrap.hidden;
@@ -4482,8 +4482,8 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
    headingColourActions.appendChild(headingColourReset);headingColourActions.appendChild(headingColourClose);
    headingColourPanel.appendChild(headingColourActions);headingColourPanel.appendChild(headingColourStatus);
    refreshHeadingColourSelection();
-   mePanel.insertBefore(headingColourButton,checkUpdatesBtn);
-   mePanel.insertBefore(headingColourPanel,checkUpdatesBtn);
+   mePanel.insertBefore(headingColourButton,editor);
+   mePanel.insertBefore(headingColourPanel,editor);
    headingColourButton.addEventListener('click',function(e){
     e.preventDefault();e.stopPropagation();
     headingColourPanel.hidden=!headingColourPanel.hidden;
