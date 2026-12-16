@@ -7,8 +7,8 @@
   "sha256": "75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245",
   "releaseNotes": "My Diary 1.0.233: update over My Diary 1.0.232 / Web Update 659. Includes the exact current approved cumulative Diary web bundle through Web Update 659; rolled-back web changes are excluded. Preserves the existing native Smart Reminder schedules, widgets, app package identity, signing certificate, PINs, notes, photos, and saved data.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 715,
+  "webVersion": 716,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "e405ced71c5f92198d65419666d56699253eed4d0d0a323bb6ddc21c8229f117",
-  "webReleaseNotes": "Both Note font-family dropdowns now automatically adjust their width to show the selected font name. Existing Note behavior and saved data are preserved."
+  "webReleaseNotes": "Both Note font-family dropdowns auto-adjust to the selected font name while keeping the dropdown in its original toolbar row. On narrow screens, the toolbar scrolls horizontally rather than moving the dropdown."
 }
