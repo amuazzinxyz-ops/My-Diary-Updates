@@ -1,3 +1,19 @@
+# My Diary — Independent Heading Background Colour Button — Web Update 722 — Publication PASS / Check for Update PASS / Phone Test PASS — 2026-12-17
+
+- User requested a **separate standalone button** for changing only the background colour of the existing Meri Diary heading border (Meri Diary heading, Clock, Me, and ×). The new button is labelled “🎨 Heading Background Colour” and is a sibling control in the Me menu, placed after the existing Header Hide / Show section. It is not nested inside any existing button or panel.
+- Added 20 selectable named colour gradients. Selecting a colour saves it locally and reapplies it on reload. “Original Colour” restores the original stylesheet background; “Band Karein” closes the palette. The selected colour applies only to the existing `#diaryMyNotesHead` element.
+- No changes to the Diary page background, heading text, Clock, Me, ×, heading size/position, Button Set Karein, Header Hide / Show, PINs, notes, photos, saved data, native Android code, or unrelated Diary functions. No APK build or APK publication.
+- Before editing, read this Master Register and verified Main `latest.json`: Web Update **721**, My Diary APK **1.0.233 / versionCode 232**, package `com.personal.diaryapp`. Created pre-edit application backup branch `backup/pre-heading-background-colour-web721-2026-12-17`; feature branch `feature/heading-background-colour-web722`.
+- Feature PR **#946** merged as `0d4fdf75a90a4c801d3e5dd4a902be850a8a3583`. Web-only publisher workflow run **1111 / 49879453214** completed **SUCCESS** and published Web Update **722**. No APK build was run.
+- Live Main `latest.json` advertises `webVersion: 722` and web SHA-256 `394bce4ff9846842564ddbc7f9a1996f4c8c4dad235b26925381211b0246fcda`. Main `web-source/index.html` and `diary-web/index.html` are byte-identical at Git blob SHA `d37f61e5dd856236fed08af680ab97bba4edaad0`. The published source contains exactly one new standalone button and 20 palette choices.
+- APK remains My Diary **1.0.233 / versionCode 232**, package `com.personal.diaryapp`, APK SHA-256 `75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. My Diary only; MUAZZIN untouched.
+- Static scope checks: one independent button; 20 palette choices; colour setter targets only the existing heading element; existing Header Hide / Show and Button Set Karein handlers remain present; no Diary body/page background mutation; source/mirror equality PASS.
+- **Check for Update: PASS — user confirmed 2026-12-17. Phone Test: PASS — user confirmed 2026-12-17.** These are the user's device confirmations for Web Update 722; no claim is made that the phone session was independently witnessed here.
+- Web Update **721** was also checked: PR **#945** is merged and web-only publisher workflow run **1110 / 49875552899** completed **SUCCESS**, advancing the live feed from Web 720 to Web 721. However, no separate user-confirmed Check for Update / Phone Test PASS record for Web 721 was found in the available conversation history or existing Master Register, so those device statuses are not marked PASS here.
+- Register backup before this status update: `backup/register-before-web722-phone-pass-2026-12-17`.
+
+---
+
 # My Diary — Meri Diary Heading Hide/Show Size Preservation — Web Update 720 — Publication PASS / Check for Update PASS / Phone Test PASS — 2026-12-16
 
 - User reported that hiding/showing the Meri Diary heading changed its apparent size. Root cause: the Web 719 visibility handler removed the heading from layout with `display:none`, then restored it, allowing layout geometry to be recalculated.
