@@ -1,3 +1,19 @@
+# My Diary — Separate Header Hide/Show Button — Web Update 719 — Publication PASS / Check for Update PENDING / Phone Test PENDING — 2026-12-16
+
+- User clarified that the Header Hide/Show controls must be in a **separate button directly below** the existing “↔ Button Set Karein” button, not inside its editor. Web Update 718 did not meet that placement requirement and is superseded by this correction.
+- Added a separate “☷ Header Hide / Show” button immediately below “↔ Button Set Karein” in the Me menu. Clicking it opens its own panel containing two independent saved switches: Clock Button and Meri Diary Button. Both default to Show.
+- Runtime element order is Button Set Karein → separate Header Hide / Show button → its initially hidden options panel → existing Button Set Karein editor. The existing Button Set Karein button, editor, click handler, and layout behavior are unchanged.
+- Me and × Close remain permanently visible. Clock and Meri Diary visibility preferences remain independent and persistent. Hiding the Clock also hides its saved-position spacer; showing it reapplies the existing saved Clock layout.
+- Before correction, read the Master Register and verified Web 718 Main. Pre-edit safety backup: backup/pre-separate-header-visibility-button-web718-2026-12-16. Register backup: backup/register-before-web719-separate-button-2026-12-16.
+- Feature PR #939 merged as e9602cc001c5dd27bcfaa147f508cdc42ffd8dc2. Web-only publisher workflow run 49864528828 completed SUCCESS. No APK build or native Android edit.
+- Final Main source and mirror are byte-identical at Git blob SHA 741ddfed2b792b2c7d0f7a88eca148f6ac540efd. Independently calculated UTF-8 SHA-256 is 9b564df826f21d6dd05feaba1409961bf74a997a281741f1461b55b4211164c0, matching live latest.json. Live webVersion is 719.
+- APK remains My Diary 1.0.233 / versionCode 232, package com.personal.diaryapp, APK SHA-256 75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245. No APK build, native Android change, signing, or APK publication. My Diary only; MUAZZIN untouched.
+- Static verification: JavaScript main module parse PASS; source/mirror equality PASS; feed SHA-256 PASS; separate button and panel placement PASS; panel starts hidden and toggles correctly PASS; existing Button Set Karein click handler unchanged PASS; Me and × remain excluded from hide controls.
+- Publication: PASS. Check for Update: PENDING user confirmation. Phone Test: PENDING user confirmation. Do not mark device PASS until the user confirms the new separate button appears directly under Button Set Karein, the two switches work independently, Show restores each item, Me and × remain usable, and existing Diary functions remain intact.
+- Rollback: restore the pre-correction source/mirror/feed from backup/pre-separate-header-visibility-button-web718-2026-12-16. Pre-register state is preserved in backup/register-before-web719-separate-button-2026-12-16.
+
+---
+
 # My Diary — Clock and Meri Diary Header Hide/Show — Web Update 718 — Publication PASS / Check for Update PENDING / Phone Test PENDING — 2026-12-16
 
 - User requested two separate Hide/Show switches directly below the existing Me → ↔ Button Set Karein control: Clock Button and Meri Diary heading. Both default to Show and each preference is saved independently in local storage. No new page or separate settings button was added.
