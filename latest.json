@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 714,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "1bad91b07353a830a9b417a57604eae75f1a78ffb2c68cab7e3ee794d7353d6d",
+  "webSha256": "0c7b59dcd7d66f6d8eae83951c7cecde32fe4ad4d43b7fe9fcfcd176174a401a",
   "webReleaseNotes": "Rename the Note Cover Photo label. Existing saved data and app identity are preserved."
 }
