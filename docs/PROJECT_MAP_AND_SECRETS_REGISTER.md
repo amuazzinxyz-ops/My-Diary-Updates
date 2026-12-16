@@ -1,4 +1,4 @@
-# My Diary — Heading BG Colour Button — Web Update 723 — Publication PASS / Check for Update PENDING / Phone Test PENDING — 2026-12-17
+# My Diary — Heading BG Colour Button — Web Update 723 — Publication PASS / Check for Update PASS / Phone Test PASS — 2026-12-17
 
 - User requested that the new standalone heading background colour button label fit on **one line** and remain within the existing button width.
 - Changed only the visible label from “🎨 Heading Background Colour” to “🎨 Heading BG Colour”. The existing button width, dimensions, placement, palette, colour choices, reset/close actions, event handlers, and colour target remain unchanged.
@@ -9,7 +9,7 @@
 - Web-only publisher workflow run **1113 / 49887659617** completed **SUCCESS**. Its log reports **Web Update 723**, SHA-256 `675c8852dacf74d92456eb65b65d8c686761d2557682d609d46abc4b7d899f5a`.
 - Live Main `latest.json` now advertises `webVersion: 723` and the same SHA-256. Main `web-source/index.html` and `diary-web/index.html` are byte-identical at Git blob SHA `a7b2fe11fd5911e8aadbfd1081bef26559fa51aa`. Verified the new label is present, the old label is absent, and the unrelated Header Hide / Show CSS addition is absent.
 - APK remains My Diary **1.0.233 / versionCode 232**, package `com.personal.diaryapp`, APK SHA-256 `75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. No APK build, native Android edit, signing, or APK publication.
-- **Publication: PASS. Check for Update: PENDING user confirmation. Phone Test: PENDING user confirmation.** Do not mark device tests PASS until the user confirms the update installs and the new button label stays on one line without affecting existing controls.
+- **Publication: PASS. Check for Update: PASS — user confirmed 2026-12-17. Phone Test: PASS — user confirmed 2026-12-17.** User confirmed both tests passed for Web Update 723: the update installed through Check for Update, and the new button label stays on one line within its existing width. This records the user's on-device confirmation; the phone session was not independently witnessed here.
 - My Diary only; MUAZZIN untouched.
 ---
 
