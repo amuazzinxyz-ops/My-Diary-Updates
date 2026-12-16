@@ -1,3 +1,16 @@
+# My Diary — Heading Background Colour Button — Web Update 723 — Publication PENDING — 2026-12-17
+
+- User requested that the new standalone heading background colour button label fit on **one line** and remain within the existing button width.
+- Changed only the button label from “🎨 Heading Background Colour” to “🎨 Heading BG Colour”. Kept the existing full-width button dimensions and added single-line overflow protection (white-space:nowrap, overflow:hidden, text-overflow:ellipsis, max-width:100%).
+- Existing palette, colour choices, reset/close actions, button placement, event handlers, and colour target are retained. No other Diary controls, PINs, notes, photos, saved data, native Android code, or APK files were changed.
+- Before editing, read this Master Register and verified Main latest.json at Web Update **722**, APK **1.0.233 / versionCode 232**, package com.personal.diaryapp. Main source and mirror were identical at blob SHA d37f61e5dd856236fed08af680ab97bba4edaad0.
+- Pre-edit source backup branch: backup/pre-heading-button-one-line-web722-2026-12-17; pre-edit register backup for this status entry: backup/register-before-web723-publication-2026-12-17.
+- Feature PR **#947** merged as ef7215ef270199c5fb2042d05a612cdecda061b6. Static checks confirm the new label occurs exactly once, the old label is absent, single-line overflow protection is present, the colour palette remains, and the two mirrored web files are identical at blob SHA b66e53ff781fd4be7afac61af4f782a441902c0e.
+- **Publication is not yet confirmed:** live Main latest.json still advertises Web Update **722** and its previous SHA-256. No successful Web 723 publisher run has been verified. Do not mark Check for Update or Phone Test PASS until the new version is published and the user confirms device tests.
+- No APK build or publication. My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — Independent Heading Background Colour Button — Web Update 722 — Publication PASS / Check for Update PASS / Phone Test PASS — 2026-12-17
 
 - User requested a **separate standalone button** for changing only the background colour of the existing Meri Diary heading border (Meri Diary heading, Clock, Me, and ×). The new button is labelled “🎨 Heading Background Colour” and is a sibling control in the Me menu, placed after the existing Header Hide / Show section. It is not nested inside any existing button or panel.
