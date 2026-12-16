@@ -4377,7 +4377,8 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
    }
    addVisibilityToggle('clock',diaryClockWrap,'Clock Button');
    addVisibilityToggle('title',diaryMyNotesHeading,'Meri Diary Button');
-   /* Header controls are appended with the other Me-menu buttons at the bottom. */
+   mePanel.insertBefore(visibilityBtn,editor);
+   mePanel.insertBefore(visibilityWrap,editor);
    visibilityBtn.addEventListener('click',function(e){
     e.preventDefault();e.stopPropagation();
     visibilityWrap.hidden=!visibilityWrap.hidden;
@@ -4419,7 +4420,7 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
      headingColourCurrent=savedHeadingColour;applyHeadingColour(headingColourCurrent);
     }
    }catch(_){}
-   var headingColourButton=el('button',{id:'diaryHeadingBackgroundColourOpen',type:'button','aria-expanded':'false'},'🎨 Heading BG Colour');
+   var headingColourButton=el('button',{id:'diaryHeadingBackgroundColourOpen',type:'button','aria-expanded':'false'},'🎨 Heading Background Colour');
    headingColourButton.style.cssText='display:flex;align-items:center;justify-content:flex-start;box-sizing:border-box;width:100%;min-height:36px;margin:6px 0;padding:8px 10px;border:1px solid #b99a4b;border-radius:9px;background:linear-gradient(145deg,#fffdf4,#f4ecd2);color:#49350b;font-size:14px;font-weight:900;text-align:left;';
    var headingColourPanel=el('div',{id:'diaryHeadingBackgroundColourPanel',hidden:'hidden'});
    headingColourPanel.style.cssText='display:none;box-sizing:border-box;width:100%;margin:6px 0 10px;padding:10px;border:1px solid #d8c6eb;border-radius:12px;background:linear-gradient(145deg,#fff,#faf7ff);';
@@ -4481,7 +4482,8 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
    headingColourActions.appendChild(headingColourReset);headingColourActions.appendChild(headingColourClose);
    headingColourPanel.appendChild(headingColourActions);headingColourPanel.appendChild(headingColourStatus);
    refreshHeadingColourSelection();
-   /* Heading colour controls are appended with the other Me-menu buttons at the bottom. */
+   mePanel.insertBefore(headingColourButton,editor);
+   mePanel.insertBefore(headingColourPanel,editor);
    headingColourButton.addEventListener('click',function(e){
     e.preventDefault();e.stopPropagation();
     headingColourPanel.hidden=!headingColourPanel.hidden;
@@ -4608,10 +4610,6 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
   trashBtn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();setDiaryAllNotesFullscreen(false);showingTrash=!showingTrash;allNotesBtn.style.display=showingTrash?'none':'';trashBtn.setAttribute('aria-expanded',showingTrash?'true':'false');list.style.display=showingTrash?'':'none';if(showingTrash){mePanel.appendChild(list);mePanel.scrollTop=0;var diaryOverlay=document.getElementById('diaryMyNotesOverlay');if(diaryOverlay){diaryOverlay.classList.add('open');diaryOverlay.setAttribute('aria-hidden','false');}mePanel.hidden=false;meBtn.setAttribute('aria-expanded','true');panel.classList.add('diary-me-menu-open','diary-trash-fullscreen');trashBtn.textContent='✕ Band Karein';renderList();}else{panel.classList.remove('diary-trash-fullscreen');trashBtn.textContent=t('recentlyDeleted');body.appendChild(list);renderList();}});
   /* Recently Deleted list opens directly below its button inside the Me menu. */
   mePanel.appendChild(trashBtn);
-  mePanel.appendChild(visibilityBtn);
-  mePanel.appendChild(visibilityWrap);
-  mePanel.appendChild(headingColourButton);
-  mePanel.appendChild(headingColourPanel);
   list.style.display='none';
   var allNotesCloseBtn=el('button',{id:'diaryMyNotesAllNotesClose',type:'button','aria-label':'Band Karein'},'✕ Band Karein');allNotesCloseBtn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();list.__diaryAllNotesFullscreen=false;list.style.display='none';allNotesBtn.setAttribute('aria-expanded','false');allNotesBtn.style.display='';if(allNotesCloseBtn.parentNode)allNotesCloseBtn.parentNode.removeChild(allNotesCloseBtn);body.appendChild(list);setDiaryAllNotesFullscreen(false);});allNotesBtn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();showingTrash=false;showingFavouriteNotes=false;if(list.parentNode!==body)body.appendChild(list);allNotesBtn.style.display='';trashBtn.setAttribute('aria-expanded','false');var opening=list.style.display==='none';list.style.display=opening?'':'none';allNotesBtn.setAttribute('aria-expanded',opening?'true':'false');if(opening){list.__diaryAllNotesFullscreen=true;setDiaryAllNotesFullscreen(true);allNotesBtn.style.display='none';if(search.parentNode===body)body.insertBefore(allNotesCloseBtn,search);if(search.parentNode===body)body.insertBefore(list,search.nextSibling);renderList();}else{list.__diaryAllNotesFullscreen=false;setDiaryAllNotesFullscreen(false);if(allNotesCloseBtn.parentNode)allNotesCloseBtn.parentNode.removeChild(allNotesCloseBtn);allNotesBtn.style.display='';body.appendChild(list);}});
   body.appendChild(search);body.appendChild(tools);body.appendChild(editor);coverFormatControls.refresh();detailFormatControls.refresh();body.appendChild(status);body.appendChild(backup);body.appendChild(allNotesBtn);body.appendChild(list);
@@ -7055,5 +7053,3 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
 <!-- Web 707 publisher trigger: reserve the existing Diary Clock wrapper height before first paint; Clock-only. -->
 <!-- My Diary Web Update 710: Clock first-paint initialization correction; no functional change. -->
 <!-- Web 720 publisher trigger: Meri Diary Hide/Show changes visibility only and preserves the heading's exact layout size and position. -->
-
-<!-- Web 724 publisher trigger: Me-menu header controls moved to bottom. -->

@@ -1,3 +1,13 @@
+# My Diary — Restore Web Update 722 and Keep Web 723/724 Archived — Publication PENDING / Check for Update PENDING / Phone Test PENDING — 2026-12-17
+
+- User explicitly requested to make Web Update 722 active again and keep Web Updates 723 and 724 available rather than deleting them. Restored the exact Web 722 HTML from verified PASS commit `d289694ad5790fd39f41288b88259908ba6e85d5` (source/mirror blob SHA `d37f61e5dd856236fed08af680ab97bba4edaad0`; exact Web 722 SHA-256 from its recorded release is `394bce4ff9846842564ddbc7f9a1996f4c8c4dad235b26925381211b0246fcda`).
+- Web 723 and Web 724 are preserved as separate HTML archives at `web-archive/web-723.html` and `web-archive/web-724.html`; they are not deleted. The active `web-source/index.html` and `diary-web/index.html` are both restored to exact Web 722 bytes.
+- `latest.json` retains the existing APK identity/version/SHA (`1.0.233`, versionCode `232`, package `com.personal.diaryapp`, APK SHA-256 unchanged) and now advertises Web Update 722 with its matching SHA-256. No APK build, native Android edit, PIN, notes, photos, or saved data was changed. My Diary only; MUAZZIN untouched.
+- Pre-change safety branch: `backup/pre-restore-web722-2026-12-17`. Change branch: `restore-web722-keep-723-724-2026-12-17`.
+- Publication/Check for Update/Phone Test remain PENDING until merged/published and user confirms the phone result. This is a feed rollback to known Web 722, not a new feature release.
+
+---
+
 # My Diary — Move Header Hide/Show and Heading BG Colour to Bottom of Me Menu — Web Update 724 — Publication PASS / Check for Update PENDING / Phone Test PENDING — 2026-12-17
 
 - User requested that “☷ Header Hide / Show” and “🎨 Heading BG Colour” should appear together at the bottom with the other Me-menu buttons, rather than beside/before the “↔ Button Set Karein” editor. Moved both buttons and their existing option panels to the bottom of the Me menu, after the existing “Recently Deleted” button.
