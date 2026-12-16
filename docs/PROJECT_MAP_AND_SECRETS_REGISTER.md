@@ -1,3 +1,17 @@
+# My Diary — Meri Diary Heading Hide/Show Size Preservation — Web Update 720 — Publication PASS / Check for Update PENDING / Phone Test PENDING — 2026-12-16
+
+- User reported that hiding/showing the Meri Diary heading changed its apparent size. Root cause: the Web 719 visibility handler removed the heading from layout with `display:none`, then restored it, allowing layout geometry to be recalculated.
+- Changed only the Meri Diary heading visibility behavior: hide now uses `visibility:hidden!important`; show removes only that visibility override. The heading retains its layout box, saved transform/scale, size, position, and existing CSS while hidden. Clock visibility behavior is unchanged.
+- Before editing, read the Master Register, verified live Main Web 719 in `latest.json`, and confirmed Main `web-source/index.html` and `diary-web/index.html` were byte-identical at blob SHA `741ddfed2b792b2c7d0f7a88eca148f6ac540efd`. Safety backup branch: `backup/pre-heading-hide-show-size-fix-web719-2026-12-16`.
+- Feature PR #941 merged as `0ebf5e361c58bad7f86308b764903fbe07534bc0`. Web-only publisher workflow run **1108 / 49866102562** completed **SUCCESS**.
+- Live Main `latest.json` advertises Web Update **720** with SHA-256 `d7495388297350d1370f7b4e88964aac541f4a87eb1dcd1c7b60b4f8b74944c5`. Main source and mirror are byte-identical at Git blob SHA `0bd293985c4cd8fa7057c0a0625fe886cc4726ca`. Verified the live source contains the visibility-only fix and no longer contains the old `display:none` heading hide rule.
+- APK remains My Diary **1.0.233 / versionCode 232**, package `com.personal.diaryapp`, APK SHA-256 `75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. No APK build, native Android edit, or APK publication. Button Set Karein, Me, × Close, Clock, and unrelated functions were not edited. My Diary only; MUAZZIN untouched.
+- Static scope checks: exactly one intended visibility block changed; old display-hide rule removed; visibility hide/show rules present; existing heading transform/scale and CSS preserved; source/mirror equality PASS.
+- Publication: PASS. Check for Update: PENDING user confirmation. Phone Test: PENDING user confirmation. Do not mark device PASS until the user confirms the heading hides/shows without changing size/position and the Clock, Me, × Close, Button Set Karein, and existing Diary functions remain intact.
+- Rollback: `backup/pre-heading-hide-show-size-fix-web719-2026-12-16`. Register pre-edit backup: `backup/register-before-web720-hide-show-size-2026-12-16`.
+
+---
+
 # My Diary — Separate Header Hide/Show Button — Web Update 719 — Publication PASS / Check for Update PENDING / Phone Test PENDING — 2026-12-16
 
 - User clarified that the Header Hide/Show controls must be in a **separate button directly below** the existing “↔ Button Set Karein” button, not inside its editor. Web Update 718 did not meet that placement requirement and is superseded by this correction.
