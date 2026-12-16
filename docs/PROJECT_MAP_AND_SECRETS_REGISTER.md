@@ -1,3 +1,19 @@
+# My Diary — Clock and Meri Diary Header Hide/Show — Web Update 718 — Publication PASS / Check for Update PENDING / Phone Test PENDING — 2026-12-16
+
+- User requested two separate Hide/Show switches directly below the existing Me → ↔ Button Set Karein control: Clock Button and Meri Diary heading. Both default to Show and each preference is saved independently in local storage. No new page or separate settings button was added.
+- Me and × Close remain permanently visible; no hide controls or code changes were added for them. Hiding the Clock also hides its saved-position layout spacer; showing it reapplies the existing saved Clock layout. The Meri Diary heading's existing saved position and size are preserved.
+- Before editing, read this Master Register and verified live Main latest.json: Web Update 714, My Diary APK 1.0.233 / versionCode 232, package com.personal.diaryapp. Main web-source/index.html and diary-web/index.html were byte-identical at blob SHA 6f8e7075555bbbf173dc838add023bc83c8b3972.
+- Pre-edit safety backup branch: backup/pre-header-hide-show-web714-2026-12-16. Separate pre-register backup branch: backup/register-before-web718-header-visibility-2026-12-16.
+- Application diff is limited to 59 added lines in each of the two mirrored HTML files. A direct baseline comparison after removing only the two new insertion blocks reproduces the exact Web 714 source; no existing application code was modified or removed. The feed changes only webVersion, webSha256, and webReleaseNotes.
+- Feature PR #937 merged as ecc7d447c8fdee18667305f79cb84eec32edf938. Web-only publisher workflow run 49862655826 completed SUCCESS; no APK build or native Android change was performed.
+- Post-publication Main verification: source and mirror are byte-identical at Git blob SHA 931ddc37f6c2d85c64bb635c3ff2de9cab665eea. Independently calculated UTF-8 SHA-256 for both is 5546c1eebd791526422680ded5fe8f646cfd03b373794b910409f2e19ebc5d43, matching live latest.json webSha256. Live feed advertises Web Update 718. Web Updates 715–717 were previously rolled back, so this feature uses the next unused number rather than reusing a withdrawn version number.
+- APK remains 1.0.233 / versionCode 232, package com.personal.diaryapp, APK SHA-256 unchanged at 75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245. No APK build, native Android edit, signing, or APK publication. My Diary only; MUAZZIN untouched.
+- Static checks: main JavaScript module parses successfully; source/mirror equality PASS; exact two-insertion baseline comparison PASS; independent saved preferences PASS; default Show PASS; Me and × excluded from hiding PASS. No automated phone/emulator workflow was available for this web-only change.
+- Publication: PASS. Check for Update: PENDING user confirmation. Phone Test: PENDING user confirmation. Do not mark device PASS until the user confirms the update installed and both switches work independently, the hidden items return when set to Show, Me and × remain usable, and existing Diary features remain intact.
+- Rollback: restore the exact pre-edit repository state from backup/pre-header-hide-show-web714-2026-12-16; pre-register state is preserved in backup/register-before-web718-header-visibility-2026-12-16.
+
+---
+
 # My Diary — Note Cover Photo Label Rename — Web Update 714 — Check for Update PASS / Phone Test PASS — 2026-12-16
 
 - User requested only this exact visible Roman Urdu label change: “🖼️ Note ka Cover Photo” → “🖼️ Note Cover Photo”.
