@@ -1,3 +1,15 @@
+# My Diary — Welcome Screen First-Paint Flash Fix — Web Update 712 — Publication PASS / Phone Test Pending — 2026-12-16
+
+- User asked to fix the brief flash of the legacy Welcome heading/logo while keeping the current Welcome screen and the Language Select inside the Me button unchanged.
+- Confirmed the cause in Web 711: the existing hide selector `.diary-home>.diary-mark,.diary-home>h1,.diary-home>p{display:none!important}` was only in a stylesheet near the end of the HTML, after the Welcome body markup. Added the same selector to the first stylesheet in `<head>`, before the body can paint. The old late rule remains in place; no existing code was deleted.
+- The existing Diary entry button, the single `.diary-language` element moved into Me, its select control, `applyDiaryHomeLanguage()`, and all JavaScript are unchanged. The change is exactly 2 added lines in `web-source/index.html`; no other application source or native Android files changed.
+- Safety backup branch: `backup/pre-welcome-flash-web711-2026-12-16`. Feature PR **#925** merged to Main as `79a7346320faad592db8529c7eccb5c739f598f0`. Register backup before this entry: `backup/register-before-welcome-flash-web712-2026-12-16`.
+- Web-only publisher workflow **#1094 / run ID `49785431012`** completed **SUCCESS**. Published Web Update **712**; publisher SHA-256: `3914e978f2c2e5e0cc09515452e87d17e09bbb4e4747b8c96c552f06c03fe719`. Main `latest.json` advertises `webVersion: 712` and the same checksum. Main `web-source/index.html` and `diary-web/index.html` are byte-identical at Git blob SHA `9fca1210ac3aa5b8662795450b631ce14a78df73`.
+- APK remains **My Diary 1.0.233 / versionCode 232**, package `com.personal.diaryapp`; no APK build, native Android change, signing, or release. My Diary only; MUAZZIN untouched.
+- **Source diff/static placement check: PASS. Source/mirror/feed/checksum/publisher: PASS. Check for Update: PENDING user confirmation. Phone Test: PENDING user confirmation.** User must verify that reopening Diary no longer flashes the old heading/logo and that the current Welcome button and Me → Language Select still work. Do not record device PASS until the user confirms.
+
+---
+
 # My Diary — Web Update 711 — Clock Date/Time Immediate First Display — Check for Update PASS / Phone Test PASS — 2026-12-15
 
 - User explicitly confirmed on 2026-12-15: **Check for Update: PASS** and **Phone Test: PASS** for Web Update **711**.
