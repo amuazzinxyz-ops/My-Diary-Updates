@@ -1,3 +1,15 @@
+# My Diary — Note Cover Photo Label Rename — Web Update 714 — Publication PASS / Check for Update Pending / Phone Test Pending — 2026-12-16
+
+- User requested only this exact visible Roman Urdu label change: “🖼️ Note ka Cover Photo” → “🖼️ Note Cover Photo”.
+- Rechecked live Web 713 Main before editing: APK feed was My Diary 1.0.233 / versionCode 232, webVersion 713; web-source/index.html and diary-web/index.html were byte-identical at blob SHA aa49c59e7d121f45dafaabdeaee6405ab923e6ba.
+- Created pre-edit safety backup branch: backup/pre-note-cover-label-web713-2026-12-16. Feature PR #927 merged as 0a5a2c5301c0081e90dd18fa710363a63637a952.
+- Exact code diff: one label string replaced in each mirrored HTML file; final source and mirror are byte-identical at blob SHA 6f8e7075555bbbf173dc838add023bc83c8b3972. The old label occurs zero times and the new label occurs once in the live Roman Urdu label dictionary. The coverImage key and all photo selection, image processing, editor, save, zoom/position, Share, PIN, notes, and unrelated functions were left unchanged.
+- Main latest.json now advertises Web Update 714, web SHA-256 1bad91b07353a830a9b417a57604eae75f1a78ffb2c68cab7e3ee794d7353d6d. Manifest-only publication PR #928 merged as 473094ed40c1456824bd804e51b4a3e561e699e4. Publisher workflow run 1097 / 49806545903 completed SUCCESS; its final verification correctly reported the already-published source, mirror, and checksum were current.
+- APK remains My Diary 1.0.233 / versionCode 232, package com.personal.diaryapp, APK SHA-256 unchanged at 75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245. No APK build, native Android edit, or MUAZZIN change.
+- Publication: PASS. Check for Update: PENDING user confirmation. Phone Test: PENDING user confirmation. Do not mark device PASS until the user confirms that Web 714 installs and the new label appears while the cover photo function and other Note functions continue working.
+- Register backup before this entry: backup/register-before-web714-note-cover-2026-12-16.
+
+---
 # My Diary — Welcome Screen Legacy Heading/Logo Flash Fix — Web Update 713 — Check for Update PASS / Phone Test PASS — 2026-12-16
 
 - User explicitly confirmed on 2026-12-16: **Check for Update: PASS** and **Phone Test: PASS** for Web Update **713**. This records the user's on-device confirmation; the phone session was not independently witnessed here.
