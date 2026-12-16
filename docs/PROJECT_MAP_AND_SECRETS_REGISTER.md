@@ -1,3 +1,14 @@
+# My Diary — Welcome Screen Legacy Heading/Logo Flash Fix — Web Update 713 — Check for Update PASS / Phone Test PASS — 2026-12-16
+
+- User explicitly confirmed on 2026-12-16: **Check for Update: PASS** and **Phone Test: PASS** for Web Update **713**. This records the user's on-device confirmation; the phone session was not independently witnessed here.
+- User clarified that Web Update 712 did not resolve the issue and Web Update 713 was created as the follow-up. The tested item is the Welcome Screen legacy heading/logo flash fix; the current Welcome screen must remain, and the existing Me → Language Select must remain unchanged.
+- Live Main `latest.json` was fetched and verified to advertise `webVersion: 713`. APK feed remains **My Diary 1.0.233 / versionCode 232**, package `com.personal.diaryapp`; no APK build or release was performed for this register update.
+- Main `web-source/index.html` and `diary-web/index.html` were fetched and their Git blob SHAs match: `aa49c59e7d121f45dafaabdeaee6405ab923e6ba`. Live feed `webSha256`: `de1f2b3361c9d80074d619fcd6863c3f584f8096100baecdcd8bd6f1bc30e277`.
+- Register-only update after the user's PASS confirmation. Pre-edit backup branch: `backup/register-before-web713-phone-pass-2026-12-16`; the backup copy was fetched and its register blob SHA matched the pre-edit Main file.
+- **Check for Update: PASS — user confirmed 2026-12-16. Phone Test: PASS — user confirmed 2026-12-16.** No application source, mirror, APK, native Android files, PINs, notes, photos, or saved data were edited by this register update. My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — Welcome Screen First-Paint Flash Fix — Web Update 712 — Publication PASS / Phone Test Pending — 2026-12-16
 
 - User asked to fix the brief flash of the legacy Welcome heading/logo while keeping the current Welcome screen and the Language Select inside the Me button unchanged.
