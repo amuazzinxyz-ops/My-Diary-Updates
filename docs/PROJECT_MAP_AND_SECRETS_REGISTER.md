@@ -21,8 +21,6 @@
 
 ---
 
----
-
 # My Diary — Meri Diary Heading Hide/Show Size Preservation — Web Update 720 — Publication PASS / Check for Update PASS / Phone Test PASS — 2026-12-16
 
 - User reported that hiding/showing the Meri Diary heading changed its apparent size. Root cause: the Web 719 visibility handler removed the heading from layout with `display:none`, then restored it, allowing layout geometry to be recalculated.
