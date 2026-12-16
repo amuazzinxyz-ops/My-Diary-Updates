@@ -1,3 +1,16 @@
+# My Diary — Restore Verified Web Update 723 and Remove Web 724 — Feed Restore PASS / Check for Update PENDING / Phone Test PENDING — 2026-12-17
+
+- User requested removal of problematic Web Update 724 and restoration of Web Update 723 only.
+- Audited Web 723 against approved Web 722. The exact previously published Web 723 commit `6d355e14596cdf8fada0406a4ef8ceb3deb6522d` differs from Web 722 by exactly one intended line: button label changed from “🎨 Heading Background Colour” to “🎨 Heading BG Colour”. No other source line changed; the Web 723 one-line button label fits the existing button.
+- Important archive correction: `web-archive/web-723.html` previously contained an unrelated Header Hide/Show CSS nowrap/overflow change and was NOT the exact published Web 723. Did not activate that archive copy. Replaced it with exact verified bytes from the original published Web 723 commit. Source, mirror, and corrected archive all now share Git blob SHA `a7b2fe11fd5911e8aadbfd1081bef26559fa51aa`.
+- Removed `web-archive/web-724.html` from Main. The pre-change state, including the removed Web 724 archive, is preserved on backup branch `backup/pre-restore-web723-remove724-2026-12-17`.
+- PR #957 merged to Main as `9b7f8ce65edde88b2052fc670346c2409e92fcb3`. Main `latest.json` now advertises `webVersion: 723` and the previously published Web 723 SHA-256 `675c8852dacf74d92456eb65b65d8c686761d2557682d609d46abc4b7d899f5a`. Post-merge checks: source/mirror byte identity PASS; corrected Web 723 archive matches source PASS; Web 724 archive absent from Main PASS; APK identity/version/hash unchanged.
+- APK remains My Diary 1.0.233 / versionCode 232 / package `com.personal.diaryapp`, APK SHA-256 `75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. No APK build, native Android edit, PIN, notes, photos, or saved Diary data changed. My Diary only; MUAZZIN untouched.
+- This is a restoration of the exact previously published Web 723, not a newly built Web version. Feed/source restore: PASS. Check for Update and Phone Test remain PENDING until user confirms on the phone; do not mark them PASS without confirmation.
+- Rollback/safety branch: `backup/pre-restore-web723-remove724-2026-12-17`.
+
+---
+
 # My Diary — Restore Web Update 722 and Keep Web 723/724 Archived — Publication PASS / Check for Update PENDING / Phone Test PENDING — 2026-12-17
 
 - User explicitly requested to make Web Update 722 active again and keep Web Updates 723 and 724 available rather than deleting them. Restored the exact Web 722 HTML from verified PASS commit `d289694ad5790fd39f41288b88259908ba6e85d5` (source/mirror blob SHA `d37f61e5dd856236fed08af680ab97bba4edaad0`; exact Web 722 SHA-256 from its recorded release is `394bce4ff9846842564ddbc7f9a1996f4c8c4dad235b26925381211b0246fcda`).
