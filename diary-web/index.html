@@ -5771,7 +5771,7 @@ if(patternPanel)box.appendChild(patternPanel);
     if(!n.pinLock){var lockBtn=el('button',{type:'button',class:'diary-note-edit'},t('lockAction'));lockBtn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();setNoteLock(n)});card.appendChild(lockBtn);}
     else if(noteIsUnlocked(n)){var lockBtn=el('button',{type:'button',class:'diary-note-edit'},t('lockAction'));lockBtn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();setNoteLock(n)});card.appendChild(lockBtn);}
    }
-   if(expandedNoteId===n.id){var d=new Date(n.updated||n.created||Date.now());card.appendChild(el('small',{class:'diary-note-updated'},t('date')+': '+d.toLocaleString(({roman:'en-IN',english:'en',hindi:'hi-IN',urdu:'ur-PK',arabic:'ar',bengali:'bn-BD',gujarati:'gu-IN',marathi:'mr-IN',tamil:'ta-IN',telugu:'te-IN'})[language()]||'en')));}
+   if(expandedNoteId===n.id){var d=new Date(n.updated||n.created||Date.now());var noteDateLabel=language()==='roman'&&n.created&&n.updated===n.created?'Note Save Ho Gaya':t('date');card.appendChild(el('small',{class:'diary-note-updated'},noteDateLabel+': '+d.toLocaleString(({roman:'en-IN',english:'en',hindi:'hi-IN',urdu:'ur-PK',arabic:'ar',bengali:'bn-BD',gujarati:'gu-IN',marathi:'mr-IN',tamil:'ta-IN',telugu:'te-IN'})[language()]||'en')));}
    var holdTimer=null,holdTriggered=false,holdPoint=null;
    card.addEventListener('pointerdown',function(e){
     if(e.target.closest('button,input,textarea,select'))return;
