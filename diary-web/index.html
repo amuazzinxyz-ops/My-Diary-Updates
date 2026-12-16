@@ -4329,8 +4329,9 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
       if(diaryClockLayoutSpacer)diaryClockLayoutSpacer.style.setProperty('display','none','important');
      }
     }else{
-     if(visibility.title)diaryMyNotesHeading.style.removeProperty('display');
-     else diaryMyNotesHeading.style.setProperty('display','none','important');
+     /* Keep the heading's layout box and saved transform unchanged; only toggle its visibility. */
+     if(visibility.title)diaryMyNotesHeading.style.removeProperty('visibility');
+     else diaryMyNotesHeading.style.setProperty('visibility','hidden','important');
     }
    }
    loadVisibility();applyVisibility('clock');applyVisibility('title');
@@ -6946,3 +6947,4 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
 
 <!-- Web 707 publisher trigger: reserve the existing Diary Clock wrapper height before first paint; Clock-only. -->
 <!-- My Diary Web Update 710: Clock first-paint initialization correction; no functional change. -->
+<!-- Web 720 publisher trigger: Meri Diary Hide/Show changes visibility only and preserves the heading's exact layout size and position. -->
