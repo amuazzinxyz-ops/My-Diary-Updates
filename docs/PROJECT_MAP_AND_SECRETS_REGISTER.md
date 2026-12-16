@@ -3582,3 +3582,17 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - Main `web-source/index.html` and `diary-web/index.html` are byte-identical at Git blob SHA `14d93bb891d1e9553ce8e280886aec01d1c53c7d`. Manifest and both mirrored files were checked after publication. Workflow publish job completed successfully.
 - **Publication: PASS. Check for Update: PENDING. Phone Test: PENDING.** User must test on the phone that the Clock date and time are visible immediately when it opens. Do not mark either user-side test PASS until explicitly confirmed.
 - APK remains **My Diary 1.0.233 / versionCode 232**, package `com.personal.diaryapp`. No APK build, native Android change, signing, or release. My Diary only; MUAZZIN untouched.
+
+
+---
+
+# My Diary — Restore Web Update 714 / Roll Back Web 715–717 — 2026-12-16
+
+- User reports Web Updates **715, 716, and 717** are faulty and confirms **Web 714** is the last preferred working version; requested a direct return to Web 714.
+- Pre-rollback safety backup branch: `backup/pre-rollback-web714-2026-12-16`, created from Main commit `6a528fbd79c5e433c4da62c2f33c7804c0eab75c`. The backup preserves the then-current Web 717 source, mirror, manifest, and register.
+- Verified the exact Web 714 snapshot from commit `473094ed40c1456824bd804e51b4a3e561e699e4`: `web-source/index.html` and `diary-web/index.html` are byte-identical (Git blob SHA `6f8e7075555bbbf173dc838add023bc83c8b3972`); the Web 714 manifest advertises webVersion `714` and web SHA-256 `1bad91b07353a830a9b417a57604eae75f1a78ffb2c68cab7e3ee794d7353d6d`.
+- The only application-source differences between Web 714 and the current Web 717 bundle are the Note font-family dropdown auto-fit changes: dropdown width CSS, the `fitFamily()` helper, and its call during format sync. The rollback restores the exact Web 714 HTML bytes in both mirrored paths and restores the matching Web 714 `latest.json` metadata; it does not edit unrelated features.
+- Web 715–717 commits remain in Git history for audit/rollback safety, but are removed from the active update channel by restoring the Web 714 bundle and manifest. This is a release rollback, not destructive deletion of repository history.
+- APK remains My Diary **1.0.233 / versionCode 232**, package `com.personal.diaryapp`; APK SHA-256 remains `75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. No APK build, native Android change, signing, or release is included.
+- **Rollback preparation: PASS. Publication: PENDING. Check for Update: PENDING. Phone Test: PENDING.** Do not call Web 714 restored on Main or claim device tests passed until the rollback PR is merged, the publisher workflow confirms mirror/checksum, and the user confirms Check for Update and phone behavior.
+- My Diary only; MUAZZIN untouched.
