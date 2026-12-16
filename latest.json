@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 715,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "0c7b59dcd7d66f6d8eae83951c7cecde32fe4ad4d43b7fe9fcfcd176174a401a",
+  "webSha256": "e405ced71c5f92198d65419666d56699253eed4d0d0a323bb6ddc21c8229f117",
   "webReleaseNotes": "Both Note font-family dropdowns now automatically adjust their width to show the selected font name. Existing Note behavior and saved data are preserved."
 }
