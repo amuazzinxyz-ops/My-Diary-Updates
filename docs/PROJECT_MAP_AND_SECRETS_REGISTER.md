@@ -1,14 +1,16 @@
-# My Diary — Heading Background Colour Button — Web Update 723 — Publication PENDING — 2026-12-17
+# My Diary — Heading BG Colour Button — Web Update 723 — Publication PASS / Check for Update PENDING / Phone Test PENDING — 2026-12-17
 
 - User requested that the new standalone heading background colour button label fit on **one line** and remain within the existing button width.
-- Changed only the button label from “🎨 Heading Background Colour” to “🎨 Heading BG Colour”. Kept the existing full-width button dimensions and added single-line overflow protection (white-space:nowrap, overflow:hidden, text-overflow:ellipsis, max-width:100%).
-- Existing palette, colour choices, reset/close actions, button placement, event handlers, and colour target are retained. No other Diary controls, PINs, notes, photos, saved data, native Android code, or APK files were changed.
-- Before editing, read this Master Register and verified Main latest.json at Web Update **722**, APK **1.0.233 / versionCode 232**, package com.personal.diaryapp. Main source and mirror were identical at blob SHA d37f61e5dd856236fed08af680ab97bba4edaad0.
-- Pre-edit source backup branch: backup/pre-heading-button-one-line-web722-2026-12-17; pre-edit register backup for this status entry: backup/register-before-web723-publication-2026-12-17.
-- Feature PR **#947** merged as ef7215ef270199c5fb2042d05a612cdecda061b6. Static checks confirm the new label occurs exactly once, the old label is absent, single-line overflow protection is present, the colour palette remains, and the two mirrored web files are identical at blob SHA b66e53ff781fd4be7afac61af4f782a441902c0e.
-- **Publication is not yet confirmed:** live Main latest.json still advertises Web Update **722** and its previous SHA-256. No successful Web 723 publisher run has been verified. Do not mark Check for Update or Phone Test PASS until the new version is published and the user confirms device tests.
-- No APK build or publication. My Diary only; MUAZZIN untouched.
-
+- Changed only the visible label from “🎨 Heading Background Colour” to “🎨 Heading BG Colour”. The existing button width, dimensions, placement, palette, colour choices, reset/close actions, event handlers, and colour target remain unchanged.
+- Scope audit caught an unrelated Header Hide / Show button CSS addition in the first Web 723 PR. That unrelated CSS was restored to its exact Web 722 state before publication. No other feature, PIN, note, photo, saved data, native Android code, or APK file was changed.
+- Pre-edit source backup: `backup/pre-heading-button-one-line-web722-2026-12-17`. Pre-publication register backup: `backup/register-before-web723-publication-2026-12-17`.
+- Feature PR **#947** merged as `ef7215ef270199c5fb2042d05a612cdecda061b6`. Its publisher run **1112 / 49884623496** completed SUCCESS but did **not** publish Web 723; its log only repaired the Web 722 checksum. This was not counted as publication.
+- Exact-scope publication correction PR **#948** merged as `6d355e14596cdf8fada0406a4ef8ceb3deb6522d`. The corrected Web 723 source was verified to equal the Web 722 safety backup except for the requested button-label replacement. The publisher then detected the source/mirror difference and published the corrected bundle.
+- Web-only publisher workflow run **1113 / 49887659617** completed **SUCCESS**. Its log reports **Web Update 723**, SHA-256 `675c8852dacf74d92456eb65b65d8c686761d2557682d609d46abc4b7d899f5a`.
+- Live Main `latest.json` now advertises `webVersion: 723` and the same SHA-256. Main `web-source/index.html` and `diary-web/index.html` are byte-identical at Git blob SHA `a7b2fe11fd5911e8aadbfd1081bef26559fa51aa`. Verified the new label is present, the old label is absent, and the unrelated Header Hide / Show CSS addition is absent.
+- APK remains My Diary **1.0.233 / versionCode 232**, package `com.personal.diaryapp`, APK SHA-256 `75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. No APK build, native Android edit, signing, or APK publication.
+- **Publication: PASS. Check for Update: PENDING user confirmation. Phone Test: PENDING user confirmation.** Do not mark device tests PASS until the user confirms the update installs and the new button label stays on one line without affecting existing controls.
+- My Diary only; MUAZZIN untouched.
 ---
 
 # My Diary — Independent Heading Background Colour Button — Web Update 722 — Publication PASS / Check for Update PASS / Phone Test PASS — 2026-12-17
