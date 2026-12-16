@@ -1,4 +1,4 @@
-# My Diary — Restore Verified Web Update 723 and Remove Web 724 — Feed Restore PASS / Check for Update PENDING / Phone Test PENDING — 2026-12-17
+# My Diary — Restore Verified Web Update 723 and Remove Web 724 — Check for Update PASS / Phone Test PASS — 2026-12-17
 
 - User requested removal of problematic Web Update 724 and restoration of Web Update 723 only.
 - Audited Web 723 against approved Web 722. The exact previously published Web 723 commit `6d355e14596cdf8fada0406a4ef8ceb3deb6522d` differs from Web 722 by exactly one intended line: button label changed from “🎨 Heading Background Colour” to “🎨 Heading BG Colour”. No other source line changed; the Web 723 one-line button label fits the existing button.
@@ -6,7 +6,7 @@
 - Removed `web-archive/web-724.html` from Main. The pre-change state, including the removed Web 724 archive, is preserved on backup branch `backup/pre-restore-web723-remove724-2026-12-17`.
 - PR #957 merged to Main as `9b7f8ce65edde88b2052fc670346c2409e92fcb3`. Main `latest.json` now advertises `webVersion: 723` and the previously published Web 723 SHA-256 `675c8852dacf74d92456eb65b65d8c686761d2557682d609d46abc4b7d899f5a`. Post-merge checks: source/mirror byte identity PASS; corrected Web 723 archive matches source PASS; Web 724 archive absent from Main PASS; APK identity/version/hash unchanged.
 - APK remains My Diary 1.0.233 / versionCode 232 / package `com.personal.diaryapp`, APK SHA-256 `75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. No APK build, native Android edit, PIN, notes, photos, or saved Diary data changed. My Diary only; MUAZZIN untouched.
-- This is a restoration of the exact previously published Web 723, not a newly built Web version. Feed/source restore: PASS. Check for Update and Phone Test remain PENDING until user confirms on the phone; do not mark them PASS without confirmation.
+- This is a restoration of the exact previously published Web 723, not a newly built Web version. User confirmed on 2026-12-17: Check for Update PASS and Phone Test PASS. Register status updated based on the user's phone-test confirmation.
 - Rollback/safety branch: `backup/pre-restore-web723-remove724-2026-12-17`.
 
 ---
