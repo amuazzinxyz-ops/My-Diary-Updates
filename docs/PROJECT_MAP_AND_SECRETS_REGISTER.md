@@ -9,7 +9,8 @@
 - APK remains My Diary **1.0.233 / versionCode 232**, package `com.personal.diaryapp`, APK SHA-256 `75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. My Diary only; MUAZZIN untouched.
 - Static scope checks: one independent button; 20 palette choices; colour setter targets only the existing heading element; existing Header Hide / Show and Button Set Karein handlers remain present; no Diary body/page background mutation; source/mirror equality PASS.
 - **Check for Update: PASS — user confirmed 2026-12-17. Phone Test: PASS — user confirmed 2026-12-17.** These are the user's device confirmations for Web Update 722; no claim is made that the phone session was independently witnessed here.
-- Web Update **721** was also checked: PR **#945** is merged and web-only publisher workflow run **1110 / 49875552899** completed **SUCCESS**, advancing the live feed from Web 720 to Web 721. However, no separate user-confirmed Check for Update / Phone Test PASS record for Web 721 was found in the available conversation history or existing Master Register, so those device statuses are not marked PASS here.
+- Web Update **721**: feature PR **#944** (“Show Note Save Ho Gaya for new notes only”) and publisher PR **#945** are merged; web-only publisher workflow run **1110 / 49875552899** completed **SUCCESS**, advancing the feed from Web 720 to Web 721. The change shows “Note Save Ho Gaya:” for newly saved Notes only; existing Note edit confirmation remains “Note Badla gaya:”.
+- **Check for Update: PASS — user confirmed 2026-12-17. Phone Test: PASS — user confirmed 2026-12-17.** The user clarified that Web 721's PASS confirmation had been overlooked because of a chat limit problem. This is the user's on-device confirmation; the phone session was not independently witnessed here.
 - Register backup before this status update: `backup/register-before-web722-phone-pass-2026-12-17`.
 
 ---
