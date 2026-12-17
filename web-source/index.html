@@ -4329,12 +4329,12 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
    function applyVisibility(which){
     if(which==='clock'){
      if(visibility.clock){
-      diaryClockWrap.style.removeProperty('display');
+      diaryClockWrap.style.removeProperty('visibility');
       if(diaryClockLayoutSpacer)diaryClockLayoutSpacer.style.removeProperty('display');
       apply('clock');
      }else{
-      diaryClockWrap.style.setProperty('display','none','important');
-      if(diaryClockLayoutSpacer)diaryClockLayoutSpacer.style.setProperty('display','none','important');
+      /* Hide only the Clock visually; preserve its original layout space and heading height. */
+      diaryClockWrap.style.setProperty('visibility','hidden','important');
      }
     }else{
      /* Keep the heading's layout box and saved transform unchanged; only toggle its visibility. */
