@@ -6246,7 +6246,9 @@ if(patternPanel)box.appendChild(patternPanel);
    if(activePanel&&activePanel.__diaryApplyTitleLayout)activePanel.__diaryApplyTitleLayout();
    if(activePanel&&activePanel.__diaryApplyClockLayout)activePanel.__diaryApplyClockLayout();
   }
-  /* The overlay may still be settling its mobile height for the first frame. */
+  /* Apply the saved Heading and Clock layout synchronously after the overlay is opened, before the first visible paint. */
+  measureAfterLayout();
+  /* Keep the two-frame follow-up for any later mobile viewport settling. */
   window.requestAnimationFrame(function(){
    window.requestAnimationFrame(measureAfterLayout);
   });
