@@ -1,3 +1,17 @@
+# My Diary — Heading BG Image Zoom / Position Controls — Web Update 736 — Publication PASS / Check for Update PENDING / Phone Test PENDING — 2026-12-17
+
+- User requested that an image added through **🎨 Heading BG Colour → 📷 Mobile se Image Lagayein** can be zoomed in/out and moved left/right/up/down, with the chosen crop retained after closing and reopening Diary. Only this image-setting feature was changed.
+- Added a separate image preview/adjuster inside the existing Heading BG Colour panel: **Zoom −**, **Zoom +**, drag the preview to reposition, **Beech Mein**, and **Set Karein**. Zoom and normalized x/y background position are saved in the dedicated localStorage key `diaryHeadingBackgroundImageSettingsV1`; existing image bytes remain in the existing image key. The saved position is reapplied on reopening. Choosing a solid heading colour or **Original Colour** clears the image-specific settings and image background styles.
+- No edits to Button Set Karein, Header Hide/Show, Clock, heading text positioning, Diary PIN, notes, photos, entries, saved data, other tools, or native Android code. Only `web-source/index.html` was changed in feature PR #981; the published mirror was deliberately left untouched in the PR so the existing publisher could increment the Web Update and regenerate the mirror/checksum.
+- Safety backup branch: `backup/pre-heading-image-position-web735-2026-12-17`. Register backup branch: `backup/register-before-heading-image-position-web736-2026-12-17`. Feature branch: `feature/heading-image-zoom-position-web735-2026-12-17`. PR **#981** merged as `aff4b763a52eb5b6ce1fd4f248dc1175c36857c5`; reviewed diff changed only the intended image feature in the web source.
+- Static checks: both inline JavaScript blocks compile successfully. Before publication, feature diff was exactly one file (`web-source/index.html`); after publisher run, Main source and mirror are byte-identical at Git blob SHA `e4932f787aed5d4238be8126f2415c69d79c18e9`.
+- Web-only publisher workflow **#1132 / run ID `50045201605`** completed **SUCCESS**. Publisher log reports Web Update **736**, SHA-256 `308e57d877f3885abadf27d5cc62637c8fc17267ccf6d132889fb9a7c741d9d6`. Main `latest.json` advertises `webVersion: 736` and the same SHA-256.
+- APK remains My Diary **1.0.233 / versionCode 232**, package `com.personal.diaryapp`, APK SHA-256 unchanged `75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. No APK build, native Android edit, signing, or APK publication. My Diary only; MUAZZIN untouched.
+- **Publication: PASS. Check for Update: PENDING user confirmation. Phone Test: PENDING user confirmation.** On the phone, verify: image upload; zoom in/out; drag left/right/up/down; Set Karein; close/reopen Diary and confirm the exact crop remains; choose a solid colour and Original Colour to confirm the background resets correctly. Also re-check the previously working Button Set Karein positions, Clock and heading hide/show, Me/Close controls, and ordinary Diary notes/photos so this isolated change does not break existing behavior. Do not record device PASS until the user confirms.
+- Permanent regression reminder: after every new change or fix, re-check previously working Diary features and controls so the new work does not break old working behavior.
+
+---
+
 # My Diary — Clock Hide / Show Layout Space Fix — Web Update 735 — Publication PASS / Check for Update PASS / Phone Test PASS — 2026-12-17
 
 - User confirmed **Check for Update: PASS** and **Phone Test: PASS** for Web Update 735.
