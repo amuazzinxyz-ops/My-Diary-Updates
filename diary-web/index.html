@@ -4447,7 +4447,13 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
     paint(head);
     if(headingImagePreview){headingImagePreview.style.height=Math.max(60,head.clientHeight||90)+'px';paint(headingImagePreview);}
    }
-   function applyHeadingColour(value){if(value)head.style.setProperty('background',value,'important');else head.style.removeProperty('background');}
+   function applyHeadingColour(value){
+    if(value)head.style.setProperty('background',value,'important');
+    else{
+     head.style.removeProperty('background');
+     ['background-image','background-size','background-position','background-repeat'].forEach(function(property){head.style.removeProperty(property);});
+    }
+   }
    function applyHeadingImage(dataUrl){
     if(!dataUrl){applyHeadingColour(headingColourCurrent);return;}
     var image=new Image();image.onload=function(){headingImageNatural={width:image.naturalWidth||image.width,height:image.naturalHeight||image.height};renderHeadingImage();};
