@@ -1,3 +1,14 @@
+# My Diary — Exact PIN Confirmation Text (No Full Stop) — Web Update 730 base — Publication PENDING / Check for Update PENDING / Phone Test PENDING — 2026-12-17
+
+- User specified the exact message as `PIN match nahi hai` with no trailing full stop. Corrected the six shared Roman-Hindi mismatch text entries to match exactly, with no punctuation.
+- Scope is only the PIN confirmation mismatch wording across Main Diary, Note Lock, Me-menu section PIN locks (Personal Calendar, My Kharcha, My Udhaar Hisab, My Documents, My Memories), and Private Locker setup/recovery/Lock ON confirmation flows.
+- No PIN validation, hashing, storage, recovery logic, lock/unlock behavior, UI, input behavior, PIN length, buttons, saved data, other messages, or other features are changed. Other language translations remain unchanged.
+- Pre-change Web 730 source/mirror blob SHA: `a5d77f0fd9e256b0519e1261d5f74e7c0adcb866`. Safety backup branch: `backup/pre-exact-pin-message-no-period-web730-2026-12-17`. Feature branch: `fix/exact-pin-message-no-period-web730-2026-12-17`.
+- Static checks and publication must pass before updating the live feed. Phone test remains pending user confirmation. APK remains 1.0.233 / code 232; no APK/native changes. My Diary only; MUAZZIN untouched.
+- Permanent regression reminder: after every new change or fix, re-check previously working Diary features and controls so the new work does not break old working behavior.
+
+---
+
 # My Diary — All PIN Confirmation Messages Unified — Web Update 730 — Publication PASS / Check for Update PENDING / Phone Test PENDING — 2026-12-17
 
 - User requested that whenever a PIN is set or recovered and the second PIN entry does not match, every Roman Hindi PIN Lock option show exactly: `PIN match nahi hai.`.
