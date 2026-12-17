@@ -3729,3 +3729,14 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - APK remains My Diary **1.0.233 / versionCode 232**, package `com.personal.diaryapp`; APK SHA-256 remains `75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. No APK build, native Android change, signing, or release is included.
 - **Rollback preparation: PASS. Publication: PASS. Check for Update: PASS (user-confirmed 2026-12-16). Phone Test: PASS (user-confirmed 2026-12-16).** The rollback PR #936 was merged as `517e6f5d4782f79b03cc4d185e6879e0c8b8704a`; publisher workflow run `49836184466` completed SUCCESS. Post-publication Main verification confirms `latest.json` webVersion `714`, advertised SHA-256 `1bad91b07353a830a9b417a57604eae75f1a78ffb2c68cab7e3ee794d7353d6d`, and byte-identical `web-source/index.html` / `diary-web/index.html` (Git blob SHA `6f8e7075555bbbf173dc838add023bc83c8b3972`). User explicitly confirmed Check for Update PASS and Phone Test PASS on 2026-12-16. Web 714 is the active update; Web 715–717 are rolled back from the active channel. Their commits remain in Git history for audit/backup; no destructive history deletion. APK remains unchanged; no APK build or native Android edit.
 - My Diary only; MUAZZIN untouched.
+
+
+# My Diary — Button Set Karein Editor Isolation — Web Update 724 — Check for Update PASS / Phone Test PASS — 2026-12-17
+
+- User explicitly confirmed on 2026-12-17: **Check for Update: PASS** and **Phone Test: PASS** for Web Update **724**.
+- The Button Set Karein opener must open only its own editor. The independent **☷ Header Hide / Show** and **🎨 Heading BG Colour** controls remain separate and retain their own behavior. This records the user's confirmation of the Web 724 result; it does not claim an independently witnessed phone session.
+- Live Main `latest.json` was checked: `webVersion` is **724** and `webSha256` is `bd06f89f3183c9bc98fc9082525ebdff2e442ad539a45d8e8f2abedbf68f1888`.
+- Main `web-source/index.html` and `diary-web/index.html` are byte-identical at Git blob SHA `b3dae9449ef165ec76b0b87c807a2086fc9c2f9d`.
+- APK remains **My Diary 1.0.233 / versionCode 232**, package `com.personal.diaryapp`, APK SHA-256 `75e16b1665fa98e11543ac7447b0d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. No APK build, native Android change, signing, or release was performed.
+- Safety backup branch: `backup/pre-web724-user-pass-register-2026-12-17`; its register blob was verified identical to the pre-edit Main register before this documentation change.
+- **Check for Update: PASS — user confirmed 2026-12-17. Phone Test: PASS — user confirmed 2026-12-17.** Register-only documentation update. My Diary only; MUAZZIN untouched.
