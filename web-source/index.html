@@ -4520,8 +4520,8 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
     headingImagePreview=el('div',{id:'diaryHeadingImagePreview',role:'img','aria-label':'Heading image position preview'});
     headingImagePreview.style.cssText='width:100%;min-height:60px;border:1px solid #b99a4b;border-radius:7px;background:#eee center center / cover no-repeat;touch-action:none;user-select:none;-webkit-user-select:none;cursor:move;overflow:hidden;';
     headingImageEditor.appendChild(headingImagePreview);
-    var headingImageControls=el('div',{style:'display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:8px;'});
-    function makeHeadingImageControl(label){var button=el('button',{type:'button'},label);button.style.cssText='min-width:0;min-height:34px;padding:5px 3px;border:1px solid #b99a4b;border-radius:7px;background:linear-gradient(145deg,#fffdf4,#f4ecd2);color:#49350b;font-size:10px;font-weight:900;white-space:nowrap;';headingImageControls.appendChild(button);return button;}
+    var headingImageControls=el('div',{style:'display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:8px;'});
+    function makeHeadingImageControl(label){var button=el('button',{type:'button'},label);button.style.cssText='display:block;box-sizing:border-box;width:100%;min-width:0;min-height:38px;padding:6px 8px;border:1px solid #b99a4b;border-radius:7px;background:linear-gradient(145deg,#fffdf4,#f4ecd2);color:#49350b;font-size:12px;font-weight:900;white-space:nowrap;text-align:center;';headingImageControls.appendChild(button);return button;}
     var headingImageZoomOut=makeHeadingImageControl('Zoom −');
     var headingImageZoomIn=makeHeadingImageControl('Zoom +');
     var headingImageCenter=makeHeadingImageControl('Beech Mein');
@@ -4611,13 +4611,16 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
     headingImageCenter.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();headingImageSettings.x=50;headingImageSettings.y=50;commitHeadingImageSettings();});
     headingImageSet.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();commitHeadingImageSettings();});
     var headingImageDrag=null;
-    headingImagePreview.addEventListener('pointerdown',function(e){if(!headingImageNatural)return;e.preventDefault();headingImageDrag={id:e.pointerId,x:e.clientX,y:e.clientY};try{headingImagePreview.setPointerCapture(e.pointerId);}catch(_){}});
+    headingImagePreview.addEventListener('pointerdown',function(e){if(!headingImageNatural)return;e.preventDefault();headingImageDrag={id:e.pointerId,startX:e.clientX,startY:e.clientY,baseX:headingImageSettings.x,baseY:headingImageSettings.y};try{headingImagePreview.setPointerCapture(e.pointerId);}catch(_){}});
     headingImagePreview.addEventListener('pointermove',function(e){
      if(!headingImageDrag||headingImageDrag.id!==e.pointerId)return;e.preventDefault();var metrics=headingImageMetrics(headingImagePreview);
-     if(metrics){var overflowX=Math.max(0,metrics.width-headingImagePreview.clientWidth),overflowY=Math.max(0,metrics.height-headingImagePreview.clientHeight);
-      if(overflowX>0)headingImageSettings.x=Math.max(0,Math.min(100,headingImageSettings.x-(e.clientX-headingImageDrag.x)/overflowX*100));
-      if(overflowY>0)headingImageSettings.y=Math.max(0,Math.min(100,headingImageSettings.y-(e.clientY-headingImageDrag.y)/overflowY*100));
-     }headingImageDrag.x=e.clientX;headingImageDrag.y=e.clientY;renderHeadingImage();
+     if(metrics&&(metrics.width<=headingImagePreview.clientWidth||metrics.height<=headingImagePreview.clientHeight)){
+      headingImageSettings.zoom=Math.max(1.15,headingImageSettings.zoom);metrics=headingImageMetrics(headingImagePreview);
+     }
+     if(metrics){var overflowX=Math.max(1,metrics.width-headingImagePreview.clientWidth),overflowY=Math.max(1,metrics.height-headingImagePreview.clientHeight);
+      headingImageSettings.x=Math.max(0,Math.min(100,headingImageDrag.baseX-(e.clientX-headingImageDrag.startX)/overflowX*100));
+      headingImageSettings.y=Math.max(0,Math.min(100,headingImageDrag.baseY-(e.clientY-headingImageDrag.startY)/overflowY*100));
+     }renderHeadingImage();
     });
     function finishHeadingImageDrag(){if(!headingImageDrag)return;headingImageDrag=null;commitHeadingImageSettings();}
     headingImagePreview.addEventListener('pointerup',finishHeadingImageDrag);headingImagePreview.addEventListener('pointercancel',finishHeadingImageDrag);
