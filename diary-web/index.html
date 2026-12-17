@@ -4478,9 +4478,9 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
    headingImageButton.style.cssText='display:block;width:100%;min-height:36px;margin-top:10px;padding:7px 9px;border:1px solid #b99a4b;border-radius:8px;background:linear-gradient(145deg,#fffdf4,#f4ecd2);color:#49350b;font-size:12px;font-weight:900;';
    var headingImageSizePopup=el('div',{id:'diaryHeadingImageSizePopup',role:'dialog','aria-modal':'true','aria-label':'Image size'});
    headingImageSizePopup.style.cssText='display:none;box-sizing:border-box;width:100%;margin:10px 0 0;padding:0;';
-   var headingImageSizeCard=el('div',{style:'position:relative;width:min(300px,100%);margin:0 auto;padding:20px 16px 15px;border:1px solid #c7a95c;border-radius:14px;background:linear-gradient(145deg,#fffdf5,#f4ecd2);box-shadow:0 12px 36px #0005;text-align:center;box-sizing:border-box;'});
+   var headingImageSizeCard=el('div',{style:'position:relative;width:min(300px,100%);margin:0 auto;padding:42px 16px 15px;border:1px solid #c7a95c;border-radius:14px;background:linear-gradient(145deg,#fffdf5,#f4ecd2);box-shadow:0 12px 36px #0005;text-align:center;box-sizing:border-box;'});
    var headingImageSizeClose=el('button',{type:'button','aria-label':'Band karein'},'×');
-   headingImageSizeClose.style.cssText='position:absolute;top:5px;right:7px;width:30px;height:30px;min-height:30px;padding:0;border:0;border-radius:50%;background:#eee3c6;color:#49350b;font-size:23px;font-weight:900;line-height:1;';
+   headingImageSizeClose.style.cssText='position:absolute;top:6px;right:7px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:30px;height:30px;min-width:30px;min-height:30px;padding:0;border:0;border-radius:50%;background:#eee3c6;color:#49350b;font-size:23px;font-weight:900;line-height:1;z-index:2;';
    headingImageSizeCard.appendChild(headingImageSizeClose);
    headingImageSizeCard.appendChild(el('div',{style:'margin:3px 0 9px;font-size:14px;font-weight:900;color:#49350b;'},'Image ka perfect size'));
    headingImageSizeCard.appendChild(el('div',{id:'diaryHeadingImageSizeText',style:'margin:0 0 13px;font-size:22px;font-weight:900;letter-spacing:.3px;color:#43256b;'},'1400 × 900 Pixels'));
