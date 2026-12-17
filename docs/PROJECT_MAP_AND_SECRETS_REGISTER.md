@@ -1,13 +1,16 @@
-# My Diary — Exact PIN Confirmation Text (No Full Stop) — Web Update 730 base — Publication PENDING / Check for Update PENDING / Phone Test PENDING — 2026-12-17
+# My Diary — Exact PIN Confirmation Text (No Full Stop) — Web Update 731 — Publication PASS / Check for Update PENDING / Phone Test PENDING — 2026-12-17
 
-- User specified the exact message as `PIN match nahi hai` with no trailing full stop. Corrected the six shared Roman-Hindi mismatch text entries to match exactly, with no punctuation.
-- Scope is only the PIN confirmation mismatch wording across Main Diary, Note Lock, Me-menu section PIN locks (Personal Calendar, My Kharcha, My Udhaar Hisab, My Documents, My Memories), and Private Locker setup/recovery/Lock ON confirmation flows.
-- No PIN validation, hashing, storage, recovery logic, lock/unlock behavior, UI, input behavior, PIN length, buttons, saved data, other messages, or other features are changed. Other language translations remain unchanged.
-- Pre-change Web 730 source/mirror blob SHA: `a5d77f0fd9e256b0519e1261d5f74e7c0adcb866`. Safety backup branch: `backup/pre-exact-pin-message-no-period-web730-2026-12-17`. Feature branch: `fix/exact-pin-message-no-period-web730-2026-12-17`.
-- Static checks and publication must pass before updating the live feed. Phone test remains pending user confirmation. APK remains 1.0.233 / code 232; no APK/native changes. My Diary only; MUAZZIN untouched.
+- User specified the exact message as `PIN match nahi hai` with no trailing full stop. All six shared Roman-Hindi PIN-confirmation text entries now match exactly, without punctuation.
+- Applies to Main Diary PIN setup/recovery and Note Lock PIN setup/recovery; the shared Me-menu section PIN setup/recovery message for Personal Calendar, My Kharcha, My Udhaar Hisab, My Documents, and My Memories; and Private Locker new setup, legacy 4-digit upgrade, Forgot PIN recovery, and Lock ON confirmation.
+- No PIN validation, hashing, storage, recovery logic, lock/unlock behavior, UI, input behavior, PIN length, buttons, saved data, other messages, or other features changed. Other language translations remain unchanged.
+- Pre-change Web 730 source/mirror blob SHA: `a5d77f0fd9e256b0519e1261d5f74e7c0adcb866`. Safety backup branch: `backup/pre-exact-pin-message-no-period-web730-2026-12-17`. Feature PR #975 merged as `838962b16a33bbaffa392d7ca3a8da366347beb6`.
+- Static checks: both JavaScript blocks parse; source and mirror are byte-identical at blob SHA `7b737dae8728856e61160d17269627e26fe67e58`; exactly six exact message entries are present; no full stop and no previous Roman mismatch strings remain. Web-only publisher workflow #1127 / run `49987753263` completed SUCCESS and published Web Update 731 with SHA-256 `5f48b8e99eb98e4b94c883d28ab05e6dbf24763745697b0040f64e8ab21a2d59`. Main `latest.json` advertises Web 731 and this SHA.
+- APK remains My Diary 1.0.233 / versionCode 232 / package `com.personal.diaryapp`, SHA-256 `75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. No APK build, native Android edit, signing, or APK publication. My Diary only; MUAZZIN untouched.
+- Publication: PASS. Check for Update: PENDING user confirmation. Phone Test: PENDING user confirmation. Test all PIN setup/Forgot PIN confirmation flows and existing Diary functions before recording device PASS.
 - Permanent regression reminder: after every new change or fix, re-check previously working Diary features and controls so the new work does not break old working behavior.
 
 ---
+
 
 # My Diary — All PIN Confirmation Messages Unified — Web Update 730 — Publication PASS / Check for Update PENDING / Phone Test PENDING — 2026-12-17
 
