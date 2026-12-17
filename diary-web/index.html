@@ -4421,7 +4421,7 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
    }
    try{
     var savedHeadingImage=localStorage.getItem(headingImageKey);
-    if(savedHeadingImage&&/^data:image\\/(jpeg|png|webp);base64,/i.test(savedHeadingImage)){
+    if(savedHeadingImage&&/^data:image\/(jpeg|png|webp);base64,/i.test(savedHeadingImage)){
      headingImageCurrent=savedHeadingImage;applyHeadingImage(headingImageCurrent);
     }else{
      var savedHeadingColour=localStorage.getItem(headingColourKey);
