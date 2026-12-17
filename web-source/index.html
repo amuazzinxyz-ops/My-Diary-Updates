@@ -4343,6 +4343,13 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
     }
    }
    loadVisibility();applyVisibility('clock');applyVisibility('title');
+   /* Do not paint the Heading at its default position before its saved position is measured. */
+   if(visibility.title)diaryMyNotesHeading.style.visibility='hidden';
+   panel.__diaryFinishTitleLayout=function(){
+    apply('title');
+    if(visibility.title)diaryMyNotesHeading.style.removeProperty('visibility');
+    else diaryMyNotesHeading.style.setProperty('visibility','hidden','important');
+   };
    var openBtn=el('button',{id:'diaryHeaderButtonLayoutOpen',type:'button'},'↔ Button Set Karein');
    var editor=el('div',{id:'diaryHeaderButtonLayoutEditor',hidden:'hidden'});
    var targetLabel=el('label',{},'Button chunein');
@@ -6244,7 +6251,8 @@ if(patternPanel)box.appendChild(patternPanel);
    var activePanel=document.getElementById('diaryMyNotesPanel');
    if(!overlay.classList.contains('open'))return;
    if(activePanel&&activePanel.__diaryApplyClockLayout)activePanel.__diaryApplyClockLayout();
-   if(activePanel&&activePanel.__diaryApplyTitleLayout)activePanel.__diaryApplyTitleLayout();
+   if(activePanel&&activePanel.__diaryFinishTitleLayout)activePanel.__diaryFinishTitleLayout();
+   else if(activePanel&&activePanel.__diaryApplyTitleLayout)activePanel.__diaryApplyTitleLayout();
   }
   /* The overlay may still be settling its mobile height for the first frame. */
   window.requestAnimationFrame(function(){
