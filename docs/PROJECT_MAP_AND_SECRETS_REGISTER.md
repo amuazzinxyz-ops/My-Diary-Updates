@@ -3742,7 +3742,7 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - **Check for Update: PASS — user confirmed 2026-12-17. Phone Test: PASS — user confirmed 2026-12-17.** Register-only documentation update. My Diary only; MUAZZIN untouched.
 
 
-# My Diary — Heading Background Gallery Image Option — Web Update 725 — Publication PASS / User Tests Pending — 2026-12-17
+# My Diary — Heading Background Gallery Image Option — Web Update 725 — Check for Update PASS / Phone Test PASS — 2026-12-17
 
 - Added **📷 Mobile se Image Lagayein** inside the existing **🎨 Heading BG Colour** panel. The selected image is applied to the same existing heading element/background surface; no separate area was created.
 - Existing colour swatches remain unchanged. Selecting a colour replaces the selected image; **Original Colour** clears both the custom colour and custom image. The selected image is resized/compressed on-device and saved in local storage for persistence after reopening.
@@ -3751,4 +3751,4 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - Static JavaScript syntax checks passed for both inline scripts before merge. The publisher workflow's validation/publish job completed SUCCESS.
 - APK remains **My Diary 1.0.233 / versionCode 232**, package `com.personal.diaryapp`, APK SHA-256 unchanged: `75e16b1665fa98e11543ac7447b0d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. No APK build, native Android change, signing, or release. My Diary only; MUAZZIN untouched.
 - Safety backup branch for the code change: `backup/pre-heading-bg-image-web724-2026-12-17`. Safety backup branch for this register-only update: `backup/pre-register-web725-pending-phone-test-2026-12-17`, created from the pre-edit Main snapshot.
-- **Publication: PASS. Check for Update: PENDING. Phone Test: PENDING.** User must verify on the phone: gallery opens, selected image fills the exact existing heading background, image persists after reopening, colour swatches replace the image, Original Colour resets it, and the two independent header controls plus Button Set Karein still behave as before. Do not mark user-side tests PASS until the user confirms.
+- **Publication: PASS. Check for Update: PASS / Phone Test: PASS — user-confirmed on 2026-12-17.** User confirmed the Web 725 update was received and the phone test passed. This is recorded as the user's device-test confirmation; it was not independently performed by the repository automation.
