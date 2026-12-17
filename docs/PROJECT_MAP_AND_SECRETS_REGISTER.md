@@ -1,3 +1,17 @@
+# My Diary — Note Forgot PIN Confirmation Retry — Web Update 733 — Publication PASS / Check for Update PENDING / Phone Test PENDING — 2026-12-17
+
+- User reported one issue only in the Note Lock **Forgot PIN** flow: after the temporary recovery PIN is verified and a fresh Note PIN is entered, a mismatched second confirmation showed `PIN match nahi hai`; tapping `Band Karein` ended the process instead of allowing another confirmation attempt.
+- Fixed only this Forgot PIN confirmation path in `web-source/index.html`. After a mismatch popup is closed with `Band Karein`, the same confirmation PIN prompt opens again and retains the original first PIN. A matching retry continues through the existing salt/hash storage and completion flow. Closing the confirmation PIN prompt still cancels.
+- Ordinary Note Lock setup/re-lock calls continue through the original non-retry behavior. The other Note Forgot PIN verification step, Main Diary PIN, Private Locker, Me-section PIN flows, Smart Reminder, saved notes/photos/data, other UI, and native Android code were not changed. The sole source edit was `web-source/index.html` (25 additions / 11 deletions in the reviewed PR).
+- Safety backup branch: `backup/note-forgot-pin-confirm-retry-web732-2026-12-17`. Feature branch: `fix/note-forgot-pin-confirm-retry-web732-2026-12-17`. PR **#978** merged successfully as `c12bf42b49abb1ae3197c5c0cfe93fbe4be7e635`.
+- Static JavaScript syntax check: both inline script blocks parse successfully. Static scope checks confirmed exactly one Forgot PIN call uses the retry flag and ordinary Note Lock call sites retain the default path. This is a source/syntax check, not a full interactive browser or phone test.
+- Web-only publisher workflow **#1129 / run ID `50014091926`** completed **SUCCESS**. It published Web Update **733**, SHA-256 `5e1616cfe7a05861636668ccc3b5e44d07287b0fa8438cc2ab233a75aec908ab`. Main `latest.json` advertises `webVersion: 733` and the same SHA-256. Main `web-source/index.html` and `diary-web/index.html` are byte-identical at Git blob SHA `d87196be7f9c659df01695c5f85931c6fa1b5f0c`.
+- APK remains My Diary **1.0.233 / versionCode 232**, package `com.personal.diaryapp`; APK SHA-256 remains `75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. No APK build, native Android edit, signing, or APK publication. My Diary only; MUAZZIN untouched.
+- **Publication: PASS. Check for Update: PENDING user confirmation. Phone Test: PENDING user confirmation.** Ask the user to test Note → Forgot PIN, intentionally mismatch the second PIN, close the `PIN match nahi hai` popup with `Band Karein`, then enter the matching PIN in the reopened confirmation prompt. Also confirm ordinary Note Lock setup/re-lock still works. Do not record device PASS until the user confirms.
+- Permanent regression reminder: after every new change or fix, re-check previously working Diary features and controls so the new work does not break old working behavior.
+
+---
+
 # My Diary — Me Section PIN Confirmation Retry / Blank Page Fix — Web Update 732 — Publication PASS / Check for Update PASS / Phone Test PASS — 2026-12-17
 
 - User reported that when creating or changing a PIN in the five PIN-protected Me sections, entering a different second PIN caused the section page to become blank/empty. The exact five are **Personal Calendar, My Kharcha, My Udhaar Hisab, My Documents, and My Memories**. Smart Reminder is not PIN-protected by this Me-section mechanism.
