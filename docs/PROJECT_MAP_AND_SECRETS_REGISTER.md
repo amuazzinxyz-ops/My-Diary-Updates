@@ -1,3 +1,14 @@
+# My Diary — PIN Confirmation Message Unification — Web Update 729 base — Check for Update PENDING / Phone Test PENDING — 2026-12-17
+
+- User requested that every Roman Hindi PIN-confirmation mismatch message (the second PIN entry while setting a PIN or using Forgot PIN) read exactly `PIN match nahi hai.`.
+- On the verified Web Update 729 source, changed only the Roman-Hindi `pinMismatch` dictionary values used by Main Diary/Note Lock and Me-menu section PIN locks, plus the Private Locker's four literal confirmation-error variants (new setup, legacy 4-digit upgrade, Forgot PIN recovery, and Lock ON). All now show exactly `PIN match nahi hai.`.
+- No PIN validation, hashing, storage, recovery flow, lock/unlock logic, input behavior, PIN length, layout, button, saved data, or other message was changed. Other language translations remain unchanged.
+- Pre-change `web-source/index.html` and `diary-web/index.html` were byte-identical at blob SHA `bee4b03a99905dde7b594f143325d72df6084ae8`; `latest.json` advertised Web Update 729 with SHA-256 `e283089510cc4332c93693596e4f61009147b5f42acf13636d6fce6302c3f9ae` and APK 1.0.233 / code 232. Safety backup branch: `backup/pre-pin-confirmation-message-unification-web729-2026-12-17`.
+- Feature branch: `fix/unify-pin-confirmation-message-web729-2026-12-17`. Only the two web HTML files are in scope; no APK/native changes. Web source/mirror, syntax, all PIN confirmation paths, release publisher, and regression checks must pass before publication. Do not update `latest.json` or publish until checks pass. Phone test remains pending user confirmation.
+- Permanent regression reminder: after every new change or fix, re-check previously working Diary features and controls so the new work does not break old working behavior.
+
+---
+
 # My Diary — Heading Image Size Popup × Button Separation Fix — Web Update 729 — Publication PASS / Check for Update PASS / Phone Test PASS — 2026-12-17
 
 - User reported that Web 728 still did not look like the expected earlier popup and that the × control appeared against/over the “Image ka perfect size” title. The prior shadow-only restoration did not resolve the visible overlap; do not treat Web 728 as user-approved.
