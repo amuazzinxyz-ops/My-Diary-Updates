@@ -4298,7 +4298,7 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
     }
     else{close.style.width=(36*v.size)+'px';close.style.height=(36*v.size)+'px';close.style.fontSize=(25*v.size)+'px';}
    }
-   function applyAll(){apply('me');apply('close');apply('clock');apply('title');}
+   function applyAll(){apply('me');apply('close');apply('clock');}
    /* Keep the saved Clock's original flow-space spacer matched to the live header size. */
    panel.__diaryApplyTitleLayout=function(){apply('title');if(visibility.title)diaryMyNotesHeading.style.removeProperty('visibility');};
    panel.__diaryPrepareTitleForOpen=function(){if(visibility.title)diaryMyNotesHeading.style.setProperty('visibility','hidden','important');};
