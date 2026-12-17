@@ -5781,7 +5781,7 @@ if(patternPanel)box.appendChild(patternPanel);
   }
   askFourDigitPinAutomatically(t('pinSet')).then(function(pin){
    if(pin===null)return null;
-   if(retryConfirmationOnMismatch)return askConfirmationWithRetry(pin);
+   if(retryConfirmationOnMismatch!==false)return askConfirmationWithRetry(pin);
    return askFourDigitPinAutomatically(t('pinConfirm')).then(function(again){
     if(again===null)return null;
     if(pin!==again){showDiaryErrorMessage(t('pinMismatch'));return null;}
