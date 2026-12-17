@@ -1,3 +1,15 @@
+# My Diary — Web Update 738 — Check for Update PASS / Phone Test PASS — 2026-12-17
+
+- User explicitly confirmed on 2026-12-17: **Check for Update: PASS** and **Phone Test: PASS** for Web Update **738**. This is the user's device confirmation; it is not represented as an independently witnessed phone session.
+- Current live Main `latest.json` was verified after the confirmation: `webVersion: 738`, `webSha256: c43b11aa71852020fcc2ac89ead9176205d959b10bf5501db8cc797ec85ba363`.
+- Main `web-source/index.html` and `diary-web/index.html` are byte-identical at Git blob SHA `eba2a50b4a2980bc6dbf21e588956291a79f3eeb` (both 809,973 characters).
+- Web-only publisher workflow **#1140 / run ID `50090582903`** completed **SUCCESS**. PR **#991** was merged as `1b8e6778b9fcc31e790d8b2aeb379ff2d4eb5b14`.
+- APK remains My Diary **1.0.233 / versionCode 232**, package `com.personal.diaryapp`, SHA-256 `75e16b1665fa98e11543ac7447b0d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. No APK build, native Android change, signing, or release was performed.
+- **Current active approved web release: Web 738.** This entry supersedes the earlier Web 737-only active-baseline note below, which described the state before this Web 738 phone confirmation. Web 739 and later are not the active release. Future changes must still follow the user's instruction to use Web 737 as the code starting point unless the user explicitly changes that baseline; do not infer that Web 738 is the next development base.
+- Register-only update. Pre-edit backup branch: `backup/pre-web738-phone-pass-register-2026-12-17`; the backup Register blob was verified identical to Main before editing. My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — Heading Opening Jump — Web Update 739 — Superseded by Web 740 — 2026-12-17
 
 - User said Web 738 was not yet a perfect fix and instructed not to keep adding unnecessary code. Rechecked the current Main source, live `latest.json`, and exact Web 738 code before changing anything.
