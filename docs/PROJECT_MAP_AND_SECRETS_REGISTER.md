@@ -1,3 +1,17 @@
+# My Diary — Heading Image Adjuster Button Fit / Horizontal Drag Fix — Web Update 737 — Feature Merged / Publication PENDING / Check for Update PENDING / Phone Test PENDING — 2026-12-17
+
+- User reported that the four image-adjustment controls overflowed their button widths / wrapped onto two lines, and that horizontal image repositioning did not work.
+- Merged feature PR **#982** as `04eb66e43400f0198cb4000afdc91db827fa2d66`. Only `web-source/index.html` changed in the feature PR.
+- The four controls (Zoom −, Zoom +, Beech Mein, Set Karein) now use a two-column grid, full-width buttons, and single-line labels with enough room. Image dragging now uses a stable pointer-down origin; when the cover-fit image has no overflow on an axis, dragging automatically increases zoom to 1.15 so horizontal and vertical movement become possible.
+- Safety backup branch: `backup/pre-image-drag-button-fit-web736-2026-12-17`. Register backup branch before this status entry: `backup/register-before-image-adjuster-fit-web737-2026-12-17`.
+- Both inline JavaScript blocks parse successfully. Reviewed PR diff confirms only the image adjuster controls and drag handler changed.
+- **Important publication state:** Main `web-source/index.html` contains the merged fix, but Main `diary-web/index.html` is still the Web 736 version and Main `latest.json` still advertises **Web 736** with the previous SHA-256. The Web 737 publisher has not run; do not call this live or tell the user to test it yet. Do not manually bypass the existing publisher workflow.
+- APK remains My Diary **1.0.233 / versionCode 232**, package `com.personal.diaryapp`; no APK/native code, PINs, notes, photos, other tools, or MUAZZIN changes. No changes to Button Set Karein, Header Hide/Show, Clock, or heading positioning.
+- **Feature merge: PASS. JavaScript syntax: PASS. Publication: PENDING. Check for Update: PENDING. Phone Test: PENDING.** After Web 737 is properly published, verify all four labels remain on one line, horizontal and vertical drag both work (including at initial zoom), saved position remains after closing/reopening, and previously working Diary functions remain intact.
+- Permanent regression reminder: after every new change or fix, re-check previously working Diary features and controls so the new work does not break old working behavior.
+
+---
+
 # My Diary — Heading BG Image Zoom / Position Controls — Web Update 736 — Publication PASS / Check for Update PENDING / Phone Test PENDING — 2026-12-17
 
 - User requested that an image added through **🎨 Heading BG Colour → 📷 Mobile se Image Lagayein** can be zoomed in/out and moved left/right/up/down, with the chosen crop retained after closing and reopening Diary. Only this image-setting feature was changed.
