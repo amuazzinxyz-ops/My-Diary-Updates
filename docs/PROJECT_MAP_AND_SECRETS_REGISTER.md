@@ -1,3 +1,16 @@
+# My Diary — Heading Image Size Popup × Button Separation Fix — Web Update 729 — Publication PASS / Check for Update PENDING / Phone Test PENDING — 2026-12-17
+
+- User reported that Web 728 still did not look like the expected earlier popup and that the × control appeared against/over the “Image ka perfect size” title. The prior shadow-only restoration did not resolve the visible overlap; do not treat Web 728 as user-approved.
+- Compared exact Web 726 and Web 728 source. The popup remains intentionally inline inside the existing 🎨 Heading BG Colour panel, immediately below 📷 Mobile se Image Lagayein; it must not return to the Welcome Screen or a full-screen overlay. The title started too close to the absolutely positioned × control because the inline card retained only 20px top padding.
+- In Web 729, changed only two inline style declarations in web-source/index.html: reserve 42px of card top padding so the title begins below the close control; explicitly make the × control a centered, fixed 30×30px flex circle at the card’s top-right with z-index 2. The original gold gradient card, border, radius, and shadow (0 12px 36px #0005) remain. Popup position, Copy behavior, × close/gallery handoff, image picker, image processing, colour controls, and unrelated Diary features are unchanged.
+- Pre-change source and mirror were byte-identical at Git blob SHA 397f08cafa2892fd4574315996cbcf3380f62515. Safety backup branch: backup/pre-fix-heading-size-popup-overlap-web728-2026-12-17. Register backup branch: backup/register-before-web729-popup-close-fix-2026-12-17. Feature PR #971 merged as bf11a994b200a29bd864b976053db89ada566b68; its diff contains only the two intended style-line replacements in web-source/index.html.
+- Web-only publisher workflow #1123 / run 49961739832 completed SUCCESS. Publisher log reports Web Update 729, SHA-256 e283089510cc4332c93693596e4f61009147b5f42acf13636d6fce6302c3f9ae. Main latest.json advertises webVersion 729 and that exact SHA. Main web-source/index.html and diary-web/index.html are byte-identical at Git blob SHA bee4b03a99905dde7b594f143325d72df6084ae8. Verified the inline panel placement, reserved title space, and explicit × sizing in published source.
+- APK remains My Diary 1.0.233 / versionCode 232, package com.personal.diaryapp, APK SHA-256 unchanged: 75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245. No APK build, native Android change, signing, or APK release. My Diary only; MUAZZIN untouched.
+- Publication: PASS. Check for Update: PENDING. Phone Test: PENDING. User-side visual confirmation is required; do not mark PASS until the user confirms the × is separate from the title, the original gold card appearance is acceptable, popup stays inside Heading BG Colour, Copy works, and × closes/opens the gallery as intended.
+- Permanent regression reminder: after every new change or fix, re-check previously working Diary features and controls so the new work does not break old working behavior.
+
+---
+
 # My Diary — Button Set Karein Editor Isolation — New Web Update 724 — Publication PASS / Check for Update PENDING / Phone Test PENDING — 2026-12-17
 
 - User clarified that tapping ↔ Button Set Karein must open only its own editor; ☷ Header Hide / Show and 🎨 Heading BG Colour are independent controls and must not appear as part of that editor.
