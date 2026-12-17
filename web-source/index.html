@@ -4409,17 +4409,28 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
     {name:'Charcoal',value:'linear-gradient(135deg,#242833,#434a59 58%,#606979)'},
     {name:'Chocolate',value:'linear-gradient(135deg,#4a2c1e,#795038 58%,#9e6b4b)'}
    ];
-   var headingColourCurrent=null;
+   var headingColourCurrent=null,headingImageCurrent=null;
+   var headingImageKey='diaryHeadingBackgroundImageV1';
    function applyHeadingColour(value){
     if(value)head.style.setProperty('background',value,'important');
     else head.style.removeProperty('background');
    }
+   function applyHeadingImage(dataUrl){
+    if(dataUrl)head.style.setProperty('background','url("'+dataUrl+'") center center / cover no-repeat','important');
+    else applyHeadingColour(headingColourCurrent);
+   }
    try{
-    var savedHeadingColour=localStorage.getItem(headingColourKey);
-    if(headingColourChoices.some(function(choice){return choice.value===savedHeadingColour;})){
-     headingColourCurrent=savedHeadingColour;applyHeadingColour(headingColourCurrent);
+    var savedHeadingImage=localStorage.getItem(headingImageKey);
+    if(savedHeadingImage&&/^data:image\/(jpeg|png|webp);base64,/i.test(savedHeadingImage)){
+     headingImageCurrent=savedHeadingImage;applyHeadingImage(headingImageCurrent);
+    }else{
+     var savedHeadingColour=localStorage.getItem(headingColourKey);
+     if(headingColourChoices.some(function(choice){return choice.value===savedHeadingColour;})){
+      headingColourCurrent=savedHeadingColour;applyHeadingColour(headingColourCurrent);
+     }
     }
    }catch(_){}
+
    var headingColourButton=el('button',{id:'diaryHeadingBackgroundColourOpen',type:'button','aria-expanded':'false'},'🎨 Heading BG Colour');
    headingColourButton.style.cssText='display:flex;align-items:center;justify-content:flex-start;box-sizing:border-box;width:100%;min-height:36px;margin:6px 0;padding:8px 10px;border:1px solid #b99a4b;border-radius:9px;background:linear-gradient(145deg,#fffdf4,#f4ecd2);color:#49350b;font-size:14px;font-weight:900;text-align:left;';
    var headingColourPanel=el('div',{id:'diaryHeadingBackgroundColourPanel',hidden:'hidden'});
@@ -4442,15 +4453,17 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
     choice.button=swatch;
     swatch.addEventListener('click',function(e){
      e.preventDefault();e.stopPropagation();
-     var previous=headingColourCurrent;
+     var previous=headingColourCurrent,previousImage=headingImageCurrent;
      applyHeadingColour(choice.value);
      try{
       localStorage.setItem(headingColourKey,choice.value);
-      headingColourCurrent=choice.value;
+      localStorage.removeItem(headingImageKey);
+      headingColourCurrent=choice.value;headingImageCurrent=null;
       headingColourStatus.textContent=choice.name+' colour save ho gaya.';
       refreshHeadingColourSelection();
      }catch(err){
-      applyHeadingColour(previous);
+      headingColourCurrent=previous;headingImageCurrent=previousImage;
+      if(previousImage)applyHeadingImage(previousImage);else applyHeadingColour(previous);
       headingColourStatus.textContent='Colour save nahi hua. Dobara koshish karein.';
      }
     });
@@ -4459,6 +4472,44 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
     headingColourGrid.appendChild(cell);
    });
    headingColourPanel.appendChild(headingColourGrid);
+   var headingImageInput=el('input',{type:'file',accept:'image/*',id:'diaryHeadingBackgroundImageInput'});
+   headingImageInput.style.cssText='display:none!important;';
+   var headingImageButton=el('button',{type:'button'},'📷 Mobile se Image Lagayein');
+   headingImageButton.style.cssText='display:block;width:100%;min-height:36px;margin-top:10px;padding:7px 9px;border:1px solid #b99a4b;border-radius:8px;background:linear-gradient(145deg,#fffdf4,#f4ecd2);color:#49350b;font-size:12px;font-weight:900;';
+   headingImageButton.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();headingImageInput.click();});
+   headingImageInput.addEventListener('change',function(){
+    var file=headingImageInput.files&&headingImageInput.files[0];if(!file)return;
+    if(!file.type||file.type.indexOf('image/')!==0){headingColourStatus.textContent='Image file chunein.';headingImageInput.value='';return;}
+    var reader=new FileReader();
+    reader.onload=function(){
+     var img=new Image();
+     img.onload=function(){
+      try{
+       var maxW=1400,maxH=900,scale=Math.min(1,maxW/img.width,maxH/img.height);
+       var canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));
+       var ctx=canvas.getContext('2d');if(!ctx)throw new Error('Canvas unavailable');
+       ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
+       var dataUrl=canvas.toDataURL('image/jpeg',0.8);
+       var previousImage=headingImageCurrent,previousColour=headingColourCurrent;
+       try{
+        localStorage.setItem(headingImageKey,dataUrl);localStorage.removeItem(headingColourKey);
+        headingImageCurrent=dataUrl;headingColourCurrent=null;applyHeadingImage(dataUrl);refreshHeadingColourSelection();
+        headingColourStatus.textContent='Heading ki image save ho gayi.';
+       }catch(storageError){
+        headingImageCurrent=previousImage;headingColourCurrent=previousColour;
+        if(previousImage)applyHeadingImage(previousImage);else applyHeadingColour(previousColour);
+        headingColourStatus.textContent='Image save nahi hui. Chhoti image chunein.';
+       }
+      }catch(processError){headingColourStatus.textContent='Image taiyar nahi ho saki. Doosri image chunein.';}
+      headingImageInput.value='';
+     };
+     img.onerror=function(){headingColourStatus.textContent='Image khul nahi saki. Doosri image chunein.';headingImageInput.value='';};
+     img.src=reader.result;
+    };
+    reader.onerror=function(){headingColourStatus.textContent='Image read nahi ho saki.';headingImageInput.value='';};
+    reader.readAsDataURL(file);
+   });
+   headingColourPanel.appendChild(headingImageButton);headingColourPanel.appendChild(headingImageInput);
    var headingColourActions=el('div',{style:'display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px;'});
    var headingColourReset=el('button',{type:'button'},'Original Colour');
    var headingColourClose=el('button',{type:'button'},'Band Karein');
@@ -4468,8 +4519,8 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
    headingColourReset.addEventListener('click',function(e){
     e.preventDefault();e.stopPropagation();
     try{
-     localStorage.removeItem(headingColourKey);
-     headingColourCurrent=null;applyHeadingColour(null);
+     localStorage.removeItem(headingColourKey);localStorage.removeItem(headingImageKey);
+     headingColourCurrent=null;headingImageCurrent=null;applyHeadingColour(null);
      headingColourStatus.textContent='Original heading colour wapas aa gaya.';
      refreshHeadingColourSelection();
     }catch(err){headingColourStatus.textContent='Reset save nahi hua. Dobara koshish karein.';}
