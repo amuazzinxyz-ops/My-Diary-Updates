@@ -4260,6 +4260,8 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
    var diaryClockLayoutSpacer=null,diaryClockLayoutObserver=null;
    function syncDiaryClockSpacer(){
     if(!diaryClockLayoutSpacer||!diaryClockWrap.parentNode)return;
+    /* The overlay is built while detached; do not save zero dimensions before it enters the document. */
+    if(!head.isConnected)return;
     var spacerWidth=diaryClockWrap.offsetWidth+'px',spacerHeight=diaryClockWrap.offsetHeight+'px';
     if(diaryClockLayoutSpacer.style.width!==spacerWidth)diaryClockLayoutSpacer.style.width=spacerWidth;
     if(diaryClockLayoutSpacer.style.height!==spacerHeight)diaryClockLayoutSpacer.style.height=spacerHeight;
