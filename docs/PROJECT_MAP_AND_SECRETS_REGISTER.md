@@ -3767,6 +3767,8 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 
 ---
 
+# My Diary — Heading Background Image Size Popup — Web Update 726 — Initial Publication PASS / Popup Placement Incorrect — Superseded by Web Update 727 — 2026-12-17
+
 - Added the size-information popup for **📷 Mobile se Image Lagayein**. The original Web 726 implementation incorrectly appended it to `document.body` as a fixed full-screen overlay; this placement was reported by the user and corrected in Web Update 727. The current approved placement is inline inside the existing **🎨 Heading BG Colour** panel, directly below the image button. It displays **1400 × 900 Pixels**, includes **📋 Copy**, and an **×** close control. Closing continues into the existing mobile image picker.
 - The popup is attached only to the existing heading-image button. Existing image compression/application, heading background surface, colour swatches/reset behavior, **↔ Button Set Karein**, and **☷ Header Hide / Show** were not intentionally changed. Only `web-source/index.html` was changed by feature PR #966; no APK/native file was changed.
 - Safety backup branch for the code change: `backup/pre-heading-image-size-popup-web725-2026-12-17`. Verified pre-entry Register backup branch: `backup/pre-register-web726-publication-verified-2026-12-17` (pre-edit Register blob SHA `fe7c9097003a1432d787cc772c6fd226510fa017`).
