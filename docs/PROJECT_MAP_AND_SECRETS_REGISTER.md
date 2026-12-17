@@ -1,4 +1,4 @@
-# My Diary — Note Lock PIN Confirmation Retry — Web Update 734 — Publication PASS / Check for Update PENDING / Phone Test PENDING — 2026-12-17
+# My Diary — Note Lock PIN Confirmation Retry — Web Update 734 — Publication PASS / Check for Update PASS / Phone Test PASS — 2026-12-17
 
 - User reported that ordinary Note Lock setup had the same mismatch-confirmation problem previously fixed in Note → Forgot PIN. If the second PIN does not match, closing the `PIN match nahi hai` popup must reopen the same second-PIN prompt and retain the first PIN.
 - Fixed only the default Note Lock setup path in `web-source/index.html`: changed the existing retry-helper condition from truthy-only to `retryConfirmationOnMismatch!==false`. Ordinary Note Lock calls (which omit the optional flag) now use the already-existing confirmation retry helper; the Forgot PIN path (explicit `true`) continues using it. Explicit `false`, if ever supplied, retains the original one-attempt behavior.
