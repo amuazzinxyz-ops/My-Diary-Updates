@@ -5656,7 +5656,7 @@ if(patternPanel)box.appendChild(patternPanel);
        saved.pinLock={salt:salt,hash:hash,changePinOnNextLock:true};
        if(!write(latest)){showDiaryErrorMessage(t('pinSaveError'));return;}
        unlockedNotes[n.id]=true;
-       setNoteLock(n);
+       setNoteLock(n,true);
       }).catch(function(){showDiaryErrorMessage(t('pinUnavailable'));});
      }).catch(function(){showDiaryErrorMessage(t('pinUnavailable'));});
     }
@@ -5748,7 +5748,7 @@ if(patternPanel)box.appendChild(patternPanel);
    box.appendChild(heading);box.appendChild(input);box.appendChild(errorPopup);box.appendChild(close);shade.appendChild(box);document.body.appendChild(shade);setTimeout(function(){input.focus();},50);
   });
  }
- function setNoteLock(n){
+ function setNoteLock(n,retryConfirmationOnMismatch){
   var all=read(),target=all.find(function(x){return x.id===n.id});if(!target)return;
   /* After Forgot PIN recovery, the next Lock action must create a fresh PIN.
      Ordinary unlocks keep the existing one-tap re-lock behaviour unchanged. */
@@ -5756,14 +5756,7 @@ if(patternPanel)box.appendChild(patternPanel);
    delete unlockedNotes[n.id];clearUnlockTimer(n.id);expandedNoteId=null;renderList();return;
   }
   if(!window.crypto||!crypto.getRandomValues||!crypto.subtle){showDiaryErrorMessage(t('pinUnavailable'));return;}
-  askFourDigitPinAutomatically(t('pinSet')).then(function(pin){
-   if(pin===null)return null;
-   return askFourDigitPinAutomatically(t('pinConfirm')).then(function(again){
-    if(again===null)return null;
-    if(pin!==again){showDiaryErrorMessage(t('pinMismatch'));return null;}
-    return pin;
-   });
-  }).then(function(pin){
+  function saveConfirmedPin(pin){
    if(!pin)return;
    var saltBytes=new Uint8Array(16);crypto.getRandomValues(saltBytes);
    var salt=Array.from(saltBytes).map(function(b){return b.toString(16).padStart(2,'0')}).join('');
@@ -5773,7 +5766,28 @@ if(patternPanel)box.appendChild(patternPanel);
     if(!write(latest)){showDiaryErrorMessage(t('storageUnavailable'));return;}
     delete unlockedNotes[n.id];clearUnlockTimer(n.id);expandedNoteId=null;renderList();
    });
-  }).catch(function(){showDiaryErrorMessage(t('pinUnavailable'));});
+  }
+  function askConfirmationWithRetry(pin){
+   return askFourDigitPinAutomatically(t('pinConfirm')).then(function(again){
+    if(again===null)return null;
+    if(pin!==again){
+     showDiaryErrorMessage(t('pinMismatch'),function(){
+      askConfirmationWithRetry(pin).then(function(confirmed){if(confirmed)saveConfirmedPin(confirmed);}).catch(function(){showDiaryErrorMessage(t('pinUnavailable'));});
+     });
+     return null;
+    }
+    return pin;
+   });
+  }
+  askFourDigitPinAutomatically(t('pinSet')).then(function(pin){
+   if(pin===null)return null;
+   if(retryConfirmationOnMismatch)return askConfirmationWithRetry(pin);
+   return askFourDigitPinAutomatically(t('pinConfirm')).then(function(again){
+    if(again===null)return null;
+    if(pin!==again){showDiaryErrorMessage(t('pinMismatch'));return null;}
+    return pin;
+   });
+  }).then(saveConfirmedPin).catch(function(){showDiaryErrorMessage(t('pinUnavailable'));});
  }
  function copyNote(n){
   var text=(n.title? n.title+'\n':'')+String(n.body||'');
