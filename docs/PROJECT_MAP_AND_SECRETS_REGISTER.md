@@ -1,3 +1,14 @@
+# My Diary — Clock Hide / Show Layout Space Fix — Web Update 735 — Publication PASS / Check for Update PASS / Phone Test PASS — 2026-12-17
+
+- User confirmed **Check for Update: PASS** and **Phone Test: PASS** for Web Update 735.
+- Web 735 changes only the Clock Hide / Show visibility behavior in `web-source/index.html`: hiding the Clock uses `visibility:hidden` instead of `display:none`, preserving the Clock's original layout space and the Diary heading height; showing it removes the visibility override. This keeps the surrounding layout from shifting when the Clock is hidden.
+- Main `latest.json` advertises `webVersion: 735` and SHA-256 `f1f48ed5b8dea3a26d73ffd0c78b5c9282e4e1a78ca532ff48310c0abe7f282e`. Main `web-source/index.html` and `diary-web/index.html` are byte-identical at Git blob SHA `06367f7196020be616480d697ba5a02f26b22793`.
+- APK remains My Diary **1.0.233 / versionCode 232**, package `com.personal.diaryapp`; no APK build, native Android edit, signing, or APK publication. My Diary only; MUAZZIN untouched.
+- **Publication: PASS (Web 735 is live in Main `latest.json`). Check for Update: PASS (user-confirmed). Phone Test: PASS (user-confirmed).**
+- Permanent regression reminder: after every new change or fix, re-check previously working Diary features and controls so the new work does not break old working behavior.
+
+---
+
 # My Diary — Note Lock PIN Confirmation Retry — Web Update 734 — Publication PASS / Check for Update PASS / Phone Test PASS — 2026-12-17
 
 - User reported that ordinary Note Lock setup had the same mismatch-confirmation problem previously fixed in Note → Forgot PIN. If the second PIN does not match, closing the `PIN match nahi hai` popup must reopen the same second-PIN prompt and retain the first PIN.
