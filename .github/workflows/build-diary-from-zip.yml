@@ -399,7 +399,7 @@ jobs:
               raise SystemExit("BLOCKED: reminder restore receiver lacks boot/update actions")
           kotlin = Path("diary-project/app/src/main/java/com/muazzin/diary/MainActivity.kt").read_text(encoding="utf-8")
           generated_html = Path("diary-project/app/src/main/assets/index.html").read_text(encoding="utf-8")
-          if "function askFourDigitPinAutomatically(title,validator)" not in generated_html:
+          if "function askFourDigitPinAutomatically(title,validator" not in generated_html:
               raise SystemExit("BLOCKED: Note Lock PIN modal must support inline PIN validation")
           if "function showInlineError(message)" not in generated_html or "showInlineError(t('codeWrong'))" not in generated_html:
               raise SystemExit("BLOCKED: wrong Note Lock PIN must show the nearby styled popup")
