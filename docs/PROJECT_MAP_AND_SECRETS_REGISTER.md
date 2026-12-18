@@ -1,3 +1,16 @@
+# My Diary — Diary Lock Off PIN Prompt Text — Web Update 739 — Check for Update PASS / Phone Test PASS — 2026-12-18
+
+- User explicitly confirmed on 2026-12-18: **Check for Update: PASS** and **Phone Test: PASS** for Web Update **739**. This records the user's phone confirmation; it is not represented as an independently witnessed phone session.
+- Web 739 changes only the prompt shown after tapping **🔓 Diary Lock Band Karein**: `Diary kholne ke liye PIN daalein` is now `Diary Lock Band Karne Ke Liye PIN Daalein`. PIN verification, lock removal, storage, popup styling, other PIN flows, notes/photos/data, and native Android code were not changed.
+- Feature PR **#994** merged as `025e8bda7fdaa2e192a84162effe0dcecaa88692`. The single source text expression was changed in `web-source/index.html`; the published mirror is synchronized.
+- Web-only publisher workflow **#1141 / run ID `50210237942`** completed **SUCCESS**. Main `latest.json` advertises `webVersion: 739` and web SHA-256 `43c468ddf84ce4a185a31eeb75ce595bab2779f6b93355be167a0ee7b09ea5de`.
+- Main `web-source/index.html` and `diary-web/index.html` are byte-identical at Git blob SHA `82e4230050aff8025d41f38528655a519a97541b`. The expected new prompt text is present in the source.
+- APK remains My Diary **1.0.233 / versionCode 232**, package `com.personal.diaryapp`, SHA-256 `75e16b1665fa98e11543ac7447b0d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. No APK build, native Android change, signing, or release was performed.
+- **Publication: PASS. Check for Update: PASS (user-confirmed 2026-12-18). Phone Test: PASS (user-confirmed 2026-12-18).** Register-only update; My Diary only; MUAZZIN untouched.
+- Safety backup branch: `backup/pre-web739-phone-pass-register-2026-12-18`; created from pre-edit Main commit `cedc79ab06851b12e7641f97a08e7837848af3fa`. The Register file was fetched from Main before editing (blob SHA `bfd6c0ec43888c1682b8f0771daebb7ec173bd6a`).
+
+---
+
 # My Diary — Web Update 738 — Check for Update PASS / Phone Test PASS — 2026-12-17
 
 - User explicitly confirmed on 2026-12-17: **Check for Update: PASS** and **Phone Test: PASS** for Web Update **738**. This is the user's device confirmation; it is not represented as an independently witnessed phone session.
@@ -3891,12 +3904,11 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - **Check for Update: PASS — user confirmed 2026-12-17. Phone Test: PASS — user confirmed 2026-12-17.** Register-only documentation update. My Diary only; MUAZZIN untouched.
 
 
-# My Diary — Current Approved Baseline: Web Update 737 — Check for Update PASS / Phone Test PASS — 2026-12-17
+# My Diary — Historical Approved Baseline: Web Update 737 — Superseded by Web 738 and Web 739
 
-- **Only active and approved web baseline: Web Update 737.** User confirmed both Check for Update PASS and Phone Test PASS on 2026-12-17.
-- Live `latest.json` advertises `webVersion: 737` and web SHA-256 `b0004e8e0e2190eaaa035de14a6439670d12651cd3de60269a0b985b0d8c62bd`.
+- This section records the historical Web 737 approval only. It is superseded as the active release by Web Update 738, and then Web Update 739. Do not treat Web 737 as the currently installed/live update.
 - Exact active source and mirror: `web-source/index.html` and `diary-web/index.html`; both have Git blob SHA `dff404b8dec4fba3f828d0ccc44be65c1b2cac8d`.
-- Web Updates 738–742 and all superseded experiments are **not active** and must not be restored or used as the starting point. Detailed historical audit entries from Web 725 onward have been moved to `docs/archive/WEB_WORK_SUPERSEDED_BY_WEB737_2026-12-17.md` for traceability only. The archive is not the active project status.
+- Web Update 739 is the live update. Web 738 remains the approved preceding release containing the heading-opening jump fix; Web 739 preserves that fix and changes only the Diary Lock off PIN prompt text. Earlier superseded experiments remain historical only.
 - APK remains My Diary **1.0.233 / versionCode 232**, package `com.personal.diaryapp`, SHA-256 `75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. No APK build or native change was made during this rollback.
 - Rollback PR #989 merged as `e255279fe5bd3c08b95e3e2a45bda99f5c94808a`; publisher workflow #1139 / run `50072904548` completed SUCCESS. Source/mirror/feed verification PASS. User-confirmed Check for Update and Phone Test PASS.
 - Pre-cleanup Register backup: `backup/pre-web737-register-cleanup-2026-12-17`. Historical archive created in commit `d8b2b1404491d6eed81e73e65b584f97382875ec`.
