@@ -623,7 +623,7 @@ jobs:
               raise SystemExit(f"BLOCKED: expected approved APK version 1.0.234/233, found {name}/{code}")
           feed_version = (int(meta.get("versionCode", 0)), meta.get("versionName"))
           if feed_version != (232, "1.0.233") or int(meta.get("webVersion", 0)) != 739:
-              raise SystemExit(f"BLOCKED: update feed must be the installed My Diary 1.0.232/231 baseline with Web Update 739 before building: {feed_version}")
+              raise SystemExit(f"BLOCKED: update feed must be the installed My Diary 1.0.233/232 baseline with Web Update 739 before building: {feed_version}")
           print(f"PASS: package={package}, release={name}/{code}; feed state is approved: {feed_version}")
           PY
 
