@@ -1,15 +1,3 @@
-# My Diary — APK 1.0.234 / Web 739 Integration Audit — Build NOT Performed — 2026-12-18
-
-- User asked to include Web Updates after Web 659 through current Web 739 in a new APK. The intended next APK identity discussed was My Diary **1.0.234 / versionCode 233**, package `com.personal.diaryapp`.
-- Audit found the existing `.github/workflows/build-diary-from-zip.yml` release guard is pinned to the approved prior feed baseline **versionCode 231 / versionName 1.0.232 / webVersion 659** and the workflow's current approved APK output remains **1.0.233 / versionCode 232**. The emergency recovery/version marker was also found pinned to Web 659. Simply changing the feed or copying the web bundle would bypass required release/recovery consistency checks, so no such edits were made.
-- The workflow's signed-release path requires the configured signing secrets `DIARY_KEYSTORE_BASE64`, `DIARY_KEY_ALIAS`, `DIARY_KEY_PASSWORD`, and `DIARY_STORE_PASSWORD`, and validates the expected signing certificate fingerprint `23A4E93F3C7911DCE18389EA583548700C6AD6A3759707F1CD222D07E2408B5A`. A suitable safe signed-build execution path was not available in this session.
-- Safety backup branch created before this Register edit: `backup/pre-register-apk739-audit-2026-12-18`, from Main. Earlier APK/Web 739 integration backup branch: `backup/pre-apk-web739-integration-2026-12-18` (created from commit `28e069dd4f277e0d94b4e56aa02cd626a3bfafc9`).
-- **No application source edits, workflow edits, manifest edits, build, APK artifact, signing, or release were performed.** No APK 1.0.234 was generated or published. The existing APK remains My Diary **1.0.233 / versionCode 232**, package `com.personal.diaryapp`, SHA-256 `75e16b1665fa98e11543ac7447b0d8dd1a25c22bc1cbc4a659b09ecea9fe2245`.
-- Live Main `latest.json` was re-read during this audit and remains valid JSON advertising Web Update **739**, web SHA-256 `43c468ddf84ce4a185a31eeb75ce595bab2779f6b93355be167a0ee7b09ea5de`. No changes were made to it. Web 739 remains the live web update; this audit does not alter Check-for-update or phone-test status.
-- **Audit: COMPLETE. APK build: NOT PERFORMED. APK publication: NOT PERFORMED. Check for Update / Phone Test for a new APK: NOT TESTED.** Existing Web 739 user-confirmed PASS records remain unchanged. My Diary only; MUAZZIN untouched.
-
----
-
 # My Diary — Diary Lock Off PIN Prompt Text — Web Update 739 — Check for Update PASS / Phone Test PASS — 2026-12-18
 
 - User explicitly confirmed on 2026-12-18: **Check for Update: PASS** and **Phone Test: PASS** for Web Update **739**. This records the user's phone confirmation; it is not represented as an independently witnessed phone session.
