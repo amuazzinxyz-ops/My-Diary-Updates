@@ -1,3 +1,18 @@
+# My Diary — APK 1.0.234 / Web Update 739 — Check for Update PASS / Phone Test PASS — 2026-12-18
+
+- User explicitly confirmed on 2026-12-18: **Check for Update PASS**; the phone found both **APK 1.0.234** and **Web Update 739**, installed the update successfully; **Phone Test PASS**. The user also confirmed APK **1.0.234 updated over APK 1.0.233**. This records the user's device confirmation, not an independently witnessed phone session.
+- Approved release: **My Diary 1.0.234 / versionCode 233**, package `com.personal.diaryapp`, with exact approved Web Update **739** embedded. The previous installed APK was **1.0.233 / versionCode 232**.
+- Release build workflow **#690 / run ID `50271669337`** completed **SUCCESS**: https://github.com/amuazzinxyz-ops/My-Diary-Updates/actions/runs/50271669337
+- The APK source check confirmed the Android asset is the exact published Web 739 HTML; Web 739 SHA-256 is `43c468ddf84ce4a185a31eeb75ce595bab2779f6b93355be167a0ee7b09ea5de`. The release signing verification passed and matched the previously approved signing certificate. The signed Release APK artifact and Debug APK artifact were uploaded successfully.
+- Live Main `latest.json` was verified after publication: `versionName: 1.0.234`, `versionCode: 233`, `webVersion: 739`, package `com.personal.diaryapp`, APK SHA-256 `dd6c5508cc875a225d68f69efdcd2d03b194f658c8064a056ee85f8cb3910593`, and the Web 739 SHA-256 above. APK download URL: https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/My-Diary.apk
+- APK artifact: `My-Diary-1.0.234-signed-APK` (Actions artifact ID `17216325402`). Build run also uploaded `My-Diary-1.0.234-debug-APK` and the Diary interface text audit.
+- Release publish commit: `ed72e0564f6a5f3b45656daf90361a27a5fcd3ea`. The release workflow and source HTML passed; no user data, notes, photos, PINs, package identity, or MUAZZIN project was intentionally changed.
+- **Build: PASS. Signing certificate: PASS. Publication: PASS. Check for Update: PASS (user-confirmed). Phone Test: PASS (user-confirmed).** This is a release/register update; no new web feature was introduced. Web 739 remains the current approved web version.
+- Safety backup branch for this register-only update: `backup/pre-apk-1.0.234-phone-pass-register-2026-12-18`, created from pre-edit Main commit `ed72e0564f6a5f3b45656daf90361a27a5fcd3ea`. Pre-edit Register blob SHA: `c0a173d6834745bdeff43a66b60d8f858295951d`.
+- My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — Diary Lock Off PIN Prompt Text — Web Update 739 — Check for Update PASS / Phone Test PASS — 2026-12-18
 
 - User explicitly confirmed on 2026-12-18: **Check for Update: PASS** and **Phone Test: PASS** for Web Update **739**. This records the user's phone confirmation; it is not represented as an independently witnessed phone session.
