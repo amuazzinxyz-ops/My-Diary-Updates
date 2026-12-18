@@ -137,7 +137,7 @@ jobs:
           missing_web_486=[x for x in required_web_486 if x not in html]
           if missing_web_486:
               raise SystemExit("BLOCKED: Web Update 486 Me button box-size implementation is incomplete: "+", ".join(missing_web_486))
-          required_web_601=("flex:1 1 0;min-width:0;max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;text-align:center;font-size:clamp(10px,3vw,13px);line-height:1.2;min-height:38px;padding:6px 3px;",)
+          required_web_601=("flex:1 1 0;min-width:0;max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;text-align:center;font-size:clamp(10px,3vw,13px);line-height:1.2;min-height:40px;padding:6px 3px;",)
           missing_web_601=[x for x in required_web_601 if x not in html]
           if missing_web_601:
               raise SystemExit("BLOCKED: Web Update 601 Private Locker responsive one-line button layout is missing")
