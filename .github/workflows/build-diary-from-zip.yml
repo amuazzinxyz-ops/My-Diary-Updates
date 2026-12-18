@@ -405,7 +405,7 @@ jobs:
               raise SystemExit("BLOCKED: wrong Note Lock PIN must show the nearby styled popup")
           if "box.appendChild(errorPopup)" not in generated_html:
               raise SystemExit("BLOCKED: Note Lock error popup must be attached beside the PIN input")
-          if "askFourDigitPinAutomatically(t('pinPrompt'),matchesPin)" not in generated_html:
+          if "askFourDigitPinAutomatically(t('pinPrompt'),matchesPin,function wrongNoteLockOffPin()" not in generated_html:
               raise SystemExit("BLOCKED: Turn Off Lock must validate the PIN inside the same PIN box")
           lock_off = generated_html.split("function turnLockOff(n){", 1)[1].split("function requestUnlock(n)", 1)[0]
           if "window.alert(t('codeWrong'))" in lock_off:
