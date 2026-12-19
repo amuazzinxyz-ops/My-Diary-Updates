@@ -1,4 +1,4 @@
-# Approved release build: publish signed Diary 1.0.235/234 with My Diary Web Update 740 and native file-share/PDF support.
+# Approved release build: publish signed Diary 1.0.236/235 with approved My Diary Web Update 745.
 name: Build Diary APK from uploaded project ZIP
 
 on:
@@ -121,17 +121,23 @@ jobs:
           if not mirror.is_file() or mirror.read_bytes()!=source.read_bytes():
               raise SystemExit("BLOCKED: web-source and diary-web mirror are not byte-identical")
           actual=hashlib.sha256(source.read_bytes()).hexdigest()
-          baseline_web_sha="43c468ddf84ce4a185a31eeb75ce595bab2779f6b93355be167a0ee7b09ea5de"
-          if int(meta.get("versionCode",0)) != 233 or meta.get("versionName") != "1.0.234":
-              raise SystemExit("BLOCKED: APK build must start from installed My Diary 1.0.234/233")
-          if int(meta.get("webVersion",0)) != 739 or meta.get("webSha256","").lower() != baseline_web_sha:
-              raise SystemExit("BLOCKED: live Web Update 739 baseline changed; stop and re-verify before building")
-          meta["webVersion"]=740
+          approved_web_sha="6627aa18137665324077e7eec54621b43a91366bba07affc38fee9064a4aeba0"
+          if int(meta.get("versionCode",0)) != 234 or meta.get("versionName") != "1.0.235":
+              raise SystemExit("BLOCKED: APK build must start from installed My Diary 1.0.235/234")
+          if int(meta.get("webVersion",0)) != 745 or meta.get("webSha256","").lower() != approved_web_sha:
+              raise SystemExit("BLOCKED: live approved Web Update 745 baseline changed; stop and re-verify before building")
+          if actual != approved_web_sha:
+              raise SystemExit("BLOCKED: source HTML SHA-256 does not match the approved live Web Update 745")
+          meta["webVersion"]=745
           meta["webSha256"]=actual
-          meta["webReleaseNotes"]="My Diary Web Update 740: per-file Share buttons in My Memories and My Documents, plus native My Kharcha PDF saving. Requires the matching signed My Diary 1.0.235 APK."
+          meta["webReleaseNotes"]="My Diary Web Update 745: approved web bundle through Diary PIN Tala button text size 14.33px. Bundled in signed My Diary 1.0.236 APK."
           Path("latest.json").write_text(json.dumps(meta,indent=2)+"\n",encoding="utf-8")
-          if int(meta.get("webVersion", 0)) != 740:
-              raise SystemExit("BLOCKED: APK must include the exact bundled Web Update 740 feature set")
+          if int(meta.get("webVersion", 0)) != 745:
+              raise SystemExit("BLOCKED: APK must include the exact approved Web Update 745 feature set")
+          required_web_745=("#diaryDiaryMePanel #diaryDiaryMasterPinBtn{font-size:14.33px!important}",)
+          missing_web_745=[x for x in required_web_745 if x not in source.read_text(encoding="utf-8")]
+          if missing_web_745:
+              raise SystemExit("BLOCKED: approved Web Update 745 Diary PIN Tala 14.33px rule is missing")
           html=source.read_text(encoding="utf-8")
           required_web_483=("if(kind!=='Photo')actions.append(gradBtn);",)
           missing_web_483=[x for x in required_web_483 if x not in html]
@@ -426,7 +432,7 @@ jobs:
           if "bridge.saveMemoryImage(base64" not in generated_html or "kind==='memories'" not in generated_html or "reader.readAsDataURL(record.fileBlob)" not in generated_html:
               raise SystemExit("BLOCKED: My Memories Download button is not connected to the native Downloads save bridge")
           if "if(kind==='memories'||kind==='documents'||kind==='kharcha'||kind==='udhaar'){var memoryTools=meFeatureTools(kind),memoryForm=meFeatureForm(kind);" not in generated_html or "memoryTools.style.order='1'" not in generated_html or "memoryForm.style.order='3'" not in generated_html or "meFeatureContent.append(memoryTools,meFeatureList,memoryForm,meFeatureStatus);" not in generated_html:
-              raise SystemExit("BLOCKED: My Memories search tools must appear before the entry form in the current Web 740 layout")
+              raise SystemExit("BLOCKED: My Memories search tools must appear before the entry form in the current approved Web 745 layout")
           if "diary-memories-search-download-repair" not in generated_html or "My Memories — Search Saved Images" not in generated_html or "diary-memory-download-status" not in generated_html:
               raise SystemExit("BLOCKED: My Memories search visibility and per-image download feedback repair is missing")
           if "val chooser = Intent.createChooser(viewIntent, \"Open document\")" not in kotlin or kotlin.count("clipData = grantClip") < 2 or "val extensionType = android.webkit.MimeTypeMap.getSingleton()" not in kotlin:
@@ -501,9 +507,9 @@ jobs:
           bundle_version = Path("diary-project/app/src/main/assets/web-bundle-version.txt").read_text(encoding="utf-8").strip()
           required = ("DIARY_WEB_STARTUP_RECOVERY_V1", "prepareDiaryWebStartupRecovery()", "scheduleDiaryWebStartupHealthCheck(view: WebView)", "restorePreviousDiaryHtml(): Boolean", "handleDiaryWebStartupFailure(reason: String)", "showNativeDiaryRepairDialog(reason: String)", "webStartupPending", "pendingWebVersion", "previousWebVersion", "forceDownloadedWebBundle", "recoveryPinnedBundleVersion", "onReceivedError", "diaryMyNotesOverlay", "current.exists() && !current.delete()", "diaryHomeEntryHost", "APK wala safe Diary kholein", "web-bundle-version.txt")
           missing = [item for item in required if item not in kotlin]
-          if missing or bundle_version != "740":
-              raise SystemExit("BLOCKED: Emergency Recovery or embedded Web 740 version guard missing: " + ", ".join(missing) + "; bundle version=" + bundle_version)
-          print("PASS: native Emergency Recovery, startup health check, previous-bundle rollback, APK-bundled repair path and embedded Web 740 marker verified")
+          if missing or bundle_version != "745":
+              raise SystemExit("BLOCKED: Emergency Recovery or embedded approved Web 745 version guard missing: " + ", ".join(missing) + "; bundle version=" + bundle_version)
+          print("PASS: native Emergency Recovery, startup health check, previous-bundle rollback, APK-bundled repair path and embedded Web 745 marker verified")
           PY
           python3 - <<'PY'
           from pathlib import Path
@@ -592,7 +598,7 @@ jobs:
       - name: Apply independent Diary Android identity
         run: python3 scripts/apply_diary_identity.py
 
-      - name: Set approved next Diary release version 1.0.235 (versionCode 234)
+      - name: Set approved next Diary release version 1.0.236 (versionCode 235)
         working-directory: diary-project
         run: |
           python3 - <<'PY'
@@ -600,12 +606,12 @@ jobs:
           from pathlib import Path
           p = Path("app/build.gradle.kts")
           s = p.read_text(encoding="utf-8")
-          s, code_count = re.subn(r'versionCode\s*=\s*\d+', 'versionCode = 234', s, count=1)
-          s, name_count = re.subn(r'versionName\s*=\s*"[^"]+"', 'versionName = "1.0.235"', s, count=1)
+          s, code_count = re.subn(r'versionCode\s*=\s*\d+', 'versionCode = 235', s, count=1)
+          s, name_count = re.subn(r'versionName\s*=\s*"[^"]+"', 'versionName = "1.0.236"', s, count=1)
           if code_count != 1 or name_count != 1:
               raise SystemExit("Could not safely set exactly one Android versionCode/versionName")
           p.write_text(s, encoding="utf-8")
-          print("Set Diary release versionName=1.0.235, versionCode=234")
+          print("Set Diary release versionName=1.0.236, versionCode=235")
           PY
 
       - name: Fail closed unless source version matches the approved next Diary release
@@ -627,11 +633,11 @@ jobs:
           name = one(r'versionName\s*=\s*"([^"]+)"', "versionName")
           if package != "com.personal.diaryapp" or meta.get("packageName") != package:
               raise SystemExit("BLOCKED: APK package and update metadata do not match")
-          if code != 234 or name != "1.0.235":
-              raise SystemExit(f"BLOCKED: expected approved APK version 1.0.235/234, found {name}/{code}")
+          if code != 235 or name != "1.0.236":
+              raise SystemExit(f"BLOCKED: expected approved APK version 1.0.236/235, found {name}/{code}")
           feed_version = (int(meta.get("versionCode", 0)), meta.get("versionName"))
-          if feed_version != (233, "1.0.234") or int(meta.get("webVersion", 0)) != 740:
-              raise SystemExit(f"BLOCKED: build workspace must retain installed My Diary 1.0.234/233 with bundled Web Update 740: {feed_version}")
+          if feed_version != (234, "1.0.235") or int(meta.get("webVersion", 0)) != 745:
+              raise SystemExit(f"BLOCKED: build workspace must retain installed My Diary 1.0.235/234 with approved Web Update 745: {feed_version}")
           print(f"PASS: package={package}, release={name}/{code}; feed state is approved: {feed_version}")
           PY
 
@@ -756,7 +762,7 @@ jobs:
           echo "Release APK certificate matches the previously supplied SHA-256 fingerprint."
           rm -f app/diary-release.jks
 
-      - name: Publish verified Diary update 1.0.235 after release verification PASS
+      - name: Publish verified Diary update 1.0.236 after release verification PASS
         if: env.DIARY_RELEASE_READY == 'true'
         shell: bash
         run: |
@@ -765,7 +771,7 @@ jobs:
           test -s "$APK"
           SHA256="$(sha256sum "$APK" | awk '{print $1}')"
           cp "$APK" /tmp/My-Diary-verified.apk
-          printf '1.0.235\n234\n%s\n' "$SHA256" > /tmp/diary-release-version.txt
+          printf '1.0.236\n235\n%s\n' "$SHA256" > /tmp/diary-release-version.txt
           git fetch origin main
           git checkout -f -B diary-publish-main origin/main
           python3 - <<'PY'
@@ -773,8 +779,8 @@ jobs:
           from pathlib import Path
           meta = json.loads(Path("latest.json").read_text(encoding="utf-8"))
           feed_version = (int(meta.get("versionCode", 0)), meta.get("versionName"))
-          if meta.get("packageName") != "com.personal.diaryapp" or feed_version != (233, "1.0.234") or int(meta.get("webVersion", 0)) != 739:
-              raise SystemExit(f"BLOCKED: live main feed is not the installed My Diary 1.0.234/233 with Web Update 739 baseline: {feed_version}")
+          if meta.get("packageName") != "com.personal.diaryapp" or feed_version != (234, "1.0.235") or int(meta.get("webVersion", 0)) != 745:
+              raise SystemExit(f"BLOCKED: live main feed is not the installed My Diary 1.0.235/234 with approved Web Update 745 baseline: {feed_version}")
           lines = Path("/tmp/diary-release-version.txt").read_text(encoding="utf-8").splitlines()
           meta["appName"] = "My Diary"
           meta["packageName"] = "com.personal.diaryapp"
@@ -782,20 +788,20 @@ jobs:
           meta["versionCode"] = int(lines[1])
           meta["apkUrl"] = "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/My-Diary.apk"
           meta["sha256"] = lines[2]
-          meta["releaseNotes"] = "My Diary 1.0.235: update over My Diary 1.0.234 / Web Update 739, bundling Web Update 740. Adds per-file Share for My Memories and My Documents and native My Kharcha PDF Save as PDF. Preserves the existing native Smart Reminder schedules, widgets, app package identity, signing certificate, PINs, notes, photos, JSON backups, and saved data."
-          meta["webVersion"] = 740
+          meta["releaseNotes"] = "My Diary 1.0.236: update over My Diary 1.0.235, bundling the complete approved Web Update 745 bundle, including Diary PIN Tala button text size 14.33px. Preserves the existing native Smart Reminder schedules, widgets, app package identity, signing certificate, PINs, notes, photos, JSON backups, and saved data."
+          meta["webVersion"] = 745
           meta["webUrl"] = "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html"
-          meta["webReleaseNotes"] = "My Diary Web Update 740: per-file Share buttons in My Memories and My Documents, plus native My Kharcha PDF saving. Requires the matching signed My Diary 1.0.235 APK."
+          meta["webReleaseNotes"] = "My Diary Web Update 745: approved web bundle through Diary PIN Tala button text size 14.33px, included in My Diary 1.0.236."
           meta["webSha256"] = hashlib.sha256(Path("web-source/index.html").read_bytes()).hexdigest()
           Path("latest.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           PY
           cp /tmp/My-Diary-verified.apk My-Diary.apk
-          cp /tmp/My-Diary-verified.apk My-Diary-1.0.235.apk
+          cp /tmp/My-Diary-verified.apk My-Diary-1.0.236.apk
           python3 -m json.tool latest.json >/dev/null
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add My-Diary.apk My-Diary-1.0.235.apk latest.json
-          git commit -m "Publish My Diary update 1.0.235"
+          git add My-Diary.apk My-Diary-1.0.236.apk latest.json
+          git commit -m "Publish My Diary update 1.0.236"
           git push origin HEAD:main
       - name: Upload unsigned Release APK for private owner-side signing
         if: env.DIARY_RELEASE_READY != 'true'
@@ -810,7 +816,7 @@ jobs:
         if: env.DIARY_RELEASE_READY == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: My-Diary-1.0.235-signed-APK
+          name: My-Diary-1.0.236-signed-APK
           path: diary-project/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 30
@@ -826,7 +832,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: My-Diary-1.0.235-debug-APK
+          name: My-Diary-1.0.236-debug-APK
           path: diary-project/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
