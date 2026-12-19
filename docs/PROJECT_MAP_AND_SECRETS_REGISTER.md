@@ -1,3 +1,16 @@
+# My Diary — Me Panel Language Label — Web Update 747 — Check for Update PASS / Phone Test PASS — 2026-12-19
+
+- User explicitly confirmed **Check for Update: PASS** and **Phone Test: PASS** for Web Update **747** on 2026-12-19. This records the user's phone confirmation; it is not represented as an independently witnessed session.
+- Requested change: in **My Diary → Me panel**, change only the Roman-language visible language-selector label to **Language Select Kare**. The actual runtime label is supplied by the Roman language copy object; its value was changed from `Zaban / Language` to `Language Select Kare`. This corrects the earlier static-markup-only attempt, whose label was overwritten by JavaScript at runtime.
+- The exact dynamic text change was committed as `b2714bf053339949078c1376944ccb1e824dbebe`. Main `web-source/index.html` and `diary-web/index.html` were verified byte-identical at Git blob SHA `12d7eaa9ee277b8f94add1770f9cc4f5cf860bd3`; the new Roman-language value occurs once in the runtime copy and the old runtime value is absent.
+- Web-only publisher workflow run **50511933606** completed **SUCCESS**. Live Main `latest.json` was verified to advertise **webVersion: 747** and Web SHA-256 `ac0641746ea9ac4f97427c8877b034a37be286c160a98893bd6f6f7c5eb668d8`.
+- APK remains My Diary **1.0.236 / versionCode 235**, package `com.personal.diaryapp`, APK SHA-256 `33aca942b6de699ba17f68f4b230c3b006dc0429468cad2165a0b902aa168ef9`. **No APK build, native Android change, signing, or APK publication** was performed for this label change.
+- The language selector's options/selection behavior and all other functions were not intentionally changed. My Diary only; MUAZZIN untouched.
+- **Web publication/source-mirror verification: PASS. Check for Update: PASS (user-confirmed 2026-12-19). Phone Test: PASS (user-confirmed 2026-12-19).**
+- Safety backup branch before this Register-only update: `backup/pre-language-select-kare-phone-pass-register-2026-12-19`, created from Main before the Register edit.
+
+---
+
 # My Diary — APK 1.0.236 / Web Update 745 — Check for Update PASS / Phone Test PASS — 2026-12-19
 
 - Signed APK **My Diary 1.0.236 / versionCode 235**, package `com.personal.diaryapp`, was built and published successfully by GitHub Actions run **50481805114**. All workflow jobs/steps completed with **success**.
