@@ -3620,7 +3620,18 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(copyText).then(copied).catch(function(){var area=mfEl('textarea');area.value=copyText;overlay.appendChild(area);area.select();try{document.execCommand('copy')?copied():failed();}catch(e){failed();}area.remove();});}
     else{var area=mfEl('textarea');area.value=copyText;overlay.appendChild(area);area.select();try{document.execCommand('copy')?copied():failed();}catch(e){failed();}area.remove();}
    });
-   save.addEventListener('click',function(){status.textContent='Print menu mein “Save as PDF” chunein.';window.print();});
+   save.addEventListener('click',function(){
+    var bridge=window.DiaryAppActions;
+    if(bridge&&typeof bridge.printReport==='function'){
+     status.textContent='Android PDF Save window khul raha hai…';
+     if(!bridge.printReport())status.textContent='PDF Save window nahi khul saka.';
+    }else if(bridge){
+     status.textContent='PDF Save ke liye My Diary ka naya APK install karein.';
+    }else{
+     status.textContent='Print menu mein “Save as PDF” chunein.';
+     window.print();
+    }
+   });
    (selectedRecords?Promise.resolve(selectedRecords):meFeatureAll(kind)).then(function(records){
     var rows='',totals='',lines=[mf('reportTitle')+' — '+mf(kind==='kharcha'?'kharcha':'personalCalendar'),new Date().toLocaleString('en-GB'),''];
     if(kind==='kharcha'){
@@ -3772,7 +3783,34 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
       kharchaEdit.addEventListener('click',function(){var form=meFeatureContent.querySelector('.diary-me-feature-form');if(!form)return;form._editingRecord=record;form.querySelector('[name="date"]').value=record.date||meFeatureToday();form.querySelector('[name="amount"]').value=record.incomeAmount!==undefined?record.incomeAmount:(record.flow==='income'?record.amount:0);form.querySelector('[name="expenseAmount"]').value=record.expenseAmount!==undefined?record.expenseAmount:(record.flow==='income'?0:record.amount||0);form.querySelector('[name="category"]').value=record.category||'';form.querySelector('[name="details"]').value=record.details||'';form.querySelector('button[type="submit"]').textContent=mf('save');var cancelFeatureEdit=form.querySelector('[aria-label="Cancel edit"]');if(cancelFeatureEdit){cancelFeatureEdit.hidden=false;cancelFeatureEdit.style.display='inline-flex';}meFeatureStatus.textContent='';form.scrollIntoView({behavior:'smooth',block:'start'});});
      }
      if(kind==='memories'&&record.details)card.appendChild(mfEl('p',{},record.details));
-     var fileOpenAction=null,fileDownloadAction=null;
+     var fileOpenAction=null,fileDownloadAction=null,fileShareAction=null;
+     if(record.fileBlob && (kind==='memories'||kind==='documents')){
+      var shareFileButton=mfEl('button',{type:'button',class:'diary-me-feature-edit diary-file-share-action'},'↗️ Share');
+      fileShareAction=shareFileButton;
+      shareFileButton.addEventListener('click',function(e){
+       e.preventDefault();e.stopPropagation();
+       var bridge=window.DiaryAppActions;
+       if(!bridge||typeof bridge.shareFile!=='function'){
+        meFeatureStatus.textContent='File Share ke liye My Diary ka naya APK install karein.';
+        return;
+       }
+       shareFileButton.disabled=true;meFeatureStatus.textContent='Share taiyaar ho raha hai…';
+       var reader=new FileReader();
+       reader.onload=function(){
+        try{
+         var dataUrl=String(reader.result||''),comma=dataUrl.indexOf(','),base64=comma>=0?dataUrl.slice(comma+1):'';
+         if(!base64)throw new Error('Empty file');
+         var shareName=String(record.fileName||((record.title|| (kind==='memories'?'memory':'document'))+(String(record.fileType||'').toLowerCase().indexOf('image/')===0?'.jpg':'')));
+         var shareType=String(record.fileType||'application/octet-stream');
+         var opened=bridge.shareFile(base64,shareName,shareType);
+         meFeatureStatus.textContent=opened?'Share menu khul raha hai.':'File share nahi ho saki.';
+        }catch(error){meFeatureStatus.textContent='File share nahi ho saki.';}
+        finally{shareFileButton.disabled=false;}
+       };
+       reader.onerror=function(){meFeatureStatus.textContent='File read nahi ho saki.';shareFileButton.disabled=false;};
+       try{reader.readAsDataURL(record.fileBlob);}catch(error){meFeatureStatus.textContent='File read nahi ho saki.';shareFileButton.disabled=false;}
+      });
+     }
      if(record.fileBlob){
      if(kind==='documents'){
        var documentImagePreview=null;
@@ -3850,7 +3888,7 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
       else if(kind==='memories'||kind==='documents'){
        var favouriteButton=mfEl('button',{type:'button',class:'diary-me-feature-edit diary-me-feature-memory-favourite','aria-pressed':record.isFavourite?'true':'false'},'⭐ Favourite');
        favouriteButton.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(favouriteButton.disabled)return;favouriteButton.disabled=true;var previousFavourite=!!record.isFavourite;record.isFavourite=!previousFavourite;meFeaturePut(record).then(function(){card.setAttribute('data-diary-memory-favourite',record.isFavourite?'true':'false');card.setAttribute('data-search-favourite',record.isFavourite?'true':'false');favouriteButton.setAttribute('aria-pressed',record.isFavourite?'true':'false');favouriteButton.disabled=false;applyMeFeatureSearch(kind);}).catch(function(){record.isFavourite=previousFavourite;favouriteButton.setAttribute('aria-pressed',previousFavourite?'true':'false');favouriteButton.disabled=false;meFeatureStatus.textContent=mf('failed');});});
-       if(fileOpenAction)recordActions.appendChild(fileOpenAction);recordActions.append(entryNameEdit,favouriteButton);if(fileDownloadAction)recordActions.appendChild(fileDownloadAction);recordActions.appendChild(del);
+       if(fileOpenAction)recordActions.appendChild(fileOpenAction);if(fileShareAction)recordActions.appendChild(fileShareAction);recordActions.append(entryNameEdit,favouriteButton);if(fileDownloadAction)recordActions.appendChild(fileDownloadAction);recordActions.appendChild(del);
       }else if(kind==='calendar'||kind==='reminders'){
        var favouriteButton=mfEl('button',{type:'button',class:'diary-me-feature-edit diary-me-feature-memory-favourite','aria-pressed':record.isFavourite?'true':'false'},'⭐ Favourite');
        favouriteButton.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(favouriteButton.disabled)return;favouriteButton.disabled=true;var previousFavourite=!!record.isFavourite;record.isFavourite=!previousFavourite;meFeaturePut(record).then(function(){renderMeFeatureList(kind,true);}).catch(function(){record.isFavourite=previousFavourite;favouriteButton.setAttribute('aria-pressed',previousFavourite?'true':'false');favouriteButton.disabled=false;meFeatureStatus.textContent=mf('failed');});});
