@@ -426,7 +426,7 @@ jobs:
           if "bridge.saveMemoryImage(base64" not in generated_html or "kind==='memories'" not in generated_html or "reader.readAsDataURL(record.fileBlob)" not in generated_html:
               raise SystemExit("BLOCKED: My Memories Download button is not connected to the native Downloads save bridge")
           if "if(kind==='memories'||kind==='documents'||kind==='kharcha'||kind==='udhaar'){var memoryTools=meFeatureTools(kind),memoryForm=meFeatureForm(kind);" not in generated_html or "memoryTools.style.order='1'" not in generated_html or "memoryForm.style.order='3'" not in generated_html or "meFeatureContent.append(memoryTools,meFeatureList,memoryForm,meFeatureStatus);" not in generated_html:
-              raise SystemExit("BLOCKED: My Memories search tools must appear before the entry form in the current Web 739 layout")
+              raise SystemExit("BLOCKED: My Memories search tools must appear before the entry form in the current Web 740 layout")
           if "diary-memories-search-download-repair" not in generated_html or "My Memories — Search Saved Images" not in generated_html or "diary-memory-download-status" not in generated_html:
               raise SystemExit("BLOCKED: My Memories search visibility and per-image download feedback repair is missing")
           if "val chooser = Intent.createChooser(viewIntent, \"Open document\")" not in kotlin or kotlin.count("clipData = grantClip") < 2 or "val extensionType = android.webkit.MimeTypeMap.getSingleton()" not in kotlin:
@@ -501,9 +501,9 @@ jobs:
           bundle_version = Path("diary-project/app/src/main/assets/web-bundle-version.txt").read_text(encoding="utf-8").strip()
           required = ("DIARY_WEB_STARTUP_RECOVERY_V1", "prepareDiaryWebStartupRecovery()", "scheduleDiaryWebStartupHealthCheck(view: WebView)", "restorePreviousDiaryHtml(): Boolean", "handleDiaryWebStartupFailure(reason: String)", "showNativeDiaryRepairDialog(reason: String)", "webStartupPending", "pendingWebVersion", "previousWebVersion", "forceDownloadedWebBundle", "recoveryPinnedBundleVersion", "onReceivedError", "diaryMyNotesOverlay", "current.exists() && !current.delete()", "diaryHomeEntryHost", "APK wala safe Diary kholein", "web-bundle-version.txt")
           missing = [item for item in required if item not in kotlin]
-          if missing or bundle_version != "739":
-              raise SystemExit("BLOCKED: Emergency Recovery or embedded Web 739 version guard missing: " + ", ".join(missing) + "; bundle version=" + bundle_version)
-          print("PASS: native Emergency Recovery, startup health check, previous-bundle rollback, APK-bundled repair path and embedded Web 739 marker verified")
+          if missing or bundle_version != "740":
+              raise SystemExit("BLOCKED: Emergency Recovery or embedded Web 740 version guard missing: " + ", ".join(missing) + "; bundle version=" + bundle_version)
+          print("PASS: native Emergency Recovery, startup health check, previous-bundle rollback, APK-bundled repair path and embedded Web 740 marker verified")
           PY
           python3 - <<'PY'
           from pathlib import Path
