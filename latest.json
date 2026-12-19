@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 748,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "2c5837fe67ac4407d1022a6f30f310e74ec04209371dd33516a225ccde8683ed",
+  "webSha256": "18937dfa128dfc86aa036b38486dffe4130057967a742bb53d7cdfb32ca1d482",
   "webReleaseNotes": "My Diary web-only update: dark purple border for the Language Select Kare card in the Me panel. Existing white background, label text, dropdown, layout, and behavior preserved."
 }
