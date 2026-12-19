@@ -1,3 +1,17 @@
+# My Diary — Diary PIN Tala Text Size 14.33px — Web Update 745 — Check for Update PASS / Phone Test PASS — 2026-12-19
+
+- User explicitly confirmed **Check for Update: PASS** and **Phone Test: PASS** for Web Update **745** on 2026-12-19. This records the user's phone confirmation; it is not represented as an independently witnessed phone session.
+- Requested change: set only the **Diary PIN Tala** button text inside the **Me** panel to **14.33px**. The CSS rule is `#diaryDiaryMePanel #diaryDiaryMasterPinBtn{font-size:14.33px!important}`. Button height, colours, padding, position, handlers, PIN behavior, other controls, notes/photos/saved data, and unrelated Diary features were not intentionally changed.
+- Feature PR **#1014** merged as `070067d3573906c708aa0bdbfcb2cc34a43cd90a`. The source and published mirror were verified byte-identical after publication; both have Git blob SHA `72e8efd73168136a8b8eed4b45fa35b2c4fd8c61`.
+- Live Main `latest.json` advertises **webVersion: 745** and Web SHA-256 `6627aa18137665324077e7eec54621b43a91366bba07affc38fee9064a4aeba0`. The `14.33px!important` rule is present in the live source/mirror.
+- This Web 745 publication is the later approved release after the preceding Web 744 restoration entry. **Web 745 is now the active approved web release**; the earlier note that Web 745 was superseded described the intermediate rollback state and is superseded by this entry.
+- APK remains My Diary **1.0.235 / versionCode 234**, package `com.personal.diaryapp`. **No APK build, native Android change, signing, or APK publication** was performed.
+- **Publication/source-mirror verification: PASS. Check for Update: PASS (user-confirmed 2026-12-19). Phone Test: PASS (user-confirmed 2026-12-19).**
+- Register-only documentation update. Safety backup branch for this Register edit: `backup/pre-web745-phone-pass-register-2026-12-19`, created from Main before the edit. Pre-edit Register blob SHA: `a28ab8577bd072721d86f4c646c59c48241b9680`.
+- My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — Restore Web Update 744 as Active Version — 2026-12-19
 
 - User approved returning directly to the last confirmed phone-tested web release, **Web Update 744**. Web Updates **745 and 746 are superseded and must not be treated as active or approved**; their commits remain in Git history for audit/recovery and are not part of the live update feed.
