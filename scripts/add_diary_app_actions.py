@@ -1675,6 +1675,9 @@ if "class DiaryReminderReceiver" in s or "object DiaryReminderScheduler" in s:
     raise SystemExit("Reminder native classes already exist in script; refusing duplicate insertion")
 s += "\n" + reminder_native + "\n"
 kt.write_text(s,encoding="utf-8")
+if "fun shareFile(" not in s or "fun printReport()" not in s:
+    raise SystemExit("Native file Share or My Kharcha PDF bridge was not inserted; refusing to build")
+print("PASS: native per-file Share and My Kharcha PDF print bridges are present")
 
 manifest=base/"src/main/AndroidManifest.xml"
 ms=manifest.read_text(encoding="utf-8")
