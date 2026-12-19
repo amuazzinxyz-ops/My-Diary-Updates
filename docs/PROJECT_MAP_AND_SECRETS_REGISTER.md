@@ -1,5 +1,15 @@
 # My Diary — Diary PIN Tala Text Size 14.33px — Web Update 745 — Check for Update PASS / Phone Test PASS — 2026-12-19
 
+# My Diary — Release Number Clarification — Register Cleanup — 2026-12-19
+
+- The **active approved Web Update 745** is the later **Diary PIN Tala button text-size 14.33px** change, confirmed by the user as Check for Update PASS and Phone Test PASS.
+- The earlier, withdrawn **PDF experiment also temporarily used the number Web 745**; its follow-up CSS correction was called **Web 746**. Those two old attempts are historical/withdrawn only and are not the active release or part of the live update feed.
+- **Do not confuse the two Web 745 records.** The current live `latest.json` advertises the approved PIN-button Web 745. Web 744's separate My Kharcha PDF 16px-bold change remains an earlier user-approved PASS.
+- This cleanup clarifies the historical rollback wording only. It does not change application source, mirror, `latest.json`, web version, APK, or any user data. No APK build or web publication.
+
+---
+
+
 - User explicitly confirmed **Check for Update: PASS** and **Phone Test: PASS** for Web Update **745** on 2026-12-19. This records the user's phone confirmation; it is not represented as an independently witnessed phone session.
 - Requested change: set only the **Diary PIN Tala** button text inside the **Me** panel to **14.33px**. The CSS rule is `#diaryDiaryMePanel #diaryDiaryMasterPinBtn{font-size:14.33px!important}`. Button height, colours, padding, position, handlers, PIN behavior, other controls, notes/photos/saved data, and unrelated Diary features were not intentionally changed.
 - Feature PR **#1014** merged as `070067d3573906c708aa0bdbfcb2cc34a43cd90a`. The source and published mirror were verified byte-identical after publication; both have Git blob SHA `72e8efd73168136a8b8eed4b45fa35b2c4fd8c61`.
@@ -14,7 +24,7 @@
 
 # My Diary — Restore Web Update 744 as Active Version — 2026-12-19
 
-- User approved returning directly to the last confirmed phone-tested web release, **Web Update 744**. Web Updates **745 and 746 are superseded and must not be treated as active or approved**; their commits remain in Git history for audit/recovery and are not part of the live update feed.
+- **Historical state at the time of this rollback only:** the then-existing PDF experiment labeled Web 745 and its CSS correction labeled Web 746 were withdrawn from the live update feed. They were not approved releases. This statement does **not** refer to the later, separately published Diary PIN button Web 745 now approved in the entry at the top of this Register.
 - Restored the exact Web 744 `web-source/index.html` and `diary-web/index.html` from the verified Web 744 commit. Both use Git blob SHA `01ef2f73e8e1ba6ec34f7293f8af85f21d6ad5d0` and are byte-identical. The recorded Web 744 SHA-256 is `427c3593a492b133f8bd7ee41432d483096aebcc65696272ddeb43eb48677010`.
 - Restored `latest.json` to advertise **webVersion 744** and the matching Web 744 SHA-256. Native app identity and APK metadata are unchanged: My Diary `com.personal.diaryapp`, version `1.0.235`, versionCode `234`, APK SHA-256 `378a587a8c054116cc5d1f01aafb17ac4bb752acf6031e9fb33d44b7f983d953`.
 - Safety backup branch `backup/pre-rollback-web744-2026-12-19` preserves the complete pre-rollback Main head `d4299b93e6a3ea39fc5275fb7ac4507d8bccbb47` (including Web 745/746 files and records). No history was force-deleted. No APK build, signing, or native changes.
