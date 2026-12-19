@@ -3800,7 +3800,7 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
         try{
          var dataUrl=String(reader.result||''),comma=dataUrl.indexOf(','),base64=comma>=0?dataUrl.slice(comma+1):'';
          if(!base64)throw new Error('Empty file');
-         var shareName=String(record.fileName||((record.title|| (kind==='memories'?'memory':'document'))+(String(record.fileType||'').toLowerCase().indexOf('image/')===0?'.jpg':'')));
+         var shareName=String(record.fileName||record.title||(kind==='memories'?'memory':'document'));
          var shareType=String(record.fileType||'application/octet-stream');
          var opened=bridge.shareFile(base64,shareName,shareType);
          meFeatureStatus.textContent=opened?'Share menu khul raha hai.':'File share nahi ho saki.';
