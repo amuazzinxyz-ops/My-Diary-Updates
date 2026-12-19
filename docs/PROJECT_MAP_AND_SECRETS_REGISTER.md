@@ -1,3 +1,16 @@
+# My Diary — APK 1.0.235 / Web Update 741 — Check for Update PASS / Phone Test PASS — 2026-12-19
+
+- User explicitly confirmed on 2026-12-19: **APK 1.0.234 se APK 1.0.235 update PASS**, the phone's **Check for Update** delivered **APK 1.0.235** and **Web Update 741**, and **Phone Test PASS**. This records the user's device confirmation; it is not represented as an independently witnessed phone session.
+- Approved Android release: **My Diary 1.0.235 / versionCode 234**, package `com.personal.diaryapp`. Previous installed APK: **1.0.234 / versionCode 233**. Release APK SHA-256: `378a587a8c054116cc5d1f01aafb17ac4bb752acf6031e9fb33d44b7f983d953`. APK URL: https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/My-Diary.apk
+- APK release workflow **#695 / run ID `50431992196`** completed SUCCESS; signed release artifact was verified. The APK bundles Web Update **740** at build time.
+- The separately delivered live web update is **Web 741**, SHA-256 `5a621953ca7ac1c584cd0b95c3f7989da5d20ecf35aadc448e4fa0796f0092bd`. The Web 741 correction places the file actions in two rows: **Open | Share | Download**, then **Edit | Favourite | Delete**, in both My Memories and My Documents. The Share handler/native bridge remains unchanged. Source and mirror were verified identical; publisher workflow run `50433395902` completed successfully.
+- The live Main `latest.json` was re-read before this Register update and advertises `versionName: 1.0.235`, `versionCode: 234`, `webVersion: 741`, package `com.personal.diaryapp`, APK SHA-256 above, and Web 741 SHA-256 above.
+- **APK update: PASS (user-confirmed). Check for Update / Web 741: PASS (user-confirmed). Phone Test: PASS (user-confirmed).** This Register entry records the user's confirmation; no further phone test is claimed.
+- Register-only documentation update. No application source, APK, web bundle, notes, photos, PINs, saved data, or MUAZZIN project changed in this step. My Diary only.
+- Safety backup branch for this Register update: `backup/pre-web741-apk1235-phone-pass-register-2026-12-19`, created from pre-edit Main commit `4c5fe2e0e54fb2f4bca87279e15a1c9ce4c6bfdb`. Pre-edit Register blob SHA: `c7141d9a9c14428bc559704833e92acbd11de55b`.
+
+---
+
 # My Diary — APK 1.0.234 / Web Update 739 — Check for Update PASS / Phone Test PASS — 2026-12-18
 
 - User explicitly confirmed on 2026-12-18: **Check for Update PASS**; the phone found both **APK 1.0.234** and **Web Update 739**, installed the update successfully; **Phone Test PASS**. The user also confirmed APK **1.0.234 updated over APK 1.0.233**. This records the user's device confirmation, not an independently witnessed phone session.
