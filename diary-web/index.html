@@ -7031,7 +7031,7 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
 #diaryMeFeatureModal .diary-me-feature-file-actions{
   display:grid!important;
   grid-template-columns:repeat(3,minmax(0,1fr))!important;
-  grid-template-areas:"file-open . file-download" "file-edit file-favourite file-delete"!important;
+  grid-template-areas:"file-open file-share file-download" "file-edit file-favourite file-delete"!important;
   align-items:center!important;
   justify-items:center!important;
   justify-content:stretch!important;
@@ -7042,12 +7042,15 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
   box-sizing:border-box!important;
 }
 #diaryMeFeatureModal .diary-me-feature-file-actions>.diary-file-open-action{grid-area:file-open!important}
+#diaryMeFeatureModal .diary-me-feature-file-actions>.diary-file-share-action{grid-area:file-share!important}
+
 #diaryMeFeatureModal .diary-me-feature-file-actions>.diary-file-download-action{grid-area:file-download!important}
 #diaryMeFeatureModal .diary-me-feature-file-actions>.diary-me-feature-memory-favourite{grid-area:file-favourite!important}
 #diaryMeFeatureModal .diary-me-feature-file-actions>.diary-me-feature-delete{grid-area:file-delete!important}
-#diaryMeFeatureModal .diary-me-feature-file-actions>.diary-me-feature-edit:not(.diary-file-open-action):not(.diary-file-download-action):not(.diary-me-feature-memory-favourite){grid-area:file-edit!important}
-/* Only Open and Download receive the old record-action dimensions; other three buttons are not restyled. */
+#diaryMeFeatureModal .diary-me-feature-file-actions>.diary-me-feature-edit:not(.diary-file-open-action):not(.diary-file-share-action):not(.diary-file-download-action):not(.diary-me-feature-memory-favourite){grid-area:file-edit!important}
+/* Open, Share and Download occupy one row; Edit, Favourite and Delete stay on the next row. */
 #diaryMeFeatureModal .diary-me-feature-file-actions>.diary-file-open-action,
+#diaryMeFeatureModal .diary-me-feature-file-actions>.diary-file-share-action,
 #diaryMeFeatureModal .diary-me-feature-file-actions>.diary-file-download-action{
   display:inline-flex!important;
   align-items:center!important;
