@@ -338,6 +338,76 @@ native = r"""
                 false
             }
         }
+        @JavascriptInterface fun shareFile(base64: String, fileName: String, mimeType: String): Boolean {
+            if (base64.isBlank()) return false
+            return try {
+                val bytes = android.util.Base64.decode(base64, android.util.Base64.DEFAULT)
+                if (bytes.isEmpty() || bytes.size > 20 * 1024 * 1024) throw Exception("Invalid share file size")
+                val safeName = fileName.substringAfterLast('/').substringAfterLast('\\\\')
+                    .replace(Regex("[^A-Za-z0-9._ -]"), "_").take(120).ifBlank { "My-File" }
+                val folder = File(cacheDir, "diary-share")
+                if (!folder.exists() && !folder.mkdirs()) throw java.io.IOException("Cannot create share cache")
+                val sharedFile = File(folder, "share-" + System.currentTimeMillis() + "-" + safeName)
+                sharedFile.writeBytes(bytes)
+                val extensionType = android.webkit.MimeTypeMap.getSingleton()
+                    .getMimeTypeFromExtension(safeName.substringAfterLast('.', "").lowercase())
+                val resolvedType = extensionType
+                    ?: mimeType.takeIf { it.isNotBlank() && it != "application/octet-stream" }
+                    ?: "*/*"
+                val contentUri = androidx.core.content.FileProvider.getUriForFile(
+                    this@MainActivity, "$packageName.fileprovider", sharedFile
+                )
+                val readGrant = Intent.FLAG_GRANT_READ_URI_PERMISSION
+                val grantClip = android.content.ClipData.newUri(contentResolver, safeName, contentUri)
+                val send = Intent(Intent.ACTION_SEND).apply {
+                    type = resolvedType
+                    putExtra(Intent.EXTRA_STREAM, contentUri)
+                    putExtra(Intent.EXTRA_SUBJECT, safeName)
+                    clipData = grantClip
+                    addFlags(readGrant)
+                }
+                val chooser = Intent.createChooser(send, "Share file").apply {
+                    clipData = grantClip
+                    addFlags(readGrant)
+                }
+                runOnUiThread {
+                    try {
+                        startActivity(chooser)
+                    } catch (error: Exception) {
+                        android.util.Log.e("MyDiaryShare", "Unable to open file share chooser", error)
+                        Toast.makeText(this@MainActivity, "File share nahi ho saki.", Toast.LENGTH_LONG).show()
+                    }
+                }
+                true
+            } catch (error: Exception) {
+                android.util.Log.e("MyDiaryShare", "Saved file share failed", error)
+                runOnUiThread { Toast.makeText(this@MainActivity, "File share nahi ho saki.", Toast.LENGTH_LONG).show() }
+                false
+            }
+        }
+        @JavascriptInterface fun printReport(): Boolean {
+            return try {
+                runOnUiThread {
+                    try {
+                        val printManager = getSystemService(Context.PRINT_SERVICE) as android.print.PrintManager
+                        val adapter = webView.createPrintDocumentAdapter("My Kharcha Report")
+                        val attributes = android.print.PrintAttributes.Builder()
+                            .setMediaSize(android.print.PrintAttributes.MediaSize.ISO_A4)
+                            .setResolution(android.print.PrintAttributes.Resolution("mydiary", "My Diary", 300, 300))
+                            .setMinMargins(android.print.PrintAttributes.Margins.NO_MARGINS)
+                            .build()
+                        printManager.print("My Kharcha Report", adapter, attributes)
+                    } catch (error: Exception) {
+                        android.util.Log.e("MyDiaryKharchaPDF", "Native PDF save dialog failed", error)
+                        Toast.makeText(this@MainActivity, "PDF Save window nahi khul saka.", Toast.LENGTH_LONG).show()
+                    }
+                }
+                true
+            } catch (error: Exception) {
+                android.util.Log.e("MyDiaryKharchaPDF", "Unable to start native PDF save", error)
+                false
+            }
+        }
         private fun currentVersion(): Int {
             val info=packageManager.getPackageInfo(packageName,0)
             @Suppress("DEPRECATION")
