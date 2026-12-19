@@ -10,5 +10,5 @@
   "webVersion": 746,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "50dd9a832ff14769750dca2eec8476b6ffc6b16bb5a9b3aceff2cfdd7fd2d61d",
-  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
+  "webReleaseNotes": "My Diary Web Update 746: Corrects the extra closing brace in the My Kharcha PDF print CSS added in Web 745. PDF styling rules remain scoped to print; no app logic or native APK changes."
 }
