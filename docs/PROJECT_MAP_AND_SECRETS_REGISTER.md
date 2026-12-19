@@ -1,3 +1,18 @@
+# My Diary — My Kharcha PDF All Text 16px + Bold — Web Update 744 — Check for Update PASS / Phone Test PASS — 2026-12-19
+
+- User explicitly confirmed **Check for Update: PASS** and **Phone Test: PASS** for Web Update **744** on 2026-12-19. This records the user's device confirmation; it is not represented as an independently witnessed phone session.
+- Requested formatting: all text in the **My Kharcha PDF report** is now **16px and bold**. Text that was already bold (including headings, column headings, totals, and important amounts) was left with its existing bold styling; the remaining normal report text was also made bold. The change is scoped to the My Kharcha report preview/print/PDF styles.
+- Feature PR **#1010** merged as `423efb1459465234fdb2f8fcbaf0fd9d390d1026`. Only `web-source/index.html` changed in the feature PR; no unrelated application files were changed.
+- Safety backup branch: `backup/pre-kharcha-pdf-all16-bold-web743-2026-12-19` preserves the pre-edit Web 743 source/mirror. Its source and mirror were verified against the original Web 743 blob SHA `5420368fcceb9d75b79dbd2424683b97cf02ef30`.
+- Web-only publisher workflow **#1150 / run ID `50456227127`** completed **SUCCESS**. Live Main `latest.json` advertises **webVersion: 744** and Web SHA-256 `427c3593a492b133f8bd7ee41432d483096aebcc65696272ddeb43eb48677010`.
+- Main `web-source/index.html` and `diary-web/index.html` are byte-identical at Git blob SHA `01ef2f73e8e1ba6ec34f7293f8af85f21d6ad5d0`. The live manifest, source/mirror equality, and successful publisher job were verified after publication.
+- APK remains My Diary **1.0.235 / versionCode 234**, package `com.personal.diaryapp`, APK SHA-256 `378a587a8c054116cc5d1f01aafb17ac4bb752acf6031e9fb33d44b7f983d953`. **No APK build, native Android change, signing, or APK publication** was performed.
+- **Publication: PASS. Check for Update: PASS (user-confirmed 2026-12-19). Phone Test: PASS (user-confirmed 2026-12-19).** This entry records the user's explicit phone confirmation.
+- Register-only documentation update. Safety backup branch for this Register edit: `backup/pre-web744-phone-pass-register-2026-12-19`, created from Main before the edit. Pre-edit Register blob SHA: `393b67d2b169660fe2558a5812fdf8a7ece6ae79`.
+- My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — My Kharcha PDF Save — User Phone Test PASS — 2026-12-19
 
 - User re-tested **My Kharcha PDF Save** on the phone after the Web 741 rollback and explicitly reported that it now saves correctly; the earlier **0 B** result seen in the morning is no longer occurring in the user's latest test.
