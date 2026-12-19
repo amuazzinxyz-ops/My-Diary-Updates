@@ -7,8 +7,8 @@
   "sha256": "378a587a8c054116cc5d1f01aafb17ac4bb752acf6031e9fb33d44b7f983d953",
   "releaseNotes": "My Diary 1.0.235: update over My Diary 1.0.234 / Web Update 739, bundling Web Update 740. Adds per-file Share for My Memories and My Documents and native My Kharcha PDF Save as PDF. Preserves the existing native Smart Reminder schedules, widgets, app package identity, signing certificate, PINs, notes, photos, JSON backups, and saved data.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 744,
+  "webVersion": 745,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "ffd44bc6e9709c48ce995b52f1ff4e10e928bb19df6211519d7bcc908c965308",
-  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
+  "webReleaseNotes": "My Diary Web Update 745: My Kharcha PDF print layout now more closely matches the on-screen report popup, with a lavender/cream report card, rounded border, soft shadow, purple heading, tinted table headings, and 16px bold text. No APK build or native changes."
 }
