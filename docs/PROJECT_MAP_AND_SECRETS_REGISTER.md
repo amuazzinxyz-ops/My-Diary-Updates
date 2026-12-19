@@ -1,10 +1,10 @@
-# My Diary — APK 1.0.236 Published with Approved Web Update 745 — Build PASS / Phone Test Pending — 2026-12-19
+# My Diary — APK 1.0.236 / Web Update 745 — Check for Update PASS / Phone Test PASS — 2026-12-19
 
 - Signed APK **My Diary 1.0.236 / versionCode 235**, package `com.personal.diaryapp`, was built and published successfully by GitHub Actions run **50481805114**. All workflow jobs/steps completed with **success**.
 - The APK includes the exact approved live **Web Update 745** bundle. Build guard checked Web SHA-256 `6627aa18137665324077e7eec54621b43a91366bba07affc38fee9064a4aeba0` and the Diary PIN Tala 14.33px CSS rule.
 - Live Main `latest.json` now advertises APK version 1.0.236 / code 235 and Web 745. APK SHA-256: `33aca942b6de699ba17f68f4b230c3b006dc0429468cad2165a0b902aa168ef9`.
 - Signed APK artifact `My-Diary-1.0.236-signed-APK` was downloaded and its contained APK SHA-256 independently recomputed; it matches `latest.json`. GitHub artifact ZIP SHA-256: `737d94bdb5b9d0fa13c0427d1a73c01cf326b4fbaaf59f81c9e17445c92b635c`.
-- Web 745 and APK 1.0.236 publication/build verification: **PASS**. **Phone installation / Check for Update / Phone Test remain pending user confirmation**; do not record those as PASS until the user tests on the phone.
+- Web 745 and APK 1.0.236 publication/build verification: **PASS**. User-side update and phone testing: **PASS (user-confirmed 2026-12-19)**. **Phone installation / Check for Update / Phone Test remain pending user confirmation**; do not record those as PASS until the user tests on the phone.
 - No web source edits were made for this APK bundling. Main web source and mirror remain the already-approved Web 745 content. Native version bump only as required for this APK release.
 - Safety backup branch before this Register-only update: `backup/pre-apk-1.0.236-register-2026-12-19`, based on Main commit `5694ed9b45cacfa7e0328cb5a71b4d2cfd4cb7cb`.
 - My Diary only; MUAZZIN untouched.
