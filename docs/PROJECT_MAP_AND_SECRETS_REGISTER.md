@@ -1,3 +1,17 @@
+# My Diary — Restore Web Update 741 / Roll Back Web 742 — Check for Update PASS / Phone Test PASS — 2026-12-19
+
+- User explicitly confirmed on 2026-12-19: **Check for Update PASS** and **Phone Test PASS** after restoring Web Update **741**. This records the user's device confirmation; it is not represented as an independently witnessed phone session.
+- User requested a direct rollback from Web 742 to Web 741 because the My Kharcha PDF still saved as a 0 B file. Web 742's web-only Save PDF loading guard did not resolve the user's reported issue.
+- Restored the exact pre-Web742 Web 741 HTML snapshot in both `web-source/index.html` and `diary-web/index.html`. Both paths have Git blob SHA `9f1f1525664b89703506647e8ab0e3e59df2e604`; they are byte-identical.
+- Live Main `latest.json` was re-read and verified: `webVersion: 741`, Web 741 SHA-256 `5a621953ca7ac1c584cd0b95c3f7989da5d20ecf35aadc448e4fa0796f0092bd`.
+- Rollback commit: `1a8e0ae90edf291567fa112eaf6afcc2ebdcdd10`. Web-only publisher workflow **#1146 / run ID `50436508478`** completed **SUCCESS**. Web742 is removed from the active update feed; its commit remains in Git history for audit and recovery, not destructively deleted.
+- Android APK remains **My Diary 1.0.235 / versionCode 234**, package `com.personal.diaryapp`, SHA-256 `378a587a8c054116cc5d1f01aafb17ac4bb752acf6031e9fb33d44b7f983d953`. The APK and its URL are unchanged. **No APK build, native Android change, signing, or APK publication** was performed during this rollback.
+- **Rollback publication: PASS. Source/mirror identity: PASS. Check for Update: PASS (user-confirmed 2026-12-19). Phone Test: PASS (user-confirmed 2026-12-19).** The PDF 0 B issue remains unresolved and is deferred for later investigation; no claim is made that the PDF problem is fixed.
+- Safety backup branch for this Register update: `backup/pre-web741-rollback-phone-pass-register-2026-12-19`. Pre-edit Register blob SHA: `dab8d09e829229ba2e64ddbf35af11d6e31395c9`.
+- Register-only documentation update. My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — APK 1.0.235 / Web Update 741 — Check for Update PASS / Phone Test PASS — 2026-12-19
 
 - User explicitly confirmed on 2026-12-19: **APK 1.0.234 se APK 1.0.235 update PASS**, the phone's **Check for Update** delivered **APK 1.0.235** and **Web Update 741**, and **Phone Test PASS**. This records the user's device confirmation; it is not represented as an independently witnessed phone session.
