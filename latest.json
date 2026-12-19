@@ -7,8 +7,8 @@
   "sha256": "33aca942b6de699ba17f68f4b230c3b006dc0429468cad2165a0b902aa168ef9",
   "releaseNotes": "My Diary 1.0.236: update over My Diary 1.0.235, bundling the complete approved Web Update 745 bundle, including Diary PIN Tala button text size 14.33px. Preserves the existing native Smart Reminder schedules, widgets, app package identity, signing certificate, PINs, notes, photos, JSON backups, and saved data.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 747,
+  "webVersion": 748,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "2c5837fe67ac4407d1022a6f30f310e74ec04209371dd33516a225ccde8683ed",
-  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
+  "webReleaseNotes": "My Diary web-only update: dark purple border for the Language Select Kare card in the Me panel. Existing white background, label text, dropdown, layout, and behavior preserved."
 }
