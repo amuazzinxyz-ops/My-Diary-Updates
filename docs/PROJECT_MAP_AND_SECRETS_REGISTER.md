@@ -1,3 +1,14 @@
+# My Diary — Restore Web Update 744 as Active Version — 2026-12-19
+
+- User approved returning directly to the last confirmed phone-tested web release, **Web Update 744**. Web Updates **745 and 746 are superseded and must not be treated as active or approved**; their commits remain in Git history for audit/recovery and are not part of the live update feed.
+- Restored the exact Web 744 `web-source/index.html` and `diary-web/index.html` from the verified Web 744 commit. Both use Git blob SHA `01ef2f73e8e1ba6ec34f7293f8af85f21d6ad5d0` and are byte-identical. The recorded Web 744 SHA-256 is `427c3593a492b133f8bd7ee41432d483096aebcc65696272ddeb43eb48677010`.
+- Restored `latest.json` to advertise **webVersion 744** and the matching Web 744 SHA-256. Native app identity and APK metadata are unchanged: My Diary `com.personal.diaryapp`, version `1.0.235`, versionCode `234`, APK SHA-256 `378a587a8c054116cc5d1f01aafb17ac4bb752acf6031e9fb33d44b7f983d953`.
+- Safety backup branch `backup/pre-rollback-web744-2026-12-19` preserves the complete pre-rollback Main head `d4299b93e6a3ea39fc5275fb7ac4507d8bccbb47` (including Web 745/746 files and records). No history was force-deleted. No APK build, signing, or native changes.
+- This rollback restores the update feed and web files only. User must run **Check for Update** and phone-test Web 744 again; no new phone PASS is claimed by this entry.
+- My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — My Kharcha PDF All Text 16px + Bold — Web Update 744 — Check for Update PASS / Phone Test PASS — 2026-12-19
 
 - User explicitly confirmed **Check for Update: PASS** and **Phone Test: PASS** for Web Update **744** on 2026-12-19. This records the user's device confirmation; it is not represented as an independently witnessed phone session.
