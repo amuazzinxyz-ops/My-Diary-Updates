@@ -1,3 +1,13 @@
+# My Diary — My Kharcha PDF Save — User Phone Test PASS — 2026-12-19
+
+- User re-tested **My Kharcha PDF Save** on the phone after the Web 741 rollback and explicitly reported that it now saves correctly; the earlier **0 B** result seen in the morning is no longer occurring in the user's latest test.
+- Record this as **PDF Save: PASS (user-confirmed 2026-12-19)**. This is the user's reported phone result, not an independently witnessed test. No new source change, APK build, or publication was performed for this confirmation.
+- The preceding Web 741 rollback entry's note that the 0 B issue remained unresolved is superseded by this later user-confirmed successful save test. Web 741 remains the active web version; APK 1.0.235 remains unchanged.
+- Register-only documentation update. My Diary only; MUAZZIN untouched.
+- Safety backup branch: `backup/pre-kharcha-pdf-save-pass-register-2026-12-19`, created from Main before this Register edit. Pre-edit Register blob SHA: `133a2c769c9969b47e6077c138aec4f05a103c7f`.
+
+---
+
 # My Diary — Restore Web Update 741 / Roll Back Web 742 — Check for Update PASS / Phone Test PASS — 2026-12-19
 
 - User explicitly confirmed on 2026-12-19: **Check for Update PASS** and **Phone Test PASS** after restoring Web Update **741**. This records the user's device confirmation; it is not represented as an independently witnessed phone session.
