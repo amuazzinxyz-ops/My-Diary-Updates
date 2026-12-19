@@ -48,7 +48,9 @@ jobs:
           # triggers this publisher again.
           if "ringDurationSeconds" in text or "ringVolumePercent" in text or "snoozeInterval:" in text or "saveMemoryImage" in text or "authenticateFingerprint" in text or "canUseFingerprint" in text or "scheduleReminderCustom" in text or "saveHomeWidgetSettings" in text or "requestHomeWidgetPin" in text or "showSmartSearch" in text or "showQuickNote" in text or "shareFile" in text or "printReport" in text:
               app_version = (int(meta.get("versionCode", 0)), meta.get("versionName"))
-              if "showSmartSearch" in text or "showQuickNote" in text:
+              if "shareFile" in text or "printReport" in text:
+                  required_native = (234, "1.0.235")
+              elif "showSmartSearch" in text or "showQuickNote" in text:
                   required_native = (206, "1.0.207")
               elif "saveHomeWidgetSettings" in text or "requestHomeWidgetPin" in text:
                   required_native = (194, "1.0.195")
@@ -56,8 +58,6 @@ jobs:
                   required_native = (193, "1.0.194")
               elif "authenticateFingerprint" in text or "canUseFingerprint" in text:
                   required_native = (175, "1.0.176")
-              elif "shareFile" in text or "printReport" in text:
-                  required_native = (234, "1.0.235")
               elif "saveMemoryImage" in text:
                   required_native = (161, "1.0.162")
               else:
