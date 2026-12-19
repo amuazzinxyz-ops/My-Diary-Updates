@@ -3605,6 +3605,7 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
    var actions=mfEl('div',{class:'kharcha-report-actions'});
    var copy=mfEl('button',{type:'button'},'📋 Copy Report');
    var save=mfEl('button',{type:'button'},'📄 Save PDF');
+   save.disabled=true;
    actions.append(copy,save);card.appendChild(actions);
    var status=mfEl('p',{class:'kharcha-report-status'},'Report load ho rahi hai…');card.appendChild(status);
    var totalsNode=mfEl('div',{});card.appendChild(totalsNode);
@@ -3648,7 +3649,8 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
     }
     copyText=lines.join('\\n');
     totalsNode.innerHTML=totals;tableWrap.innerHTML=rows;status.textContent=records.length?'':'Abhi koi record nahi hai.';
-   }).catch(function(){status.textContent=mf('failed');});
+    save.disabled=records.length===0;
+   }).catch(function(){save.disabled=true;status.textContent=mf('failed');});
   }
   function clearMeFeatureUrls(){meFeatureObjectUrls.forEach(function(u){URL.revokeObjectURL(u);});meFeatureObjectUrls=[];}
   function applyMeFeatureSearch(kind){
