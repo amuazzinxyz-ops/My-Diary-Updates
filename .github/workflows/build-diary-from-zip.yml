@@ -586,6 +586,9 @@ jobs:
       - name: Validate Diary identity script
         run: python3 -m py_compile scripts/apply_diary_identity.py
 
+      - name: Validate native Android bridge patch script
+        run: python3 -m py_compile scripts/add_diary_app_actions.py
+
       - name: Apply independent Diary Android identity
         run: python3 scripts/apply_diary_identity.py
 
