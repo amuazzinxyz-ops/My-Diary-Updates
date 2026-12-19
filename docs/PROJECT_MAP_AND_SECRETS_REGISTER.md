@@ -1,3 +1,17 @@
+# My Diary — Restore Web Update 750 / Roll Back Web 751 — Check for Update PASS / Phone Test PASS — 2026-12-20
+
+- User explicitly confirmed on 2026-12-20: **Check for Update: PASS** and **Phone Test: PASS** after the direct rollback to **Web Update 750**. This records the user's phone confirmation; it is not represented as an independently witnessed phone session.
+- User requested the exact Web 750 bundle be restored and Web 751 removed from the active update channel because the Web 751 language-selector background did not match the requested/original appearance.
+- Restored exact Web 750 snapshots in `web-source/index.html` and `diary-web/index.html`; both are byte-identical at Git blob SHA `7fef120d76e444d25e4a0db64456257ddf7bfd37`.
+- Main `latest.json` was re-read and verified to advertise **webVersion: 750** and Web SHA-256 `2db843b647c82d49cf4d4379ba4bd5ed13ebc7e27d395f7a9bfb615d7d1a74e0`. The restored Web 750 content includes the original Language Select Kare card/dropdown styling; no further source change was made during this PASS/register step.
+- Rollback PR **#1021** merged as `dee10bd3e67c2889864692eab789e56f235c5fce`. Web 751 is removed from the active update channel; its Git history remains available for audit/recovery and was not destructively deleted.
+- APK remains My Diary **1.0.236 / versionCode 235**, package `com.personal.diaryapp`, APK SHA-256 `33aca942b6de699ba17f68f4b230c3b006dc0429468cad2165a0b902aa168ef9`. **No APK build, native Android change, signing, or APK publication** was performed.
+- **Rollback/source-mirror verification: PASS. Check for Update: PASS (user-confirmed 2026-12-20). Phone Test: PASS (user-confirmed 2026-12-20).** No additional phone test is claimed beyond the user's confirmation.
+- Safety backup branch before this Register-only update: `backup/pre-web750-rollback-phone-pass-register-2026-12-20`. This step changes only the Master Register; web source, mirror, `latest.json`, APK, and user data are untouched.
+- My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — Me Panel Language Label — Web Update 747 — Check for Update PASS / Phone Test PASS — 2026-12-19
 
 - User explicitly confirmed **Check for Update: PASS** and **Phone Test: PASS** for Web Update **747** on 2026-12-19. This records the user's phone confirmation; it is not represented as an independently witnessed session.
