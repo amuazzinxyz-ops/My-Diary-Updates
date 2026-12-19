@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 740,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "103d97b41cc3060cb8e54fd9484705d42be8b86ce98f0113fdd3928a10e43d20",
+  "webSha256": "6247405f753812ced3765352cd21aa1cfb4e859717f09c65b8dd370a62dfd776",
   "webReleaseNotes": "My Diary Web Update 740: per-file Share buttons in My Memories and My Documents, plus native My Kharcha PDF saving. Requires the matching signed My Diary 1.0.235 APK."
 }
