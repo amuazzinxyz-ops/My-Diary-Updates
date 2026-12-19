@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 749,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "18937dfa128dfc86aa036b38486dffe4130057967a742bb53d7cdfb32ca1d482",
+  "webSha256": "2db843b647c82d49cf4d4379ba4bd5ed13ebc7e27d395f7a9bfb615d7d1a74e0",
   "webReleaseNotes": "My Diary web-only update: corrected the final duplicate CSS rule for the Language Select Kare card so its border is dark purple. Existing white background, label text, dropdown, layout, and behavior are unchanged."
 }
