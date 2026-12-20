@@ -1,4 +1,4 @@
-# Approved release build: publish signed Diary 1.0.237/236 with approved My Diary Web Update 754 and 12 widget shortcuts.
+# Approved release build: publish signed Diary 1.0.238/237 with approved My Diary Web Update 754 and scrollable 12-shortcut widget.
 name: Build Diary APK from uploaded project ZIP
 
 on:
@@ -122,15 +122,15 @@ jobs:
               raise SystemExit("BLOCKED: web-source and diary-web mirror are not byte-identical")
           actual=hashlib.sha256(source.read_bytes()).hexdigest()
           approved_web_sha="930254372976fc19b0cbfc25e416bca2c9cc609d62e28d8485286fe47e3140b6"
-          if int(meta.get("versionCode",0)) != 235 or meta.get("versionName") != "1.0.236":
-              raise SystemExit("BLOCKED: APK build must start from installed My Diary 1.0.236/235")
+          if int(meta.get("versionCode",0)) != 236 or meta.get("versionName") != "1.0.237":
+              raise SystemExit("BLOCKED: APK build must start from installed My Diary 1.0.237/236")
           if int(meta.get("webVersion",0)) != 754 or meta.get("webSha256","").lower() != approved_web_sha:
               raise SystemExit("BLOCKED: live approved Web Update 754 baseline changed; stop and re-verify before building")
           if actual != approved_web_sha:
               raise SystemExit("BLOCKED: source HTML SHA-256 does not match the approved live Web Update 754")
           meta["webVersion"]=754
           meta["webSha256"]=actual
-          meta["webReleaseNotes"]="My Diary Web Update 754: all approved Web updates through 754, including removal of the PIN disclaimer paragraph. Bundled in signed My Diary 1.0.237 APK."
+          meta["webReleaseNotes"]="My Diary Web Update 754: all approved Web updates through 754, including removal of the PIN disclaimer paragraph. Bundled in signed My Diary 1.0.238 APK."
           Path("latest.json").write_text(json.dumps(meta,indent=2)+"\n",encoding="utf-8")
           if int(meta.get("webVersion", 0)) != 754:
               raise SystemExit("BLOCKED: APK must include the exact approved Web Update 754 feature set")
@@ -630,7 +630,7 @@ jobs:
       - name: Apply independent Diary Android identity
         run: python3 scripts/apply_diary_identity.py
 
-      - name: Set approved next Diary release version 1.0.237 (versionCode 236)
+      - name: Set approved next Diary release version 1.0.238 (versionCode 237)
         working-directory: diary-project
         run: |
           python3 - <<'PY'
@@ -638,12 +638,12 @@ jobs:
           from pathlib import Path
           p = Path("app/build.gradle.kts")
           s = p.read_text(encoding="utf-8")
-          s, code_count = re.subn(r'versionCode\s*=\s*\d+', 'versionCode = 236', s, count=1)
-          s, name_count = re.subn(r'versionName\s*=\s*"[^"]+"', 'versionName = "1.0.237"', s, count=1)
+          s, code_count = re.subn(r'versionCode\s*=\s*\d+', 'versionCode = 237', s, count=1)
+          s, name_count = re.subn(r'versionName\s*=\s*"[^"]+"', 'versionName = "1.0.238"', s, count=1)
           if code_count != 1 or name_count != 1:
               raise SystemExit("Could not safely set exactly one Android versionCode/versionName")
           p.write_text(s, encoding="utf-8")
-          print("Set Diary release versionName=1.0.237, versionCode=236")
+          print("Set Diary release versionName=1.0.238, versionCode=237")
           PY
 
       - name: Fail closed unless source version matches the approved next Diary release
@@ -665,14 +665,36 @@ jobs:
           name = one(r'versionName\s*=\s*"([^"]+)"', "versionName")
           if package != "com.personal.diaryapp" or meta.get("packageName") != package:
               raise SystemExit("BLOCKED: APK package and update metadata do not match")
-          if code != 236 or name != "1.0.237":
-              raise SystemExit(f"BLOCKED: expected approved APK version 1.0.237/236, found {name}/{code}")
+          if code != 237 or name != "1.0.238":
+              raise SystemExit(f"BLOCKED: expected approved APK version 1.0.238/237, found {name}/{code}")
           feed_version = (int(meta.get("versionCode", 0)), meta.get("versionName"))
-          if feed_version != (235, "1.0.236") or int(meta.get("webVersion", 0)) != 754:
-              raise SystemExit(f"BLOCKED: build workspace must retain installed My Diary 1.0.236/235 with approved Web Update 754: {feed_version}")
+          if feed_version != (236, "1.0.237") or int(meta.get("webVersion", 0)) != 754:
+              raise SystemExit(f"BLOCKED: build workspace must retain installed My Diary 1.0.237/236 with approved Web Update 754: {feed_version}")
           print(f"PASS: package={package}, release={name}/{code}; feed state is approved: {feed_version}")
           PY
 
+      - name: Apply scrollable Android Home Screen Widget
+        run: |
+          python3 -m py_compile scripts/add_diary_home_widget_scroll.py
+          python3 scripts/add_diary_home_widget_scroll.py
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          p=Path("diary-project/app/src/main/java/com/muazzin/diary/DiaryHomeWidgetProvider.kt").read_text(encoding="utf-8")
+          layout=Path("diary-project/app/src/main/res/layout/diary_home_widget.xml").read_text(encoding="utf-8")
+          row=Path("diary-project/app/src/main/res/layout/diary_home_widget_row.xml").read_text(encoding="utf-8")
+          manifest=ET.parse("diary-project/app/src/main/AndroidManifest.xml").getroot()
+          ns="{http://schemas.android.com/apk/res/android}"
+          app=manifest.find("application")
+          service=[x for x in app.findall("service") if x.get(ns+"name")==".DiaryHomeWidgetService"]
+          if "setRemoteAdapter(R.id.widgetShortcutList" not in p or "setPendingIntentTemplate(R.id.widgetShortcutList" not in p or "setOnClickFillInIntent" not in p:
+              raise SystemExit("BLOCKED: scrollable RemoteViews list or row click template missing")
+          if 'android:id="@+id/widgetShortcutList"' not in layout or 'android:layout_weight="1"' not in layout or 'android:id="@+id/widgetShortcutRow"' not in row:
+              raise SystemExit("BLOCKED: widget scroll viewport or reusable shortcut row missing")
+          if len(service)!=1 or service[0].get(ns+"permission")!="android.permission.BIND_REMOTEVIEWS":
+              raise SystemExit("BLOCKED: RemoteViewsService is not registered with the required bind permission")
+          print("PASS: native widget uses a scrollable ListView with all 12 selectable targets and template-routed taps.")
+          PY
       - name: Align Java and Kotlin JVM targets
         working-directory: diary-project
         run: |
@@ -794,7 +816,7 @@ jobs:
           echo "Release APK certificate matches the previously supplied SHA-256 fingerprint."
           rm -f app/diary-release.jks
 
-      - name: Publish verified Diary update 1.0.237 after release verification PASS
+      - name: Publish verified Diary update 1.0.238 after release verification PASS
         if: env.DIARY_RELEASE_READY == 'true'
         shell: bash
         run: |
@@ -803,7 +825,7 @@ jobs:
           test -s "$APK"
           SHA256="$(sha256sum "$APK" | awk '{print $1}')"
           cp "$APK" /tmp/My-Diary-verified.apk
-          printf '1.0.237\n236\n%s\n' "$SHA256" > /tmp/diary-release-version.txt
+          printf '1.0.238\n237\n%s\n' "$SHA256" > /tmp/diary-release-version.txt
           git fetch origin main
           git checkout -f -B diary-publish-main origin/main
           python3 - <<'PY'
@@ -811,8 +833,8 @@ jobs:
           from pathlib import Path
           meta = json.loads(Path("latest.json").read_text(encoding="utf-8"))
           feed_version = (int(meta.get("versionCode", 0)), meta.get("versionName"))
-          if meta.get("packageName") != "com.personal.diaryapp" or feed_version != (235, "1.0.236") or int(meta.get("webVersion", 0)) != 754:
-              raise SystemExit(f"BLOCKED: live main feed is not the installed My Diary 1.0.236/235 with approved Web Update 754 baseline: {feed_version}")
+          if meta.get("packageName") != "com.personal.diaryapp" or feed_version != (236, "1.0.237") or int(meta.get("webVersion", 0)) != 754:
+              raise SystemExit(f"BLOCKED: live main feed is not the installed My Diary 1.0.237/236 with approved Web Update 754 baseline: {feed_version}")
           lines = Path("/tmp/diary-release-version.txt").read_text(encoding="utf-8").splitlines()
           meta["appName"] = "My Diary"
           meta["packageName"] = "com.personal.diaryapp"
@@ -820,20 +842,20 @@ jobs:
           meta["versionCode"] = int(lines[1])
           meta["apkUrl"] = "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/My-Diary.apk"
           meta["sha256"] = lines[2]
-          meta["releaseNotes"] = "My Diary 1.0.237: update over My Diary 1.0.236, bundling the complete approved Web Update 754 bundle and adding App Share Karein and My Udhaar Hisaab to the Home Screen Widget (12 selectable shortcuts). Preserves the existing native Smart Reminder schedules, existing widget options, app package identity, signing certificate, PINs, notes, photos, JSON backups, and saved data."
+          meta["releaseNotes"] = "My Diary 1.0.238: scrollable 12-option Home Screen Widget; update over My Diary 1.0.237, bundling the complete approved Web Update 754 bundle and adding App Share Karein and My Udhaar Hisaab to the Home Screen Widget (12 selectable shortcuts). Preserves the existing native Smart Reminder schedules, existing widget options, app package identity, signing certificate, PINs, notes, photos, JSON backups, and saved data."
           meta["webVersion"] = 754
           meta["webUrl"] = "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html"
-          meta["webReleaseNotes"] = "My Diary Web Update 754: approved web bundle through removal of the PIN disclaimer paragraph, included in My Diary 1.0.237."
+          meta["webReleaseNotes"] = "My Diary Web Update 754: approved web bundle through removal of the PIN disclaimer paragraph, included in My Diary 1.0.238."
           meta["webSha256"] = hashlib.sha256(Path("web-source/index.html").read_bytes()).hexdigest()
           Path("latest.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           PY
           cp /tmp/My-Diary-verified.apk My-Diary.apk
-          cp /tmp/My-Diary-verified.apk My-Diary-1.0.237.apk
+          cp /tmp/My-Diary-verified.apk My-Diary-1.0.238.apk
           python3 -m json.tool latest.json >/dev/null
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add My-Diary.apk My-Diary-1.0.237.apk latest.json
-          git commit -m "Publish My Diary update 1.0.237"
+          git add My-Diary.apk My-Diary-1.0.238.apk latest.json
+          git commit -m "Publish My Diary update 1.0.238"
           git push origin HEAD:main
       - name: Upload unsigned Release APK for private owner-side signing
         if: env.DIARY_RELEASE_READY != 'true'
@@ -848,7 +870,7 @@ jobs:
         if: env.DIARY_RELEASE_READY == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: My-Diary-1.0.237-signed-APK
+          name: My-Diary-1.0.238-signed-APK
           path: diary-project/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 30
@@ -864,7 +886,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: My-Diary-1.0.237-debug-APK
+          name: My-Diary-1.0.238-debug-APK
           path: diary-project/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
