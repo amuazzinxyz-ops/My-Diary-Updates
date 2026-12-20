@@ -4119,3 +4119,12 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - Post-write Main verification confirms `latest.json` now points to APK 1.0.236 and Web 754. The APK file itself was not rebuilt or modified; no APK build, signing, or native Android change was performed. Web source and mirror were not changed.
 - **Manifest pointer restoration: PASS (GitHub read-back verified). Check for Update / Phone Test for this pointer restoration: not yet user-confirmed; do not record as PASS until the user tests.** The earlier user-confirmed Web 754 Check for Update and Phone Test PASS remains valid for Web 754.
 - My Diary only; MUAZZIN untouched.
+
+
+# My Diary — APK 1.0.236 Active Update Target — Check for Update PASS / Phone Test PASS — 2026-12-20
+
+- User explicitly confirmed on **2026-12-20**: **Check for Update: PASS** and **Phone Test: PASS** after restoring the active APK update target to the previously approved My Diary **1.0.236 / versionCode 235**.
+- Active Main `latest.json` was verified after the pointer restoration: `versionName` **1.0.236**, `versionCode` **235**, APK URL `https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/My-Diary-1.0.236.apk`, and APK SHA-256 **33aca942b6de699ba17f68f4b230c3b006dc0429468cad2165a0b902aa168ef9**.
+- Web Update **754** remains active and unchanged; advertised web SHA-256 **930254372976fc19b0cbfc25e416bca2c9cc609d62e28d8485286fe47e3140b6**. Main `web-source/index.html` and `diary-web/index.html` remain byte-identical at Git blob SHA `89b1613153c19cb5d900543a634f4dcbc830c02c`.
+- This entry records the user's PASS confirmation for the active update target. No APK was built, signed, or modified. No web source or mirror changes were made. My Diary only; MUAZZIN untouched.
+- Pre-edit Register safety backup branch: `backup/pre-apk236-phone-pass-register-2026-12-20`; its Register blob SHA `7a9431fad2304ecd1342faf5e8e5889a953ed4f9` was verified identical to Main immediately before this Register update.
