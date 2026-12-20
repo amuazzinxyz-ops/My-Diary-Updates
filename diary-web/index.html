@@ -3551,7 +3551,7 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
       else{meFeatureStatus.textContent=mf('pinLegacy');meFeatureAskNewPin(kind,function(){showMeFeaturePage(kind);});}
      }).catch(function(){meFeatureStatus.textContent=mf('failed');submit.disabled=false;submit.dataset.autoSubmitted='0';});
     });
-    form.appendChild(mfEl('p',{class:'diary-me-feature-pin-note'},mf('pinNote')));
+
    }
    meFeatureContent.append(form,meFeatureStatus);meFeatureModal.hidden=false;if(panel.__diaryResetHeaderButtonMoveMode)panel.__diaryResetHeaderButtonMoveMode();mePanel.hidden=true;meBtn.setAttribute('aria-expanded','false');panel.classList.remove('diary-me-menu-open');
   }

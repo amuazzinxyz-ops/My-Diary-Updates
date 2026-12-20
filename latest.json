@@ -7,8 +7,8 @@
   "sha256": "33aca942b6de699ba17f68f4b230c3b006dc0429468cad2165a0b902aa168ef9",
   "releaseNotes": "My Diary 1.0.236: update over My Diary 1.0.235, bundling the complete approved Web Update 745 bundle, including Diary PIN Tala button text size 14.33px. Preserves the existing native Smart Reminder schedules, widgets, app package identity, signing certificate, PINs, notes, photos, JSON backups, and saved data.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 753,
+  "webVersion": 754,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "147e795926eaf2313f3b0a30d656988fd98a0adb3c83ac9d6c0c483bb3ef5297",
+  "webSha256": "930254372976fc19b0cbfc25e416bca2c9cc609d62e28d8485286fe47e3140b6",
   "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
 }
