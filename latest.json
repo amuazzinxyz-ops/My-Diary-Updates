@@ -9,5 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 754,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "dccfda0009bbeb4fda9720fbd84b0bbbd94a7da1b4c4138ea0990372c02e7614"
+  "webSha256": "dccfda0009bbeb4fda9720fbd84b0bbbd94a7da1b4c4138ea0990372c02e7614",
+  "webReleaseNotes": "Header Hide / Show control text size set to 12px."
 }
