@@ -406,7 +406,7 @@ class DiaryHomeWidgetProvider : AppWidgetProvider() {
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
             }
             val flags = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-            val pending = PendingIntent.getActivity(context, widgetId * 10 + slot, intent, flags)
+            val pending = PendingIntent.getActivity(context, widgetId * 100 + slot, intent, flags)
             views.setOnClickPendingIntent(viewId, pending)
         }
     }
