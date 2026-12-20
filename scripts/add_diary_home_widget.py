@@ -25,7 +25,7 @@ widget_ui = r"""
   mePanel.appendChild(widgetSettingsBtn);
   var widgetSettingsModal=el('section',{id:'diaryHomeWidgetSettingsModal',hidden:'hidden','aria-modal':'true','role':'dialog'});
   var widgetSettingsHead=el('div',{class:'diary-home-widget-head'});
-  var widgetSettingsTitle=el('strong',{},'🏠 Home Screen Widget Settings');
+  var widgetSettingsTitle=el('strong',{},'🏠 Home Screen Widget');
   var widgetSettingsClose=el('button',{type:'button',class:'diary-home-widget-close'},'✕');
   widgetSettingsHead.append(widgetSettingsTitle,widgetSettingsClose);
   var widgetSettingsHint=el('p',{},'Widget ka actual size Home Screen par long-press karke resize karein. Yahan text size aur dikhne wale shortcuts chunein.');
