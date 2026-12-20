@@ -4095,7 +4095,7 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - APK remains My Diary **1.0.233 / versionCode 232**, package `com.personal.diaryapp`, SHA-256 `75e16b1665fa98e11543ac7440b7d8dd1a25c22bc1cbc4a659b09ecea9fe2245`. No APK build or native change was made during this rollback.
 - Rollback PR #989 merged as `e255279fe5bd3c08b95e3e2a45bda99f5c94808a`; publisher workflow #1139 / run `50072904548` completed SUCCESS. Source/mirror/feed verification PASS. User-confirmed Check for Update and Phone Test PASS.
 - Pre-cleanup Register backup: `backup/pre-web737-register-cleanup-2026-12-17`. Historical archive created in commit `d8b2b1404491d6eed81e73e65b584f97382875ec`.
-- **Future work must start from exact Web 737 only**, after re-reading this Master Register and verifying live `latest.json`, source, mirror, and a fresh backup. Make only the requested minimal change and regression-check existing working features. My Diary only; never touch MUAZZIN.
+- **Historical instruction — superseded:** The earlier direction to start future work from Web 737 applied only at that historical point and is no longer active. The current approved/live base is Web Update **754**. For every future change, first re-read this Master Register and verify live `latest.json`, source, mirror, and a fresh safety backup; then make only the requested minimal change and regression-check existing working features. My Diary only; never touch MUAZZIN.
 
 
 
