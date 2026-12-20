@@ -129,6 +129,20 @@ widget_target = r"""
 """
 if "window.__diaryOpenWidgetTarget=function(target)" not in html:
     html = require_once(html, feature_anchor, feature_anchor + "\n" + widget_target, "native widget destination handler")
+# Extend the already-published Web 754 widget dispatcher without replacing its existing destinations.
+if "target==='share-app'" not in html:
+    share_target_anchor = "   if(target==='private-locker'){privateLockerOpen();return;}"
+    if html.count(share_target_anchor) != 1:
+        raise SystemExit("BLOCKED: expected one existing Private Locker widget target")
+    html = html.replace(share_target_anchor, share_target_anchor + "\\n   if(target==='share-app'){if(window.DiaryAppActions&&typeof DiaryAppActions.shareApp==='function')DiaryAppActions.shareApp();return;}", 1)
+old_widget_targets = "['calendar','reminders','kharcha','documents','memories','private-locker','favourite-notes','world-clock','smart-search','quick-note','diary','new-note']"
+new_widget_targets = "['calendar','reminders','kharcha','documents','memories','private-locker','favourite-notes','world-clock','smart-search','quick-note','diary','new-note','share-app','udhaar']"
+if old_widget_targets in html:
+    if html.count(old_widget_targets) != 2:
+        raise SystemExit("BLOCKED: expected exactly two pending-widget target allowlists")
+    html = html.replace(old_widget_targets, new_widget_targets)
+elif html.count(new_widget_targets) != 2:
+    raise SystemExit("BLOCKED: pending-widget target allowlists are unexpected")
 
 overlay_anchor = r""" function openOverlay(){
   if(!diaryStorageReady){prepareDiaryStorage().then(function(){openOverlay()});return;}
