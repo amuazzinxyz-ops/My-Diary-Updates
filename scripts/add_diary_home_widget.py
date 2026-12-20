@@ -118,7 +118,7 @@ else:
     # Web 754 already contains the Widget Settings page. Extend that exact page in place;
     # do not append a second modal or replace its existing design/actions.
     option_anchor = "  var widgetShowWorldClock=makeWidgetOption('diaryWidgetShowWorldClock','🌍 World Clock kholen',false);"
-    option_addition = option_anchor + "\n  var widgetShowSmartSearch=makeWidgetOption('diaryWidgetShowSmartSearch','🔍 Smart Search kholen',false);\\n  var widgetShowShareApp=makeWidgetOption('diaryWidgetShowShareApp','📤 App Share Karein',false);\\n  var widgetShowUdhaar=makeWidgetOption('diaryWidgetShowUdhaar','💰 My Udhaar Hisaab kholen',false);"
+    option_addition = option_anchor + "\n  var widgetShowSmartSearch=makeWidgetOption('diaryWidgetShowSmartSearch','🔍 Smart Search kholen',false);\n  var widgetShowShareApp=makeWidgetOption('diaryWidgetShowShareApp','📤 App Share Karein',false);\n  var widgetShowUdhaar=makeWidgetOption('diaryWidgetShowUdhaar','💰 My Udhaar Hisaab kholen',false);"
     if "widgetShowShareApp" not in html:
         if html.count(option_anchor) != 1:
             raise SystemExit("BLOCKED: expected one existing World Clock option in Widget Settings")
@@ -136,7 +136,7 @@ else:
         raise SystemExit("BLOCKED: Widget Settings value mapping is not the expected Web 754 version")
 
     old_apply = "   widgetShowWorldClock.checked=!!value.showWorldClock;"
-    new_apply = old_apply + "\n   widgetShowSmartSearch.checked=!!value.showSmartSearch;\\n   widgetShowShareApp.checked=!!value.showShareApp;\\n   widgetShowUdhaar.checked=!!value.showUdhaar;"
+    new_apply = old_apply + "\n   widgetShowSmartSearch.checked=!!value.showSmartSearch;\n   widgetShowShareApp.checked=!!value.showShareApp;\n   widgetShowUdhaar.checked=!!value.showUdhaar;"
     if "widgetShowShareApp.checked=!!value.showShareApp;" not in html:
         if html.count(old_apply) != 1:
             raise SystemExit("BLOCKED: expected one existing World Clock settings restore line")
