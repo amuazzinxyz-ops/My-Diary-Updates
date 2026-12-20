@@ -114,6 +114,49 @@ if "diaryHomeWidgetSettingsBtn" not in html:
     html = require_once(html, share_anchor, share_anchor + "\n" + widget_ui, "Me > Widget Settings button")
 elif "widgetSettingsPin.addEventListener" not in html:
     raise SystemExit("BLOCKED: partial Widget Settings UI found; refusing duplicate insertion")
+else:
+    # Web 754 already contains the Widget Settings page. Extend that exact page in place;
+    # do not append a second modal or replace its existing design/actions.
+    option_anchor = "  var widgetShowWorldClock=makeWidgetOption('diaryWidgetShowWorldClock','🌍 World Clock kholen',false);"
+    option_addition = option_anchor + "\\n  var widgetShowSmartSearch=makeWidgetOption('diaryWidgetShowSmartSearch','🔍 Smart Search kholen',false);\\n  var widgetShowShareApp=makeWidgetOption('diaryWidgetShowShareApp','📤 App Share Karein',false);\\n  var widgetShowUdhaar=makeWidgetOption('diaryWidgetShowUdhaar','💰 My Udhaar Hisaab kholen',false);"
+    if "widgetShowShareApp" not in html:
+        if html.count(option_anchor) != 1:
+            raise SystemExit("BLOCKED: expected one existing World Clock option in Widget Settings")
+        html = html.replace(option_anchor, option_addition, 1)
+    elif "widgetShowSmartSearch" not in html or "widgetShowUdhaar" not in html:
+        raise SystemExit("BLOCKED: partial new Widget Settings options found; refusing duplicate insertion")
+
+    old_value = "showWorldClock:!!widgetShowWorldClock.checked,showSmartSearch:false,size:"
+    new_value = "showWorldClock:!!widgetShowWorldClock.checked,showSmartSearch:!!widgetShowSmartSearch.checked,showShareApp:!!widgetShowShareApp.checked,showUdhaar:!!widgetShowUdhaar.checked,size:"
+    if old_value in html:
+        if html.count(old_value) != 1:
+            raise SystemExit("BLOCKED: unexpected Widget Settings value mapping count")
+        html = html.replace(old_value, new_value, 1)
+    elif new_value not in html:
+        raise SystemExit("BLOCKED: Widget Settings value mapping is not the expected Web 754 version")
+
+    old_apply = "   widgetShowWorldClock.checked=!!value.showWorldClock;"
+    new_apply = old_apply + "\\n   widgetShowSmartSearch.checked=!!value.showSmartSearch;\\n   widgetShowShareApp.checked=!!value.showShareApp;\\n   widgetShowUdhaar.checked=!!value.showUdhaar;"
+    if "widgetShowShareApp.checked=!!value.showShareApp;" not in html:
+        if html.count(old_apply) != 1:
+            raise SystemExit("BLOCKED: expected one existing World Clock settings restore line")
+        html = html.replace(old_apply, new_apply, 1)
+
+    old_empty = "!value.showWorldClock&&!value.showSmartSearch)"
+    new_empty = "!value.showWorldClock&&!value.showSmartSearch&&!value.showShareApp&&!value.showUdhaar)"
+    if old_empty in html:
+        if html.count(old_empty) != 1:
+            raise SystemExit("BLOCKED: unexpected Widget Settings empty-selection guard count")
+        html = html.replace(old_empty, new_empty, 1)
+    elif new_empty not in html:
+        raise SystemExit("BLOCKED: Widget Settings empty-selection guard is not the expected Web 754 version")
+
+    for marker in ("widgetShowSmartSearch", "widgetShowShareApp", "widgetShowUdhaar",
+                   "showSmartSearch:!!widgetShowSmartSearch.checked",
+                   "showShareApp:!!widgetShowShareApp.checked",
+                   "showUdhaar:!!widgetShowUdhaar.checked"):
+        if marker not in html:
+            raise SystemExit("FAIL: Widget Settings option wiring missing: " + marker)
 
 feature_anchor = "  function openMeFeature(kind){if(meFeatureProtected(kind)&&meFeaturePinConfig(kind)){showMeFeaturePin(kind);return;}showMeFeaturePage(kind);}"
 widget_target = r"""
