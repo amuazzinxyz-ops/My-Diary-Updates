@@ -138,6 +138,11 @@ jobs:
           missing_web_745=[x for x in required_web_745 if x not in source.read_text(encoding="utf-8")]
           if missing_web_745:
               raise SystemExit("BLOCKED: carried-forward Diary PIN Tala 14.33px style is missing from Web 754")
+          pin_disclaimer = "form.appendChild(mfEl('p',{class:'diary-me-feature-pin-note'},mf('pinNote')));"
+          if pin_disclaimer in source.read_text(encoding="utf-8"):
+              raise SystemExit("BLOCKED: Web 754 PIN disclaimer removal is not present in the APK HTML")
+          if "function meFeatureProtected(kind){return kind==='calendar'||kind==='kharcha'||kind==='udhaar'||kind==='documents'||kind==='memories';}" not in source.read_text(encoding="utf-8"):
+              raise SystemExit("BLOCKED: My Udhaar Hisaab PIN protection is missing from Web 754")
           html=source.read_text(encoding="utf-8")
           required_web_483=("if(kind!=='Photo')actions.append(gradBtn);",)
           missing_web_483=[x for x in required_web_483 if x not in html]
@@ -366,6 +371,33 @@ jobs:
           if not root or 'android:layout_height="wrap_content"' not in root.group(0):
               raise SystemExit("FAIL: widget visible background must wrap only the selected buttons")
           print("PASS: two-axis user resize bounds and responsive widget sizing guards")
+          PY
+          python3 - <<'PY'
+          from pathlib import Path
+          html = Path("diary-project/app/src/main/assets/index.html").read_text(encoding="utf-8")
+          kotlin = Path("diary-project/app/src/main/java/com/muazzin/diary/MainActivity.kt").read_text(encoding="utf-8")
+          provider = Path("diary-project/app/src/main/java/com/muazzin/diary/DiaryHomeWidgetProvider.kt").read_text(encoding="utf-8")
+          layout = Path("diary-project/app/src/main/res/layout/diary_home_widget.xml").read_text(encoding="utf-8")
+          expected_ids = (
+              "widgetDiaryButtonHit", "widgetCalendarButtonHit", "widgetReminderButtonHit",
+              "widgetKharchaButtonHit", "widgetDocumentsButtonHit", "widgetMemoriesButtonHit",
+              "widgetPrivateLockerButtonHit", "widgetFavouriteNotesButtonHit", "widgetWorldClockButtonHit",
+              "widgetSmartSearchButtonHit", "widgetShareAppButtonHit", "widgetUdhaarButtonHit",
+          )
+          missing = [item for item in expected_ids if item not in layout]
+          if missing or sum(layout.count(item) for item in expected_ids) != 12:
+              raise SystemExit("FAIL: expected all 12 unique widget shortcut rows: " + ", ".join(missing))
+          for marker in ('"share-app"', '"udhaar"', 'showShareApp', 'showUdhaar'):
+              if marker not in provider:
+                  raise SystemExit("FAIL: native provider missing new widget target/settings: " + marker)
+          for marker in ("widgetShowShareApp", "widgetShowUdhaar", "target==='share-app'", "memories','udhaar'].indexOf(target)", "DiaryAppActions.shareApp()"):
+              if marker not in html:
+                  raise SystemExit("FAIL: WebView widget target missing: " + marker)
+          if "function meFeatureProtected(kind){return kind==='calendar'||kind==='kharcha'||kind==='udhaar'||kind==='documents'||kind==='memories';}" not in html:
+              raise SystemExit("FAIL: My Udhaar Hisaab widget destination must retain its existing PIN protection")
+          if "fun shareApp()" not in kotlin:
+              raise SystemExit("FAIL: existing native App Share action is unavailable")
+          print("PASS: all 10 existing widget shortcuts plus App Share Karein and PIN-protected My Udhaar Hisaab are wired as 12 unique working targets")
           PY
           python3 - <<'PY'
           from pathlib import Path
