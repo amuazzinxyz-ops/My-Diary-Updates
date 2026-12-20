@@ -390,7 +390,7 @@ jobs:
           for marker in ('"share-app"', '"udhaar"', 'showShareApp', 'showUdhaar'):
               if marker not in provider:
                   raise SystemExit("FAIL: native provider missing new widget target/settings: " + marker)
-          for marker in ("widgetShowShareApp", "widgetShowUdhaar", "target==='share-app'", "kharcha','udhaar','documents','memories'].indexOf(target)", "DiaryAppActions.shareApp()"):
+          for marker in ("widgetShowSmartSearch", "widgetShowShareApp", "widgetShowUdhaar", "target==='share-app'", "kharcha','udhaar','documents','memories'].indexOf(target)", "DiaryAppActions.shareApp()"):
               if marker not in html:
                   raise SystemExit("FAIL: WebView widget target missing: " + marker)
           if "function meFeatureProtected(kind){return kind==='calendar'||kind==='kharcha'||kind==='udhaar'||kind==='documents'||kind==='memories';}" not in html:
