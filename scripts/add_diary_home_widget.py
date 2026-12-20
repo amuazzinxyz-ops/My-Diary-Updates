@@ -21,7 +21,7 @@ def require_once(source: str, anchor: str, replacement: str, label: str) -> str:
 html = HTML_PATH.read_text(encoding="utf-8")
 share_anchor = "  shareAppBtn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(window.DiaryAppActions&&DiaryAppActions.shareApp){DiaryAppActions.shareApp();}});"
 widget_ui = r"""
-  var widgetSettingsBtn=el('button',{id:'diaryHomeWidgetSettingsBtn',type:'button',class:'diary-me-feature-btn'},'🏠 Home Screen Widget Settings');
+  var widgetSettingsBtn=el('button',{id:'diaryHomeWidgetSettingsBtn',type:'button',class:'diary-me-feature-btn'},'🏠 Home Screen Widget');
   mePanel.appendChild(widgetSettingsBtn);
   var widgetSettingsModal=el('section',{id:'diaryHomeWidgetSettingsModal',hidden:'hidden','aria-modal':'true','role':'dialog'});
   var widgetSettingsHead=el('div',{class:'diary-home-widget-head'});
