@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 752,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "4c0c24a2eb4f2de309fb184bc26d377e9ec01a5f1ec521b5297e18e1f3eab983",
+  "webSha256": "147e795926eaf2313f3b0a30d656988fd98a0adb3c83ac9d6c0c483bb3ef5297",
   "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
 }
