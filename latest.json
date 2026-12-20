@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 750,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "2db843b647c82d49cf4d4379ba4bd5ed13ebc7e27d395f7a9bfb615d7d1a74e0",
+  "webSha256": "eb294d7dcfb95dc4345042c32a46d30635e008a4cb7e65449c8c91aaab6e6850",
   "webReleaseNotes": "My Diary web-only update: added a subtle 3D raised effect to the Language Select Kare card and added a dark-purple bordered 3D effect to its dropdown. Both backgrounds remain white. Text, layout, and behavior unchanged."
 }
