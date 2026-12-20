@@ -160,7 +160,8 @@ service.set(A+"permission","android.permission.BIND_REMOTEVIEWS")
 service.set(A+"exported","true")
 ET.indent(tree,space="    "); tree.write(MANIFEST,encoding="utf-8",xml_declaration=True)
 
-for marker in ("setRemoteAdapter(R.id.widgetShortcutList","setPendingIntentTemplate(R.id.widgetShortcutList","FLAG_MUTABLE","setOnClickFillInIntent","showShareApp","showUdhaar",'"share-app"','"udhaar"',"fun updateAll(context:Context)"):
+required=("setRemoteAdapter(R.id.widgetShortcutList","setPendingIntentTemplate(R.id.widgetShortcutList","FLAG_MUTABLE","setOnClickFillInIntent","showDiary","showCalendar","showReminder","showKharcha","showDocuments","showMemories","showPrivateLocker","showFavouriteNotes","showWorldClock","showSmartSearch","showShareApp","showUdhaar",'"diary"','"calendar"','"reminders"','"kharcha"','"documents"','"memories"','"private-locker"','"favourite-notes"','"world-clock"','"smart-search"','"share-app"','"udhaar"',"fun updateAll(context:Context)")
+for marker in required:
  if marker not in provider: raise SystemExit("FAIL: scroll widget marker missing: "+marker)
 if 'android:id="@+id/widgetShortcutList"' not in layout or 'android:layout_weight="1"' not in layout:
  raise SystemExit("FAIL: scrollable ListView missing")
