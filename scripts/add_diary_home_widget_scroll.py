@@ -65,7 +65,7 @@ class DiaryHomeWidgetProvider : AppWidgetProvider() {
  }
 }
 class DiaryHomeWidgetService:android.widget.RemoteViewsService(){
- override fun onGetViewFactory(intent:Intent):RemoteViewsFactory=DiaryHomeWidgetFactory(applicationContext,intent)
+ override fun onGetViewFactory(intent:Intent):android.widget.RemoteViewsService.RemoteViewsFactory=DiaryHomeWidgetFactory(applicationContext,intent)
 }
 private class DiaryHomeWidgetFactory(private val context:Context,intent:Intent):android.widget.RemoteViewsService.RemoteViewsFactory{
  private val widgetId=intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID,AppWidgetManager.INVALID_APPWIDGET_ID)
