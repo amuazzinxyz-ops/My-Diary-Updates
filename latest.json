@@ -10,5 +10,5 @@
   "webVersion": 755,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "2ca5d8140e72488de11120a7d0accc5ccc4f48e8132e5ed8038d36f48e038ba3",
-  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
+  "webReleaseNotes": "Restore Header Hide / Show outer label to 14px; inner Clock Button and Meri Diary Button options remain 12px."
 }
