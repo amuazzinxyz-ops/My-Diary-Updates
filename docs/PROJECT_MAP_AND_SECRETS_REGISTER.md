@@ -1,3 +1,18 @@
+# My Diary — Home Screen Widget Dialog Title Text Size 13px — Web Update 753 — Check for Update PASS / Phone Test PASS — 2026-12-20
+
+- User explicitly confirmed on 2026-12-20: **Check for Update: PASS** and **Phone Test: PASS** for Web Update **753**. This records the user's phone confirmation; it is not represented as an independently witnessed phone session.
+- Requested change: increase only the **🏠 Home Screen Widget** dialog title text size from **12px to 13px**. The title's other CSS properties, colour, weight, layout, buttons, settings, and functions remain unchanged.
+- Feature PR **#1030** merged. The only source CSS value changed by that feature is `font-size:12px` to `font-size:13px` in `.diary-home-widget-head strong`.
+- Publisher follow-up PR **#1031** merged to trigger the repository's existing web-only publisher. Workflow run **#1177 / run ID 50609698747** completed **SUCCESS**.
+- Live Main `latest.json` advertises **webVersion: 753** and Web SHA-256 `147e795926eaf2313f3b0a30d656988fd98a0adb3c83ac9d6c0c483bb3ef5297`.
+- Main `web-source/index.html` and `diary-web/index.html` are byte-identical at Git blob SHA `9dbfaec1b81703bf7b1840e2f9854e5c4948aa45`; both contain the verified **13px** title rule.
+- **Publication/source-mirror verification: PASS. Check for Update: PASS (user-confirmed 2026-12-20). Phone Test: PASS (user-confirmed 2026-12-20).**
+- APK remains My Diary **1.0.236 / versionCode 235**, package `com.personal.diaryapp`. **No APK build, native Android change, signing, or APK publication** was performed for Web 753.
+- Safety backup branch for this Register update: `backup/pre-web753-phone-pass-register-2026-12-20`, created from Main before the Register edit. This step changes only the Master Register; web source, mirror, `latest.json`, APK, and user data are untouched.
+- My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — Home Screen Widget Dialog Title — Web Update 752 — Check for Update PASS / Phone Test PASS — 2026-12-20
 
 - User explicitly confirmed on 2026-12-20: **Check for Update: PASS** and **Phone Test: PASS** for Web Update **752**. This records the user's phone confirmation; it is not represented as an independently witnessed phone session.
