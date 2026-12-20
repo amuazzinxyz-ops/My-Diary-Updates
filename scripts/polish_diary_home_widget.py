@@ -108,7 +108,7 @@ provider = PROVIDER.read_text(encoding="utf-8")
 for target in ('"diary"', '"calendar"', '"reminders"', '"kharcha"', '"documents"', '"memories"', '"private-locker"', '"favourite-notes"', '"world-clock"', '"smart-search"', '"share-app"', '"udhaar"'):
     if target not in provider:
         raise SystemExit("BLOCKED: missing independent widget destination " + target)
-if provider.count("setOnClickPendingIntent(") != 1 or "widgetId * 10 + slot" not in provider:
+if provider.count("setOnClickPendingIntent(") != 1 or "widgetId * 100 + slot" not in provider:
     raise SystemExit("BLOCKED: independent per-button PendingIntent routing changed")
 if 'import android.net.Uri' not in provider or 'action = "${context.packageName}.HOME_WIDGET_TARGET.$target"' not in provider:
     raise SystemExit("BLOCKED: each widget shortcut must have a target-specific PendingIntent action")
