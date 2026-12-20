@@ -1,3 +1,17 @@
+# My Diary — Home Screen Widget Dialog Title — Web Update 752 — Check for Update PASS / Phone Test PASS — 2026-12-20
+
+- User explicitly confirmed on 2026-12-20: **Check for Update: PASS** and **Phone Test: PASS** for Web Update **752**. This records the user's phone confirmation; it is not represented as an independently witnessed phone session.
+- Requested change: change only the dialog title opened from the existing **🏠 Home Screen Widget** button in the **Me** panel from **🏠 Home Screen Widget Settings** to exactly **🏠 Home Screen Widget**. The existing button label, styling, colour, layout, buttons, widget settings, and functions remain unchanged.
+- Feature PR **#1026** merged; follow-up PRs **#1027** and **#1028** restored the publisher's intended source/mirror difference and triggered the existing web-only publisher path without a visible behavior change.
+- Web-only publisher workflow run **#1175 / run ID 50608926656** completed **SUCCESS**. Live Main `latest.json` advertises **webVersion: 752** and Web SHA-256 `4c0c24a2eb4f2de309fb184bc26d377e9ec01a5f1ec521b5297e18e1f3eab983`.
+- Main `web-source/index.html` and `diary-web/index.html` are byte-identical at Git blob SHA `7df62bed136c96128d1c92503391fa4571e1315f`. The new dialog title **🏠 Home Screen Widget** is present; the previous dialog title is no longer used for this dialog.
+- **Publication/source-mirror verification: PASS. Check for Update: PASS (user-confirmed 2026-12-20). Phone Test: PASS (user-confirmed 2026-12-20).**
+- APK remains My Diary **1.0.236 / versionCode 235**, package `com.personal.diaryapp`, APK SHA-256 `33aca942b6de699ba17f68f4b230c3b006dc0429468cad2165a0b902aa168ef9`. **No APK build, native Android change, signing, or APK publication** was performed for Web 752.
+- Safety backup branch for this Register-only update: `backup/pre-web752-phone-pass-register-2026-12-20`, created from Main before the Register edit. This step changes only the Master Register; web source, mirror, `latest.json`, APK, and user data are untouched.
+- My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — Home Screen Widget Button Label — Web Update 751 — Check for Update PASS / Phone Test PASS — 2026-12-20
 
 - User explicitly confirmed on 2026-12-20: **Check for Update: PASS** and **Phone Test: PASS** for Web Update **751**. This records the user's phone confirmation; it is not represented as an independently witnessed phone session.
