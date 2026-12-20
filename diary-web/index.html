@@ -2017,7 +2017,7 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
    hindi:{button:'🌍 विश्व घड़ी',title:'🌍 विश्व घड़ी',back:'← वापस',search:'शहर या देश का नाम लिखें (जैसे पेरिस, भारत, कुवैत)',hint:'शहर, देश या उसके दूसरे नाम से खोजें',remove:'हटाएँ',close:'बंद करें',favourite:'पसंदीदा',day:'दिन',night:'रात',ahead:'आगे',behind:'पीछे',sunrise:'सूर्योदय',sunset:'सूर्यास्त',sunUnavailable:'इस शहर का सूर्योदय/सूर्यास्त डेटा उपलब्ध नहीं',approx:'(अनुमानित)',countryDifference:'🌍 देशों के समय का अंतर',countryFirst:'पहला देश खोजें',countrySecond:'दूसरा देश खोजें',countryHint:'देश का नाम लिखें (जैसे India, Kuwait)',countryAhead:'आगे है',countryFrom:'से',countryBehind:'पीछे है',countrySame:'दोनों देशों का समय समान है',countryNoMatch:'देश नहीं मिला',countryCapital:'राजधानी'}
   };
   function worldClockText(key){var lang=language();return (worldClockCopy[lang]&&worldClockCopy[lang][key])||worldClockCopy.roman[key];}
-  var widgetSettingsBtn=el('button',{id:'diaryHomeWidgetSettingsBtn',type:'button',class:'diary-me-feature-btn'},'🏠 Home Screen Widget Settings');
+  var widgetSettingsBtn=el('button',{id:'diaryHomeWidgetSettingsBtn',type:'button',class:'diary-me-feature-btn'},'🏠 Home Screen Widget');
   widgetSettingsBtn.style.setProperty('font-size','13px','important');
   var worldClockBtn=el('button',{id:'diaryWorldClockBtn',type:'button',class:'diary-me-feature-btn'},worldClockText('button'));
   mePanel.appendChild(worldClockBtn);
