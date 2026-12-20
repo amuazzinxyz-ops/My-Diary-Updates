@@ -9,6 +9,5 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 754,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "930254372976fc19b0cbfc25e416bca2c9cc609d62e28d8485286fe47e3140b6",
-  "webReleaseNotes": "My Diary Web Update 754: approved web bundle through removal of the PIN disclaimer paragraph, included in My Diary 1.0.238."
+  "webSha256": "930254372976fc19b0cbfc25e416bca2c9cc609d62e28d8485286fe47e3140b6"
 }
