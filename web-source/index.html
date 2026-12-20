@@ -2583,7 +2583,7 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
   function privateLockerFinishUnlock(raw){privateLockerRawKey=raw;return privateLockerImportMaster(raw).then(function(key){privateLockerKey=key;return privateLockerGet('meta','config').then(function(config){if(config&&Number(config.pinDigits)!==4){privateLockerPinUpgradeForm(raw,config);return;}if(privateLockerExternalAction){privateLockerRunExternalAction(config);return;}privateLockerShowEntries();});});}
   function privateLockerShowLockOffGate(unlocked,config){
    privateLockerContent.replaceChildren();privateLockerGate.replaceChildren();
-   var tools=el('section',{style:'display:grid;gap:10px;margin:12px 0;padding:13px;border:1px solid #d8c6eb;border-radius:14px;background:linear-gradient(145deg,#fff,#faf7ff);'});
+   var tools=el('section',{style:'display:grid;gap:10px;margin:12px 0;padding:13px;border:1px solid #d8c6eb;border-radius:14px;background:linear-gradient(145deg,#fff,#faf7ff);font-size:12px;'});
    tools.appendChild(el('strong',{},'🔐 Locker Security'));
    var lockOn=el('button',{type:'button',style:'min-height:44px;padding:9px 14px;border:2px solid #b18b32;border-radius:11px;background:linear-gradient(145deg,#fff4bd,#e5c76c);font-weight:900;color:#3d2b08;box-shadow:0 3px 0 #b18b32;'},'🔐 Lock On Karein');
    lockOn.addEventListener('click',function(){privateLockerTurnLockOn(config);});
@@ -4395,11 +4395,11 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
    editor.appendChild(targetLabel);editor.appendChild(sizeLabel);editor.appendChild(size);editor.appendChild(move);editor.appendChild(actions);
    mePanel.insertBefore(openBtn,checkUpdatesBtn);mePanel.insertBefore(editor,checkUpdatesBtn);
    var visibilityBtn=el('button',{id:'diaryHeaderVisibilityOpen',type:'button','aria-expanded':'false'},'☷ Header Hide / Show');
-   visibilityBtn.style.cssText='display:flex;align-items:center;justify-content:flex-start;box-sizing:border-box;width:100%;min-height:36px;margin:6px 0;padding:8px 10px;border:1px solid #b99a4b;border-radius:9px;background:linear-gradient(145deg,#fffdf4,#f4ecd2);color:#49350b;font-size:14px;font-weight:900;text-align:left;';
+   visibilityBtn.style.cssText='display:flex;align-items:center;justify-content:flex-start;box-sizing:border-box;width:100%;min-height:36px;margin:6px 0;padding:8px 10px;border:1px solid #b99a4b;border-radius:9px;background:linear-gradient(145deg,#fffdf4,#f4ecd2);color:#49350b;font-size:12px;font-weight:900;text-align:left;';
    var visibilityWrap=el('div',{id:'diaryHeaderButtonVisibilityControls',hidden:'hidden',style:'display:none;gap:8px;margin:6px 0 10px;padding:10px;border:1px solid #d8c6eb;border-radius:12px;background:linear-gradient(145deg,#fff,#faf7ff);'});
    visibilityWrap.appendChild(el('strong',{},'Header Hide / Show'));
    function addVisibilityToggle(which,node,labelText){
-    var row=el('label',{style:'display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:36px;font-weight:900;'});
+    var row=el('label',{style:'display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:36px;font-size:12px;font-weight:900;'});
     var name=el('span',{},labelText);
     var controls=el('span',{style:'display:flex;align-items:center;gap:8px;'});
     var state=el('span',{},visibility[which]?'Show':'Hide');
