@@ -1,3 +1,16 @@
+# My Diary — Home Screen Widget Button Label — Web Update 751 — Check for Update PASS / Phone Test PASS — 2026-12-20
+
+- User explicitly confirmed on 2026-12-20: **Check for Update: PASS** and **Phone Test: PASS** for Web Update **751**. This records the user's phone confirmation; it is not represented as an independently witnessed phone session.
+- Requested change: rename only the **Me** panel button from **🏠 Home Screen Widget Settings** to **🏠 Home Screen Widget**. The existing button position, styling/design, click handler, dialog title, and widget settings behavior remain unchanged; the remaining phrase in the dialog title was intentionally not altered.
+- Feature PR **#1022** merged as `d4526dc8ac06d9006de8943fa21219373d9b6ab5`. Publisher-trigger PR **#1023** merged as `d5a5ddba9b913348eed74f54ff8dadce6b7d8aa8`; web publisher commit `6935a8cee6933027f19a522139b665054aeb2d8f` published Web Update **751**.
+- Live Main `latest.json` was verified to advertise **webVersion: 751** and Web SHA-256 `eb294d7dcfb95dc4345042c32a46d30635e008a4cb7e65449c8c91aaab6e6850`. Main `web-source/index.html` and `diary-web/index.html` are byte-identical at Git blob SHA `e3d2102acc370a33d3c38706d749eee079e2ac26`.
+- **Publication/source-mirror verification: PASS. Check for Update: PASS (user-confirmed 2026-12-20). Phone Test: PASS (user-confirmed 2026-12-20).**
+- No APK build, native Android change, signing, or APK publication. APK remains My Diary **1.0.236 / versionCode 235**, package `com.personal.diaryapp`, APK SHA-256 `33aca942b6de699ba17f68f4b230c3b006dc0429468cad2165a0b902aa168ef9`.
+- Safety backup branch for this Register-only update: `backup/pre-web751-phone-pass-register-2026-12-20`, created from Main before the Register edit. This step changes only the Master Register; web source, mirror, `latest.json`, APK, and user data are untouched.
+- My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — Restore Approved Web Update 750 — Check for Update PASS / Phone Test PASS — 2026-12-20
 
 - User explicitly confirmed on 2026-12-20: **Check for Update: PASS** and **Phone Test: PASS** after the direct restoration of **Web Update 750**. This records the user's phone confirmation; it is not represented as an independently witnessed phone session.
