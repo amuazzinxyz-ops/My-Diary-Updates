@@ -1,3 +1,17 @@
+# My Diary — Header Hide / Show Outer Trigger Text Size 14px — Web Update 756 — Check for Update PASS / Phone Test PASS — 2026-12-20
+
+- User explicitly confirmed on 2026-12-20: **Check for Update: PASS** and **Phone Test: PASS** for Web Update **756**. This records the user's phone confirmation; it is not represented as an independently witnessed phone session.
+- Requested correction: restore only the outer **Header Hide / Show** trigger label to **14px**. The two inner options, **Clock Button** and **Meri Diary Button**, remain **12px**. The inner option sizes were not changed by this correction.
+- Corrected source was published by the existing web-only publisher workflow run **#1184 / run ID 50653322255**, completed **SUCCESS**. Trigger commit: `988eb4434e563a7a644cdf005fe0805c3cab2416`.
+- Live Main `latest.json` advertises **webVersion: 756** and Web SHA-256 `2ca5d8140e72488de11120a7d0accc5ccc4f48e8132e5ed8038d36f48e038ba3`.
+- Main `web-source/index.html` and `diary-web/index.html` are byte-identical (814,907 characters) at Git blob SHA `dc429e9c414e3b07085edb898085954ef878ebcb`. The corrected outer 14px label and inner 12px options were verified in the published source/mirror.
+- **Publication/source-mirror verification: PASS. Check for Update: PASS (user-confirmed 2026-12-20). Phone Test: PASS (user-confirmed 2026-12-20).**
+- APK remains My Diary **1.0.236 / versionCode 235**, package `com.personal.diaryapp`, APK SHA-256 `33aca942b6de699ba17f68f4b230c3b006dc0429468cad2165a0b902aa168ef9`. **No APK build, native Android change, signing, or APK publication** was performed for Web 756.
+- Safety backup branch for this Register-only update: `backup/pre-web756-phone-pass-register-2026-12-20`, created from Main before the Register edit. This step changes only the Master Register; web source, mirror, `latest.json`, APK, and user data are untouched.
+- My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — Home Screen Widget Dialog Title Text Size 13px — Web Update 753 — Check for Update PASS / Phone Test PASS — 2026-12-20
 
 - User explicitly confirmed on 2026-12-20: **Check for Update: PASS** and **Phone Test: PASS** for Web Update **753**. This records the user's phone confirmation; it is not represented as an independently witnessed phone session.
