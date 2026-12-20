@@ -833,8 +833,8 @@ jobs:
           from pathlib import Path
           meta = json.loads(Path("latest.json").read_text(encoding="utf-8"))
           feed_version = (int(meta.get("versionCode", 0)), meta.get("versionName"))
-          if meta.get("packageName") != "com.personal.diaryapp" or feed_version != (235, "1.0.236") or int(meta.get("webVersion", 0)) != 754:
-              raise SystemExit(f"BLOCKED: live main feed is not the installed My Diary 1.0.236/235 with approved Web Update 754 baseline: {feed_version}")
+          if meta.get("packageName") != "com.personal.diaryapp" or feed_version != (236, "1.0.237") or int(meta.get("webVersion", 0)) != 754:
+              raise SystemExit(f"BLOCKED: live main feed is not the installed My Diary 1.0.237/236 with approved Web Update 754 baseline: {feed_version}")
           lines = Path("/tmp/diary-release-version.txt").read_text(encoding="utf-8").splitlines()
           meta["appName"] = "My Diary"
           meta["packageName"] = "com.personal.diaryapp"
@@ -854,7 +854,7 @@ jobs:
           python3 -m json.tool latest.json >/dev/null
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add My-Diary.apk My-Diary-1.0.237.apk latest.json
+          git add My-Diary.apk My-Diary-1.0.238.apk latest.json
           git commit -m "Publish My Diary update 1.0.238"
           git push origin HEAD:main
       - name: Upload unsigned Release APK for private owner-side signing
