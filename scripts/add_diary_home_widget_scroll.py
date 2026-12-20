@@ -53,7 +53,7 @@ class DiaryHomeWidgetProvider : AppWidgetProvider() {
    views.setRemoteAdapter(R.id.widgetShortcutList,adapter)
    views.setEmptyView(R.id.widgetShortcutList,R.id.widgetEmpty)
    val click=Intent(context,MainActivity::class.java).apply{
-    action="\${context.packageName}.HOME_WIDGET_TARGET"
+    action="${context.packageName}.HOME_WIDGET_TARGET"
     data=Uri.parse("mydiary-widget-list://$id")
     addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
    }
@@ -102,8 +102,8 @@ private class DiaryHomeWidgetFactory(private val context:Context,intent:Intent):
   val textSize=when(size){"compact"->12f;"large"->17f;else->14f}
   row.setTextViewTextSize(R.id.widgetShortcutLabel,TypedValue.COMPLEX_UNIT_SP,textSize)
   val fill=Intent().apply{
-   action="\${context.packageName}.HOME_WIDGET_TARGET.\${item.target}"
-   data=Uri.parse("mydiary-widget://$widgetId/\${position+1}/\${item.target}")
+   action="${context.packageName}.HOME_WIDGET_TARGET.${item.target}"
+   data=Uri.parse("mydiary-widget://$widgetId/${position+1}/${item.target}")
    putExtra("diary_widget_target",item.target)
    putExtra("diary_widget_slot",position+1)
   }
