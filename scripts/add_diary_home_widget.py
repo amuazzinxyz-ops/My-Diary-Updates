@@ -134,7 +134,7 @@ if "target==='share-app'" not in html:
     share_target_anchor = "   if(target==='private-locker'){privateLockerOpen();return;}"
     if html.count(share_target_anchor) != 1:
         raise SystemExit("BLOCKED: expected one existing Private Locker widget target")
-    html = html.replace(share_target_anchor, share_target_anchor + "\\n   if(target==='share-app'){if(window.DiaryAppActions&&typeof DiaryAppActions.shareApp==='function')DiaryAppActions.shareApp();return;}", 1)
+    html = html.replace(share_target_anchor, share_target_anchor + "\n   if(target==='share-app'){if(window.DiaryAppActions&&typeof DiaryAppActions.shareApp==='function')DiaryAppActions.shareApp();return;}", 1)
 old_widget_targets = "['calendar','reminders','kharcha','documents','memories','private-locker','favourite-notes','world-clock','smart-search','quick-note','diary','new-note']"
 new_widget_targets = "['calendar','reminders','kharcha','documents','memories','private-locker','favourite-notes','world-clock','smart-search','quick-note','diary','new-note','share-app','udhaar']"
 if old_widget_targets in html:
