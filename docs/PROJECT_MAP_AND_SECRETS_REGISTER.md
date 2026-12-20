@@ -4128,3 +4128,14 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - Web Update **754** remains active and unchanged; advertised web SHA-256 **930254372976fc19b0cbfc25e416bca2c9cc609d62e28d8485286fe47e3140b6**. Main `web-source/index.html` and `diary-web/index.html` remain byte-identical at Git blob SHA `89b1613153c19cb5d900543a634f4dcbc830c02c`.
 - This entry records the user's PASS confirmation for the active update target. No APK was built, signed, or modified. No web source or mirror changes were made. My Diary only; MUAZZIN untouched.
 - Pre-edit Register safety backup branch: `backup/pre-apk236-phone-pass-register-2026-12-20`; its Register blob SHA `7a9431fad2304ecd1342faf5e8e5889a953ed4f9` was verified identical to Main immediately before this Register update.
+
+
+# My Diary — Header Hide / Show Text Size 12px — Web Update 755 — 2026-12-20
+
+- Approved base: live Web Update **754**, APK **1.0.236 / versionCode 235**. User requested reducing the text size within the existing **☷ Header Hide / Show** control to **12px**.
+- Minimal web-only change: set the Header Hide / Show trigger, section heading/container text, and both **Clock Button** / **Meri Diary Button** rows including their Show/Hide labels to 12px. No visibility behavior, saved preferences, layout dimensions, other controls, notes, photos, PINs, data, or native Android code changed.
+- Pre-edit safety backup branch: `backup/pre-header-hide-show-12px-web754-2026-12-20`. Its Master Register blob SHA `3df6f3167ed923e46e591aa65e97bf17d5734bd6` was verified identical to Main immediately before this Register update.
+- Feature PR **#1038** merged to Main as `0a7fbc1d25b5e2b4550313c330378594c9a92569`. Only `web-source/index.html` and `diary-web/index.html` were changed in the feature PR; both were fetched back and verified byte-identical at Git blob SHA `47f210d51fb3441265e96e144f2bed7db434c539`.
+- Web-only publisher workflow **#1182** / run **50651256730** completed **SUCCESS**. Main `latest.json` now advertises **Web Update 755** with web SHA-256 `dccfda0009bbeb4fda9720fbd84b0bbbd94a7da1b4c4138ea0990372c02e7614`. Main source and mirror remain byte-identical at the SHA above.
+- APK remains **My Diary 1.0.236 / versionCode 235**, package `com.personal.diaryapp`; no APK build, signing, or native Android change was performed. **Phone Check for Update and Phone Test are pending user confirmation.**
+- My Diary only; MUAZZIN untouched.
