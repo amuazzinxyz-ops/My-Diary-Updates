@@ -4109,3 +4109,13 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - APK remains My Diary **1.0.236 / versionCode 235**, package `com.personal.diaryapp`; no APK build, native Android change, signing, or release was performed.
 - This Web 754 entry supersedes the earlier historical Web 737 note's instruction to use Web 737 as the future-work base. The live release at this point is Web **754**; any future change must first re-read this Register and verify live `latest.json`, source, mirror, and a fresh safety backup.
 - My Diary only; MUAZZIN untouched.
+
+# My Diary — Restore Active APK Update Target to 1.0.236 — Web 754 Preserved — 2026-12-20
+
+- User requested restoring the previously approved APK 1.0.236 as the active update target, without building a new APK and without changing the approved Web Update 754 bundle.
+- Before editing this Register, safety backup branch `backup/pre-apk-rollback-1.0.236-web754-2026-12-20` was checked; its Register blob SHA exactly matched the pre-edit Main Register blob SHA `7b0043faa0fad8dc5565e08ac2ceeef4ae4961d1`.
+- Verified the existing GitHub file `My-Diary-1.0.236.apk` is a real APK ZIP (not a Git LFS pointer), size **2,150,855 bytes**, SHA-256 **33aca942b6de699ba17f68f4b230c3b006dc0429468cad2165a0b902aa168ef9**. This exactly matches the previously approved APK 1.0.236 artifact hash.
+- Updated Main `latest.json` to advertise APK **1.0.236 / versionCode 235**, URL `https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/My-Diary-1.0.236.apk`, and the verified APK SHA-256 above. The active web fields were preserved unchanged: Web **754**, SHA-256 **930254372976fc19b0cbfc25e416bca2c9cc609d62e28d8485286fe47e3140b6**.
+- Post-write Main verification confirms `latest.json` now points to APK 1.0.236 and Web 754. The APK file itself was not rebuilt or modified; no APK build, signing, or native Android change was performed. Web source and mirror were not changed.
+- **Manifest pointer restoration: PASS (GitHub read-back verified). Check for Update / Phone Test for this pointer restoration: not yet user-confirmed; do not record as PASS until the user tests.** The earlier user-confirmed Web 754 Check for Update and Phone Test PASS remains valid for Web 754.
+- My Diary only; MUAZZIN untouched.
