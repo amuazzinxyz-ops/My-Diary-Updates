@@ -4097,3 +4097,15 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - Pre-cleanup Register backup: `backup/pre-web737-register-cleanup-2026-12-17`. Historical archive created in commit `d8b2b1404491d6eed81e73e65b584f97382875ec`.
 - **Future work must start from exact Web 737 only**, after re-reading this Master Register and verifying live `latest.json`, source, mirror, and a fresh backup. Make only the requested minimal change and regression-check existing working features. My Diary only; never touch MUAZZIN.
 
+
+
+# My Diary — Remove PIN Entry Disclaimer Paragraph — Web Update 754 — Check for Update PASS / Phone Test PASS — 2026-12-20
+
+- Approved base for this change: live Web Update **753** on My Diary only. The only application edit removes the single visible PIN disclaimer paragraph from the shared PIN-entry form used by Personal Calendar, My Kharcha, My Udhaar, My Documents, and My Memories. No PIN verification, setup, recovery, access-control logic, saved data, notes, photos, buttons, or native Android code was changed.
+- The source change was reviewed in PR **#1033**, merged to Main as commit `6b2e145d5526d4264274a9525d11457b51096d2e`. Only `web-source/index.html` changed in that merge. Pre-change safety backup branch: `backup/pre-pin-disclaimer-removal-web753-2026-12-20`.
+- Publisher workflow **#1178** / run **50623776446** completed **SUCCESS**. The workflow published a web-only update; no APK build was run.
+- Main `latest.json` now advertises Web Update **754** with web SHA-256 `930254372976fc19b0cbfc25e416bca2c9cc609d62e28d8485286fe47e3140b6`. Main `web-source/index.html` and `diary-web/index.html` were fetched after publication and are byte-identical (both Git blob SHA `89b1613153c19cb5d900543a634f4dcbc830c02c`; both 814,877 characters).
+- User explicitly confirmed on **2026-12-20**: **Check for Update: PASS** and **Phone Test: PASS**.
+- APK remains My Diary **1.0.236 / versionCode 235**, package `com.personal.diaryapp`; no APK build, native Android change, signing, or release was performed.
+- This Web 754 entry supersedes the earlier historical Web 737 note's instruction to use Web 737 as the future-work base. The live release at this point is Web **754**; any future change must first re-read this Register and verify live `latest.json`, source, mirror, and a fresh safety backup.
+- My Diary only; MUAZZIN untouched.
