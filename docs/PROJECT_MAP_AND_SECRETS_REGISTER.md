@@ -1,3 +1,19 @@
+# My Diary — Smart Reminder Backup/Restore Alarm Permission Fix — Web Update 757 — Phone Test Pending — 2026-12-21
+
+- User requested a narrowly scoped correction: after restoring a backup, Smart Reminder alarms should follow the same Android notification and Exact Alarm permission checks used by the existing Smart Reminder save flow.
+- Changed only `mfScheduleSavedReminder(record)` in `web-source/index.html`: it now checks notification permission and requests it when missing; then checks exact-alarm permission and requests it when missing; it stops scheduling safely when either required permission is unavailable. Existing reminder scheduling branches and record format were left unchanged.
+- No changes to Personal Calendar, native Android bridge/source, APK, UI, styles, notes, photos, PIN, storage format, or any other feature/file.
+- Safety backup branch created from pre-edit Main: `backup/pre-smart-reminder-restore-fix-2026-12-21`.
+- Feature PR **#1041** merged to Main as commit `d433125d6a9e4c3e56919bcdacdcf0480e215577`; exactly one application file changed (`web-source/index.html`, 9 additions, 0 deletions).
+- Existing web-only publisher workflow **#1185 / run ID 50788632152** completed **SUCCESS**. Publisher log independently reports Web Update **757** and SHA-256 `ef763fe52b1e3cbe1e90395faebc877e9c001ccd380db2ab962ab6efdd07bf0b`.
+- Live Main `latest.json` advertises **webVersion: 757** with the same SHA-256. Main `web-source/index.html` and `diary-web/index.html` were re-read and verified byte-identical (815,501 characters; Git blob SHA `78042ae9f0626967254456128f72645230377b49`). The Smart Reminder permission checks are present in both.
+- **Web publication and source/mirror verification: PASS.** User-side Check for Update and Phone Test are **PENDING**; do not mark them PASS until the user confirms. Actual alarm ringing after backup/restore has not yet been confirmed on-device.
+- APK remains My Diary **1.0.236 / versionCode 235**, package `com.personal.diaryapp`. **No APK build, native Android change, signing, or APK publication** was performed.
+- Register safety backup branch created before this documentation update: `backup/pre-web757-smart-reminder-register-2026-12-21`.
+- My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — Header Hide / Show Outer Trigger Text Size 14px — Web Update 756 — Check for Update PASS / Phone Test PASS — 2026-12-20
 
 - User explicitly confirmed on 2026-12-20: **Check for Update: PASS** and **Phone Test: PASS** for Web Update **756**. This records the user's phone confirmation; it is not represented as an independently witnessed phone session.
