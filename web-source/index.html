@@ -3195,6 +3195,15 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
   function mfScheduleSavedReminder(record){
    var bridge=window.DiaryAppActions;
    if(!record||!bridge||typeof bridge.scheduleReminder!=='function')return false;
+   // Match the Smart Reminder save flow: request both required Android permissions before scheduling a restored alarm.
+   if(typeof bridge.hasReminderNotificationPermission==='function'&&!bridge.hasReminderNotificationPermission()){
+    if(typeof bridge.requestReminderNotificationPermission==='function')bridge.requestReminderNotificationPermission();
+    return false;
+   }
+   if(typeof bridge.hasExactAlarmPermission==='function'&&!bridge.hasExactAlarmPermission()){
+    if(typeof bridge.requestExactAlarmPermission==='function')bridge.requestExactAlarmPermission();
+    return false;
+   }
    var days=(record.repeatCustomDays||[]).map(Number).filter(function(x){return x>=1&&x<=7;});
    var minutes=Number(record.snoozeMinutes)||10,limit=Number.isFinite(Number(record.snoozeLimit))?Number(record.snoozeLimit):3,duration=Number(record.ringDurationSeconds)||30,volume=Number.isFinite(Number(record.ringVolumePercent))?Number(record.ringVolumePercent):80;
    if(days.length&&typeof bridge.scheduleReminderCustom==='function'){
