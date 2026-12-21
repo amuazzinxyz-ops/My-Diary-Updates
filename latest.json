@@ -7,8 +7,8 @@
   "sha256": "33aca942b6de699ba17f68f4b230c3b006dc0429468cad2165a0b902aa168ef9",
   "releaseNotes": "My Diary 1.0.236: restore the previously approved APK as the active update target. Keep approved Web Update 754 unchanged.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 757,
+  "webVersion": 758,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "ef763fe52b1e3cbe1e90395faebc877e9c001ccd380db2ab962ab6efdd07bf0b",
+  "webSha256": "0e8930c25f3459b92d1ef213b41dec2538c84b70f9251ae3cdbf41925e3cb413",
   "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
 }
