@@ -21,11 +21,11 @@ def require_once(source: str, anchor: str, replacement: str, label: str) -> str:
 html = HTML_PATH.read_text(encoding="utf-8")
 share_anchor = "  shareAppBtn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(window.DiaryAppActions&&DiaryAppActions.shareApp){DiaryAppActions.shareApp();}});"
 widget_ui = r"""
-  var widgetSettingsBtn=el('button',{id:'diaryHomeWidgetSettingsBtn',type:'button',class:'diary-me-feature-btn'},'🏠 Home Screen Widget');
+  var widgetSettingsBtn=el('button',{id:'diaryHomeWidgetSettingsBtn',type:'button',class:'diary-me-feature-btn'},'🏠 Home Screen Widget Settings');
   mePanel.appendChild(widgetSettingsBtn);
   var widgetSettingsModal=el('section',{id:'diaryHomeWidgetSettingsModal',hidden:'hidden','aria-modal':'true','role':'dialog'});
   var widgetSettingsHead=el('div',{class:'diary-home-widget-head'});
-  var widgetSettingsTitle=el('strong',{},'🏠 Home Screen Widget');
+  var widgetSettingsTitle=el('strong',{},'🏠 Home Screen Widget Settings');
   var widgetSettingsClose=el('button',{type:'button',class:'diary-home-widget-close'},'✕');
   widgetSettingsHead.append(widgetSettingsTitle,widgetSettingsClose);
   var widgetSettingsHint=el('p',{},'Widget ka actual size Home Screen par long-press karke resize karein. Yahan text size aur dikhne wale shortcuts chunein.');
@@ -46,8 +46,6 @@ widget_ui = r"""
   var widgetShowFavouriteNotes=makeWidgetOption('diaryWidgetShowFavouriteNotes','⭐ Favourite Notes kholen',false);
   var widgetShowWorldClock=makeWidgetOption('diaryWidgetShowWorldClock','🌍 World Clock kholen',false);
   var widgetShowSmartSearch=makeWidgetOption('diaryWidgetShowSmartSearch','🔍 Smart Search kholen',false);
-  var widgetShowShareApp=makeWidgetOption('diaryWidgetShowShareApp','📤 App Share Karein',false);
-  var widgetShowUdhaar=makeWidgetOption('diaryWidgetShowUdhaar','💰 My Udhaar Hisaab kholen',false);
   var widgetSizeLabel=el('label',{class:'diary-home-widget-size-label'},'Widget Text Size');
   var widgetSize=el('select',{id:'diaryWidgetSize'});
   [['compact','Chhota'],['standard','Normal'],['large','Bada']].forEach(function(item){widgetSize.appendChild(el('option',{value:item[0]},item[1]));});
@@ -58,7 +56,7 @@ widget_ui = r"""
   widgetSettingsModal.append(widgetSettingsHead,widgetSettingsHint,widgetSettingsOptions,widgetSettingsSave,widgetSettingsPin,widgetSettingsStatus);
   ov.appendChild(widgetSettingsModal);
   function widgetSettingsValue(){
-   return {showDate:!!widgetShowDate.checked,showDiary:!!widgetShowDiary.checked,showCalendar:!!widgetShowCalendar.checked,showReminder:!!widgetShowReminder.checked,showKharcha:!!widgetShowKharcha.checked,showDocuments:!!widgetShowDocuments.checked,showMemories:!!widgetShowMemories.checked,showPrivateLocker:!!widgetShowPrivateLocker.checked,showFavouriteNotes:!!widgetShowFavouriteNotes.checked,showWorldClock:!!widgetShowWorldClock.checked,showSmartSearch:!!widgetShowSmartSearch.checked,showShareApp:!!widgetShowShareApp.checked,showUdhaar:!!widgetShowUdhaar.checked,size:String(widgetSize.value||'standard')};
+   return {showDate:!!widgetShowDate.checked,showDiary:!!widgetShowDiary.checked,showCalendar:!!widgetShowCalendar.checked,showReminder:!!widgetShowReminder.checked,showKharcha:!!widgetShowKharcha.checked,showDocuments:!!widgetShowDocuments.checked,showMemories:!!widgetShowMemories.checked,showPrivateLocker:!!widgetShowPrivateLocker.checked,showFavouriteNotes:!!widgetShowFavouriteNotes.checked,showWorldClock:!!widgetShowWorldClock.checked,showSmartSearch:!!widgetShowSmartSearch.checked,size:String(widgetSize.value||'standard')};
   }
   function widgetApplySettings(value){
    value=value||{};
@@ -73,8 +71,6 @@ widget_ui = r"""
    widgetShowFavouriteNotes.checked=!!value.showFavouriteNotes;
    widgetShowWorldClock.checked=!!value.showWorldClock;
    widgetShowSmartSearch.checked=!!value.showSmartSearch;
-   widgetShowShareApp.checked=!!value.showShareApp;
-   widgetShowUdhaar.checked=!!value.showUdhaar;
    widgetSize.value=['compact','standard','large'].indexOf(value.size)>=0?value.size:'standard';
   }
   function widgetSaveSettings(showMessage){
@@ -82,7 +78,7 @@ widget_ui = r"""
     widgetSettingsStatus.textContent='Widget Settings ke liye My Diary ka installed Android app kholein.';return false;
    }
    var value=widgetSettingsValue();
-   if(!value.showDiary&&!value.showCalendar&&!value.showReminder&&!value.showKharcha&&!value.showDocuments&&!value.showMemories&&!value.showPrivateLocker&&!value.showFavouriteNotes&&!value.showWorldClock&&!value.showSmartSearch&&!value.showShareApp&&!value.showUdhaar){widgetSettingsStatus.textContent='Kam se kam ek shortcut select karein.';return false;}
+   if(!value.showDiary&&!value.showCalendar&&!value.showReminder&&!value.showKharcha&&!value.showDocuments&&!value.showMemories&&!value.showPrivateLocker&&!value.showFavouriteNotes&&!value.showWorldClock&&!value.showSmartSearch){widgetSettingsStatus.textContent='Kam se kam ek shortcut select karein.';return false;}
    try{
     var saved=DiaryAppActions.saveHomeWidgetSettings(JSON.stringify(value));
     widgetSettingsStatus.textContent=saved?'Widget Settings save ho gayi.':'Settings save nahi ho sakin.';
@@ -114,56 +110,12 @@ if "diaryHomeWidgetSettingsBtn" not in html:
     html = require_once(html, share_anchor, share_anchor + "\n" + widget_ui, "Me > Widget Settings button")
 elif "widgetSettingsPin.addEventListener" not in html:
     raise SystemExit("BLOCKED: partial Widget Settings UI found; refusing duplicate insertion")
-else:
-    # Web 754 already contains the Widget Settings page. Extend that exact page in place;
-    # do not append a second modal or replace its existing design/actions.
-    option_anchor = "  var widgetShowWorldClock=makeWidgetOption('diaryWidgetShowWorldClock','🌍 World Clock kholen',false);"
-    option_addition = option_anchor + "\n  var widgetShowSmartSearch=makeWidgetOption('diaryWidgetShowSmartSearch','🔍 Smart Search kholen',false);\n  var widgetShowShareApp=makeWidgetOption('diaryWidgetShowShareApp','📤 App Share Karein',false);\n  var widgetShowUdhaar=makeWidgetOption('diaryWidgetShowUdhaar','💰 My Udhaar Hisaab kholen',false);"
-    if "widgetShowShareApp" not in html:
-        if html.count(option_anchor) != 1:
-            raise SystemExit("BLOCKED: expected one existing World Clock option in Widget Settings")
-        html = html.replace(option_anchor, option_addition, 1)
-    elif "widgetShowSmartSearch" not in html or "widgetShowUdhaar" not in html:
-        raise SystemExit("BLOCKED: partial new Widget Settings options found; refusing duplicate insertion")
-
-    old_value = "showWorldClock:!!widgetShowWorldClock.checked,showSmartSearch:false,size:"
-    new_value = "showWorldClock:!!widgetShowWorldClock.checked,showSmartSearch:!!widgetShowSmartSearch.checked,showShareApp:!!widgetShowShareApp.checked,showUdhaar:!!widgetShowUdhaar.checked,size:"
-    if old_value in html:
-        if html.count(old_value) != 1:
-            raise SystemExit("BLOCKED: unexpected Widget Settings value mapping count")
-        html = html.replace(old_value, new_value, 1)
-    elif new_value not in html:
-        raise SystemExit("BLOCKED: Widget Settings value mapping is not the expected Web 754 version")
-
-    old_apply = "   widgetShowWorldClock.checked=!!value.showWorldClock;"
-    new_apply = old_apply + "\n   widgetShowSmartSearch.checked=!!value.showSmartSearch;\n   widgetShowShareApp.checked=!!value.showShareApp;\n   widgetShowUdhaar.checked=!!value.showUdhaar;"
-    if "widgetShowShareApp.checked=!!value.showShareApp;" not in html:
-        if html.count(old_apply) != 1:
-            raise SystemExit("BLOCKED: expected one existing World Clock settings restore line")
-        html = html.replace(old_apply, new_apply, 1)
-
-    old_empty = "!value.showWorldClock&&!value.showSmartSearch)"
-    new_empty = "!value.showWorldClock&&!value.showSmartSearch&&!value.showShareApp&&!value.showUdhaar)"
-    if old_empty in html:
-        if html.count(old_empty) != 1:
-            raise SystemExit("BLOCKED: unexpected Widget Settings empty-selection guard count")
-        html = html.replace(old_empty, new_empty, 1)
-    elif new_empty not in html:
-        raise SystemExit("BLOCKED: Widget Settings empty-selection guard is not the expected Web 754 version")
-
-    for marker in ("widgetShowSmartSearch", "widgetShowShareApp", "widgetShowUdhaar",
-                   "showSmartSearch:!!widgetShowSmartSearch.checked",
-                   "showShareApp:!!widgetShowShareApp.checked",
-                   "showUdhaar:!!widgetShowUdhaar.checked"):
-        if marker not in html:
-            raise SystemExit("FAIL: Widget Settings option wiring missing: " + marker)
 
 feature_anchor = "  function openMeFeature(kind){if(meFeatureProtected(kind)&&meFeaturePinConfig(kind)){showMeFeaturePin(kind);return;}showMeFeaturePage(kind);}"
 widget_target = r"""
   window.__diaryOpenWidgetTarget=function(target){
-   if(['calendar','reminders','kharcha','documents','memories','udhaar'].indexOf(target)>=0){openMeFeature(target);return;}
+   if(['calendar','reminders','kharcha','documents','memories'].indexOf(target)>=0){openMeFeature(target);return;}
    if(target==='private-locker'){privateLockerOpen();return;}
-   if(target==='share-app'){if(window.DiaryAppActions&&typeof DiaryAppActions.shareApp==='function')DiaryAppActions.shareApp();return;}
    if(target==='world-clock'){worldClockBtn.click();return;}
    if(target==='favourite-notes'&&typeof window.__diaryShowFavouriteNotesFromWidget==='function'){window.__diaryShowFavouriteNotesFromWidget();return;}
    if(target==='smart-search'){var search=document.getElementById('diaryMyNotesSearch');if(search){search.value='';search.focus();}return;}
@@ -172,20 +124,6 @@ widget_target = r"""
 """
 if "window.__diaryOpenWidgetTarget=function(target)" not in html:
     html = require_once(html, feature_anchor, feature_anchor + "\n" + widget_target, "native widget destination handler")
-# Extend the already-published Web 754 widget dispatcher without replacing its existing destinations.
-if "target==='share-app'" not in html:
-    share_target_anchor = "   if(target==='private-locker'){privateLockerOpen();return;}"
-    if html.count(share_target_anchor) != 1:
-        raise SystemExit("BLOCKED: expected one existing Private Locker widget target")
-    html = html.replace(share_target_anchor, share_target_anchor + "\n   if(target==='share-app'){if(window.DiaryAppActions&&typeof DiaryAppActions.shareApp==='function')DiaryAppActions.shareApp();return;}", 1)
-old_widget_targets = "['calendar','reminders','kharcha','documents','memories','private-locker','favourite-notes','world-clock','smart-search','quick-note','diary','new-note']"
-new_widget_targets = "['calendar','reminders','kharcha','documents','memories','private-locker','favourite-notes','world-clock','smart-search','quick-note','diary','new-note','share-app','udhaar']"
-if old_widget_targets in html:
-    if html.count(old_widget_targets) != 2:
-        raise SystemExit("BLOCKED: expected exactly two pending-widget target allowlists")
-    html = html.replace(old_widget_targets, new_widget_targets)
-elif html.count(new_widget_targets) != 2:
-    raise SystemExit("BLOCKED: pending-widget target allowlists are unexpected")
 
 overlay_anchor = r""" function openOverlay(){
   if(!diaryStorageReady){prepareDiaryStorage().then(function(){openOverlay()});return;}
@@ -199,7 +137,7 @@ widget_launcher = r"""
   try{
    if(localStorage.getItem(DIARY_MASTER_PIN_KEY)){openOverlay();return;}
    openOverlay();
-   if(['calendar','reminders','kharcha','documents','memories','private-locker','favourite-notes','world-clock','smart-search','quick-note','new-note','share-app','udhaar'].indexOf(target)>=0){
+   if(['calendar','reminders','kharcha','documents','memories','private-locker','favourite-notes','world-clock','smart-search','quick-note','new-note'].indexOf(target)>=0){
     var tries=0;
     (function waitForDiaryOverlay(){
      if(typeof window.__diaryOpenWidgetTarget==='function'){window.__diaryOpenWidgetTarget(target);return;}
@@ -258,8 +196,6 @@ bridge_methods = r"""
                 .put("showFavouriteNotes", prefs.getBoolean("showFavouriteNotes", false))
                 .put("showWorldClock", prefs.getBoolean("showWorldClock", false))
                 .put("showSmartSearch", prefs.getBoolean("showSmartSearch", false))
-                .put("showShareApp", prefs.getBoolean("showShareApp", false))
-                .put("showUdhaar", prefs.getBoolean("showUdhaar", false))
                 .put("size", prefs.getString("size", "standard"))
                 .toString()
         }
@@ -280,8 +216,6 @@ bridge_methods = r"""
                     .putBoolean("showFavouriteNotes", value.optBoolean("showFavouriteNotes", false))
                     .putBoolean("showWorldClock", value.optBoolean("showWorldClock", false))
                     .putBoolean("showSmartSearch", value.optBoolean("showSmartSearch", false))
-                    .putBoolean("showShareApp", value.optBoolean("showShareApp", false))
-                    .putBoolean("showUdhaar", value.optBoolean("showUdhaar", false))
                     .putString("size", value.optString("size", "standard").takeIf { it in setOf("compact", "standard", "large") } ?: "standard")
                     .apply()
                 runOnUiThread { DiaryHomeWidgetProvider.updateAll(this@MainActivity) }
@@ -410,8 +344,6 @@ class DiaryHomeWidgetProvider : AppWidgetProvider() {
                 Triple(R.id.widgetFavouriteNotesButtonHit, R.id.widgetFavouriteNotesButton, prefs.getBoolean("showFavouriteNotes", false) to "favourite-notes"),
                 Triple(R.id.widgetWorldClockButtonHit, R.id.widgetWorldClockButton, prefs.getBoolean("showWorldClock", false) to "world-clock"),
                 Triple(R.id.widgetSmartSearchButtonHit, R.id.widgetSmartSearchButton, prefs.getBoolean("showSmartSearch", false) to "smart-search"),
-                Triple(R.id.widgetShareAppButtonHit, R.id.widgetShareAppButton, prefs.getBoolean("showShareApp", false) to "share-app"),
-                Triple(R.id.widgetUdhaarButtonHit, R.id.widgetUdhaarButton, prefs.getBoolean("showUdhaar", false) to "udhaar"),
             )
             val anyShortcutSelected = shortcuts.any { it.third.first }
 
@@ -449,7 +381,7 @@ class DiaryHomeWidgetProvider : AppWidgetProvider() {
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
             }
             val flags = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-            val pending = PendingIntent.getActivity(context, widgetId * 100 + slot, intent, flags)
+            val pending = PendingIntent.getActivity(context, widgetId * 10 + slot, intent, flags)
             views.setOnClickPendingIntent(viewId, pending)
         }
     }
@@ -505,8 +437,6 @@ widget_button_specs = [
     ("FavouriteNotes", "⭐ Favourite Notes"),
     ("WorldClock", "🌍 World Clock"),
     ("SmartSearch", "🔍 Smart Search"),
-    ("ShareApp", "📤 App Share Karein"),
-    ("Udhaar", "💰 My Udhaar Hisaab"),
 ]
 button_rows = "\n".join(
     f'''    <FrameLayout
@@ -549,7 +479,7 @@ button_bg = r'''<?xml version="1.0" encoding="utf-8"?>
 </shape>
 '''
 (res / "drawable/diary_widget_button.xml").write_text(button_bg, encoding="utf-8")
-# Fit the centered header and twelve selectable 48dp shortcuts with minimal outer padding.
+# Fit the centered header and ten selectable 48dp shortcuts with minimal outer padding.
 widget_info = r'''<?xml version="1.0" encoding="utf-8"?>
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:minWidth="180dp"
@@ -613,7 +543,7 @@ if "getHomeWidgetSettings()" not in KOTLIN_PATH.read_text(encoding="utf-8") or "
 widget_html_check = HTML_PATH.read_text(encoding="utf-8")
 for required in (
     "function diaryFinishPendingWidgetTarget()",
-    "window.__diaryPendingWidgetTarget=(['calendar','reminders','kharcha','documents','memories','private-locker','favourite-notes','world-clock','smart-search','quick-note','diary','new-note','share-app','udhaar'].indexOf(target)>=0)?target:null;",
+    "window.__diaryPendingWidgetTarget=(['calendar','reminders','kharcha','documents','memories','private-locker','favourite-notes','world-clock','smart-search','quick-note','diary','new-note'].indexOf(target)>=0)?target:null;",
     "if(typeof window.__diaryOpenWidgetTarget==='function')window.__diaryOpenWidgetTarget(target);",
 ):
     if required not in widget_html_check:
@@ -623,7 +553,7 @@ if widget_html_check.count("diaryFinishPendingWidgetTarget();") != 5:
 if ('android:minHeight="280dp"' not in widget_info or 'android:minResizeWidth="150dp"' not in widget_info
         or 'android:minResizeHeight="260dp"' not in widget_info or 'android:resizeMode="horizontal|vertical"' not in widget_info):
     raise SystemExit("FAIL: two-axis widget resize dimensions are incomplete")
-for target in ('"diary"', '"calendar"', '"reminders"', '"kharcha"', '"documents"', '"memories"', '"private-locker"', '"favourite-notes"', '"world-clock"', '"smart-search"', '"share-app"', '"udhaar"'):
+for target in ('"diary"', '"calendar"', '"reminders"', '"kharcha"', '"documents"', '"memories"', '"private-locker"', '"favourite-notes"', '"world-clock"', '"smart-search"'):
     if target not in provider_path.read_text(encoding="utf-8"):
         raise SystemExit("FAIL: missing native widget shortcut target " + target)
 print("PASS: native AppWidgetProvider, manifest receiver, RemoteViews layout, selectable options, and tap destinations verified.")
