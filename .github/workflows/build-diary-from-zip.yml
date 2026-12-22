@@ -1,4 +1,5 @@
-# Approved release build: publish signed Diary 1.0.237/235 with approved My Diary Web Update 759.
+# Approved release build: publish signed Diary 1.0.237 / versionCode 236 with approved My Diary Web Update 759.
+# Uses the exact APK 1.0.236 Home Screen Widget generator baseline; alarm-restore task only.
 name: Build Diary APK from uploaded project ZIP
 
 on:
