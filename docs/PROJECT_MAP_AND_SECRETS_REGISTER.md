@@ -1,4 +1,4 @@
-# My Diary — Smart Reminder Backup/Restore Alarm Fix — Web Update 758 — Phone Test Pending — 2026-12-21
+# My Diary — Smart Reminder Backup/Restore Alarm Fix — Web Update 758 — Check for Update PASS / Phone Test PASS — 2026-12-22
 
 - User clarified the exact difference: Personal Calendar asks for Android notification and exact-alarm permissions when opened; Smart Reminder did not. Smart Reminder normally rings, but its alarms could fail after backup restore or uninstall/reinstall.
 - The incomplete Web 757 permission-only change is superseded. The approved Web 756 source was used as the starting state for the Smart Reminder correction; unrelated changes from the Web 757 attempt were not carried forward.
@@ -10,7 +10,7 @@
 - Safety backup branch preserving the pre-Web-758 Main state: `backup/pre-web757-restore-to-756-2026-12-21`. Register-update safety backup: `backup/pre-web758-smart-reminder-register-2026-12-21`.
 - Feature PR **#1043** merged to Main as commit `2bfdc8a57dbe1f16b98ad96fd806f98228fe6a3e`. Web-only publisher workflow **#1186 / run ID 50798434627** completed **SUCCESS**; publisher reports Web Update **758**, SHA-256 `0e8930c25f3459b92d1ef213b41dec2538c84b70f9251ae3cdbf41925e3cb413`.
 - Live Main `latest.json` advertises **webVersion: 758** and the same Web SHA-256. Live Main `web-source/index.html` and `diary-web/index.html` were re-read and verified byte-identical (815,502 characters; Git blob SHA `48b60b805bda9c281c65ce580c73dcb519e5b1c1`). The daily-repeat future-time correction, Smart Reminder open-time rescheduling, and permission-return retry are present in the live source.
-- **Web publication and source/mirror verification: PASS.** User-side Check for Update and Phone Test are **PENDING**; do not mark them PASS until the user confirms. Actual Smart Reminder ringing after restore/reinstall is not yet confirmed on-device.
+- **Web publication and source/mirror verification: PASS. Check for Update: PASS (user-confirmed 2026-12-22). Phone Test: PASS (user-confirmed 2026-12-22).** The user has confirmed both checks; this records their device test result and does not imply an independently witnessed phone session. Smart Reminder alarm ringing after restore/reinstall is covered by the user's overall Phone Test confirmation.
 - APK remains My Diary **1.0.236 / versionCode 235**, package `com.personal.diaryapp`. **No APK build, native Android change, signing, or APK publication** was performed.
 - My Diary only; MUAZZIN untouched.
 # My Diary — Header Hide / Show Outer Trigger Text Size 14px — Web Update 756 — Check for Update PASS / Phone Test PASS — 2026-12-20
