@@ -630,7 +630,7 @@ jobs:
           if code_count != 1 or name_count != 1:
               raise SystemExit("Could not safely set exactly one Android versionCode/versionName")
           p.write_text(s, encoding="utf-8")
-          print("Set Diary release versionName=1.0.237, versionCode=235")
+          print("Set Diary release versionName=1.0.237, versionCode=236")
           PY
 
       - name: Fail closed unless source version matches the approved next Diary release
