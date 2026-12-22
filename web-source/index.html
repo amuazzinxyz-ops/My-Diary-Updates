@@ -3950,18 +3950,26 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
    if(diaryAppAlarmRestoreState.running||diaryAppAlarmRestoreState.scheduled)return;
    diaryAppAlarmRestoreState.running=true;
    Promise.all([meFeatureAll('calendar'),meFeatureAll('reminders')]).then(function(groups){
-    var saves=[];
+    var saves=[],retryNeeded=false;
     (groups[0]||[]).forEach(function(record){
      if(!record||!record.remind)return;
-     try{if(calendarScheduleAlarms(record))saves.push(meFeaturePut(record));}catch(error){}
+     var hasUpcoming=record.repeat==='custom'||calendarReminderOccurrences(record).length>0;
+     if(!hasUpcoming)return;
+     try{
+      if(calendarScheduleAlarms(record))saves.push(meFeaturePut(record));
+      else retryNeeded=true;
+     }catch(error){retryNeeded=true;}
     });
     (groups[1]||[]).forEach(function(record){
      if(!record)return;
-     try{mfScheduleSavedReminder(record);}catch(error){}
+     var repeatDays=Array.isArray(record.repeatCustomDays)?record.repeatCustomDays:[];
+     var hasUpcoming=repeatDays.length>0||!!record.repeatDaily||!!record.repeatInterval||Number(record.reminderAt)>Date.now();
+     if(!hasUpcoming)return;
+     try{if(!mfScheduleSavedReminder(record))retryNeeded=true;}catch(error){retryNeeded=true;}
     });
-    return Promise.all(saves);
-   }).then(function(){
-    diaryAppAlarmRestoreState.scheduled=true;
+    return Promise.all(saves).then(function(){return retryNeeded;});
+   }).then(function(retryNeeded){
+    diaryAppAlarmRestoreState.scheduled=!retryNeeded;
    }).catch(function(){
     diaryAppAlarmRestoreState.scheduled=false;
    }).then(function(){
