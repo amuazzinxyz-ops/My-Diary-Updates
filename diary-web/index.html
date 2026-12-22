@@ -3921,6 +3921,65 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
    }).catch(function(){if(kind==='memories'||kind==='documents'||kind==='calendar'||kind==='reminders'||kind==='kharcha'||kind==='udhaar')meFeatureList.setAttribute('data-search-ready','false');meFeatureList.replaceChildren(mfEl('p',{class:'diary-me-feature-empty'},mf('failed')));if(preserveScrollPosition)meFeatureModal.scrollTop=favouriteScrollTop;});
   }
   document.addEventListener('visibilitychange',function(){if(!document.hidden&&currentMeFeatureKind==='reminders'){meFeatureAll('reminders').then(function(records){records.forEach(function(record){mfScheduleSavedReminder(record);});});}});
+
+  // On app launch, request the existing Android alarm permissions once per WebView
+  // session, then restore saved alarms for both Personal Calendar and Smart Reminder.
+  // The section-specific permission and scheduling flows above remain unchanged.
+  var diaryAppAlarmRestoreState={notificationRequested:false,exactRequested:false,running:false,scheduled:false};
+  function diaryAppAlarmRestoreAttempt(){
+   var bridge=window.DiaryAppActions;
+   if(!bridge||typeof bridge.hasReminderNotificationPermission!=='function'||typeof bridge.hasExactAlarmPermission!=='function')return;
+   try{
+    if(!bridge.hasReminderNotificationPermission()){
+     diaryAppAlarmRestoreState.scheduled=false;
+     if(!diaryAppAlarmRestoreState.notificationRequested&&typeof bridge.requestReminderNotificationPermission==='function'){
+      diaryAppAlarmRestoreState.notificationRequested=true;
+      bridge.requestReminderNotificationPermission();
+     }
+     return;
+    }
+    if(!bridge.hasExactAlarmPermission()){
+     diaryAppAlarmRestoreState.scheduled=false;
+     if(!diaryAppAlarmRestoreState.exactRequested&&typeof bridge.requestExactAlarmPermission==='function'){
+      diaryAppAlarmRestoreState.exactRequested=true;
+      bridge.requestExactAlarmPermission();
+     }
+     return;
+    }
+   }catch(error){return;}
+   if(diaryAppAlarmRestoreState.running||diaryAppAlarmRestoreState.scheduled)return;
+   diaryAppAlarmRestoreState.running=true;
+   Promise.all([meFeatureAll('calendar'),meFeatureAll('reminders')]).then(function(groups){
+    var saves=[],retryNeeded=false;
+    (groups[0]||[]).forEach(function(record){
+     if(!record||!record.remind)return;
+     var hasUpcoming=record.repeat==='custom'||calendarReminderOccurrences(record).length>0;
+     if(!hasUpcoming)return;
+     try{
+      if(calendarScheduleAlarms(record))saves.push(meFeaturePut(record));
+      else retryNeeded=true;
+     }catch(error){retryNeeded=true;}
+    });
+    (groups[1]||[]).forEach(function(record){
+     if(!record)return;
+     var repeatDays=Array.isArray(record.repeatCustomDays)?record.repeatCustomDays:[];
+     var hasUpcoming=repeatDays.length>0||!!record.repeatDaily||!!record.repeatInterval||Number(record.reminderAt)>Date.now();
+     if(!hasUpcoming)return;
+     try{if(!mfScheduleSavedReminder(record))retryNeeded=true;}catch(error){retryNeeded=true;}
+    });
+    return Promise.all(saves).then(function(){return retryNeeded;});
+   }).then(function(retryNeeded){
+    diaryAppAlarmRestoreState.scheduled=!retryNeeded;
+   }).catch(function(){
+    diaryAppAlarmRestoreState.scheduled=false;
+   }).then(function(){
+    diaryAppAlarmRestoreState.running=false;
+   });
+  }
+  window.__diaryAppAlarmRestoreRetry=diaryAppAlarmRestoreAttempt;
+  window.addEventListener('focus',diaryAppAlarmRestoreAttempt);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)diaryAppAlarmRestoreAttempt();});
+  setTimeout(diaryAppAlarmRestoreAttempt,350);
   function openMeFeature(kind){meFeatureModal.classList.toggle('diary-me-feature-kharcha',kind==='kharcha');if(meFeatureProtected(kind)&&meFeaturePinConfig(kind)){showMeFeaturePin(kind);return;}showMeFeaturePage(kind);}
 
   window.__diaryOpenWidgetTarget=function(target){
