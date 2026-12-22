@@ -1,3 +1,22 @@
+# My Diary — APK 1.0.237 + Web Update 759 — Check for Update PASS / Phone Test PASS — 2026-12-22
+
+- User explicitly confirmed on **2026-12-22**:
+  - **APK 1.0.236 → APK 1.0.237: PASS.**
+  - **Check for Update:** APK **1.0.237** and Web Update **759** delivered successfully over APK **1.0.236** — **PASS**.
+  - **Phone Test: PASS.**
+- Signed APK **My Diary 1.0.237 / versionCode 236**, package `com.personal.diaryapp`, was built and published successfully by GitHub Actions run **#705 / run ID 51071799915**. Build job and signed Release configuration, signing-certificate verification, publication, and APK artifact upload completed **SUCCESS**.
+- Active Main `latest.json` was re-read after publication and verified to advertise:
+  - APK **1.0.237 / versionCode 236**
+  - APK URL: `https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/My-Diary-1.0.237.apk`
+  - APK SHA-256: `ce2d100b0904d25ddc897b804511ebd274fdfebc43e5cd9841df9e08f569404c`
+  - Web Update **759**, Web SHA-256: `b7fc330ff4b87cdaf0867c4bbf6e7c513b89e021ecf43dff692d6c972ee07f8e`
+- APK 1.0.237 includes the app-level first-open Android Notification and Exact Alarm permission request and automatic scheduling of saved/restored alarms for **📅 Personal Calendar** and **⏰ Smart Reminder**. The existing permission/scheduling flows inside both sections and saved alarm definitions were retained. User's Phone Test PASS is recorded as user-confirmed; it is not represented as an independently witnessed phone session.
+- The APK bundles the exact approved Web Update **759**. The existing Home Screen Widget's original **10 options** were preserved; no additional Widget options or unrelated Widget changes were included. My Diary only; MUAZZIN untouched.
+- Pre-edit Register safety backup branch: `backup/pre-apk237-phone-pass-register-2026-12-22`; its Register blob SHA was verified identical to Main immediately before this Register update.
+- This is a **Register-only** update after user confirmation. APK, Web source/mirror, and `latest.json` were not modified in this step.
+
+---
+
 # My Diary — NEXT APPROVED PENDING WORK — App-Level Alarm Restore Permissions — 2026-12-22
 
 **This is the exact start instruction for the next My Diary task. When the user sends the SMS below, start from this Register entry directly. Do not ask the user to explain the task again. Before implementation, re-read this Register and verify live Main, latest.json, source/mirror, APK, and create a fresh safety backup.**
@@ -27,7 +46,7 @@ When the user sends the following SMS, treat it as complete authorization to beg
 
 **"My Diary Register ke NEXT APPROVED PENDING WORK se App-Level Alarm Permission ka kaam shuru karo: App open par Notification + Exact Alarm permission maang kar Personal Calendar aur Smart Reminder ke restored alarms auto-schedule karo. Dono sections ke andar ka existing system aur baaki poori app jaisi hai waisi hi rakhna—sirf ye alarm kaam karo. Register mein jo pehle se approved web changes APK mein shamil karne baqi hain, unko bhi isi delivery mein shamil karo. Web aur zaroorat ke mutabiq APK dono mein shamil karo."**
 
-**Status: PENDING — no source, web bundle, latest.json, APK, or app behavior has been changed by this Register entry.** Current verified baseline remains Web Update 758 and APK 1.0.236 / versionCode 235. Safety backup branch before this Register correction: `backup/pre-pending-alarm-widget-work-register-2026-12-22`.
+**Status: COMPLETED — delivered as My Diary APK 1.0.237 / versionCode 236 with Web Update 759. User-confirmed Check for Update PASS and Phone Test PASS on 2026-12-22.** The completed delivery is documented in the Register entry immediately above this pending-work record. Safety backup branch before this Register correction: `backup/pre-apk237-phone-pass-register-2026-12-22`.
 
 ---
 
