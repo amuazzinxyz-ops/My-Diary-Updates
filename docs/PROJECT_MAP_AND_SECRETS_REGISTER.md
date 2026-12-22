@@ -1,39 +1,33 @@
-# My Diary — NEXT APPROVED PENDING WORK — App-Level Alarm Restore Permissions + Home Screen Widget 15 Options — 2026-12-22
+# My Diary — NEXT APPROVED PENDING WORK — App-Level Alarm Restore Permissions — 2026-12-22
 
-**This is the exact start instruction for the next My Diary task. When the user sends the SMS text recorded below, start from this Register entry directly. Do not ask the user to explain the task again. Before implementation, re-read this Register and verify live Main, latest.json, source/mirror, APK, and create a fresh safety backup.**
+**This is the exact start instruction for the next My Diary task. When the user sends the SMS below, start from this Register entry directly. Do not ask the user to explain the task again. Before implementation, re-read this Register and verify live Main, latest.json, source/mirror, APK, and create a fresh safety backup.**
 
-## Work scope — ONLY these two feature tasks
+## The one approved feature task
 
-### 1) App-level first-open alarm permission request and restore scheduling (Web + APK/native as required)
+### App-level first-open alarm permission request and restore scheduling (Web + APK/native as required)
 - After reinstall/restore, on the app's first open, request Android **Notification Permission** and **Exact Alarm Permission** at app level, without requiring the user to open Personal Calendar or Smart Reminder first.
 - After the required permissions are granted, automatically re-schedule all previously saved alarms from **both** 📅 Personal Calendar and ⏰ Smart Reminder so they can ring.
 - If permission is denied, handle it safely and retry when appropriate; never claim exact alarms can be delivered without the required Android permission.
 - Keep the existing permission request and scheduling behavior **inside Personal Calendar and Smart Reminder exactly as it currently works**. Do not replace, weaken, duplicate destructively, or otherwise alter their existing in-section permission systems.
 - Preserve backup/restore data and saved alarm definitions. Do not change alarm UI, repeat rules, timing, labels, or unrelated storage.
 - Verify whether web code alone can satisfy first-open app-level Android permission prompting. If native Android changes are required, make the minimum native change and bundle the matching approved web bundle into the APK. Do not claim a web-only update can request Android permissions unless verified.
+- Include in the same delivery only those already-approved web changes that the live Register explicitly identifies as still needing inclusion in the APK. Do not invent or add any unrelated feature/task.
 - Test both sections' existing permission flows and alarm scheduling, including restored alarms, before publishing.
 
-### 2) Complete Home Screen Widget to 15 working options (include in the same planned delivery)
-- Continue from the currently approved baseline and inspect the actual current widget implementation before editing.
-- Existing 10 shortcut options must remain working and unchanged.
-- Expand the widget settings/shortcut choices to **15 working options**. Previously named additions that must be included are **App Share Karein** and **My Udhaar Hisaab**; complete the remaining count to 15 using the existing project-approved/available Diary destinations, without inventing duplicate or non-working shortcuts.
-- Fix the widget settings/options page scrolling so all 15 choices are visible and reachable; preserve the existing up/down ordering, save, size adjustment, and Add to Home Screen behavior.
-- Verify every option opens the correct existing Diary destination and that existing 10 options, widget appearance, saved ordering, and settings remain intact.
-- Do not alter any other Diary section or its internal behavior.
-
 ## Strict boundaries
-- These are the **only two feature tasks** authorized by this pending-work entry. Do not bundle unrelated historical PENDING items from old Register entries.
-- Preserve all other existing app functions and UI exactly as they are. No refactoring or cleanup outside these two targets.
+- **Only the app-level alarm permission and restored-alarm scheduling task above is authorized by this pending-work entry.**
+- No Home Screen Widget work is included or authorized by this entry.
+- Preserve all other existing app functions and UI exactly as they are. No refactoring or cleanup outside this target and any already-approved web changes explicitly recorded as still needing APK inclusion.
 - Work only on **My Diary**. Never touch MUAZZIN.
 - Web and APK delivery may both be needed: publish the web update and build/update the APK only if native first-open Android permission handling is required. Keep the APK and web bundle versions/checksums consistent. Do not make an APK merely for convenience if the native change is not needed.
 - Make a verified backup before edits; use the latest live source, not old Library copies. Run syntax/build/static/regression checks. If any check fails, stop and restore the last verified state. Do not mark Check for Update or Phone Test PASS until the user confirms.
 
 ## One-message start command
-When the user sends the following SMS, treat it as complete authorization to begin these exact two tasks from this Register entry; no further explanation should be needed:
+When the user sends the following SMS, treat it as complete authorization to begin this exact task from this Register entry; no further explanation should be needed:
 
-**"My Diary Register ke NEXT APPROVED PENDING WORK se dono kaam shuru karo: App open par Notification + Exact Alarm permission maang kar Personal Calendar aur Smart Reminder ke restored alarms auto-schedule karo; aur Home Screen Widget ko 15 working options tak complete karo. Dono sections ke andar ka existing system aur baaki poori app jaisi hai waisi hi rakhna—sirf ye do kaam. Web aur zaroorat ke mutabiq APK dono mein shamil karo."**
+**"My Diary Register ke NEXT APPROVED PENDING WORK se App-Level Alarm Permission ka kaam shuru karo: App open par Notification + Exact Alarm permission maang kar Personal Calendar aur Smart Reminder ke restored alarms auto-schedule karo. Dono sections ke andar ka existing system aur baaki poori app jaisi hai waisi hi rakhna—sirf ye alarm kaam karo. Register mein jo pehle se approved web changes APK mein shamil karne baqi hain, unko bhi isi delivery mein shamil karo. Web aur zaroorat ke mutabiq APK dono mein shamil karo."**
 
-**Status: PENDING — no source, web bundle, latest.json, APK, or app behavior has been changed by this Register entry.** Current verified baseline remains Web Update 758 and APK 1.0.236 / versionCode 235. Safety backup branch before this Register edit: `backup/pre-pending-alarm-widget-work-register-2026-12-22`.
+**Status: PENDING — no source, web bundle, latest.json, APK, or app behavior has been changed by this Register entry.** Current verified baseline remains Web Update 758 and APK 1.0.236 / versionCode 235. Safety backup branch before this Register correction: `backup/pre-pending-alarm-widget-work-register-2026-12-22`.
 
 ---
 
