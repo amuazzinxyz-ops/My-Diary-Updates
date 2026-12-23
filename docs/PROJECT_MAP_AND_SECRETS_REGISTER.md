@@ -12,6 +12,12 @@
 - Keep quarantine records for audit and recovery, but do not surface their names or details in normal task reports. Do not delete Git history merely to enforce this boundary; enforce it by isolation and the no-inspection/no-reuse rule.
 - This rule applies to My Diary APKs, Web Updates, source code, mirrors, manifests, workflows, branches, and release artifacts. It does not authorize any MUAZZIN work.
 
+## Quarantined rollback point — Smart Reminder investigation — 2026-12-23
+
+- The rollback snapshot branch `rollback/web757-apk-1.0.237-2026-12-23` is retained inside this quarantine boundary. It was created during the rejected Smart Reminder investigation and is not an approved source, base, candidate, or active rollback target.
+- Do not inspect, reuse, merge, cherry-pick, restore, or derive any implementation from this branch during ordinary work. It may be inspected only if the user explicitly asks about this named rollback point or authorizes a narrowly defined investigation.
+- This is a quarantine record only. It does not alter or supersede the approved **APK 1.0.237 / Web Update 759 Master PASS** and does not change the app source, web source/mirror, or `latest.json`.
+
 **Operational check before every task:** identify the current approved Master PASS; verify its live source/mirror and manifest; create a fresh safety backup; then work only from that approved state. If the active state is uncertain, stop and ask rather than looking through quarantined work.
 
 ---
