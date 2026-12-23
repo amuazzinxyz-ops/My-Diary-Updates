@@ -4273,3 +4273,17 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - APK metadata remains **My Diary 1.0.237 / versionCode 236** in `latest.json`; APK URL and APK SHA-256 remain unchanged. No APK build, signing, or native change was performed.
 - **Publisher verification: PASS. Source/mirror equality: PASS. Check for Update: PASS — user confirmed 2026-12-23. Phone Test: PASS — user confirmed 2026-12-23.**
 - Register safety backup branch created immediately before this Register update: `backup/pre-web760-register-update-2026-12-23`, based on feature-published Main commit `cf3bb976fa75fb7c01b4d4b6387fe0153bfae392`. My Diary only; MUAZZIN untouched.
+
+
+# My Diary — Restore Original Smart Reminder Alarm Restore Flow — Web Update 761 — Publication PASS / User Tests Pending
+
+- User clarified that the Smart Reminder alarm restore behavior must remain as it was before the unintended changes, while preserving the new Personal Calendar saved-alarm details from Web 760.
+- Pre-edit safety backup branch: `backup/pre-smart-reminder-restore-revert-web760-2026-12-23`, created from the Web 760 Main baseline before the source edit.
+- PR **#1049** merged as `dab2949d956bf0213c0499e6448c8b318288950c`. It reverses only the four Smart Reminder changes introduced in PR #1043: restores the original notification/exact-alarm permission checks before scheduling; restores the original expired-time condition; removes the added visibility-change rescheduling listener; and removes the added automatic rescheduling when opening Smart Reminder.
+- Web 760 Personal Calendar saved-alarm details from PR #1048 remain present. Personal Calendar scheduling code, Backup/Restore implementation, native Android code, APK files, saved data, PINs, notes, photos, and other features were not changed by this correction.
+- Web-only publisher workflow **#1189** / run **51384161026** completed **SUCCESS**. Live Main `latest.json` advertises Web Update **761**, web SHA-256 `b19e38d23c083dee0b145ae01d72229a2fea000d4e0ca8f18f20462abe49fdf0`. Main `web-source/index.html` and `diary-web/index.html` are byte-identical at Git blob SHA `19fd1be0e94f96a8f94174b635432ce9a1eac2b3`.
+- APK remains **My Diary 1.0.237 / versionCode 236**, APK SHA-256 `ce2d100b0904d25ddc897b804511ebd274fdfebc43e5cd9841df9e08f569404c`. No APK build, signing, or native Android edit was performed.
+- Source-level checks confirm the original Smart Reminder permission checks and expired-time check are restored, both newly added automatic rescheduling triggers are absent, and the Web 760 Calendar alarm-details display remains present.
+- **Publisher verification: PASS. Source/mirror equality: PASS. Check for Update: pending user confirmation. Phone Test: pending user confirmation.** Do not record either as PASS until the user confirms.
+- Register safety backup branch before this documentation update: `backup/pre-web761-register-update-2026-12-23`; its Register blob SHA was verified identical to the pre-edit Main Register.
+- My Diary only; MUAZZIN untouched.
