@@ -3920,8 +3920,9 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
     if(preserveScrollPosition)meFeatureModal.scrollTop=favouriteScrollTop;
    }).catch(function(){if(kind==='memories'||kind==='documents'||kind==='calendar'||kind==='reminders'||kind==='kharcha'||kind==='udhaar')meFeatureList.setAttribute('data-search-ready','false');meFeatureList.replaceChildren(mfEl('p',{class:'diary-me-feature-empty'},mf('failed')));if(preserveScrollPosition)meFeatureModal.scrollTop=favouriteScrollTop;});
   }
-  document.addEventListener('visibilitychange',function(){if(!document.hidden&&currentMeFeatureKind==='reminders'){meFeatureAll('reminders').then(function(records){records.forEach(function(record){mfScheduleSavedReminder(record);});});}});
 
+
+  // Smart Reminder restore is app-level; avoid section-open/visibility rescheduling that cancels pending auto-repeat.
   // On app launch, request the existing Android alarm permissions once per WebView
   // session, then restore saved alarms for both Personal Calendar and Smart Reminder.
   // The section-specific permission and scheduling flows above remain unchanged.
@@ -4002,7 +4003,7 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
    meFeatureModal.classList.toggle('diary-me-feature-udhaar',kind==='udhaar');
    meFeatureModal.classList.toggle('diary-me-feature-bold-text',kind==='calendar'||kind==='reminders');
    if(kind==='calendar')meFeatureAll('calendar').then(function(records){records.forEach(function(record){if(record.remind&&record.repeat&&record.repeat!=='none'&&calendarScheduleAlarms(record))meFeaturePut(record);});});
-   if(kind==='reminders')meFeatureAll('reminders').then(function(records){records.forEach(function(record){mfScheduleSavedReminder(record);});});
+
 
    meFeatureTitle.textContent=mf(meFeatureTypes.filter(function(x){return x.id===kind;})[0].key);
    meFeatureBulkEdit=false;meFeatureSelectedIds.clear();meFeatureMenu.hidden=true;meFeatureMenuButton.setAttribute('aria-expanded','false');
