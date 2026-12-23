@@ -1,3 +1,21 @@
+# MY DIARY — CLEAN MASTER PASS RULE — ACTIVE GOVERNING INSTRUCTION — 2026-12-23
+
+**Current approved Master baseline: APK 1.0.237 / versionCode 236 + Web Update 759.** This is the only starting point for future My Diary work until a later APK and/or Web Update is explicitly approved by the user.
+
+- Treat this current baseline as clean, working, and user-approved. Preserve all its working features and behavior.
+- For every new task, implement only the exact new change the user requests. Do not reopen, reuse, reintroduce, or bundle unrelated earlier work.
+- Only a new APK/Web Update that the user explicitly confirms PASS may become the next active Master PASS. Until then, retain the previous approved Master PASS as the active baseline.
+- The active/current status shown or reported to the user must contain only the latest user-approved Master APK PASS and Master Web PASS, plus any currently requested work and its pending status. Do not present non-approved, superseded, rejected, rolled-back, removed, or deleted attempts as active work or as candidates for future work.
+- Do not bring up or refer to superseded/rejected/rolled-back/removed attempts during ordinary My Diary work. Consult archival records only if technically essential to verify a regression or if the user explicitly asks about them; do not restore them.
+- Before any edit or build, re-read this rule and verify the live approved APK/Web baseline, `latest.json`, source and mirror, and a fresh safety backup. Compare the proposed change against the approved baseline and confirm that only the requested target is changing.
+- Before release, verify build, version, APK/Web checksums, source/mirror consistency, and regression checks. If any unexpected or previously unapproved behavior appears, stop and restore the last approved Master PASS. Never claim Check for Update PASS or Phone Test PASS until the user confirms.
+- Keep the Register's active summary current: after the user confirms a new PASS, promote only that exact APK/Web result to Master PASS. Keep any required audit material separate from the active summary and never let it influence future implementation.
+- My Diary only. Never touch MUAZZIN unless the user explicitly requests a separate task.
+
+**User's goal:** the already-approved app and web update must remain correct; future work must add only the newly requested change, with no accidental reintroduction or discussion of old removed work.
+
+---
+
 # My Diary — APK 1.0.237 + Web Update 759 — Check for Update PASS / Phone Test PASS — 2026-12-22
 
 - User explicitly confirmed on **2026-12-22**:
