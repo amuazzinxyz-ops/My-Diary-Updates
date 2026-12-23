@@ -1,3 +1,21 @@
+# MY DIARY — PERMANENT QUARANTINE BOUNDARY RULE — ACTIVE — 2026-12-23
+
+**This rule is separate from and works together with the Clean Master PASS Rule above.**
+
+- Any APK, Web Update, source-code change, branch, build artifact, or release attempt that is rejected, failed, rolled back, removed, deleted from the active channel, or explicitly declared wrong by the user is **QUARANTINED**. It is not an approved source, base, candidate, or reference for future implementation.
+- Quarantined work must be kept strictly separate from the active My Diary working line. Never cherry-pick, merge, copy, restore, reuse, bundle, or derive code/features from it during ordinary work.
+- **Do not inspect or browse quarantined records, branches, commits, APKs, Web bundles, or code during ordinary tasks.** Treat the quarantine boundary as a hard stop: if a path, branch, commit, or artifact is identified as quarantined, stop there and return to the current approved Master PASS.
+- Quarantined material may be inspected only when the user explicitly asks to investigate a named historical item, or when the user explicitly authorizes a narrowly defined regression investigation. Inspection is read-only by default and never authorizes reuse or restoration.
+- If an unexpected or unapproved change is discovered during a task, stop immediately. Do not continue from that code. Restore the last approved Master PASS and verify it before proceeding.
+- The only permitted implementation starting point is the latest user-confirmed Master PASS identified at the top of this Register and verified against live `latest.json`, source, and mirror. If any of those disagree, do not build or publish until reconciled.
+- A quarantined item can leave quarantine only if the user explicitly names it and approves its reuse; even then, obtain a fresh scope confirmation and verify it against the current Master PASS before any change. Never infer permission from its presence in GitHub history or backups.
+- Keep quarantine records for audit and recovery, but do not surface their names or details in normal task reports. Do not delete Git history merely to enforce this boundary; enforce it by isolation and the no-inspection/no-reuse rule.
+- This rule applies to My Diary APKs, Web Updates, source code, mirrors, manifests, workflows, branches, and release artifacts. It does not authorize any MUAZZIN work.
+
+**Operational check before every task:** identify the current approved Master PASS; verify its live source/mirror and manifest; create a fresh safety backup; then work only from that approved state. If the active state is uncertain, stop and ask rather than looking through quarantined work.
+
+---
+
 # MY DIARY — CLEAN MASTER PASS RULE — ACTIVE GOVERNING INSTRUCTION — 2026-12-23
 
 **Current approved Master baseline: APK 1.0.237 / versionCode 236 + Web Update 759.** This is the only starting point for future My Diary work until a later APK and/or Web Update is explicitly approved by the user.
