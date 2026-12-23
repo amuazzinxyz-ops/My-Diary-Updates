@@ -1,14 +1,14 @@
 {
   "appName": "My Diary",
   "packageName": "com.personal.diaryapp",
-  "versionCode": 235,
-  "versionName": "1.0.236",
-  "apkUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/My-Diary-1.0.236.apk",
-  "sha256": "33aca942b6de699ba17f68f4b230c3b006dc0429468cad2165a0b902aa168ef9",
-  "releaseNotes": "My Diary 1.0.236: restore the previously approved APK as the active update target. Keep approved Web Update 754 unchanged.",
+  "versionCode": 236,
+  "versionName": "1.0.237",
+  "apkUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/My-Diary-1.0.237.apk",
+  "sha256": "ce2d100b0904d25ddc897b804511ebd274fdfebc43e5cd9841df9e08f569404c",
+  "releaseNotes": "My Diary 1.0.237: update over My Diary 1.0.236 with app-level Notification and Exact Alarm permission requests and automatic restored-alarm scheduling for Personal Calendar and Smart Reminder. Bundles the complete approved Web Update 759. Preserves both sections’ existing alarm flows, the existing 10-option Home Screen Widget, app identity, signing certificate, PINs, notes, photos, backups, and saved data.",
   "minimumSupportedVersionCode": 1,
   "webVersion": 757,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "ef763fe52b1e3cbe1e90395faebc877e9c001ccd380db2ab962ab6efdd07bf0b",
-  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
+  "webReleaseNotes": "Rollback content: exact Web Update 757 source, paired with the unchanged signed My Diary 1.0.237 APK. Existing saved data and app identity are preserved."
 }
