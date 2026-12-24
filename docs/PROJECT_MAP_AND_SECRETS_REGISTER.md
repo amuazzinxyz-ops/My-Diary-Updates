@@ -1,3 +1,21 @@
+# My Diary — Private Locker PIN Keyboard Stays Active — Web Update 773 — Check for Update PASS / Phone Test PASS — 2026-12-24
+
+- User explicitly confirmed on **2026-12-24**: **Check for Update: PASS** and **Phone Test: PASS** for My Diary **Web Update 773**.
+- Exact requested correction is limited to **🔐 Private Locker PIN entry**:
+  - During initial/setup PIN confirmation mismatch, the error is displayed inline and the confirmation field remains available for another attempt.
+  - During **Lock ON** confirmation mismatch, the error is displayed inline without replacing the active PIN-entry field or dismissing the keyboard.
+  - During **Lock OFF / unlock** wrong-PIN verification, the PIN field remains enabled and active for another attempt; the wrong-PIN feedback is inline.
+- The combined final published Web 773 source contains the setup/unlock correction and the Lock ON mismatch correction. Web Update 772 was an intermediate published step; Web Update 773 is the final combined release now confirmed by the user.
+- Lock ON feature PR **#1066** was merged as commit `82199cff8b7ec7da373af055f76bb5d5f3b23dc4`. The Lock ON correction changed only the inline status handling for the Private Locker confirmation mismatch. The setup/unlock correction is also present in the final Web 773 source.
+- Web-only publisher workflow **#1209 / run ID 51582084068** completed **SUCCESS**. Live Main `latest.json` advertises **Web Update 773**, Web SHA-256 `cf90909bec0383d697a7ebb829687929d72c3b52cd774b2b3bc4ce7a7801e70a`.
+- Live Main `web-source/index.html` and `diary-web/index.html` were fetched and verified byte-identical at Git blob SHA `7c07df184eef36407ca54e5b9dfd7f5d73f1b897`. No APK was rebuilt or changed.
+- APK remains **My Diary 1.0.237 / versionCode 236**, package `com.personal.diaryapp`, APK SHA-256 `ce2d100b0904d25ddc897b804511ebd274fdfebc43e5cd9841df9e08f569404c`. APK metadata, native Android source, and signing artifacts are unchanged.
+- **Publisher verification: PASS. Source/mirror equality: PASS. Check for Update: PASS (user-confirmed 2026-12-24). Phone Test: PASS (user-confirmed 2026-12-24).**
+- Register-update safety backup branch created immediately before this Register edit: `backup/pre-web773-register-update-2026-12-24`; pre-edit Register blob SHA `738aa4751ff8d17ff67d18d1187431caa194e31e`.
+- This Register update promotes **Web Update 773** as the current approved Web baseline while retaining APK **1.0.237 / versionCode 236**. My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — Private Locker Removal Controls Stay Open — Web Update 770 — Check for Update PASS / Phone Test PASS — 2026-12-24
 
 - User explicitly confirmed on **2026-12-24**: **Check for Update: PASS** and **Phone Test: PASS** for My Diary **Web Update 770**.
@@ -74,7 +92,7 @@
 
 # MY DIARY — CLEAN MASTER PASS RULE — ACTIVE GOVERNING INSTRUCTION — 2026-12-23
 
-**Current approved Master baseline: APK 1.0.237 / versionCode 236 + Web Update 770.** This is the only starting point for future My Diary work until a later APK and/or Web Update is explicitly approved by the user.
+**Current approved Master baseline: APK 1.0.237 / versionCode 236 + Web Update 773.** This is the only starting point for future My Diary work until a later APK and/or Web Update is explicitly approved by the user.
 
 - Treat this current baseline as clean, working, and user-approved. Preserve all its working features and behavior.
 - For every new task, implement only the exact new change the user requests. Do not reopen, reuse, reintroduce, or bundle unrelated earlier work.
