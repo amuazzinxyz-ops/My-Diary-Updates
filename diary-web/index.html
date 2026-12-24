@@ -7411,3 +7411,24 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
   box-sizing:border-box!important;
 }
 </style>
+
+<style id="web763-calendar-reminder-search-horizontal-overflow-fix">
+/* Web 763: contain Calendar and Smart Reminder search/list width without changing the existing list-above-search behavior. */
+#diaryMeFeatureModal.diary-me-feature-bold-text #diaryMeFeatureContent,
+#diaryMeFeatureModal.diary-me-feature-bold-text .diary-me-feature-form,
+#diaryMeFeatureModal.diary-me-feature-bold-text .diary-me-feature-tools,
+#diaryMeFeatureModal.diary-me-feature-bold-text #diaryMeFeatureList{
+  min-width:0!important;
+  width:100%!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+  overflow-x:clip!important;
+}
+#diaryMeFeatureModal.diary-me-feature-bold-text .diary-me-feature-search,
+#diaryMeFeatureModal.diary-me-feature-bold-text .diary-me-feature-card{
+  min-width:0!important;
+  width:100%!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+}
+</style>
