@@ -7517,3 +7517,30 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
   box-sizing:border-box!important;
 }
 </style>
+
+
+<style id="web769-calendar-reminder-text-fit-final">
+/* Web 769: final cascade correction. Restore each alarm control's natural text width after Web 767. */
+#diaryMeFeatureModal .diary-me-feature-alarm-actions{
+  flex-wrap:nowrap!important;
+}
+#diaryMeFeatureModal .diary-me-feature-alarm-actions>.diary-me-feature-save,
+#diaryMeFeatureModal .diary-me-feature-alarm-actions>.diary-me-feature-alarm-sound{
+  flex:0 1 auto!important;
+  width:max-content!important;
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+}
+#diaryMeFeatureModal .diary-me-feature-alarm-actions>.diary-me-feature-save{
+  white-space:nowrap!important;
+}
+#diaryMeFeatureModal .diary-me-feature-alarm-actions .diary-me-feature-alarm-sound-button{
+  flex:0 1 auto!important;
+  width:max-content!important;
+  min-width:0!important;
+  max-width:100%!important;
+  white-space:nowrap!important;
+  box-sizing:border-box!important;
+}
+</style>
