@@ -1,3 +1,19 @@
+# My Diary — Alarm Action Buttons Side-by-Side — Web Update 767 — Check for Update PASS / Phone Test PASS — 2026-12-24
+
+- User explicitly confirmed on **2026-12-24**: **Check for Update: PASS** and **Phone Test: PASS** for My Diary **Web Update 767**.
+- Exact requested correction in both **📅 Personal Calendar** and **⏰ Smart Reminder**: keep **＋ Add Karein** and **🔔 Ringtone Chunein** side by side on mobile, with their labels allowed to fit/wrap inside the buttons.
+- The final CSS override was placed after the existing mobile CSS so the final cascade enforces the side-by-side row. It targets only the alarm action row and its Add/ringtone button wrappers.
+- The edit-mode **×** button was not changed: its existing size, position, visibility, and cancel behavior remain unchanged. Ringtone selection, alarm scheduling, saved data, JavaScript, native Android source, and all other app features were not changed.
+- Pre-edit safety backup branch: `backup/pre-web766-correction-2026-12-24`. Feature branch: `fix/web767-alarm-buttons-final-css-2026-12-24`. Feature PR **#1059** merged to Main as commit `079c0c08fa30ff7f04f9d0d7e6e950adbd8fa134`; only `web-source/index.html` was changed for the feature.
+- Web-only publisher workflow **#1201 / run ID 51548081566** completed **SUCCESS**. Live Main `latest.json` advertises **Web Update 767**, Web SHA-256 `0001e0e46f1b917be24be5880c720658071d1ff83901d03206f799dc61b7c295`.
+- Live Main `web-source/index.html` and `diary-web/index.html` were verified byte-identical at Git blob SHA `ad738013f8edefccf630690473b9d882449f9cea` (both 825,024 characters). The Web 767 final CSS override is present at the end of the source.
+- APK remains **My Diary 1.0.237 / versionCode 236**, package `com.personal.diaryapp`, SHA-256 `ce2d100b0904d25ddc897b804511ebd274fdfebc43e5cd9841df9e08f569404c`. APK metadata and artifact are unchanged. **No APK build, signing, or native Android change was performed.**
+- **Publisher verification: PASS. Source/mirror equality: PASS. Check for Update: PASS (user-confirmed 2026-12-24). Phone Test: PASS (user-confirmed 2026-12-24).**
+- Register-update safety backup branch: `backup/pre-web767-register-update-2026-12-24`; its Register blob SHA `eb1fcc97cf8f8119113fb1d843e382965d1c734e` was verified identical to Main immediately before this Register update.
+- This Register update promotes **Web Update 767** as the current approved Web baseline while retaining APK **1.0.237 / versionCode 236**. My Diary only; MUAZZIN untouched.
+
+---
+
 # MY DIARY — PERMANENT QUARANTINE BOUNDARY RULE — ACTIVE — 2026-12-23
 
 **This rule is separate from and works together with the Clean Master PASS Rule above.**
@@ -24,7 +40,7 @@
 
 # MY DIARY — CLEAN MASTER PASS RULE — ACTIVE GOVERNING INSTRUCTION — 2026-12-23
 
-**Current approved Master baseline: APK 1.0.237 / versionCode 236 + Web Update 765.** This is the only starting point for future My Diary work until a later APK and/or Web Update is explicitly approved by the user.
+**Current approved Master baseline: APK 1.0.237 / versionCode 236 + Web Update 767.** This is the only starting point for future My Diary work until a later APK and/or Web Update is explicitly approved by the user.
 
 - Treat this current baseline as clean, working, and user-approved. Preserve all its working features and behavior.
 - For every new task, implement only the exact new change the user requests. Do not reopen, reuse, reintroduce, or bundle unrelated earlier work.
