@@ -2685,8 +2685,8 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
    addPinControl(config.pattern?'🔷 Pattern Badlein':'🔷 Pattern Set Karein','pattern','purple',false);
    var canFingerprint=!!(window.DiaryAppActions&&typeof DiaryAppActions.enablePrivateLockerFingerprint==='function'&&typeof DiaryAppActions.canUsePrivateLockerBiometric==='function'&&DiaryAppActions.canUsePrivateLockerBiometric())||privateLockerWebFingerprintAvailable();
    addPinControl(config.fingerprint?'👆 Fingerprint Pehle Se Set Hai':'👆 Fingerprint Set Karein','fingerprint','purple',!!config.fingerprint||!canFingerprint);
-   addPinControl('Pattern Hataayein','removePattern','red',!config.pattern);
-   addPinControl('Fingerprint Hataayein','removeFingerprint','red',!config.fingerprint);
+   if(config.pattern)addPinControl('Pattern Hataayein','removePattern','red',false);
+   if(config.fingerprint)addPinControl('Fingerprint Hataayein','removeFingerprint','red',false);
    addPinControl(config.lockDisabled?'🔐 Lock On Karein':'🔓 Lock Off Karein',config.lockDisabled?'lockOn':'lockOff','gold',false);
    wrap.append(controls,verifyAction);
    var forgot=el('button',{type:'button',style:'min-height:42px;border:1px solid #b9a4d0;border-radius:10px;background:#f2eafb;font-weight:900;color:#43245f;'},'PIN Bhool Gaye?');
@@ -2985,6 +2985,12 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
    if(!privateLockerExternalAction)return false;
    privateLockerExternalAction=null;privateLockerCloseNow();return true;
   }
+  function privateLockerCompleteRemovalAction(config,message){
+   privateLockerExternalAction=null;
+   privateLockerGate.replaceChildren(privateLockerPinForm(config));
+   privateLockerMessage(message,false);
+   return true;
+  }
   function privateLockerRunExternalAction(config){
    var action=privateLockerExternalAction;if(!action)return false;
    if(action==='pattern'){privateLockerGate.replaceChildren();privateLockerSetupPattern();return true;}
@@ -2996,14 +3002,14 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
     privateLockerWebFingerprintSetup().then(function(saved){return privateLockerGet('meta','config').then(function(config){config.fingerprint=true;config.fingerprintMode='webauthn-prf';config.fingerprintCredentialId=saved.credentialId;config.fingerprintPrfSalt=saved.salt;config.fingerprintWrappedMaster=saved.wrapped;return privateLockerPut('meta',config);});}).then(function(){privateLockerMessage('Fingerprint biometric lock set aur save ho gaya.',false);if(!privateLockerCompleteExternalAction())privateLockerShowEntries();}).catch(function(e){privateLockerMessage(e&&e.message?e.message:'Fingerprint setup nahi ho saka. PIN se Locker khol sakte hain.',true);});return true;
    }
    if(action==='removePattern'){
-    if(!config||!config.pattern){privateLockerCompleteExternalAction();return true;}
+    if(!config||!config.pattern){privateLockerCompleteRemovalAction(config||{},'Pattern pehle hi hata hua hai.');return true;}
     if(!confirm('Pattern lock hata dein?')){privateLockerCancelExternalAction();return true;}
-    config.pattern=null;privateLockerPut('meta',config).then(function(){privateLockerMessage('Pattern hata diya gaya.',false);privateLockerCompleteExternalAction();}).catch(function(e){privateLockerMessage(e.message||'Pattern nahi hata.',true);});return true;
+    config.pattern=null;privateLockerPut('meta',config).then(function(){privateLockerCompleteRemovalAction(config,'Pattern hata diya gaya.');}).catch(function(e){privateLockerMessage(e.message||'Pattern nahi hata.',true);});return true;
    }
    if(action==='removeFingerprint'){
     if(!confirm('Fingerprint lock hata dein?')){privateLockerCancelExternalAction();return true;}
     if(config.fingerprintMode!=='webauthn-prf'&&window.DiaryAppActions&&typeof DiaryAppActions.disablePrivateLockerFingerprint==='function'){try{DiaryAppActions.disablePrivateLockerFingerprint();}catch(e){privateLockerMessage('Fingerprint key remove nahi ho saka.',true);return true;}}
-    config.fingerprint=false;delete config.fingerprintMode;delete config.fingerprintCredentialId;delete config.fingerprintPrfSalt;delete config.fingerprintWrappedMaster;privateLockerPut('meta',config).then(function(){privateLockerMessage('Fingerprint lock hata diya gaya.',false);privateLockerCompleteExternalAction();}).catch(function(e){privateLockerMessage(e.message||'Fingerprint nahi hata.',true);});return true;
+    config.fingerprint=false;delete config.fingerprintMode;delete config.fingerprintCredentialId;delete config.fingerprintPrfSalt;delete config.fingerprintWrappedMaster;privateLockerPut('meta',config).then(function(){privateLockerCompleteRemovalAction(config,'Fingerprint lock hata diya gaya.');}).catch(function(e){privateLockerMessage(e.message||'Fingerprint nahi hata.',true);});return true;
    }
    if(action==='lockOff'){privateLockerTurnLockOff(config);return true;}
    if(action==='lockOn'){privateLockerTurnLockOn(config).catch(function(){});return true;}
