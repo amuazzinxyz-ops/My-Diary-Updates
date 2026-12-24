@@ -1,3 +1,19 @@
+# My Diary — Alarm Action Buttons Text-Fit Correction — Web Update 769 — Check for Update PASS / Phone Test PASS — 2026-12-24
+
+- User explicitly confirmed on **2026-12-24**: **Check for Update: PASS** and **Phone Test: PASS** for My Diary **Web Update 769**.
+- Exact correction in both **📅 Personal Calendar** and **⏰ Smart Reminder**: keep **＋ Add Karein** and **🔔 Ringtone Chunein** side by side while restoring each button wrapper's natural text-based width. The buttons are not forced into equal-width halves.
+- The final CSS override `web769-calendar-reminder-text-fit-final` was appended at the absolute end of `web-source/index.html`, after the competing Web 767 CSS, so it wins the final cascade. It applies only to the alarm action row and the Add/ringtone button wrappers.
+- The edit-mode **×** button was not targeted or changed. Existing click/cancel behavior, alarm scheduling, ringtone selection, JavaScript, native Android source, saved data, and all other app features were not changed.
+- Pre-edit safety backup branch: `backup/pre-web769-cascade-correction-2026-12-24`. Feature branch: `fix/web769-alarm-text-fit-final-cascade-2026-12-24`. Feature PR **#1061** merged to Main as commit `edc00ab690d7234222a2851be693bfa649236571`; the feature change was a CSS-only addition to `web-source/index.html`.
+- Web-only publisher workflow **#1204 / run ID 51559403971** completed **SUCCESS**. Live Main `latest.json` advertises **Web Update 769**, Web SHA-256 `480c9b499b2fd09c37952d382801ca05bf800379e339c8f58faefdeb343a9977`.
+- Live Main `web-source/index.html` and `diary-web/index.html` were fetched and verified byte-identical at Git blob SHA `0f3160fe3b7aaf5405931ff079fb9eb3f93f7e48` (both 826,838 characters). The Web 769 final-cascade CSS block is present.
+- APK remains **My Diary 1.0.237 / versionCode 236**, package `com.personal.diaryapp`, APK SHA-256 `ce2d100b0904d25ddc897b804511ebd274fdfebc43e5cd9841df9e08f569404c`. APK metadata and artifact are unchanged. **No APK build, signing, or native Android change was performed.**
+- **Publisher verification: PASS. Source/mirror equality: PASS. Check for Update: PASS (user-confirmed 2026-12-24). Phone Test: PASS (user-confirmed 2026-12-24).**
+- Register-update safety backup branch created immediately before this Register edit: `backup/pre-web769-register-update-2026-12-24`, from Main commit `cf266fd24da5446819f4ef4c62aa5eff6645203d`; pre-edit Register blob SHA `38408cdc5388265bacd88fc4a53a4215346d4667`.
+- This Register update promotes **Web Update 769** as the current approved Web baseline while retaining APK **1.0.237 / versionCode 236**. My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — Alarm Action Buttons Side-by-Side — Web Update 767 — Check for Update PASS / Phone Test PASS — 2026-12-24
 
 - User explicitly confirmed on **2026-12-24**: **Check for Update: PASS** and **Phone Test: PASS** for My Diary **Web Update 767**.
@@ -40,7 +56,7 @@
 
 # MY DIARY — CLEAN MASTER PASS RULE — ACTIVE GOVERNING INSTRUCTION — 2026-12-23
 
-**Current approved Master baseline: APK 1.0.237 / versionCode 236 + Web Update 767.** This is the only starting point for future My Diary work until a later APK and/or Web Update is explicitly approved by the user.
+**Current approved Master baseline: APK 1.0.237 / versionCode 236 + Web Update 769.** This is the only starting point for future My Diary work until a later APK and/or Web Update is explicitly approved by the user.
 
 - Treat this current baseline as clean, working, and user-approved. Preserve all its working features and behavior.
 - For every new task, implement only the exact new change the user requests. Do not reopen, reuse, reintroduce, or bundle unrelated earlier work.
