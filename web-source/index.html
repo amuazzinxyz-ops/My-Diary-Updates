@@ -2815,7 +2815,7 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
     entry.value=String(entry.value||'').replace(/[^0-9]/g,'').slice(0,4);
     if(entry.value.length!==4)return;
     if(stage===0){pinValue=entry.value;showStage(1);return;}
-    if(entry.value!==pinValue){privateLockerSetStatus(status,'PIN match nahi hai');entry.value='';entry.focus();return;}
+    if(entry.value!==pinValue){status.textContent='PIN match nahi hai';entry.value='';entry.focus();return;}
     showStage(2);
    });
    save.addEventListener('click',function(){
