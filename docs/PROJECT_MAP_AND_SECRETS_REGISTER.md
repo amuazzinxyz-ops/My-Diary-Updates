@@ -45,3 +45,12 @@
 - Register backup branch created before this entry: **backup/pre-web772-phone-pass-register-2026-12-25**.
 - This entry records the user's fresh post-restore Check for Update and Phone Test confirmation and supersedes the earlier pending-confirmation note above.
 - My Diary only; MUAZZIN untouched.
+
+
+## Repository Safety Boundary — Web 772 Is the Only Approved Baseline — 2026-12-25
+
+- **Last approved version:** Web 772 only.
+- **User-confirmed results:** Check for Update PASS; Phone Test PASS.
+- **Web 773 and later experiments:** REJECTED / DO NOT USE. Do not install, publish, copy, merge, restore, or use as a starting point.
+- Full quarantine list with exact GitHub commits and Actions runs: [docs/DO_NOT_USE/WEB_UPDATES_AFTER_772.md](DO_NOT_USE/WEB_UPDATES_AFTER_772.md).
+- GitHub commit and Actions history is retained for audit and cannot be erased by editing the Register; the later work is clearly marked as unusable.
