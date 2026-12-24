@@ -4288,3 +4288,16 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - **Publisher verification: PASS. Source/mirror equality: PASS. Check for Update: PASS (user-confirmed 2026-12-23). Phone Test: PASS (user-confirmed 2026-12-23).**
 - Register safety backup branch before this documentation update: `backup/pre-web761-register-update-2026-12-23`; its Register blob SHA was verified identical to the pre-edit Main Register.
 - My Diary only; MUAZZIN untouched.
+
+
+# My Diary — Mobile Alarm Edit Layout Fix — Web Update 763 — Check for Update PASS / Phone Test PASS — 2026-12-24
+
+- User explicitly confirmed on **2026-12-24**: **Check for Update: PASS** and **Phone Test: PASS** for Web Update **763**. This records the user's phone-test confirmation; it is not represented as an independently witnessed phone session.
+- Requested correction: prevent horizontal page movement when editing entries in **📅 Personal Calendar** and **⏰ Smart Reminder**. Keep the **＋ Add Karein**, **Ringtone Chunein**, and edit-mode cancel **×** controls within the mobile screen width.
+- Feature PR **#1052** merged as commit `839338a7eb59d1ce0ca4b003f7b76a273c8fe053`. The narrowly scoped CSS override allows the alarm action row to wrap within the available width, constrains the feature form, allows the Add/ringtone controls to shrink, and keeps the cancel control visible at a fixed width. No JavaScript or alarm scheduling/ringtone behavior was changed.
+- Pre-edit safety backup branch: `backup/pre-edit-horizontal-overflow-web762-2026-12-24`. Register-update safety backup branch: `backup/pre-web763-register-update-2026-12-24`, created from Main before this Register edit.
+- Source and mirror, `web-source/index.html` and `diary-web/index.html`, were verified byte-identical at Git blob SHA `a29406cbb4a68605e8bdf571181a18e4ba846ac7`. Verified feed SHA-256: `584ece06f2b0ee6b6507b7d0ce6d243f16df41c78c9c77e126e18efb58023411`.
+- Publisher workflow **#1193 / run ID 51497149664** completed **SUCCESS**. The publisher's source/mirror and manifest verification completed; live Main `latest.json` advertises **Web Update 763** and the matching Web SHA-256 above.
+- APK remains **My Diary 1.0.237 / versionCode 236**, package `com.personal.diaryapp`, SHA-256 `ce2d100b0904d25ddc897b804511ebd274fdfebc43e5cd9841df9e08f569404c`. APK metadata and artifact are unchanged; no APK build, signing, native Android, permission, alarm scheduling, ringtone, storage, PIN, notes, photos, or backup/restore changes were made.
+- **Publisher verification: PASS. Source/mirror equality: PASS. Check for Update: PASS (user-confirmed 2026-12-24). Phone Test: PASS (user-confirmed 2026-12-24).**
+- My Diary only; MUAZZIN untouched.
