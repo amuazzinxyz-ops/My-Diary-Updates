@@ -7,8 +7,8 @@
   "sha256": "ce2d100b0904d25ddc897b804511ebd274fdfebc43e5cd9841df9e08f569404c",
   "releaseNotes": "My Diary 1.0.237: update over My Diary 1.0.236 with app-level Notification and Exact Alarm permission requests and automatic restored-alarm scheduling for Personal Calendar and Smart Reminder. Bundles the complete approved Web Update 759. Preserves both sections’ existing alarm flows, the existing 10-option Home Screen Widget, app identity, signing certificate, PINs, notes, photos, backups, and saved data.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 767,
+  "webVersion": 768,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "0001e0e46f1b917be24be5880c720658071d1ff83901d03206f799dc61b7c295",
-  "webReleaseNotes": "My Diary Web Update 767: In Personal Calendar and Smart Reminder, keep “＋ Add Karein” and “🔔 Ringtone Chunein” side by side on mobile. The edit-mode “×” button and its existing size, position, visibility and cancel behavior are unchanged. Ringtone selection, alarm scheduling, saved data and all other features remain unchanged. No APK rebuild."
+  "webSha256": "d2becebce22bc97bd1526d7eb3d3b81bec1ea26fcd722e8678e0794f23981d88",
+  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
 }
