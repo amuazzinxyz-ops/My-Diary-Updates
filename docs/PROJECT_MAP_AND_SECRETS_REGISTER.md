@@ -34,3 +34,14 @@
 - Register safety backup branch created before this update: **`backup/pre-web772-register-update-2026-12-24`**.
 - My Diary only; MUAZZIN untouched.
 
+
+
+## Web 772 — User Test Confirmation After Live Restore — 2026-12-25
+
+- User explicitly confirmed after the live Web 772 restoration: **Check for Update: PASS** and **Phone Test: PASS**.
+- Current live `latest.json` was rechecked: **webVersion 772**, web SHA-256 **dd6c400fe29b97df5b8b853c88e0a7aab4012a6a715b2130d08a9027b934a39a**.
+- The Web 772 source and published mirror were verified byte-identical at Git blob SHA **6f1d0cb406cfa01349c974828152d3bb904bf327**. Publisher workflow **#1224 / run ID 51644540393** completed **SUCCESS**.
+- APK metadata/artifact remain unchanged: **1.0.237 / versionCode 236**. No APK build or native Android code change was made.
+- Register backup branch created before this entry: **backup/pre-web772-phone-pass-register-2026-12-25**.
+- This entry records the user's fresh post-restore Check for Update and Phone Test confirmation and supersedes the earlier pending-confirmation note above.
+- My Diary only; MUAZZIN untouched.
