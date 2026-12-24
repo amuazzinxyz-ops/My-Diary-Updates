@@ -1,3 +1,21 @@
+# My Diary — Private Locker Removal Controls Stay Open — Web Update 770 — Check for Update PASS / Phone Test PASS — 2026-12-24
+
+- User explicitly confirmed on **2026-12-24**: **Check for Update: PASS** and **Phone Test: PASS** for My Diary **Web Update 770**.
+- Exact requested corrections in **🔐 Private Locker**:
+  - **Pattern Hataayein** is now shown only while a Pattern lock is configured; after successful removal, that control disappears from the settings.
+  - **Fingerprint Hataayein** is now shown only while a Fingerprint lock is configured; after successful removal, that control disappears from the settings.
+  - After either successful removal, the Private Locker stays open and refreshes its settings in place. It no longer closes and returns the user to the **Me** section.
+- The change was limited to `web-source/index.html`. PR **#1062** was merged to Main as commit `740f53f4fedbac3de826579fc5c1014cb9104b65`; the PR changed only that one file (12 additions, 5 deletions). The existing generic external-action completion behavior for unrelated actions was retained.
+- Pre-edit safety backup branch: `backup/pre-private-locker-removal-ui-2026-12-24`. Feature branch: `fix/private-locker-removal-stays-open-2026-12-24`.
+- Web-only publisher workflow **run ID 51577103720** completed **SUCCESS**. Live Main `latest.json` advertises **Web Update 770**, Web SHA-256 `ecef6e70c84d853a0be61ffb76cf0e37b09596640b237e29cc8c1ef967ad830a`.
+- Live Main `web-source/index.html` and `diary-web/index.html` were fetched and verified byte-identical at Git blob SHA `e81ce7d81e1e55d699b3a10007c13586f4394033` (both 827,183 characters). The conditional removal controls and in-place removal completion handlers are present in the published source.
+- APK remains **My Diary 1.0.237 / versionCode 236**, package `com.personal.diaryapp`, APK SHA-256 `ce2d100b0904d25ddc897b804511ebd274fdfebc43e5cd9841df9e08f569404c`. APK metadata and artifact are unchanged. No APK build, signing, or native Android source change was performed.
+- **Publisher verification: PASS. Source/mirror equality: PASS. Check for Update: PASS (user-confirmed 2026-12-24). Phone Test: PASS (user-confirmed 2026-12-24).**
+- Fingerprint native-key deletion error reporting remains outside this web-only change; the Android native method was not modified, so this update does not claim to improve native keystore error reporting.
+- Register-update safety backup branch created immediately before this Register edit: `backup/pre-web770-register-update-2026-12-24`; its pre-edit Register blob SHA was `652270f98aff5b670840ff80b481a378b9b3cfe1`, verified identical to Main before editing.
+- This Register update promotes **Web Update 770** as the current approved Web baseline while retaining APK **1.0.237 / versionCode 236**. My Diary only; MUAZZIN untouched.
+
+---
 # My Diary — Alarm Action Buttons Text-Fit Correction — Web Update 769 — Check for Update PASS / Phone Test PASS — 2026-12-24
 
 - User explicitly confirmed on **2026-12-24**: **Check for Update: PASS** and **Phone Test: PASS** for My Diary **Web Update 769**.
@@ -56,7 +74,7 @@
 
 # MY DIARY — CLEAN MASTER PASS RULE — ACTIVE GOVERNING INSTRUCTION — 2026-12-23
 
-**Current approved Master baseline: APK 1.0.237 / versionCode 236 + Web Update 769.** This is the only starting point for future My Diary work until a later APK and/or Web Update is explicitly approved by the user.
+**Current approved Master baseline: APK 1.0.237 / versionCode 236 + Web Update 770.** This is the only starting point for future My Diary work until a later APK and/or Web Update is explicitly approved by the user.
 
 - Treat this current baseline as clean, working, and user-approved. Preserve all its working features and behavior.
 - For every new task, implement only the exact new change the user requests. Do not reopen, reuse, reintroduce, or bundle unrelated earlier work.
