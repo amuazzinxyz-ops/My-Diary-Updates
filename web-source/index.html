@@ -3312,8 +3312,8 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
     repeatSelect=mfEl('select',{name:'repeat'});[['none','repeatNone'],['daily','repeatDaily'],['weekly','repeatWeekly'],['monthly','repeatMonthly'],['yearly','repeatYearly']].forEach(function(x){repeatSelect.appendChild(mfEl('option',{value:x[0]},t(x[1])));});if(window.DiaryAppActions&&typeof window.DiaryAppActions.scheduleReminderCustom==='function')repeatSelect.appendChild(mfEl('option',{value:'custom'},'Custom'));repeatWrap.appendChild(repeatSelect);form.appendChild(repeatWrap);
     var calendarRepeatDays=mfRepeatDaysControl(form);repeatSelect.addEventListener('change',function(){calendarRepeatDays.show(repeatSelect.value==='custom',repeatSelect.value==='custom');});
     /* Calendar events now always schedule their event-time reminder; the former per-event checkbox is removed. */
-    var calendarSoundWrap=mfEl('div',{class:'diary-me-feature-field'});calendarSoundWrap.appendChild(mfEl('span',{},mf('reminderSound')));
-    soundInput=mfEl('input',{type:'hidden',name:'reminderSoundUri'});soundLabel=mfEl('small',{class:'diary-me-feature-sound-label'},mf('reminderSoundDefault'));
+    var calendarSoundWrap=mfEl('div',{class:'diary-me-feature-field'});
+    soundInput=mfEl('input',{type:'hidden',name:'reminderSoundUri'});soundLabel=mfEl('small',{class:'diary-me-feature-sound-label'},mf('reminderSoundDefault'));soundLabel.style.display='none';
     soundButton=mfEl('button',{type:'button',class:'diary-me-feature-edit'},'🔔 '+mf('reminderSound'));
     soundButton.addEventListener('click',function(){var bridge=window.DiaryAppActions;if(!bridge||typeof bridge.pickReminderSound!=='function'){meFeatureStatus.textContent=mf('reminderAppRequired');return;}window.__diaryActiveReminderForm=form;bridge.pickReminderSound(soundInput.value||'');});
     calendarSoundWrap.appendChild(soundButton);calendarSoundWrap.appendChild(soundLabel);calendarSoundWrap.appendChild(soundInput);alarmSoundWrap=calendarSoundWrap;snoozeControls=mfSnoozeControls(form);
@@ -3335,9 +3335,9 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
     noteSelect.addEventListener('change',function(){if(!title.value.trim()&&noteSelect.value){var linked=(read()||[]).filter(function(n){return String(n.id)===String(noteSelect.value);})[0];if(linked)title.value=(linked.title||'').trim();}});
     noteWrap.appendChild(noteSelect);form.appendChild(noteWrap);
     var soundWrap=mfEl('div',{class:'diary-me-feature-field'});
-    soundWrap.appendChild(mfEl('span',{},mf('reminderSound')));
+    
     soundInput=mfEl('input',{type:'hidden',name:'reminderSoundUri'});
-    soundLabel=mfEl('small',{class:'diary-me-feature-sound-label'},mf('reminderSoundDefault'));
+    soundLabel=mfEl('small',{class:'diary-me-feature-sound-label'},mf('reminderSoundDefault'));soundLabel.style.display='none';
     soundButton=mfEl('button',{type:'button',class:'diary-me-feature-edit'},'🔔 '+mf('reminderSound'));
     soundButton.addEventListener('click',function(){
      var bridge=window.DiaryAppActions;
