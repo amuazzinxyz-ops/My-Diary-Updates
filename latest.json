@@ -10,5 +10,5 @@
   "webVersion": 764,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "bce72b6bad39621d0df307fe060ca09dbb38b9abb570684713ebae4d0fe61518",
-  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
+  "webReleaseNotes": "My Diary Web Update 764: Prevent right-side page movement while typing in Personal Calendar and Smart Reminder search. The existing behavior that brings the entry list above the search field is preserved. No search JavaScript, alarm, ringtone, or other feature behavior is changed."
 }
