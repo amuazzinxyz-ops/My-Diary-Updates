@@ -13,6 +13,16 @@
 - Register safety backup branch created immediately before this Register update: `backup/pre-web771-register-update-2026-12-24`; its Register blob SHA was verified as the pre-edit Main Register blob `9928ee79dfe3c5438cdd6c970684b5e329675691`.
 - My Diary only; MUAZZIN untouched.
 
+## Web 772 — Live Rollback Restored — 2026-12-25
+
+- Main was restored to the exact previously approved **Web Update 772** bundle. Current live manifest advertises **webVersion 772** and SHA-256 **dd6c400fe29b97df5b8b853c88e0a7aab4012a6a715b2130d08a9027b934a39a**.
+- Live `web-source/index.html` and `diary-web/index.html` are byte-identical; both Git blob SHA values are **6f1d0cb406cfa01349c974828152d3bb904bf327** (827,323 characters each).
+- Rollback commit: `deee9053e1bdeb8888f899e064c8da7d354b29f4`. Pre-rollback Main preserved at backup branch `backup/pre-web772-rollback-2026-12-25`.
+- Web publisher workflow **#1224 / run ID 51644540393** completed **SUCCESS**. Its log explicitly confirms: **“SKIP: published mirror and advertised checksum already match source”**; no new web version was generated.
+- APK metadata/artifact were left unchanged: **1.0.237 / versionCode 236**. No APK build or native Android edit was performed.
+- The original Web 772 Check for Update PASS and Phone Test PASS remain user-confirmed historical results. **After this live rollback, a fresh device Check for Update and Phone Test are still pending user confirmation.**
+
+
 # My Diary — Private Locker Unlock PIN Hint Text — Web Update 772 — Check for Update PASS / Phone Test PASS — 2026-12-24
 
 - User explicitly confirmed on **2026-12-24**: **Check for Update: PASS** and **Phone Test: PASS** for **Web Update 772**.
