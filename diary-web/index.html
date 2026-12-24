@@ -3299,7 +3299,7 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
   }
   function meFeatureForm(kind){
    var form=mfEl('form',{class:'diary-me-feature-form'});
-   var title,date,amount,expenseAmount,category,details,file,type,customTypeInput,time,noteSelect,soundInput,soundButton,soundLabel,repeatSelect,snoozeControls,repeatDailySelect,phone,direction,dueDate,paidAmount;
+   var title,date,amount,expenseAmount,category,details,file,type,customTypeInput,time,noteSelect,soundInput,soundButton,soundLabel,repeatSelect,snoozeControls,repeatDailySelect,phone,direction,dueDate,paidAmount,alarmSoundWrap=null;
    if(kind==='calendar'){
     title=mfField(form,mf('title'),'text','title',true);date=mfField(form,mf('date'),'date','date',true);
     time=mfField(form,t('calendarTime'),'time','time',false);time.value=meFeatureCurrentTime();
@@ -3316,7 +3316,7 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
     soundInput=mfEl('input',{type:'hidden',name:'reminderSoundUri'});soundLabel=mfEl('small',{class:'diary-me-feature-sound-label'},mf('reminderSoundDefault'));
     soundButton=mfEl('button',{type:'button',class:'diary-me-feature-edit'},'🔔 '+mf('reminderSound'));
     soundButton.addEventListener('click',function(){var bridge=window.DiaryAppActions;if(!bridge||typeof bridge.pickReminderSound!=='function'){meFeatureStatus.textContent=mf('reminderAppRequired');return;}window.__diaryActiveReminderForm=form;bridge.pickReminderSound(soundInput.value||'');});
-    calendarSoundWrap.appendChild(soundButton);calendarSoundWrap.appendChild(soundLabel);calendarSoundWrap.appendChild(soundInput);form.appendChild(calendarSoundWrap);snoozeControls=mfSnoozeControls(form);
+    calendarSoundWrap.appendChild(soundButton);calendarSoundWrap.appendChild(soundLabel);calendarSoundWrap.appendChild(soundInput);alarmSoundWrap=calendarSoundWrap;snoozeControls=mfSnoozeControls(form);
     window.__diaryReminderSoundPicked=function(uri,label){var active=window.__diaryActiveReminderForm;if(!active)return;var input=active.querySelector('[name="reminderSoundUri"]');var text=active.querySelector('.diary-me-feature-sound-label');if(input)input.value=uri||'';if(text)text.textContent=label||mf('reminderSoundDefault');window.__diaryActiveReminderForm=null;};
    }else if(kind==='reminders'){
     title=mfField(form,mf('title'),'text','title',true);
@@ -3345,7 +3345,7 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
      window.__diaryActiveReminderForm=form;
      bridge.pickReminderSound(soundInput.value||'');
     });
-    soundWrap.appendChild(soundButton);soundWrap.appendChild(soundLabel);soundWrap.appendChild(soundInput);form.appendChild(soundWrap);snoozeControls=mfSnoozeControls(form);
+    soundWrap.appendChild(soundButton);soundWrap.appendChild(soundLabel);soundWrap.appendChild(soundInput);alarmSoundWrap=soundWrap;snoozeControls=mfSnoozeControls(form);
     window.__diaryReminderSoundPicked=function(uri,label){
      var active=window.__diaryActiveReminderForm;if(!active)return;
      var input=active.querySelector('[name="reminderSoundUri"]');
@@ -3372,9 +3372,18 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
    if(kind==='memories'||kind==='documents'||kind==='calendar'||kind==='reminders'||kind==='kharcha'||kind==='udhaar'){
     featureEditCancel=mfEl('button',{type:'button',class:'diary-me-feature-edit','aria-label':'Cancel edit'},'×');
     featureEditCancel.hidden=true;featureEditCancel.style.cssText='display:none;width:36px;min-width:36px;height:36px;min-height:36px;padding:0;box-sizing:border-box;align-items:center;justify-content:center;text-align:center;font-size:24px;font-weight:900;line-height:1;border:2px solid #7540b8;border-radius:10px;background:linear-gradient(145deg,#eee3ff,#c9a9f2);color:#241a31;';
-    var featureFormActions=mfEl('div',{class:'diary-me-feature-memory-form-actions'});
-    featureFormActions.style.cssText='display:flex;align-items:stretch;gap:8px;width:100%;';
-    submit.style.flex='1';featureFormActions.append(submit,featureEditCancel);form.appendChild(featureFormActions);
+    var featureFormActions=mfEl('div',{class:'diary-me-feature-memory-form-actions'+(alarmSoundWrap?' diary-me-feature-alarm-actions':'')});
+    if(alarmSoundWrap){
+     alarmSoundWrap.classList.add('diary-me-feature-alarm-sound');
+     alarmSoundWrap.style.cssText='display:flex;flex:0 1 auto;min-width:0;width:auto;';
+     submit.style.flex='0 1 auto';submit.style.width='auto';
+     featureFormActions.style.cssText='display:flex;align-items:center;justify-content:flex-start;flex-wrap:nowrap;gap:8px;width:100%;';
+     featureFormActions.append(alarmSoundWrap,submit,featureEditCancel);
+    }else{
+     featureFormActions.style.cssText='display:flex;align-items:stretch;gap:8px;width:100%;';
+     submit.style.flex='1';featureFormActions.append(submit,featureEditCancel);
+    }
+    form.appendChild(featureFormActions);
     featureEditCancel.addEventListener('click',function(){
      form.reset();form._editingRecord=null;submit.textContent=mf('add');featureEditCancel.hidden=true;featureEditCancel.style.display='none';
      if(file&&kind==='documents')file.required=true;
@@ -6855,6 +6864,10 @@ input[name="diary-note-lock-pin"]::placeholder,#diaryMyNotesList input[name="dia
 .diary-me-feature-field input,.diary-me-feature-field select{width:100%!important;min-height:42px!important;padding:8px!important;border:1px solid #cbb9df!important;border-radius:8px!important;background:#fff!important;color:#241a31!important;font-size:16px!important}
 .diary-me-feature-amount-input{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;min-height:50px!important;border:2px solid #7540b8!important;background:#fffdf4!important;color:#241a31!important;font-size:18px!important;font-weight:900!important;padding:10px!important}
 .diary-me-feature-save,.diary-me-feature-delete{min-height:40px!important;padding:8px 12px!important;border:2px solid #d4af37!important;border-radius:10px!important;background:linear-gradient(145deg,#f7e8a8,#d1a33a)!important;color:#382700!important;font-weight:1000!important}
+.diary-me-feature-alarm-actions{display:flex!important;align-items:center!important;justify-content:flex-start!important;flex-wrap:nowrap!important;gap:8px!important;width:100%!important}
+.diary-me-feature-alarm-actions .diary-me-feature-save,.diary-me-feature-alarm-actions .diary-me-feature-edit{display:inline-flex!important;align-items:center!important;justify-content:center!important;align-self:center!important;flex:0 1 auto!important;width:auto!important;min-width:0!important;max-width:100%!important;min-height:40px!important;padding:8px 12px!important;box-sizing:border-box!important;border:2px solid #d4af37!important;border-radius:10px!important;background:linear-gradient(145deg,#f7e8a8,#d1a33a)!important;color:#382700!important;font-weight:1000!important;white-space:nowrap!important}
+.diary-me-feature-alarm-sound{display:flex!important;flex:0 1 auto!important;flex-direction:column!important;align-items:flex-start!important;gap:4px!important;min-width:0!important;width:auto!important;max-width:100%!important}
+.diary-me-feature-alarm-sound>span,.diary-me-feature-alarm-sound>.diary-me-feature-sound-label{max-width:100%!important;overflow-wrap:anywhere!important}
 #diaryMeFeatureStatus{min-height:18px!important;margin:0!important;text-align:center!important;font-size:13px!important;font-weight:800!important}
 #diaryMeFeatureList{display:flex!important;flex-direction:column!important;gap:9px!important;padding-bottom:20px!important}
 .diary-me-feature-card{display:flex!important;flex-direction:column!important;gap:6px!important;padding:11px!important;border:1px solid #cbb9df!important;border-left:4px solid #7540b8!important;border-radius:12px!important;background:#fff!important;box-shadow:0 2px 6px #30204418!important;overflow-wrap:anywhere!important}
