@@ -24,7 +24,7 @@
 
 # MY DIARY — CLEAN MASTER PASS RULE — ACTIVE GOVERNING INSTRUCTION — 2026-12-23
 
-**Current approved Master baseline: APK 1.0.237 / versionCode 236 + Web Update 761.** This is the only starting point for future My Diary work until a later APK and/or Web Update is explicitly approved by the user.
+**Current approved Master baseline: APK 1.0.237 / versionCode 236 + Web Update 765.** This is the only starting point for future My Diary work until a later APK and/or Web Update is explicitly approved by the user.
 
 - Treat this current baseline as clean, working, and user-approved. Preserve all its working features and behavior.
 - For every new task, implement only the exact new change the user requests. Do not reopen, reuse, reintroduce, or bundle unrelated earlier work.
@@ -37,6 +37,27 @@
 - My Diary only. Never touch MUAZZIN unless the user explicitly requests a separate task.
 
 **User's goal:** the already-approved app and web update must remain correct; future work must add only the newly requested change, with no accidental reintroduction or discussion of old removed work.
+
+---
+
+# My Diary — APK 1.0.237 + Web Update 765 — Check for Update PASS / Phone Test PASS — 2026-12-24
+
+- User explicitly confirmed on **2026-12-24**:
+  - **Check for Update: PASS** for My Diary **Web Update 765**.
+  - **Phone Test: PASS** for My Diary **Web Update 765**.
+- Exact requested UI change completed in both **📅 Personal Calendar** and **⏰ Smart Reminder**:
+  - Removed the visible helper text immediately above the **🔔 Ringtone Chunein** button.
+  - Hid the visible helper text immediately below the button.
+  - Kept both ringtone buttons unchanged.
+  - Retained the hidden `diary-me-feature-sound-label` nodes, inputs, ringtone selection callbacks, and stored ringtone-label handling so the existing ringtone selection/state system remains intact.
+- Only `web-source/index.html` was changed. PR **#1057** was merged to Main as commit `0c4774c64b312051faf9392a62a976f029a90b6c`; the PR file comparison confirms exactly one file changed, with **4 additions and 4 deletions**.
+- Pre-edit safety backup branch: `backup/pre-ringtone-helper-text-2026-12-24`. Register-update safety backup branch: `backup/pre-web765-register-update-2026-12-24`; its Register blob SHA was verified identical to Main immediately before this Register update.
+- Web-only publisher workflow **#1197 / run ID 51545440427** completed **SUCCESS** and published Web Update **765**. Release metadata workflow **#1198 / run ID 51545583420** completed **SUCCESS**.
+- Live Main `latest.json` advertises Web Update **765**, Web SHA-256: `40cc2102846a3533d585f8d377c345558641e85bef9c769cbbb5c0773ff47a06`.
+- Live Main `web-source/index.html` and `diary-web/index.html` were fetched and verified byte-identical at Git blob SHA `df788f996776a4ba76bdc931e90a573cb08079f1`.
+- APK remains **My Diary 1.0.237 / versionCode 236**, package `com.personal.diaryapp`; APK URL, APK SHA-256, native Android source, and signing artifacts were not changed. **No APK build or APK update was made.**
+- **Publisher verification: PASS. Source/mirror equality: PASS. Check for Update: PASS (user-confirmed 2026-12-24). Phone Test: PASS (user-confirmed 2026-12-24).**
+- My Diary only; MUAZZIN untouched.
 
 ---
 
