@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 763,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "584ece06f2b0ee6b6507b7d0ce6d243f16df41c78c9c77e126e18efb58023411",
+  "webSha256": "2d19a07335e4b0fbbe74ff78ded89a1718fc201329c8661307deb412adf533b4",
   "webReleaseNotes": "My Diary Web Update 763: Keep Personal Calendar and Smart Reminder edit controls within the mobile screen width. The Add, ringtone, and cancel (×) controls no longer force horizontal page movement. Alarm scheduling and ringtone behavior are unchanged."
 }
