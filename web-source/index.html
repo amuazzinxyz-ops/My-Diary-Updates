@@ -7184,6 +7184,31 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
   overflow-wrap:anywhere!important;
 }
 </style>
+
+<style id="web768-calendar-reminder-text-fit">
+/* Web 768: restore each alarm button's own text-based width while keeping both controls on one row. */
+#diaryMeFeatureModal .diary-me-feature-alarm-actions{
+  flex-wrap:nowrap!important;
+}
+#diaryMeFeatureModal .diary-me-feature-alarm-actions>.diary-me-feature-save,
+#diaryMeFeatureModal .diary-me-feature-alarm-actions>.diary-me-feature-alarm-sound{
+  flex:0 1 auto!important;
+  width:fit-content!important;
+  min-width:0!important;
+  max-width:100%!important;
+}
+#diaryMeFeatureModal .diary-me-feature-alarm-actions>.diary-me-feature-save{
+  white-space:nowrap!important;
+}
+#diaryMeFeatureModal .diary-me-feature-alarm-actions .diary-me-feature-alarm-sound-button{
+  flex:0 1 auto!important;
+  width:fit-content!important;
+  min-width:0!important;
+  max-width:100%!important;
+  white-space:nowrap!important;
+}
+</style>
+
 </body>
 <!-- Publisher trigger: publish Meri Diary Button Set Karein as a new web version. -->
 </html>
