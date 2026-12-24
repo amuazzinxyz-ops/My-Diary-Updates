@@ -10,5 +10,5 @@
   "webVersion": 766,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "fc09e2477fa029b257065551a48b2216018f832d2ae63a391ffbc0e0d87150b7",
-  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
+  "webReleaseNotes": "My Diary Web Update 766: In Personal Calendar and Smart Reminder, place “＋ Add Karein” and “🔔 Ringtone Chunein” side by side. The edit-mode “×” button, its position and cancel behavior, ringtone selection, alarm scheduling, saved data, and all other features remain unchanged. No APK rebuild."
 }
