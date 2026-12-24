@@ -12,3 +12,15 @@
 - **Publisher verification: PASS. Source/mirror equality: PASS. Check for Update: PASS (user-confirmed 2026-12-24). Phone Test: PASS (user-confirmed 2026-12-24).**
 - Register safety backup branch created immediately before this Register update: `backup/pre-web771-register-update-2026-12-24`; its Register blob SHA was verified as the pre-edit Main Register blob `9928ee79dfe3c5438cdd6c970684b5e329675691`.
 - My Diary only; MUAZZIN untouched.
+
+# My Diary — Private Locker Unlock PIN Hint Text — Web Update 772 — Check for Update PASS / Phone Test PASS — 2026-12-24
+
+- User explicitly confirmed on **2026-12-24**: **Check for Update: PASS** and **Phone Test: PASS** for **Web Update 772**.
+- Exact requested change, and no other UI change: in the **Private Locker unlock PIN** input, replace the placeholder **`4 digit PIN (purana 6 digit PIN bhi chalega)`** with **`4 digit PIN Dale`**. The other occurrence of the old wording elsewhere was intentionally left unchanged.
+- Only the exact Private Locker unlock input was edited in **`web-source/index.html`** and mirrored **`diary-web/index.html`**. Both files were verified identical at Git blob SHA **`6f1d0cb406cfa01349c974828152d3bb904bf327`**. The new placeholder occurs exactly once in the source.
+- Main **`latest.json`** advertises **Web Update 772** with web SHA-256 **`dd6c400fe29b97df5b8b853c88e0a7aab4012a6a715b2130d08a9027b934a39a`**. Publisher workflow run **#1216** completed **SUCCESS**; its final verification reported the published mirror and advertised checksum already match the source.
+- APK metadata and APK artifact were not changed: **versionCode 236 / versionName 1.0.237**, APK SHA-256 **`ce2d100b0904d25ddc897b804511ebd274fdfebc43e5cd9841df9e08f569404c`**.
+- **Publisher verification: PASS. Source/mirror equality: PASS. Check for Update: PASS (user-confirmed). Phone Test: PASS (user-confirmed).**
+- Register safety backup branch created before this update: **`backup/pre-web772-register-update-2026-12-24`**.
+- My Diary only; MUAZZIN untouched.
+
