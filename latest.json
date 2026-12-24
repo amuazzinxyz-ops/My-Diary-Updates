@@ -10,5 +10,5 @@
   "webVersion": 765,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "40cc2102846a3533d585f8d377c345558641e85bef9c769cbbb5c0773ff47a06",
-  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
+  "webReleaseNotes": "My Diary Web Update 765: In Personal Calendar and Smart Reminder, remove the helper text above and below the “Ringtone Chunein” button. The ringtone buttons and ringtone selection/state handling remain unchanged. No alarm, permission, saved-data, or other feature behavior is changed. No APK rebuild."
 }
