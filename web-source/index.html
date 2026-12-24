@@ -7371,3 +7371,43 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
 <!-- Web Update 741: Share is placed between Open and Download for My Memories and My Documents. -->
 
 
+
+
+<style id="web763-alarm-edit-row-mobile-overflow-fix">
+/* Web 763: keep Calendar and Smart Reminder edit controls inside the mobile form width. */
+#diaryMeFeatureModal .diary-me-feature-form{
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+}
+#diaryMeFeatureModal .diary-me-feature-alarm-actions{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  min-width:0!important;
+  max-width:100%!important;
+  width:100%!important;
+  box-sizing:border-box!important;
+  overflow:visible!important;
+}
+#diaryMeFeatureModal .diary-me-feature-alarm-actions>.diary-me-feature-save,
+#diaryMeFeatureModal .diary-me-feature-alarm-actions>.diary-me-feature-alarm-sound{
+  flex:0 1 auto!important;
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+}
+#diaryMeFeatureModal .diary-me-feature-alarm-actions .diary-me-feature-alarm-sound-button{
+  max-width:100%!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+}
+#diaryMeFeatureModal .diary-me-feature-alarm-actions>.diary-me-feature-edit{
+  flex:0 0 36px!important;
+  width:36px!important;
+  min-width:36px!important;
+  max-width:36px!important;
+  margin-left:auto!important;
+  box-sizing:border-box!important;
+}
+</style>
