@@ -2528,7 +2528,7 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
   function privateLockerUnwrapMaster(passphrase,wrapped){return privateLockerDerive(passphrase,privateLockerUnB64(wrapped.salt)).then(function(key){return crypto.subtle.decrypt({name:'AES-GCM',iv:privateLockerUnB64(wrapped.iv)},key,privateLockerUnB64(wrapped.cipher)).then(function(raw){return new Uint8Array(raw);});});}
   function privateLockerEncrypt(key,value){var iv=privateLockerRandom(12),data=new TextEncoder().encode(JSON.stringify(value));return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},key,data).then(function(cipher){return {iv:privateLockerB64(iv),cipher:privateLockerB64(new Uint8Array(cipher))};});}
   function privateLockerDecrypt(key,record){return crypto.subtle.decrypt({name:'AES-GCM',iv:privateLockerUnB64(record.iv)},key,privateLockerUnB64(record.cipher)).then(function(data){return JSON.parse(new TextDecoder().decode(data));});}
-  function privateLockerShowMessagePopup(msg,bad,focusClose){
+  function privateLockerShowMessagePopup(msg,bad){
    if(msg===undefined||msg===null||String(msg)==='')return;
    var existing=privateLockerModal.querySelector('[data-private-locker-message-popup]');
    if(existing)existing.remove();
@@ -2541,9 +2541,9 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
    function dismiss(){overlay.remove();}
    close.addEventListener('click',dismiss);
    overlay.addEventListener('click',function(event){if(event.target===overlay)dismiss();});
-   card.append(close,heading,body);overlay.appendChild(card);privateLockerModal.appendChild(overlay);if(focusClose!==false)close.focus();
+   card.append(close,heading,body);overlay.appendChild(card);privateLockerModal.appendChild(overlay);close.focus();
   }
-  function privateLockerMessage(msg,bad,focusClose){privateLockerShowMessagePopup(msg,bad,focusClose);}
+  function privateLockerMessage(msg,bad){privateLockerShowMessagePopup(msg,bad);}
   function privateLockerSetStatus(status,msg){
    status.textContent='';
    if(msg!==undefined&&msg!==null&&String(msg)!==''){
@@ -2610,10 +2610,8 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
    var pin=el('input',{type:'password',inputmode:'numeric',maxlength:'4',autocomplete:'off',placeholder:'Naya 4 digit PIN',style:'width:100%;height:50px;box-sizing:border-box;border:2px solid #c8b2df;border-radius:12px;padding:8px;text-align:center;font-size:22px;font-weight:900;letter-spacing:6px;'});
    var confirmPin=el('input',{type:'password',inputmode:'numeric',maxlength:'4',autocomplete:'off',placeholder:'PIN dobara daalein',style:pin.style.cssText});
    var recovery=el('input',{type:'text',maxlength:'80',autocomplete:'off',placeholder:'Favourite naam (PIN bhoolne par)',style:'width:100%;height:48px;box-sizing:border-box;border:2px solid #c8b2df;border-radius:12px;padding:10px;font-size:17px;font-weight:800;'});
-   var status=el('div',{style:'min-height:22px;color:#a11;font-weight:800;'});
    var save=el('button',{type:'button',style:'min-height:46px;border:2px solid #b18b32;border-radius:12px;background:linear-gradient(145deg,#fff4bd,#e5c76c);font-weight:900;color:#3d2b08;'},'🔐 Locker Set Karein');
-   wrap.append(pin,confirmPin,recovery,status,save);
-   confirmPin.addEventListener('input',function(){status.textContent='';});privateLockerGate.appendChild(wrap);
+   wrap.append(pin,confirmPin,recovery,save);privateLockerGate.appendChild(wrap);
    save.addEventListener('click',function(){
     var p=pin.value,n=privateLockerNormalizeRecovery(recovery.value);
     if(!/^[0-9]{4}$/.test(p)){privateLockerMessage('4 digit PIN zaroori hai.',true);return;}
@@ -2657,23 +2655,14 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
    label.appendChild(pin);wrap.appendChild(label);
    var status=el('div',{style:'min-height:22px;font-weight:800;color:#a11;'});
    var verifyAction=el('button',{type:'button',hidden:'hidden',style:'min-height:44px;padding:8px 14px;border:2px solid #b18b32;border-radius:11px;background:linear-gradient(145deg,#fff4bd,#e5c76c);font-weight:900;color:#3d2b08;'},'🔐 PIN Verify Karke Kaam Karein');
-   var busy=false,explicitPinConfirmation=false,pinInvalid=false,pinPopupObserver=null;
-   if(typeof MutationObserver!=='undefined'){
-    pinPopupObserver=new MutationObserver(function(){
-     if(pinInvalid&&!privateLockerModal.querySelector('[data-private-locker-message-popup]')){
-      pinPopupObserver.disconnect();
-      setTimeout(function(){if(pin.isConnected&&!privateLockerModal.hidden)pin.focus();},50);
-     }
-    });
-    pinPopupObserver.observe(privateLockerModal,{childList:true,subtree:true});
-   }
+   var busy=false,explicitPinConfirmation=false;
    function submitPin(){
     if(busy||(pin.value.length!==4&&pin.value.length!==6))return;
-    busy=true;pinInvalid=false;var value=pin.value;verifyAction.disabled=true;
-    privateLockerUnwrapMaster(value,config.pin).then(function(raw){return privateLockerFinishUnlock(raw);},function(){pinInvalid=true;status.textContent='';pin.value='';privateLockerMessage('PIN galat hai.',true,false);}).catch(function(e){privateLockerSetStatus(status,e&&e.message?e.message:'Locker nahi khul saka.');}).finally(function(){busy=false;pin.disabled=false;verifyAction.disabled=false;});
+    busy=true;var value=pin.value;pin.disabled=true;verifyAction.disabled=true;
+    var pinInvalid=false;privateLockerUnwrapMaster(value,config.pin).then(function(raw){return privateLockerFinishUnlock(raw);},function(){pinInvalid=true;status.textContent='';pin.value='';privateLockerMessage('PIN galat hai.',true);}).catch(function(e){privateLockerSetStatus(status,e&&e.message?e.message:'Locker nahi khul saka.');}).finally(function(){busy=false;pin.disabled=false;verifyAction.disabled=false;if(pinInvalid)pin.focus();});
    }
    verifyAction.addEventListener('click',submitPin);
-   pin.addEventListener('input',function(){status.textContent='';pinInvalid=false;pin.value=String(pin.value||'').replace(/[^0-9]/g,'').slice(0,6);var expectedDigits=Number(config.pinDigits)===6?6:4;if(pin.value.length===expectedDigits&&!explicitPinConfirmation)submitPin();});wrap.appendChild(status);
+   pin.addEventListener('input',function(){pin.value=String(pin.value||'').replace(/[^0-9]/g,'').slice(0,6);var expectedDigits=Number(config.pinDigits)===6?6:4;if(pin.value.length===expectedDigits&&!explicitPinConfirmation)submitPin();});wrap.appendChild(status);
    if(config.pattern){
     var patternTitle=el('strong',{},'Ya Pattern se kholein');
     var patternStatus=el('div',{style:'min-height:20px;color:#a11;font-weight:800;'});
@@ -7569,4 +7558,3 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
   box-sizing:border-box!important;
 }
 </style>
-<!-- Web Update 776: Private Locker PIN input refocuses after the unchanged wrong-PIN popup is dismissed. -->
