@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 773,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "ea4ac54d8a1bfc683513e36ebddfd5297da9c7f8cb36b66b0567b56421f76166",
+  "webSha256": "65b4f27d13d4043e0f1200850d23b3bf3aa74f4383ce9e85e0feeaf67ad76678",
   "webReleaseNotes": "Web Update 773: Private Locker keeps the PIN keyboard available after a wrong PIN or PIN confirmation mismatch. Existing data and all other sections are unchanged."
 }
