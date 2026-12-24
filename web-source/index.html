@@ -2682,9 +2682,9 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
     button.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();privateLockerExternalAction=action;explicitPinConfirmation=false;verifyAction.hidden=true;verifyAction.textContent='🔐 PIN Verify Karke Kaam Karein';pin.value='';pin.disabled=false;verifyAction.disabled=false;pin.focus();privateLockerMessage(action==='lockOff'?'Lock OFF ke liye PIN daalein. Sahi PIN par Lock OFF ho jayega.':'PIN daalein. Sahi PIN ke baad yeh kaam khud shuru hoga.',false);});
     controls.appendChild(button);
    }
-   addPinControl(config.pattern?'🔷 Pattern Badlein':'🔷 Pattern Set Karein','pattern','purple',false);
+   if(!config.pattern)addPinControl('🔷 Pattern Set Karein','pattern','purple',false);
    var canFingerprint=!!(window.DiaryAppActions&&typeof DiaryAppActions.enablePrivateLockerFingerprint==='function'&&typeof DiaryAppActions.canUsePrivateLockerBiometric==='function'&&DiaryAppActions.canUsePrivateLockerBiometric())||privateLockerWebFingerprintAvailable();
-   addPinControl(config.fingerprint?'👆 Fingerprint Pehle Se Set Hai':'👆 Fingerprint Set Karein','fingerprint','purple',!!config.fingerprint||!canFingerprint);
+   if(!config.fingerprint)addPinControl('👆 Fingerprint Set Karein','fingerprint','purple',!canFingerprint);
    if(config.pattern)addPinControl('Pattern Hataayein','removePattern','red',false);
    if(config.fingerprint)addPinControl('Fingerprint Hataayein','removeFingerprint','red',false);
    addPinControl(config.lockDisabled?'🔐 Lock On Karein':'🔓 Lock Off Karein',config.lockDisabled?'lockOn':'lockOff','gold',false);
@@ -2746,7 +2746,7 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
    var heading=el('strong',{},'Diary Lock jaisa Pattern banayein');
    var status=el('div',{style:'min-height:22px;color:#a11;font-weight:800;'});
    var first='';
-   var grid=makeDiaryPatternGrid(function(value){if(!first){first=value;heading.textContent='Wahi Pattern dobara banayein';status.textContent='';return;}if(value!==first){first='';heading.textContent='Naya Pattern banayein';privateLockerSetStatus(status,'Pattern match nahi hua. Dobara banayein.');return;}privateLockerWrapMaster(privateLockerRawKey,value).then(function(pattern){return privateLockerGet('meta','config').then(function(config){config.pattern=pattern;return privateLockerPut('meta',config);});}).then(function(){privateLockerMessage('Pattern set ho gaya. Ab Locker PIN ya Pattern se khulega.',false);if(!privateLockerCompleteExternalAction())privateLockerShowEntries();}).catch(function(e){privateLockerSetStatus(status,e.message||'Pattern save nahi hua.');});},function(){privateLockerSetStatus(status,'Kam se kam 4 dots chunein.');});
+   var grid=makeDiaryPatternGrid(function(value){if(!first){first=value;heading.textContent='Wahi Pattern dobara banayein';status.textContent='';return;}if(value!==first){first='';heading.textContent='Naya Pattern banayein';privateLockerSetStatus(status,'Pattern match nahi hua. Dobara banayein.');return;}privateLockerWrapMaster(privateLockerRawKey,value).then(function(pattern){return privateLockerGet('meta','config').then(function(config){config.pattern=pattern;return privateLockerPut('meta',config);});}).then(function(){return privateLockerGet('meta','config');}).then(function(config){privateLockerCompleteSetAction(config,'Pattern set ho gaya. Ab Locker PIN ya Pattern se khulega.');}).catch(function(e){privateLockerSetStatus(status,e.message||'Pattern save nahi hua.');});},function(){privateLockerSetStatus(status,'Kam se kam 4 dots chunein.');});
    var cancel=el('button',{type:'button'},'Radd Karein');cancel.addEventListener('click',privateLockerCancelExternalAction);
    wrap.append(heading,grid,status,cancel);privateLockerContent.replaceChildren(wrap);wrap.scrollIntoView({behavior:'smooth',block:'start'});
   }
@@ -2755,7 +2755,7 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
    if(!window.__privateLockerFingerprintPending)return;window.__privateLockerFingerprintPending=false;
    if(!success){privateLockerMessage('Fingerprint verify nahi hua. PIN se khol sakte hain.',true);return;}
    if(mode==='unlock'){try{privateLockerFinishUnlock(privateLockerUnB64(keyB64)).catch(function(e){privateLockerMessage(e.message||'Fingerprint unlock nahi hua.',true);});}catch(e){privateLockerMessage('Fingerprint key format sahi nahi hai.',true);}return;}
-   if(mode==='enabled'){privateLockerGet('meta','config').then(function(config){config.fingerprint=true;config.fingerprintMode='native';delete config.fingerprintCredentialId;delete config.fingerprintPrfSalt;delete config.fingerprintWrappedMaster;return privateLockerPut('meta',config);}).then(function(){privateLockerMessage('Fingerprint lock set ho gaya.',false);if(!privateLockerCompleteExternalAction())privateLockerShowEntries();}).catch(function(e){privateLockerMessage(e.message||'Fingerprint setting save nahi hui.',true);});}
+   if(mode==='enabled'){privateLockerGet('meta','config').then(function(config){config.fingerprint=true;config.fingerprintMode='native';delete config.fingerprintCredentialId;delete config.fingerprintPrfSalt;delete config.fingerprintWrappedMaster;return privateLockerPut('meta',config);}).then(function(){privateLockerCompleteSetAction(config,'Fingerprint lock set ho gaya.');}).catch(function(e){privateLockerMessage(e.message||'Fingerprint setting save nahi hui.',true);});}
   };
   function privateLockerTurnLockOff(config){
    if(!privateLockerRawKey||privateLockerRawKey.length!==32){privateLockerMessage('PIN verify dobara karein.',true);return;}
@@ -2991,6 +2991,12 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
    privateLockerMessage(message,false);
    return true;
   }
+  function privateLockerCompleteSetAction(config,message){
+   privateLockerExternalAction=null;
+   privateLockerGate.replaceChildren(privateLockerPinForm(config));
+   privateLockerMessage(message,false);
+   return true;
+  }
   function privateLockerRunExternalAction(config){
    var action=privateLockerExternalAction;if(!action)return false;
    if(action==='pattern'){privateLockerGate.replaceChildren();privateLockerSetupPattern();return true;}
@@ -2999,7 +3005,7 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
     if(window.DiaryAppActions&&typeof DiaryAppActions.enablePrivateLockerFingerprint==='function'){
      window.__privateLockerFingerprintPending=true;try{DiaryAppActions.enablePrivateLockerFingerprint(privateLockerB64(privateLockerRawKey));}catch(e){window.__privateLockerFingerprintPending=false;privateLockerMessage('Fingerprint setup shuru nahi ho saka.',true);}return true;
     }
-    privateLockerWebFingerprintSetup().then(function(saved){return privateLockerGet('meta','config').then(function(config){config.fingerprint=true;config.fingerprintMode='webauthn-prf';config.fingerprintCredentialId=saved.credentialId;config.fingerprintPrfSalt=saved.salt;config.fingerprintWrappedMaster=saved.wrapped;return privateLockerPut('meta',config);});}).then(function(){privateLockerMessage('Fingerprint biometric lock set aur save ho gaya.',false);if(!privateLockerCompleteExternalAction())privateLockerShowEntries();}).catch(function(e){privateLockerMessage(e&&e.message?e.message:'Fingerprint setup nahi ho saka. PIN se Locker khol sakte hain.',true);});return true;
+    privateLockerWebFingerprintSetup().then(function(saved){return privateLockerGet('meta','config').then(function(config){config.fingerprint=true;config.fingerprintMode='webauthn-prf';config.fingerprintCredentialId=saved.credentialId;config.fingerprintPrfSalt=saved.salt;config.fingerprintWrappedMaster=saved.wrapped;return privateLockerPut('meta',config);});}).then(function(){privateLockerCompleteSetAction(config,'Fingerprint biometric lock set aur save ho gaya.');}).catch(function(e){privateLockerMessage(e&&e.message?e.message:'Fingerprint setup nahi ho saka. PIN se Locker khol sakte hain.',true);});return true;
    }
    if(action==='removePattern'){
     if(!config){privateLockerExternalAction=null;privateLockerMessage('Locker setting nahi mili.',true);return true;}
