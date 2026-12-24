@@ -2611,12 +2611,11 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
    var confirmPin=el('input',{type:'password',inputmode:'numeric',maxlength:'4',autocomplete:'off',placeholder:'PIN dobara daalein',style:pin.style.cssText});
    var recovery=el('input',{type:'text',maxlength:'80',autocomplete:'off',placeholder:'Favourite naam (PIN bhoolne par)',style:'width:100%;height:48px;box-sizing:border-box;border:2px solid #c8b2df;border-radius:12px;padding:10px;font-size:17px;font-weight:800;'});
    var save=el('button',{type:'button',style:'min-height:46px;border:2px solid #b18b32;border-radius:12px;background:linear-gradient(145deg,#fff4bd,#e5c76c);font-weight:900;color:#3d2b08;'},'🔐 Locker Set Karein');
-   var setupStatus=el('div',{style:'min-height:20px;color:#a11;font-weight:800;'});
-   wrap.append(pin,confirmPin,recovery,setupStatus,save);privateLockerGate.appendChild(wrap);
+   wrap.append(pin,confirmPin,recovery,save);privateLockerGate.appendChild(wrap);
    save.addEventListener('click',function(){
     var p=pin.value,n=privateLockerNormalizeRecovery(recovery.value);
     if(!/^[0-9]{4}$/.test(p)){privateLockerMessage('4 digit PIN zaroori hai.',true);return;}
-    if(confirmPin.value!==p){privateLockerMessage('PIN match nahi hai',true);confirmPin.value='';confirmPin.focus();return;}
+    if(confirmPin.value!==p){privateLockerMessage('PIN match nahi hai',true);return;}
     if(!n){privateLockerMessage('Forgot PIN ke liye Favourite Name likhein.',true);return;}
     save.disabled=true;
     Promise.all([privateLockerGet('meta','config'),privateLockerAll()]).then(function(x){
@@ -2659,11 +2658,11 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
    var busy=false,explicitPinConfirmation=false;
    function submitPin(){
     if(busy||(pin.value.length!==4&&pin.value.length!==6))return;
-    busy=true;var value=pin.value;verifyAction.disabled=true;
-    var pinInvalid=false;privateLockerUnwrapMaster(value,config.pin).then(function(raw){return privateLockerFinishUnlock(raw);},function(){pinInvalid=true;status.textContent='';pin.value='';privateLockerMessage('PIN galat hai.',true);pin.focus();}).catch(function(e){privateLockerSetStatus(status,e&&e.message?e.message:'Locker nahi khul saka.');}).finally(function(){busy=false;verifyAction.disabled=false;if(pinInvalid)pin.focus();});
+    busy=true;var value=pin.value;pin.disabled=true;verifyAction.disabled=true;
+    var pinInvalid=false;privateLockerUnwrapMaster(value,config.pin).then(function(raw){return privateLockerFinishUnlock(raw);},function(){pinInvalid=true;status.textContent='';pin.value='';privateLockerMessage('PIN galat hai.',true);}).catch(function(e){privateLockerSetStatus(status,e&&e.message?e.message:'Locker nahi khul saka.');}).finally(function(){busy=false;pin.disabled=false;verifyAction.disabled=false;if(pinInvalid)pin.focus();});
    }
    verifyAction.addEventListener('click',submitPin);
-   pin.addEventListener('input',function(){if(busy)return;pin.value=String(pin.value||'').replace(/[^0-9]/g,'').slice(0,6);var expectedDigits=Number(config.pinDigits)===6?6:4;if(pin.value.length===expectedDigits&&!explicitPinConfirmation)submitPin();});wrap.appendChild(status);
+   pin.addEventListener('input',function(){pin.value=String(pin.value||'').replace(/[^0-9]/g,'').slice(0,6);var expectedDigits=Number(config.pinDigits)===6?6:4;if(pin.value.length===expectedDigits&&!explicitPinConfirmation)submitPin();});wrap.appendChild(status);
    if(config.pattern){
     var patternTitle=el('strong',{},'Ya Pattern se kholein');
     var patternStatus=el('div',{style:'min-height:20px;color:#a11;font-weight:800;'});
@@ -2815,7 +2814,7 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
     entry.value=String(entry.value||'').replace(/[^0-9]/g,'').slice(0,4);
     if(entry.value.length!==4)return;
     if(stage===0){pinValue=entry.value;showStage(1);return;}
-    if(entry.value!==pinValue){privateLockerMessage('PIN match nahi hai',true);entry.value='';entry.focus();return;}
+    if(entry.value!==pinValue){privateLockerSetStatus(status,'PIN match nahi hai');entry.value='';entry.focus();return;}
     showStage(2);
    });
    save.addEventListener('click',function(){
@@ -7559,5 +7558,3 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
   box-sizing:border-box!important;
 }
 </style>
-
-<!-- Web Update 774: restore only the three Private Locker wrong-PIN popups; keep PIN keyboard behavior unchanged. -->
