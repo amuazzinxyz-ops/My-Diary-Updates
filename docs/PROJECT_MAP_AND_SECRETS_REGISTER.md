@@ -4301,3 +4301,19 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - APK remains **My Diary 1.0.237 / versionCode 236**, package `com.personal.diaryapp`, SHA-256 `ce2d100b0904d25ddc897b804511ebd274fdfebc43e5cd9841df9e08f569404c`. APK metadata and artifact are unchanged; no APK build, signing, native Android, permission, alarm scheduling, ringtone, storage, PIN, notes, photos, or backup/restore changes were made.
 - **Publisher verification: PASS. Source/mirror equality: PASS. Check for Update: PASS (user-confirmed 2026-12-24). Phone Test: PASS (user-confirmed 2026-12-24).**
 - My Diary only; MUAZZIN untouched.
+
+
+
+# My Diary — Personal Calendar & Smart Reminder Search Horizontal Movement Fix — Web Update 764 — Check for Update PASS / Phone Test PASS — 2026-12-24
+
+- User requested one narrowly scoped correction: while typing in the Search Bar of **📅 Personal Calendar** or **⏰ Smart Reminder**, prevent the page from shifting to the right. The existing behavior that moves the entry list above the Search Bar while searching must remain exactly as before.
+- Implementation: added only a scoped CSS block (21 lines) in `web-source/index.html` to constrain the Calendar/Smart Reminder content, form, tools, list, search input, and cards to the available width. The existing Search JavaScript and the DOM repositioning that brings the list above the Search Bar were preserved unchanged.
+- No changes were made to Alarm, Ringtone, Add, Edit, Cancel, search/filter logic, saved data, PINs, notes, photos, Backup/Restore, other Diary sections, native Android code, or APK artifacts.
+- Pre-edit safety backup branch: `backup/pre-calendar-reminder-search-shift-2026-12-24`. Feature branch: `fix/calendar-reminder-search-horizontal-shift-2026-12-24`. Feature PR **#1056** merged to Main as commit `d6dfe421bbcd0ae185c8e3180d4ce8eddcd7cd23`. The PR comparison confirms exactly one file changed: `web-source/index.html`, with **21 additions and 0 deletions**.
+- Web-only publisher workflow **#1195 / run ID 51501948039** completed **SUCCESS** for the web bundle. Publisher metadata was then updated with the precise Web 764 release description; workflow **#1196 / run ID 51502111518** completed **SUCCESS**. Live Main `latest.json` advertises **Web Update 764**, with web SHA-256 `bce72b6bad39621d0df307fe060ca09dbb38b9abb570684713ebae4d0fe61518`.
+- After publication, Main `web-source/index.html` and `diary-web/index.html` were fetched and verified byte-identical at Git blob SHA `d310e71132cf628f4973f9a7850c1b74f73febde`. The existing list-above-search JavaScript repositioning statement is still present; Search JavaScript was not changed.
+- APK remains **My Diary 1.0.237 / versionCode 236**, package `com.personal.diaryapp`, APK SHA-256 `ce2d100b0904d25ddc897b804511ebd274fdfebc43e5cd9841df9e08f569404c`. APK metadata and artifact are unchanged. No APK build, signing, or native Android change was performed.
+- User explicitly confirmed on **2026-12-24**: **Check for Update: PASS** and **Phone Test: PASS** for Web Update **764**. These are user-confirmed device test results.
+- **Publisher verification: PASS. Source/mirror equality: PASS. Check for Update: PASS (user-confirmed 2026-12-24). Phone Test: PASS (user-confirmed 2026-12-24).**
+- Register safety backup branch created immediately before this Register update: `backup/pre-web764-register-update-2026-12-24`; its Register blob SHA `496b7c860b6a3153d92fc39a8b5d610f89c34315` was verified identical to Main immediately before this edit.
+- My Diary only; MUAZZIN untouched.
