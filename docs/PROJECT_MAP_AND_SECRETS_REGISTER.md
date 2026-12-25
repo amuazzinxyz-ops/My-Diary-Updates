@@ -274,9 +274,9 @@
 
 ---
 
-# MY DIARY — PERMANENT QUARANTINE BOUNDARY RULE — ACTIVE — 2026-12-23
+# MY DIARY — PERMANENT QUARANTINE BOUNDARY RULE — HISTORICAL / SUPERSEDED — 2026-12-23
 
-**This rule is separate from and works together with the Clean Master PASS Rule above.**
+**Historical rule only. Its Web 759/770-era baseline and boundary are superseded by the current Master Status block at the top of this Register and the later user-confirmed PASS entries.**
 
 - Any APK, Web Update, source-code change, branch, build artifact, or release attempt that is rejected, failed, rolled back, removed, deleted from the active channel, or explicitly declared wrong by the user is **QUARANTINED**. It is not an approved source, base, candidate, or reference for future implementation.
 - Quarantined work must be kept strictly separate from the active My Diary working line. Never cherry-pick, merge, copy, restore, reuse, bundle, or derive code/features from it during ordinary work.
@@ -288,7 +288,7 @@
 - Keep quarantine records for audit and recovery, but do not surface their names or details in normal task reports. Do not delete Git history merely to enforce this boundary; enforce it by isolation and the no-inspection/no-reuse rule.
 - This rule applies to My Diary APKs, Web Updates, source code, mirrors, manifests, workflows, branches, and release artifacts. It does not authorize any MUAZZIN work.
 
-## Quarantined rollback point — Smart Reminder investigation — 2026-12-23
+## Historical quarantined rollback point — Smart Reminder investigation — 2026-12-23
 
 - The rollback snapshot branch `rollback/web757-apk-1.0.237-2026-12-23` is retained inside this quarantine boundary. It was created during the rejected Smart Reminder investigation and is not an approved source, base, candidate, or active rollback target.
 - Do not inspect, reuse, merge, cherry-pick, restore, or derive any implementation from this branch during ordinary work. It may be inspected only if the user explicitly asks about this named rollback point or authorizes a narrowly defined investigation.
@@ -298,9 +298,9 @@
 
 ---
 
-# MY DIARY — CLEAN MASTER PASS RULE — ACTIVE GOVERNING INSTRUCTION — 2026-12-23
+# MY DIARY — CLEAN MASTER PASS RULE — HISTORICAL / SUPERSEDED — 2026-12-23
 
-**Current approved Master baseline: APK 1.0.237 / versionCode 236 + Web Update 770.** This is the only starting point for future My Diary work until a later APK and/or Web Update is explicitly approved by the user.
+**Historical baseline at the time this note was written: APK 1.0.237 / versionCode 236 + Web Update 770. This is not the current baseline; later user-confirmed PASS entries supersede it.**
 
 - Treat this current baseline as clean, working, and user-approved. Preserve all its working features and behavior.
 - For every new task, implement only the exact new change the user requests. Do not reopen, reuse, reintroduce, or bundle unrelated earlier work.
