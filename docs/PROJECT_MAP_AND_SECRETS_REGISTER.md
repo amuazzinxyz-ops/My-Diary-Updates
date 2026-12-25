@@ -107,3 +107,21 @@
 - **Web 775 is now the current approved PASS baseline**, superseding Web 774.
 - APK remains **1.0.237 / versionCode 236**; APK artifact and SHA-256 are unchanged. No APK build or native Android change was performed.
 - My Diary only; MUAZZIN untouched.
+
+## Web 776 — My Kharcha PDF Report Temporary Entry View + Close Control — 2026-12-25 — USER-CONFIRMED PASS
+
+- Exact requested behavior in **My Kharcha**:
+  - Tapping **📄 PDF Report** enters the existing PDF entry-selection mode and temporarily moves the saved-entry list directly below the PDF Report control, like the Search results position.
+  - A separate **×** close control appears beside PDF Report while selection mode is active.
+  - Tapping **×** exits selection mode, clears the temporary PDF selection, hides the close control, and returns the entries to their normal position (or preserves the Search-results position when a search query is active).
+- Safety boundary: only the PDF report control row and the existing Kharcha/Search list-order expression in **`web-source/index.html`** were changed (2 additions / 2 deletions). Search behavior itself, PDF generation/export/save logic, saved data, entry fields, other features, and native Android code were not edited.
+- Pre-change source backup branch: `backup/pre-web776-pdf-report-toggle-2026-12-25`.
+- Register-update safety backup branch: `backup/pre-web776-register-pass-2026-12-25`.
+- Source commit: `7e181aa3d385613a689631a9405dfdb4fbc9296f`. Publisher commit: `fb57c21b6e7c480a8f827140efb598aef241d3eb`.
+- Web-only publisher workflow **#1236 / run ID 51796489542** completed **SUCCESS**. It published **Web Update 776** without rebuilding an APK.
+- Live `web-source/index.html` and `diary-web/index.html` were fetched after publication and verified byte-identical at Git blob SHA **`007cfe9a5c03dae2515ddaa635759172018cdb65`** (827,504 characters each).
+- Live `latest.json` advertises **webVersion 776** and web SHA-256 **`5c6e453d92b782807ad708b66d411111f907b856fcc3cb640ec1e0fefeeca51d`**.
+- APK remains **My Diary 1.0.237 / versionCode 236**, APK SHA-256 **`ce2d100b0904d25ddc897b804511ebd274fdfebc43e5cd9841df9e08f569404c`**. APK metadata/artifact are unchanged; no APK build, signing, or native Android edit was performed.
+- **Publisher verification: PASS. Source/mirror equality: PASS. Check for Update: PASS (user-confirmed 2026-12-25). Phone Test: PASS (user-confirmed 2026-12-25).**
+- **Web 776 is now the current approved PASS baseline**, superseding Web 775.
+- My Diary only; MUAZZIN untouched.
