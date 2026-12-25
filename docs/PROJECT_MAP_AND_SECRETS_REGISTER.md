@@ -84,3 +84,26 @@
 - **Current approved PASS baseline: Web 774.** It supersedes Web 773.
 - My Diary only; MUAZZIN untouched.
 
+
+## Web 775 — My Kharcha Complete Saved-Entry Details — 2026-12-25 — PENDING USER PHONE TEST
+
+- Exact requested change: each saved **My Kharcha** entry now displays its own **Raqam**, **Kharcha**, calculated per-entry **Baqi** (Raqam minus Kharcha), **Category**, **Tafseel** (when entered), and **Tareekh**.
+- The calculation is per entry only; it does not introduce or change a cumulative account balance.
+- Only the single existing Kharcha entry-detail rendering expression in `web-source/index.html` was changed. Existing record fields/storage, save/edit behavior, calculations elsewhere, PDF/report, search/filter, other features, and native Android code were not edited.
+- Pre-change backup branch: `backup/pre-web775-kharcha-entry-details-2026-12-25`.
+- Web-only publisher workflow **#1234 / run ID 51793114396** completed **SUCCESS**. It published **Web Update 775** without rebuilding an APK.
+- Live `web-source/index.html` and `diary-web/index.html` were fetched and verified byte-identical at Git blob SHA **`3a711cd297080a238b09e7fc4a47f415c73bcf1c`** (826,584 characters each).
+- Live `latest.json` advertises **webVersion 775** and web SHA-256 **`e1880212100d7320a028ebea6c529c06935ace4beb4295599c01afb512de7a6b`**.
+- APK remains **My Diary 1.0.237 / versionCode 236**, SHA-256 **`ce2d100b0904d25ddc897b804511ebd274fdfebc43e5cd9841df9e08f569404c`**. No APK build, signing, APK metadata change, or native Android edit was performed.
+- **Publisher verification: PASS. Source/mirror equality: PASS. Check for Update: awaiting user confirmation. Phone Test: awaiting user confirmation.**
+- Register backup branch: `backup/pre-web775-register-pending-test-2026-12-25`.
+- My Diary only; MUAZZIN untouched.
+
+## Current Published Version — Web 775 — Pending User Test — 2026-12-25
+
+- Latest published web version: **775**.
+- Web publisher: PASS; source/mirror equality: PASS.
+- Check for Update and Phone Test have **not yet been user-confirmed**. Web 775 is published but is not yet marked as an approved PASS baseline.
+- APK remains **1.0.237 / versionCode 236**.
+- Previous user-confirmed approved baseline remains **Web 774** until Web 775 passes the user's tests.
+- My Diary only; MUAZZIN untouched.

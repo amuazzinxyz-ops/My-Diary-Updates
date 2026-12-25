@@ -10,5 +10,5 @@
   "webVersion": 775,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "e1880212100d7320a028ebea6c529c06935ace4beb4295599c01afb512de7a6b",
-  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
+  "webReleaseNotes": "My Kharcha saved entries now show Raqam, Kharcha, per-entry Baqi, Category, Tafseel (if entered), and Tareekh. Saved data and other features remain unchanged."
 }
