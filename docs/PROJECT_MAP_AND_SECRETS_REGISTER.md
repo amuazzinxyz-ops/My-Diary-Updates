@@ -152,3 +152,19 @@
 - **Current approved PASS baseline remains Web 776 until Web 778 passes the user's Check for Update and Phone Test.**
 - My Diary only; MUAZZIN untouched.
 
+## Web 779 — Private Locker Wrong-PIN Keyboard Focus (Lock ON + Lock OFF) — 2026-12-25 — PUBLISHED / PHONE TEST PENDING
+
+- User identified the two remaining cases after Web 778: (1) entering a wrong PIN after Private Locker Lock ON, and (2) entering a wrong PIN when choosing Lock OFF.
+- Code inspection confirmed both paths use the same shared `privateLockerPinForm(config)` PIN-verification handler. The wrong-PIN branch was opening the existing message popup while the PIN input was still disabled; the popup therefore did not reliably retain the PIN field as the focus target.
+- Exact narrow fix: in that shared wrong-PIN branch, re-enable and focus the PIN input immediately before opening the existing **“PIN galat hai.”** popup. When the popup is dismissed, its existing focus restoration returns focus to the PIN field. This single shared-handler fix covers both Lock ON and Lock OFF wrong-PIN cases.
+- Only one exact replacement was made in `web-source/index.html`. No popup design/text/close control, PIN validation logic, saved PIN or recovery data, other Private Locker flows, unrelated features, or native Android code was changed.
+- Pre-change source backup branch: `backup/pre-private-locker-wrong-pin-focus-web778-2026-12-25` (verified to contain the exact pre-edit source blob).
+- Source commit: `171b5939448626056df85a976b79bd32a4bea502`.
+- Web-only publisher workflow **#1239 / run ID 51806064218** completed **SUCCESS**. It published **Web Update 779**; no APK build or native Android edit was performed.
+- Live `web-source/index.html` and `diary-web/index.html` were fetched after publication and verified byte-identical at Git blob SHA **`a458a904aded744152a926b3109d8c40b63d80c9`** (827,714 characters each).
+- Live `latest.json` advertises **webVersion 779** and web SHA-256 **`c2210c530962db5b1cbbdf845ec569eee73bdf017a4ba0504f0b1c3e7b60d978`**.
+- APK remains **My Diary 1.0.237 / versionCode 236**, SHA-256 **`ce2d100b0904d25ddc897b804511ebd274fdfebc43e5cd9841df9e08f569404c`**. No APK build, signing, metadata change, or native Android source edit.
+- **Publisher verification: PASS. Source/mirror equality: PASS. Check for Update: awaiting user confirmation on Web 779. Phone Test: awaiting user confirmation on Web 779.**
+- Register safety backup branch: `backup/pre-web779-register-update-2026-12-25`.
+- **Current approved PASS baseline remains Web 776 until a newer web version passes the user's Check for Update and Phone Test.**
+- My Diary only; MUAZZIN untouched.
