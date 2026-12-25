@@ -2843,7 +2843,7 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
    var editingId=null;
    var cancel=el('button',{type:'button',hidden:'hidden','aria-label':'Cancel edit',style:'display:none;width:36px;min-width:36px;height:36px;min-height:36px;padding:0;box-sizing:border-box;align-items:center;justify-content:center;text-align:center;font-size:24px;font-weight:900;line-height:1;border:2px solid #7540b8;border-radius:10px;background:linear-gradient(145deg,#eee3ff,#c9a9f2);color:#241a31;'},'×');
    var formActions=el('div',{style:'display:flex;align-items:stretch;gap:8px;width:100%;'});
-   formActions.style.flexWrap='wrap';save.style.flex='0 1 auto';save.style.width='fit-content';save.style.maxWidth='100%';save.style.whiteSpace='nowrap';save.style.marginInline='0';save.style.justifySelf='auto';
+   formActions.style.flexWrap='wrap';save.style.flex='0 1 auto';save.style.width='fit-content';save.style.maxWidth='100%';save.style.whiteSpace='nowrap';save.style.marginInline='0';save.style.justifySelf='auto';save.style.position='relative';save.style.left='2px';
    formActions.append(save,cancel);
    cancel.addEventListener('click',function(){editingId=null;form.reset();cancel.hidden=true;cancel.style.display='none';save.textContent='New Entry Save Karein';});
    form.append(name,details,formActions);
