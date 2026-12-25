@@ -47,10 +47,23 @@
 - My Diary only; MUAZZIN untouched.
 
 
-## Repository Safety Boundary — Web 772 Is the Only Approved Baseline — 2026-12-25
+## Web 773 — Private Locker Save Button Labels — 2026-12-25
 
-- **Last approved version:** Web 772 only.
+- Exact requested change in **Private Locker**:
+  - New Entry save button: **`New Entry Save Karein`**.
+  - Entry Edit save button: **`Entry Edit Save Karein`**.
+  - Save button width adjusts to its text, keeps the label on one line, and the action row can wrap on narrow screens.
+- Only the two save-button labels and their button sizing behavior were changed. Existing Private Locker functions, PIN, saved entries, notes, photos, Backup/Restore, alarms, and native Android code were not changed.
+- Live `web-source/index.html` and `diary-web/index.html` were fetched after publication and verified byte-identical at Git blob SHA **`6bc8a962894304d9eae28d09fb68aecb7a125ed3`** (827,421 characters each). The two new labels are present; the two old labels are absent.
+- Live Main `latest.json` advertises **Web Update 773** and SHA-256 **`d8a9569f44032068cbcc8c325d462b6414e443358130f12dedd2391adc1e8049`**, matching the publisher's computed source checksum.
+- APK remains **My Diary 1.0.237 / versionCode 236**, SHA-256 **`ce2d100b0904d25ddc897b804511ebd274fdfebc43e5cd9841df9e08f569404c`**. No APK build, signing, or native Android edit was performed.
+- Web-only publisher workflow **#1225 / run ID 51709855653** ended **FAILURE** because its push was rejected as non-fast-forward after another Main update. A fresh live check then confirmed source, mirror, and advertised checksum are all aligned at Web 773.
+- User explicitly confirmed **Check for Update: PASS** and **Phone Test: PASS** on **2026-12-25**.
+- Register backup branch created before this update: **`backup/pre-web773-register-pass-2026-12-25`**.
+- My Diary only; MUAZZIN untouched.
+
+## Current Approved Baseline — Web 773 — 2026-12-25
+
+- **Last approved version:** Web 773.
 - **User-confirmed results:** Check for Update PASS; Phone Test PASS.
-- **Web 773 and later experiments:** REJECTED / DO NOT USE. Do not install, publish, copy, merge, restore, or use as a starting point.
-- Full quarantine list with exact GitHub commits and Actions runs: [docs/DO_NOT_USE/WEB_UPDATES_AFTER_772.md](DO_NOT_USE/WEB_UPDATES_AFTER_772.md).
-- GitHub commit and Actions history is retained for audit and cannot be erased by editing the Register; the later work is clearly marked as unusable.
+- **Current APK:** 1.0.237 / versionCode 236 (unchanged).
