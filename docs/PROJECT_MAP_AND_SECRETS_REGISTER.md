@@ -68,7 +68,7 @@
 - **User-confirmed results:** Check for Update PASS; Phone Test PASS.
 - **Current APK:** 1.0.237 / versionCode 236 (unchanged).
 
-## Web 774 — Kharcha Summary Lines Removed — 2026-12-25 — USER TEST PENDING
+## Web 774 — Kharcha Summary Lines Removed — 2026-12-25 — USER-CONFIRMED PASS
 
 - Exact requested UI change: removed only the two summary display lines from **My Kharcha**:
   - **Kul Aamdani • Kul Kharch • Baqi**
@@ -79,8 +79,8 @@
 - Live `web-source/index.html` and `diary-web/index.html` were fetched after publication and verified byte-identical at Git blob SHA **`a1ced599cb83a57c17583869463a0f29487e3ea1`** (826,326 characters each).
 - Live `latest.json` advertises **webVersion 774** and web SHA-256 **`1b09116bfc8af2345c0a9125960d5445124742dc73e6e5aab3130b78dfaafc8e`**. Release notes identify the two removed summaries.
 - APK remains **My Diary 1.0.237 / versionCode 236**, APK SHA-256 **`ce2d100b0904d25ddc897b804511ebd274fdfebc43e5cd9841df9e08f569404c`**. No APK build, signing, native Android source edit, or APK metadata change was performed.
-- User **Check for Update confirmation and Phone Test are pending**. Do not mark Web 774 as user-approved PASS until the user confirms both.
+- User explicitly confirmed **Check for Update: PASS** and **Phone Test: PASS** on **2026-12-25**.
 - Pre-change safety backup branch: **`backup/pre-web774-kharcha-summary-removal-2026-12-25`**. Register-update safety backup branch: **`backup/pre-web774-register-pending-phone-test-2026-12-25`**.
-- **Last approved PASS baseline remains Web 773** until the user confirms Web 774 Check for Update and Phone Test.
+- **Current approved PASS baseline: Web 774.** It supersedes Web 773.
 - My Diary only; MUAZZIN untouched.
 
