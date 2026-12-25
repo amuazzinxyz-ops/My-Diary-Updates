@@ -10,5 +10,5 @@
   "webVersion": 774,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "1b09116bfc8af2345c0a9125960d5445124742dc73e6e5aab3130b78dfaafc8e",
-  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
+  "webReleaseNotes": "Kharcha: removed the total income/expense/balance summary line and the category-wise summary line. Saved records, entry actions, and other features remain unchanged."
 }
