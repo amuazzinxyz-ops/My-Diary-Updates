@@ -12,7 +12,7 @@
 
 ---
 
-## Web 781 — Personal Calendar & Smart Reminder Search Actions One-Row Layout — 2026-12-25 — APPROVED PASS
+# Web 781 — Personal Calendar & Smart Reminder Search Actions One-Row Layout — 2026-12-25 — APPROVED PASS
 
 - Exact requested change: in **Personal Calendar** and **Smart Reminder** search-result cards, keep **Edit** and **🗑️ Hataayein** on one line rather than allowing the Delete button to wrap below.
 - Only the two action buttons were compacted: **12px** text, **6px × 8px** padding, and **6px** gap. The action row remains within the existing card width. Saved-entry text size, card width, search/filter behavior, entry data, alarms, Add/Ringtone controls, and all unrelated features remain unchanged.
@@ -25,12 +25,9 @@
 - **Web 781 is now the current approved PASS baseline and supersedes Web 780.**
 - My Diary only; MUAZZIN untouched.
 
-
 ---
 
----
-
-## Web 781 — Personal Calendar & Smart Reminder Search Actions One-Line Layout — 2026-12-25 — EARLIER PENDING STATE (SUPERSEDED)
+# Web 781 — Personal Calendar & Smart Reminder Search Actions One-Line Layout — 2026-12-25 — EARLIER PENDING STATE (SUPERSEDED)
 
 - **Status clarification:** This entry records the earlier state before publication. It was superseded by the final Web 781 publication and user-confirmed PASS entry immediately below. It is retained as history, not as the current status.
 
@@ -43,7 +40,7 @@
 
 ---
 
-## Web 780 — Personal Calendar & Smart Reminder Search-Result Delete Button Right-Edge Clipping Fix — 2026-12-25 — PUBLISHED / USER TEST PENDING
+# Web 780 — Personal Calendar & Smart Reminder Search-Result Delete Button Right-Edge Clipping Fix — 2026-12-25 — PUBLISHED / USER TEST PENDING
 
 - User reported that search-result entries were visible, but the right side of the **Hataayein/Delete** button was clipped in both Personal Calendar and Smart Reminder. This is distinct from the whole-page horizontal shift; Web 764's search/list containment and list-above-search behavior were retained.
 - Exact narrow fix: added one scoped CSS block, `web780-calendar-reminder-search-delete-button-fit`, for the existing Calendar/Smart Reminder saved-entry action row. The row can wrap within the available card width, and its Edit/Delete buttons can shrink within that row instead of being clipped at the right edge.
@@ -61,7 +58,7 @@
 
 ---
 
-## Web 779 — Private Locker Wrong-PIN Keyboard Focus (Lock ON + Lock OFF) — 2026-12-25 — APPROVED PASS
+# Web 779 — Private Locker Wrong-PIN Keyboard Focus (Lock ON + Lock OFF) — 2026-12-25 — APPROVED PASS
 
 - User identified the two remaining cases after Web 778: (1) entering a wrong PIN after Private Locker Lock ON, and (2) entering a wrong PIN when choosing Lock OFF.
 - Code inspection confirmed both paths use the same shared `privateLockerPinForm(config)` PIN-verification handler. The wrong-PIN branch was opening the existing message popup while the PIN input was still disabled; the popup therefore did not reliably retain the PIN field as the focus target.
@@ -80,7 +77,7 @@
 
 ---
 
-## Web 778 — Remaining Private Locker Keyboard-Focus Cases — 2026-12-25 — PUBLISHED / PHONE TEST PENDING
+# Web 778 — Remaining Private Locker Keyboard-Focus Cases — 2026-12-25 — PUBLISHED / PHONE TEST PENDING
 
 - Exact narrow fix: focus the correct input before the existing Private Locker validation popup opens in these three cases:
   1. Wrong Favourite Name during PIN recovery (clear and refocus the Favourite Name input before opening the error popup).
@@ -100,7 +97,7 @@
 
 ---
 
-## Web 777 — Private Locker First Keyboard-Focus Fix — 2026-12-25 — NOT APPROVED
+# Web 777 — Private Locker First Keyboard-Focus Fix — 2026-12-25 — NOT APPROVED
 
 - First web-only focus restoration attempt for Private Locker message popups.
 - Source commit: `348dd9caafbd33ca256981b29c3c316d0537db7d`; publisher workflow **#1237 / run ID 51802778477** completed **SUCCESS**.
@@ -110,7 +107,7 @@
 
 ---
 
-## Web 776 — My Kharcha PDF Report Temporary Entry View + Close Control — 2026-12-25 — USER-CONFIRMED PASS
+# Web 776 — My Kharcha PDF Report Temporary Entry View + Close Control — 2026-12-25 — USER-CONFIRMED PASS
 
 - Exact requested behavior in **My Kharcha**:
   - Tapping **📄 PDF Report** enters the existing PDF entry-selection mode and temporarily moves the saved-entry list directly below the PDF Report control, like the Search results position.
@@ -130,7 +127,7 @@
 
 ---
 
-## Current Approved Baseline — Web 775 — 2026-12-25
+# Current Approved Baseline — Web 775 — 2026-12-25
 
 - Latest published web version: **775**.
 - **Check for Update: PASS (user-confirmed 2026-12-25). Phone Test: PASS (user-confirmed 2026-12-25).**
@@ -141,7 +138,7 @@
 
 ---
 
-## Web 775 — My Kharcha Complete Saved-Entry Details — 2026-12-25 — USER-CONFIRMED PASS
+# Web 775 — My Kharcha Complete Saved-Entry Details — 2026-12-25 — USER-CONFIRMED PASS
 
 - Exact requested change: each saved **My Kharcha** entry now displays its own **Raqam**, **Kharcha**, calculated per-entry **Baqi** (Raqam minus Kharcha), **Category**, **Tafseel** (when entered), and **Tareekh**.
 - The calculation is per entry only; it does not introduce or change a cumulative account balance.
@@ -157,7 +154,7 @@
 
 ---
 
-## Web 774 — Kharcha Summary Lines Removed — 2026-12-25 — USER-CONFIRMED PASS
+# Web 774 — Kharcha Summary Lines Removed — 2026-12-25 — USER-CONFIRMED PASS
 
 - Exact requested UI change: removed only the two summary display lines from **My Kharcha**:
   - **Kul Aamdani • Kul Kharch • Baqi**
@@ -175,7 +172,7 @@
 
 ---
 
-## Current Approved Baseline — Web 773 — 2026-12-25
+# Current Approved Baseline — Web 773 — 2026-12-25
 
 - **Last approved version:** Web 773.
 - **User-confirmed results:** Check for Update PASS; Phone Test PASS.
@@ -183,7 +180,7 @@
 
 ---
 
-## Web 773 — Private Locker Save Button Labels — 2026-12-25
+# Web 773 — Private Locker Save Button Labels — 2026-12-25
 
 - Exact requested change in **Private Locker**:
   - New Entry save button: **`New Entry Save Karein`**.
@@ -200,7 +197,7 @@
 
 ---
 
-## Web 772 — User Test Confirmation After Live Restore — 2026-12-25
+# Web 772 — User Test Confirmation After Live Restore — 2026-12-25
 
 - User explicitly confirmed after the live Web 772 restoration: **Check for Update: PASS** and **Phone Test: PASS**.
 - Current live `latest.json` was rechecked: **webVersion 772**, web SHA-256 **dd6c400fe29b97df5b8b853c88e0a7aab4012a6a715b2130d08a9027b934a39a**.
@@ -212,7 +209,7 @@
 
 ---
 
-## Web 772 — Live Web Version 772 — 2026-12-25
+# Web 772 — Live Web Version 772 — 2026-12-25
 
 - Main was restored to the exact previously approved **Web Update 772** bundle. Current live manifest advertises **webVersion 772** and SHA-256 **dd6c400fe29b97df5b8b853c88e0a7aab4012a6a715b2130d08a9027b934a39a**.
 - Live `web-source/index.html` and `diary-web/index.html` are byte-identical; both Git blob SHA values are **6f1d0cb406cfa01349c974828152d3bb904bf327** (827,323 characters each).
