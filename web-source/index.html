@@ -2660,7 +2660,7 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
    function submitPin(){
     if(busy||(pin.value.length!==4&&pin.value.length!==6))return;
     busy=true;var value=pin.value;pin.disabled=true;verifyAction.disabled=true;
-    var pinInvalid=false;privateLockerUnwrapMaster(value,config.pin).then(function(raw){return privateLockerFinishUnlock(raw);},function(){pinInvalid=true;status.textContent='';pin.value='';privateLockerMessage('PIN galat hai.',true);}).catch(function(e){privateLockerSetStatus(status,e&&e.message?e.message:'Locker nahi khul saka.');}).finally(function(){busy=false;pin.disabled=false;verifyAction.disabled=false;if(pinInvalid)pin.focus();});
+    var pinInvalid=false;privateLockerUnwrapMaster(value,config.pin).then(function(raw){return privateLockerFinishUnlock(raw);},function(){pinInvalid=true;status.textContent='';pin.value='';pin.disabled=false;pin.focus();privateLockerMessage('PIN galat hai.',true);}).catch(function(e){privateLockerSetStatus(status,e&&e.message?e.message:'Locker nahi khul saka.');}).finally(function(){busy=false;pin.disabled=false;verifyAction.disabled=false;if(pinInvalid)pin.focus();});
    }
    verifyAction.addEventListener('click',submitPin);
    pin.addEventListener('input',function(){pin.value=String(pin.value||'').replace(/[^0-9]/g,'').slice(0,6);var expectedDigits=Number(config.pinDigits)===6?6:4;if(pin.value.length===expectedDigits&&!explicitPinConfirmation)submitPin();});wrap.appendChild(status);
