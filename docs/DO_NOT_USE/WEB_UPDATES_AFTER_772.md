@@ -1,10 +1,10 @@
-# My Diary — DO NOT USE: Web Updates After Web 772
+# HISTORICAL / SUPERSEDED — DO NOT USE NOTICE: Web Updates After Web 772
 
-**Status: REJECTED / QUARANTINED — NOT AN APPROVED BASELINE**
+**Status: HISTORICAL NOTICE — SUPERSEDED. This file's blanket quarantine of Web 773+ is no longer authoritative.**
 
-Web 772 is the last user-confirmed approved version. The user confirmed both **Check for Update PASS** and **Phone Test PASS** for Web 772 on 2026-12-25.
+At the time this notice was written, Web 772 was the last user-confirmed approved version. Later Web 773–781 updates were subsequently approved in the Master Register. Use the current Master Register and live latest.json for today's baseline.
 
-Every later web update listed below is quarantined. Do not install, publish, copy, cherry-pick, merge, restore, or use any of these later changes as a starting point. Future work must start from the verified Web 772 files and current Master Register, unless the user explicitly approves a newer version.
+The table below preserves an earlier quarantine decision for audit only. It must not override later user-confirmed approvals recorded in the Master Register. Do not use this stale notice to classify Web 773–781.
 
 ## Quarantined updates
 
@@ -17,8 +17,8 @@ Every later web update listed below is quarantined. Do not install, publish, cop
 
 ## Explicit reuse restriction
 
-- Web 772 only is the approved baseline.
-- Web 773 and later work listed here is not approved and must not be reused.
+- Historical decision only: Web 772 was the approved baseline at that time.
+- This blanket rejection is superseded; consult the current Master Register for later PASS / pending / rejected states.
 - Do not treat a successful GitHub Actions publication as user approval or Phone Test PASS.
 - Keep Web 772's live files, `latest.json`, SHA-256 evidence, and the user's PASS confirmation intact.
 - GitHub's immutable commit and Actions history may remain visible; this quarantine notice is the repository's clear warning against reuse.
