@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 773,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "76d88b1e57cb2e36c22e47f3b4daaf8300d2ba6b4aaca9d7458ea66f7d2188ec",
+  "webSha256": "d8a9569f44032068cbcc8c325d462b6414e443358130f12dedd2391adc1e8049",
   "webReleaseNotes": "Private Locker: renamed New Entry and Entry Edit save buttons; button width adjusts to its text. Existing data and app identity preserved."
 }
