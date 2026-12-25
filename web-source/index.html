@@ -2640,7 +2640,7 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
    var status=el('div',{style:'min-height:22px;color:#a11;font-weight:800;'});
    var save=el('button',{type:'button',style:'min-height:44px;border:2px solid #b18b32;border-radius:10px;background:linear-gradient(145deg,#fff4bd,#e5c76c);font-weight:900;'},'Naya PIN Save Karein');
    save.addEventListener('click',function(){
-    if(!/^[0-9]{4}$/.test(a.value)||a.value!==b.value){privateLockerSetStatus(status,'PIN match nahi hai');return;}
+    if(!/^[0-9]{4}$/.test(a.value)||a.value!==b.value){(/^[0-9]{4}$/.test(a.value)?b:a).focus();privateLockerSetStatus(status,'PIN match nahi hai');return;}
     save.disabled=true;
     privateLockerWrapMaster(raw,a.value).then(function(pinWrap){
      var next=Object.assign({},config,{pin:pinWrap,pinDigits:4,updated:Date.now()});
@@ -2726,7 +2726,7 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
     if(busy||stage!==0)return;
     var recovery=privateLockerNormalizeRecovery(entry.value);if(!recovery){privateLockerSetStatus(status,'Purana Favourite Name likhein.');entry.focus();return;}
     busy=true;advance.disabled=true;status.style.color='#604b78';privateLockerSetStatus(status,'Favourite Name verify ho raha hai…');
-    privateLockerUnwrapMaster(recovery,config.recovery).then(function(unwrapped){raw=unwrapped;showStage(1);}).catch(function(){status.style.color='#a11';privateLockerSetStatus(status,'Favourite Name galat hai. Dobara likhein.');entry.value='';entry.focus();}).finally(function(){busy=false;advance.disabled=false;});
+    privateLockerUnwrapMaster(recovery,config.recovery).then(function(unwrapped){raw=unwrapped;showStage(1);}).catch(function(){status.style.color='#a11';entry.value='';entry.focus();privateLockerSetStatus(status,'Favourite Name galat hai. Dobara likhein.');}).finally(function(){busy=false;advance.disabled=false;});
    });
    go.addEventListener('click',function(){
     if(busy)return;
@@ -2821,7 +2821,7 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
    save.addEventListener('click',function(){
     if(busy||stage!==2)return;
     var name=privateLockerNormalizeRecovery(entry.value);
-    if(!name){privateLockerSetStatus(status,'PIN recovery ke liye Favourite Name likhein.');entry.focus();return;}
+    if(!name){entry.focus();privateLockerSetStatus(status,'PIN recovery ke liye Favourite Name likhein.');return;}
     busy=true;save.disabled=true;status.style.color='#17633c';privateLockerSetStatus(status,'Naya PIN aur Favourite Name mehfooz kiya ja raha hai…');
     Promise.all([privateLockerWrapMaster(raw,pinValue),privateLockerWrapMaster(raw,name)]).then(function(w){
      var next=Object.assign({},config);next.pin=w[0];next.pinDigits=4;next.recovery=w[1];next.lockDisabled=false;delete next.unlockedKey;
