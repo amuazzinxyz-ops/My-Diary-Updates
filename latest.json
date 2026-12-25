@@ -7,8 +7,8 @@
   "sha256": "ce2d100b0904d25ddc897b804511ebd274fdfebc43e5cd9841df9e08f569404c",
   "releaseNotes": "My Diary 1.0.237: update over My Diary 1.0.236 with app-level Notification and Exact Alarm permission requests and automatic restored-alarm scheduling for Personal Calendar and Smart Reminder. Bundles the complete approved Web Update 759. Preserves both sections’ existing alarm flows, the existing 10-option Home Screen Widget, app identity, signing certificate, PINs, notes, photos, backups, and saved data.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 774,
+  "webVersion": 775,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "1b09116bfc8af2345c0a9125960d5445124742dc73e6e5aab3130b78dfaafc8e",
-  "webReleaseNotes": "Kharcha: removed the total income/expense/balance summary line and the category-wise summary line. Saved records, entry actions, and other features remain unchanged."
+  "webSha256": "e1880212100d7320a028ebea6c529c06935ace4beb4295599c01afb512de7a6b",
+  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
 }
