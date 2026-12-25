@@ -2538,10 +2538,11 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
    var close=el('button',{type:'button','aria-label':'Popup band karein',style:'position:absolute;top:7px;right:9px;width:36px;height:36px;border:1px solid #b9a4d0;border-radius:10px;background:linear-gradient(145deg,#fff,#eee3fa);color:#392052;font-size:27px;font-weight:900;line-height:1;box-shadow:0 2px 0 #b9a4d0;'},'×');
    var heading=el('strong',{style:'display:block;margin:4px 34px 12px;font-size:18px;font-weight:1000;color:'+(bad?'#8f2424':'#3b2059')+';'},bad?'⚠️ Private Locker':'🔐 Private Locker');
    var body=el('p',{style:'margin:0 2px 4px;font-size:15px;line-height:1.55;font-weight:800;color:#2f174b;'},String(msg));
-   function dismiss(){overlay.remove();}
+   var previousFocus=document.activeElement;
+   function dismiss(){overlay.remove();if(previousFocus&&previousFocus.isConnected&&typeof previousFocus.focus==='function')previousFocus.focus();}
    close.addEventListener('click',dismiss);
    overlay.addEventListener('click',function(event){if(event.target===overlay)dismiss();});
-   card.append(close,heading,body);overlay.appendChild(card);privateLockerModal.appendChild(overlay);close.focus();
+   card.append(close,heading,body);overlay.appendChild(card);privateLockerModal.appendChild(overlay);
   }
   function privateLockerMessage(msg,bad){privateLockerShowMessagePopup(msg,bad);}
   function privateLockerSetStatus(status,msg){
