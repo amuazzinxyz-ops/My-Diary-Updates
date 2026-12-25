@@ -168,3 +168,19 @@
 - Register safety backup branch: `backup/pre-web779-register-update-2026-12-25`.
 - **Web 779 is now the current approved PASS baseline**, superseding Web 776. The two user-confirmed remaining wrong-PIN cases (Lock ON and Lock OFF) are included in this approved release.
 - My Diary only; MUAZZIN untouched.
+
+
+## Web 780 — Personal Calendar & Smart Reminder Search-Result Delete Button Right-Edge Clipping Fix — 2026-12-25 — PUBLISHED / USER TEST PENDING
+
+- User reported that search-result entries were visible, but the right side of the **Hataayein/Delete** button was clipped in both Personal Calendar and Smart Reminder. This is distinct from the whole-page horizontal shift; Web 764's search/list containment and list-above-search behavior were retained.
+- Exact narrow fix: added one scoped CSS block, `web780-calendar-reminder-search-delete-button-fit`, for the existing Calendar/Smart Reminder saved-entry action row. The row can wrap within the available card width, and its Edit/Delete buttons can shrink within that row instead of being clipped at the right edge.
+- Only `web-source/index.html` was changed: **16 CSS additions, 0 deletions**. No JavaScript, search/filter logic, list repositioning, entry data, Add/Ringtone controls, alarms, PIN, notes, photos, other Diary sections, native Android code, or APK was changed.
+- Pre-change backup branch: `backup/pre-calendar-reminder-delete-button-web779-2026-12-25`.
+- Feature branch: `fix/calendar-reminder-delete-button-clipping-web780-2026-12-25`. PR **#1072**, merged successfully. Merge/source commit: `471814fb553099c7a1a97f24ae7dab2707430fcf`.
+- Web-only publisher workflow **#1240 / run ID 51816969585** completed **SUCCESS**. It published **Web Update 780** without rebuilding an APK.
+- Live `web-source/index.html` and `diary-web/index.html` were fetched after publication and verified byte-identical at Git blob SHA **`d5623b1f81deb500ee6e17ddff3a5e5cf487d77f`**. The new scoped CSS block appears exactly once in the live source.
+- Live `latest.json` advertises **webVersion 780** and web SHA-256 **`d08d3326f65dee79882e7efe5e4e71d1ca483a010738ccc898e26e19fdb68350`**.
+- APK remains **My Diary 1.0.237 / versionCode 236**, SHA-256 **`ce2d100b0904d25ddc897b804511ebd274fdfebc43e5cd9841df9e08f569404c`**. No APK build, signing, metadata change, or native Android source edit.
+- **Publisher verification: PASS. Source/mirror equality: PASS. Check for Update: awaiting user confirmation. Phone Test: awaiting user confirmation.** Web 779 remains the last user-confirmed approved PASS baseline until Web 780 is confirmed by the user.
+- Register safety backup branch: `backup/pre-web780-register-update-2026-12-25`.
+- My Diary only; MUAZZIN untouched.
