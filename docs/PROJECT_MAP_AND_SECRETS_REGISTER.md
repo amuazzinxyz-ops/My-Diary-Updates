@@ -194,3 +194,16 @@
 - Pre-change backup branch: `backup/pre-calendar-reminder-one-line-actions-web780-2026-12-25`. Register-update backup branch: `backup/pre-web781-register-pending-publish-2026-12-25`.
 - **Publication is not yet verified:** live `latest.json` still advertises Web 780 and its prior SHA-256. Therefore Web 781 is not yet available through Check for Update and must not be treated as published or approved. Current approved PASS baseline remains **Web 780** until publication and the user's Check for Update + Phone Test confirmations.
 - APK remains **My Diary 1.0.237 / versionCode 236**; no APK build, signing, metadata change, or native Android edit was performed. My Diary only; MUAZZIN untouched.
+
+## Web 781 — Personal Calendar & Smart Reminder Search Actions One-Row Layout — 2026-12-25 — PUBLISHED / USER TEST PENDING
+
+- Exact requested change: in **Personal Calendar** and **Smart Reminder** search-result cards, keep **Edit** and **🗑️ Hataayein** on one line rather than allowing the Delete button to wrap below.
+- Only the two action buttons were compacted: **12px** text, **6px × 8px** padding, and **6px** gap. The action row remains within the existing card width. Saved-entry text size, card width, search/filter behavior, entry data, alarms, Add/Ringtone controls, and all unrelated features remain unchanged.
+- Only the existing scoped Calendar/Reminder action CSS was changed in **`web-source/index.html`** and its mirror **`diary-web/index.html`**. No JavaScript, native Android source, APK, PIN, notes, photos, or other feature was changed.
+- Feature PR **#1073** merged successfully as commit **`822f77b03c64c09278235a4449906178dae313c1`**. Its change is limited to the one scoped CSS block in the two web bundle copies.
+- Web-only publisher workflow **#1241 / run ID 51818547793** completed **SUCCESS**. Its log confirmed the published mirror already matched source and repaired the advertised checksum. The feed was then corrected to advertise **Web Update 781** (rather than retaining the old Web 780 number), with web SHA-256 **`f9648a076724ecea4eb96b3089bffa5eb11f06032fa510ad73a6e026b091f7d4`**.
+- Live source and mirror are byte-identical at Git blob SHA **`3ff6b3fed5cab37a468d8e0c839c3c56dda0841d`**. APK remains **1.0.237 / versionCode 236**, SHA-256 **`ce2d100b0904d25ddc897b804511ebd274fdfebc43e5cd9841df9e08f569404c`**. No APK build, signing, or native Android edit was performed.
+- **Publisher workflow: SUCCESS. Source/mirror equality: PASS. Manifest advertises Web 781 and its verified SHA-256. Check for Update: awaiting user confirmation. Phone Test: awaiting user confirmation.**
+- Pre-change safety backup: **`backup/pre-calendar-reminder-one-line-actions-web780-2026-12-25`**. Register-update safety backup: **`backup/pre-web781-register-pending-test-2026-12-25`**.
+- **Current approved PASS baseline remains Web 780 until Web 781 passes the user's Check for Update and Phone Test.**
+- My Diary only; MUAZZIN untouched.
