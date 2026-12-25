@@ -1,3 +1,14 @@
+# MY DIARY — CURRENT MASTER STATUS (verified 2026-12-26)
+
+- **Current approved Web baseline: Web Update 781.**
+- **Current APK: My Diary 1.0.237 / versionCode 236.**
+- **Web 781:** publication verified; source and mirror match; Check for Update PASS and Phone Test PASS are recorded as user-confirmed in the final Web 781 entry below.
+- **Current manifest:** `latest.json` advertises Web 781 and APK 1.0.237. No manifest change is part of this Register correction.
+- **How to read this Register:** entries are arranged newest-to-oldest. A PENDING entry is the state at that time, not a later PASS. FAILED/NOT APPROVED entries are not approved baselines. ROLLBACK/SUPERSEDED entries describe history, not the current release. Quarantined/DO NOT USE work must never be used as a starting point.
+- **Current status authority:** use the latest explicit approved-baseline entry and verify live `latest.json` before any future project work. Older baseline statements remain historical and are not current instructions.
+
+---
+
 # My Diary — Private Locker Pattern & Fingerprint Setup Stays Open — Web Update 771 — Check for Update PASS / Phone Test PASS — 2026-12-24
 
 - User explicitly confirmed on **2026-12-24**: **Check for Update: PASS** and **Phone Test: PASS** for My Diary **Web Update 771**. These are user-confirmed phone test results.
@@ -186,7 +197,9 @@
 - Register safety backup branch: `backup/pre-web780-register-update-2026-12-25`.
 - My Diary only; MUAZZIN untouched.
 
-## Web 781 — Personal Calendar & Smart Reminder Search Actions One-Line Layout — 2026-12-25 — SOURCE MERGED / PUBLICATION PENDING
+## Web 781 — Personal Calendar & Smart Reminder Search Actions One-Line Layout — 2026-12-25 — EARLIER PENDING STATE (SUPERSEDED)
+
+- **Status clarification:** This entry records the earlier state before publication. It was superseded by the final Web 781 publication and user-confirmed PASS entry immediately below. It is retained as history, not as the current status.
 
 - User authorized a careful attempt to keep **Edit** and **Hataayein** on one line in both Personal Calendar and Smart Reminder search-result cards, without reducing the saved-entry text size.
 - Exact scoped CSS change: the existing Web 780 action row now uses `flex-wrap:nowrap` with a 6px gap; only the Edit/Delete buttons use 12px text and 6px × 8px padding, with labels kept on one line. Saved-entry text, card width, search behavior, list positioning, and other controls remain unchanged.
@@ -208,9 +221,8 @@
 - **Web 781 is now the current approved PASS baseline and supersedes Web 780.**
 - My Diary only; MUAZZIN untouched.
 
----
 
-# Historical Register — preserved exactly from the complete 4,391-line version
+---
 
 # My Diary — Private Locker Removal Controls Stay Open — Web Update 770 — Check for Update PASS / Phone Test PASS — 2026-12-24
 
