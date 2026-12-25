@@ -4,8 +4,11 @@
 - **Current APK: My Diary 1.0.237 / versionCode 236.**
 - **Web 781:** publication verified; source and mirror match; Check for Update PASS and Phone Test PASS are recorded as user-confirmed in the final Web 781 entry below.
 - **Current manifest:** `latest.json` advertises Web 781 and APK 1.0.237. No manifest change is part of this Register correction.
-- **How to read this Register:** entries are arranged newest-to-oldest. A PENDING entry is the state at that time, not a later PASS. FAILED/NOT APPROVED entries are not approved baselines. ROLLBACK/SUPERSEDED entries describe history, not the current release. Quarantined/DO NOT USE work must never be used as a starting point.
-- **Current status authority:** use the latest explicit approved-baseline entry and verify live `latest.json` before any future project work. Older baseline statements remain historical and are not current instructions.
+- **How to read this Register:** entries are arranged newest-to-oldest. A `PASS` written on an older Web means only that version passed at that time; it does **not** mean it is today's active version or may be reused as the starting point. Only the single current approved baseline stated at the top is active.
+- **Removed / rejected / failed / rolled-back / quarantined work:** never classify it as PASS or approved merely because an earlier publisher run succeeded, a historical note contains the word PASS, or a previous version once passed. Its final disposition controls: `FAILED`, `NOT APPROVED`, `REJECTED`, `ROLLED BACK`, `REMOVED`, or `QUARANTINED` means **NOT APPROVED / DO NOT USE** unless the user explicitly approves that exact item again.
+- **Superseded PASS:** it may remain recorded as a true historical PASS, but it is not the current baseline and must not be copied, restored, or reused automatically.
+- **PENDING:** not approved until the user confirms the required tests. Publisher success and source/mirror equality alone are not user approval.
+- **Current status authority:** use only the current approved baseline at the top, verify it against live `latest.json`, source and mirror, and ignore stale baseline instructions in historical records. If an item's final disposition is unclear or contradictory, stop and verify it; do not assume PASS.
 
 ---
 
