@@ -185,3 +185,12 @@
 - **Web 780 is now the current approved PASS baseline**, superseding Web 779.
 - Register safety backup branch: `backup/pre-web780-register-update-2026-12-25`.
 - My Diary only; MUAZZIN untouched.
+
+## Web 781 — Personal Calendar & Smart Reminder Search Actions One-Line Layout — 2026-12-25 — SOURCE MERGED / PUBLICATION PENDING
+
+- User authorized a careful attempt to keep **Edit** and **Hataayein** on one line in both Personal Calendar and Smart Reminder search-result cards, without reducing the saved-entry text size.
+- Exact scoped CSS change: the existing Web 780 action row now uses `flex-wrap:nowrap` with a 6px gap; only the Edit/Delete buttons use 12px text and 6px × 8px padding, with labels kept on one line. Saved-entry text, card width, search behavior, list positioning, and other controls remain unchanged.
+- PR **#1073** merged to Main as commit `822f77b03c64c09278235a4449906178dae313c1`. The PR diff contains only the same scoped CSS block in `web-source/index.html` and its `diary-web/index.html` mirror. The two live Main files were fetched after merge and verified byte-identical at Git blob SHA `3ff6b3fed5cab37a468d8e0c839c3c56dda0841d` (828,572 characters each). The Web 781 CSS block appears exactly once.
+- Pre-change backup branch: `backup/pre-calendar-reminder-one-line-actions-web780-2026-12-25`. Register-update backup branch: `backup/pre-web781-register-pending-publish-2026-12-25`.
+- **Publication is not yet verified:** live `latest.json` still advertises Web 780 and its prior SHA-256. Therefore Web 781 is not yet available through Check for Update and must not be treated as published or approved. Current approved PASS baseline remains **Web 780** until publication and the user's Check for Update + Phone Test confirmations.
+- APK remains **My Diary 1.0.237 / versionCode 236**; no APK build, signing, metadata change, or native Android edit was performed. My Diary only; MUAZZIN untouched.
