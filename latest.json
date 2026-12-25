@@ -7,8 +7,8 @@
   "sha256": "ce2d100b0904d25ddc897b804511ebd274fdfebc43e5cd9841df9e08f569404c",
   "releaseNotes": "My Diary 1.0.237: update over My Diary 1.0.236 with app-level Notification and Exact Alarm permission requests and automatic restored-alarm scheduling for Personal Calendar and Smart Reminder. Bundles the complete approved Web Update 759. Preserves both sections’ existing alarm flows, the existing 10-option Home Screen Widget, app identity, signing certificate, PINs, notes, photos, backups, and saved data.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 778,
+  "webVersion": 779,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "8d478f04ea9ed3f5274d4413f2755f42095516db827f0db4bad3c5411fa6689e",
+  "webSha256": "c2210c530962db5b1cbbdf845ec569eee73bdf017a4ba0504f0b1c3e7b60d978",
   "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved."
 }
