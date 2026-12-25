@@ -7490,12 +7490,13 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
 </style>
 
 <style id="web780-calendar-reminder-search-delete-button-fit">
-/* Web 780: keep Calendar and Smart Reminder search-result cards intact; let action buttons wrap instead of clipping at the right edge. */
+/* Web 781: keep Calendar and Smart Reminder search-result action buttons on one row; compact only these two buttons so they fit without changing saved-entry text or card width. */
 #diaryMeFeatureModal.diary-me-feature-bold-text .diary-me-feature-calendar-actions{
   min-width:0!important;
   max-width:100%!important;
   box-sizing:border-box!important;
-  flex-wrap:wrap!important;
+  flex-wrap:nowrap!important;
+  gap:4px!important;
 }
 #diaryMeFeatureModal.diary-me-feature-bold-text .diary-me-feature-calendar-actions>.diary-me-feature-edit,
 #diaryMeFeatureModal.diary-me-feature-bold-text .diary-me-feature-calendar-actions>.diary-me-feature-delete{
@@ -7503,6 +7504,9 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
   max-width:100%!important;
   box-sizing:border-box!important;
   flex:0 1 auto!important;
+  padding:4px 7px!important;
+  font-size:12px!important;
+  white-space:nowrap!important;
 }
 </style>
 
