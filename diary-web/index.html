@@ -3705,13 +3705,7 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
     if(kind==='memories'||kind==='documents'||preserveScrollPosition){clearMeFeatureUrls();meFeatureList.replaceChildren();}
     var allRecords=records;
     var documentOriginalOrder={};if(kind==='documents'||kind==='memories')allRecords.forEach(function(record,index){documentOriginalOrder[String(record.id)]=index;});
-    if(kind==='kharcha'){
-     var income=allRecords.reduce(function(a,x){return a+(x.incomeAmount!==undefined?(Number(x.incomeAmount)||0):(x.flow==='income'?(Number(x.amount)||0):0));},0);
-     var expense=allRecords.reduce(function(a,x){return a+(x.expenseAmount!==undefined?(Number(x.expenseAmount)||0):(x.flow!=='income'?(Number(x.amount)||0):0));},0);
-     var totals=mfEl('div',{class:'diary-me-feature-totals'},mf('totalIncome')+': ₹'+income.toFixed(2)+'  •  '+mf('totalExpense')+': ₹'+expense.toFixed(2)+'  •  '+mf('balance')+': ₹'+(income-expense).toFixed(2));meFeatureList.appendChild(totals);
-     var byCategory={};allRecords.forEach(function(x){var c=x.category||mf('categoryOther');byCategory[c]=(byCategory[c]||0)+(x.expenseAmount!==undefined?(Number(x.expenseAmount)||0):(x.flow==='income'?0:(Number(x.amount)||0)));});
-     var categorySummary=mfEl('div',{class:'diary-me-feature-category-totals'},mf('categoryTotals')+': '+Object.keys(byCategory).sort().map(function(k){return k+' ₹'+byCategory[k].toFixed(2);}).join('  •  '));meFeatureList.appendChild(categorySummary);
-    }else if(kind==='udhaar'){
+    if(kind==='udhaar'){
      var givenOutstanding=allRecords.reduce(function(total,x){if(x.direction==='taken')return total;var paid=(x.payments||[]).reduce(function(sum,item){return sum+(Number(item.amount)||0);},0);return total+Math.max(0,Number(x.amount||0)-paid);},0);
      var takenOutstanding=allRecords.reduce(function(total,x){if(x.direction!=='taken')return total;var paid=(x.payments||[]).reduce(function(sum,item){return sum+(Number(item.amount)||0);},0);return total+Math.max(0,Number(x.amount||0)-paid);},0);
      meFeatureList.appendChild(mfEl('div',{class:'diary-me-feature-totals'},mf('totalGiven')+': ₹'+givenOutstanding.toFixed(2)+'  •  '+mf('totalTaken')+': ₹'+takenOutstanding.toFixed(2)));
