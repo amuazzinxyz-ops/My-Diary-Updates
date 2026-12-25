@@ -125,3 +125,30 @@
 - **Publisher verification: PASS. Source/mirror equality: PASS. Check for Update: PASS (user-confirmed 2026-12-25). Phone Test: PASS (user-confirmed 2026-12-25).**
 - **Web 776 is now the current approved PASS baseline**, superseding Web 775.
 - My Diary only; MUAZZIN untouched.
+
+## Web 777 — Private Locker First Keyboard-Focus Fix — 2026-12-25 — NOT APPROVED
+
+- First web-only focus restoration attempt for Private Locker message popups.
+- Source commit: `348dd9caafbd33ca256981b29c3c316d0537db7d`; publisher workflow **#1237 / run ID 51802778477** completed **SUCCESS**.
+- Live Web 777 source/mirror were byte-identical at Git blob SHA `28c85e1ddf9625cd1cff6974bfa5b6191e6f3c76`; live `latest.json` advertised webVersion **777** and web SHA-256 `c017230fc4da44bb14bdfa9b4c6c21af344254cfbde88fe6389cb8ec56ed37ef`.
+- User's phone feedback identified remaining keyboard-focus failures in multiple Private Locker validation steps. Therefore Web 777 is **not an approved PASS baseline** and must not be used as the current approved state.
+- APK remains **1.0.237 / versionCode 236**; no APK or native Android change.
+
+## Web 778 — Remaining Private Locker Keyboard-Focus Cases — 2026-12-25 — PUBLISHED / PHONE TEST PENDING
+
+- Exact narrow fix: focus the correct input before the existing Private Locker validation popup opens in these three cases:
+  1. Wrong Favourite Name during PIN recovery (clear and refocus the Favourite Name input before opening the error popup).
+  2. Favourite Name left blank during Lock ON (refocus that input before opening the error popup).
+  3. PIN mismatch in the old-PIN upgrade form (focus the field that needs correction before opening the error popup).
+- Only `web-source/index.html` was changed, with exactly **3 targeted replacements**. Popup design, text, close (×) control, other Locker flows, saved data, PIN/recovery data, and all unrelated app features were left unchanged.
+- Pre-change source backup branch: `backup/pre-private-locker-keyboard-web777-2026-12-25`.
+- Source commit: `20d7c4c83bf6c6a47cb819a415618467e41dc587`.
+- Web-only publisher workflow **#1238 / run ID 51804279319** completed **SUCCESS**. No APK build or native Android edit was performed.
+- Live `web-source/index.html` and `diary-web/index.html` were fetched after publication and verified byte-identical at Git blob SHA **`506c2a9e6b8bd8f3efcd0932eb65a16ad4f10274`** (827,683 characters each).
+- Live `latest.json` advertises **webVersion 778** and web SHA-256 **`8d478f04ea9ed3f5274d4413f2755f42095516db827f0db4bad3c5411fa6689e`**.
+- APK remains **My Diary 1.0.237 / versionCode 236**, SHA-256 **`ce2d100b0904d25ddc897b804511ebd274fdfebc43e5cd9841df9e08f569404c`**. No APK build, signing, metadata change, or native Android source edit.
+- **Publisher verification: PASS. Source/mirror equality: PASS. Check for Update: awaiting user confirmation on Web 778. Phone Test: awaiting user confirmation on Web 778.**
+- Register safety backup branch: `backup/pre-web778-register-update-2026-12-25`.
+- **Current approved PASS baseline remains Web 776 until Web 778 passes the user's Check for Update and Phone Test.**
+- My Diary only; MUAZZIN untouched.
+
