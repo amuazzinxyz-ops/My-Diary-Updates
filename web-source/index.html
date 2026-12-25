@@ -7489,6 +7489,22 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
 }
 </style>
 
+<style id="web780-calendar-reminder-search-delete-button-fit">
+/* Web 780: keep Calendar and Smart Reminder search-result cards intact; let action buttons wrap instead of clipping at the right edge. */
+#diaryMeFeatureModal.diary-me-feature-bold-text .diary-me-feature-calendar-actions{
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+  flex-wrap:wrap!important;
+}
+#diaryMeFeatureModal.diary-me-feature-bold-text .diary-me-feature-calendar-actions>.diary-me-feature-edit,
+#diaryMeFeatureModal.diary-me-feature-bold-text .diary-me-feature-calendar-actions>.diary-me-feature-delete{
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+  flex:0 1 auto!important;
+}
+</style>
 
 <style id="web767-calendar-reminder-side-by-side-final-cascade">
 /* Web 767: final override after Web 763 mobile rules. Keep Add and Ringtone side by side; leave the edit-cancel × rule untouched. */
