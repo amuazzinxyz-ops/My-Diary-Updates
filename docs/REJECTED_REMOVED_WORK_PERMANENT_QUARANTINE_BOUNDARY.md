@@ -1,12 +1,12 @@
-# Rejected & Removed Work — Permanent Quarantine Boundary
+# HISTORICAL / SUPERSEDED — Rejected & Removed Work — Permanent Quarantine Boundary
 
 **My Diary repository:** `amuazzinxyz-ops/My-Diary-Updates`
 
-**Approved working baseline:** Web Update 771 only.
+**Historical baseline at time of writing:** Web Update 771. This statement is superseded by later user-confirmed PASS entries in the current Master Register.
 
 ## Permanent quarantine rule
 
-All work, code, branches, backups, APKs, web bundles, test records, manifests, commits, and other evidence created for or after Web Update 771 that are not part of the approved Web 771 baseline are classified as **REJECTED / QUARANTINED**.
+This was an earlier blanket classification of post-Web-771 work. It is **SUPERSEDED** and must not be used to classify later updates. Use the current Master Register for the authoritative status of each Web update.
 
 They are not approved work and must never be:
 - treated as correct, accepted, or a PASS baseline;
@@ -27,8 +27,8 @@ The existence of a branch or historical GitHub commit does not make its contents
 
 ## Preservation of the approved baseline
 
-- Web Update 771 remains the sole approved web baseline.
-- Keep the Web 771 source/mirror and the Web 771 Master Register record intact.
+- Web Update 771 was the sole approved web baseline when this notice was written.
+- Later user-confirmed approvals supersede this historical baseline statement.
 - Do not quarantine or alter pre-Web-771 approved work required by the Web 771 baseline.
 - Do not change APK version, APK artifact, app data, or unrelated project files as part of this classification.
 
