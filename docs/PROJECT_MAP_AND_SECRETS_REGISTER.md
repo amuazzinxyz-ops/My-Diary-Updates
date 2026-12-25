@@ -181,6 +181,7 @@
 - Live `web-source/index.html` and `diary-web/index.html` were fetched after publication and verified byte-identical at Git blob SHA **`d5623b1f81deb500ee6e17ddff3a5e5cf487d77f`**. The new scoped CSS block appears exactly once in the live source.
 - Live `latest.json` advertises **webVersion 780** and web SHA-256 **`d08d3326f65dee79882e7efe5e4e71d1ca483a010738ccc898e26e19fdb68350`**.
 - APK remains **My Diary 1.0.237 / versionCode 236**, SHA-256 **`ce2d100b0904d25ddc897b804511ebd274fdfebc43e5cd9841df9e08f569404c`**. No APK build, signing, metadata change, or native Android source edit.
-- **Publisher verification: PASS. Source/mirror equality: PASS. Check for Update: awaiting user confirmation. Phone Test: awaiting user confirmation.** Web 779 remains the last user-confirmed approved PASS baseline until Web 780 is confirmed by the user.
+- **Publisher verification: PASS. Source/mirror equality: PASS. Check for Update: PASS (user-confirmed 2026-12-25). Phone Test: PASS (user-confirmed 2026-12-25).**
+- **Web 780 is now the current approved PASS baseline**, superseding Web 779.
 - Register safety backup branch: `backup/pre-web780-register-update-2026-12-25`.
 - My Diary only; MUAZZIN untouched.
