@@ -5,7 +5,7 @@
 - **Web 786 correction:** In My Documents and My Memories, keep the empty native file status hidden, reveal the selected filename after a file is chosen, and hide it again on form reset. Match the Choose File button to the existing Edit / Hatayein button style. Native file selection and existing save/data behavior remain unchanged.
 - Feature PR **#1081** merged as commit **5911372b8ab0726464e504cda8dab9035186fb76**. Only web-source/index.html and diary-web/index.html changed; both are byte-identical at Git blob SHA **e3e1e1d93990d0df9d2bfdbff83c5889b747ec58**. The selected-file visibility handler is scoped to Documents and Memories only.
 - Pre-change code safety backup: `backup/pre-web786-file-picker-name-style-2026-12-26`; Register/feed safety backup: `backup/pre-web786-feed-register-update-2026-12-26`.
-- **Source/mirror equality: PASS. Manifest: Web 786 and SHA-256 verified.** The GitHub Actions publisher workflow was not independently run/verified in this session; publication here is the live latest.json manifest pointing to the verified Main web source. Check for Update: PENDING USER CONFIRMATION. Phone Test: PENDING USER CONFIRMATION.
+- **Publisher workflow #1252 / run ID 51912740172: SUCCESS.** Job `publish` and the HTML-bundle publication step completed successfully. Source/mirror equality: PASS. Manifest: Web 786 and SHA-256 verified. Check for Update: PENDING USER CONFIRMATION. Phone Test: PENDING USER CONFIRMATION.
 - APK remains **My Diary 1.0.237 / versionCode 236**, unchanged. No APK build, signing, or native Android changes.
 - My Diary only; MUAZZIN untouched.
 
@@ -16,7 +16,7 @@
 - No file picker mechanism, save logic, storage, existing saved files/data, PINs, notes, photos, other Diary sections, native Android code, APK, or MUAZZIN project was changed.
 - Pre-change code safety backup branch: `backup/pre-web786-file-picker-name-style-2026-12-26`. Feature PR #1081 merged as commit `5911372b8ab0726464e504cda8dab9035186fb76`. Only web-source/index.html and diary-web/index.html changed; live Main copies are byte-identical at Git blob SHA `e3e1e1d93990d0df9d2bfdbff83c5889b747ec58`.
 - Live latest.json advertises Web 786 with SHA-256 `74b230f4c0225b5e324ef056c5d40c04bc3241d02a9d19744abcb6e8c44ec51e`. APK metadata remains 1.0.237 / versionCode 236, unchanged.
-- **Source/mirror equality: PASS. Manifest version/hash: PASS. GitHub Actions publisher workflow: NOT RUN / NOT VERIFIED in this session. Check for Update: pending user confirmation. Phone Test: pending user confirmation.**
+- **Publisher workflow #1252 / run ID 51912740172: SUCCESS. Source/mirror equality: PASS. Manifest version/hash: PASS. Check for Update: pending user confirmation. Phone Test: pending user confirmation.**
 - Register/feed safety backup branch: `backup/pre-web786-feed-register-update-2026-12-26`. My Diary only; MUAZZIN untouched.
 
 ---
