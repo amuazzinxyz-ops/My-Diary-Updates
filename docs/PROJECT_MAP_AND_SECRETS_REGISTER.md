@@ -1,5 +1,18 @@
 # MY DIARY — CURRENT MASTER STATUS (verified 2026-12-26)
 
+- **Latest advertised Web Update: 785 — PENDING USER TEST.** Publisher workflow **#1249 / run ID 51911237776** completed **SUCCESS**; live `latest.json` advertises Web 785 with SHA-256 `365958cdb3c714c675c24d0c72fd28b53617dbf718387cf4b7f653b976f9654b`.
+- **Latest approved PASS baseline remains Web 784** until the user confirms Check for Update and Phone Test for Web 785. Web 784 remains the last approved version.
+- **Web 785 change:** In My Documents and My Memories, hide the native empty-file status text and style the existing native Choose File control with a raised 3D appearance. File input and selection mechanism remain native. No file storage, save logic, existing saved data, PINs, notes, photos, other sections, native Android code, APK, or MUAZZIN project was changed.
+- Feature PR **#1080** merged as commit **245c20a53b6e6c3871d06a5b3859f5b7c1a4d5f6**. The scoped CSS block is `web785-documents-memories-file-picker-3d`.
+- Pre-change safety backup branch: `backup/pre-file-picker-3d-web784-2026-12-26`. Register/feed safety backup branch: `backup/pre-web785-feed-register-2026-12-26`.
+- Live `web-source/index.html` and `diary-web/index.html` are byte-identical at Git blob SHA `3db3d0b7435c4ce2517e92d954ca6a9ab3158b9c`. Advertised web SHA-256 is `365958cdb3c714c675c24d0c72fd28b53617dbf718387cf4b7f653b976f9654b`.
+- **Publisher verification: SUCCESS. Source/mirror equality: PASS. Manifest: Web 785 verified. Check for Update: PENDING USER CONFIRMATION. Phone Test: PENDING USER CONFIRMATION.**
+- APK remains **My Diary 1.0.237 / versionCode 236**, unchanged. No APK build, signing, or native Android changes.
+- My Diary only; MUAZZIN untouched.
+
+---
+# MY DIARY — CURRENT MASTER STATUS (verified 2026-12-26)
+
 - **Latest Web Update: 784 — APPROVED PASS; current approved Web baseline.**
 - **Web 784 publisher: SUCCESS.** Workflow #1247 / run ID 51907855919 completed successfully; live source and mirror are byte-identical at Git blob SHA `e0d7da8fc30e75668edeb82dff092714af26d378`; published bundle SHA-256 is `f28e00e85cb54ebbd80a7615bd233b9e71631e7ae1c558b0a72471cc01adf350`.
 - **Web 784 change:** removed only the displayed Diya Baaki / Liya Baaki outstanding totals line from My Udhaar Hisab. No entries, amounts, payment records, Save Entry flow, or other calculations/features were changed.
