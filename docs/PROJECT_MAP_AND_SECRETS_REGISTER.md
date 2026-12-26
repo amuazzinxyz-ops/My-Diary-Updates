@@ -1,15 +1,29 @@
 # MY DIARY — CURRENT MASTER STATUS (verified 2026-12-26)
 
-- **Last approved Web PASS baseline: Web Update 783.**
-- **Web Update 783: APPROVED PASS. User confirmed Check for Update PASS and Phone Test PASS on 2026-12-26.**
-- **Current APK: My Diary 1.0.237 / versionCode 236 (unchanged; no APK build).**
-- **Web 783:** PR #1078 merged; publisher workflow #1245 / run ID 51885278354 completed SUCCESS; source and mirror are byte-identical at Git blob SHA `867f0eaee52396244ce6584ad1ab687aa6a029dd`; advertised SHA-256 `f82ad10da646cd94a4458632d6aff7541b4433dab66a2de4643582dea6df04ce`. User-confirmed Check for Update PASS and Phone Test PASS.
-- **Current manifest:** `latest.json` advertises Web 783 and APK 1.0.237.
+- **Latest Web Update: 784 — PENDING USER TESTS; not yet an approved PASS baseline.**
+- **Web 784 publisher: SUCCESS.** Workflow #1247 / run ID 51907855919 completed successfully; live source and mirror are byte-identical at Git blob SHA `e0d7da8fc30e75668edeb82dff092714af26d378`; published bundle SHA-256 is `f28e00e85cb54ebbd80a7615bd233b9e71631e7ae1c558b0a72471cc01adf350`.
+- **Web 784 change:** removed only the displayed Diya Baaki / Liya Baaki outstanding totals line from My Udhaar Hisab. No entries, amounts, payment records, Save Entry flow, or other calculations/features were changed.
+- **Check for Update:** pending user confirmation. **Phone Test:** pending user confirmation. Do not call Web 784 approved PASS until both are confirmed.
+- **Current APK:** My Diary 1.0.237 / versionCode 236, unchanged; no APK build, signing, or native Android change.
+- **Current manifest:** `latest.json` advertises Web 784 and APK 1.0.237.
 - **How to read this Register:** entries are arranged newest-to-oldest. A `PASS` written on an older Web means only that version passed at that time; it does **not** mean it is today's active version or may be reused as the starting point. Only the single current approved baseline stated at the top is active.
 - **Removed / rejected / failed / rolled-back / quarantined work:** never classify it as PASS or approved merely because an earlier publisher run succeeded, a historical note contains the word PASS, or a previous version once passed. Its final disposition controls: `FAILED`, `NOT APPROVED`, `REJECTED`, `ROLLED BACK`, `REMOVED`, or `QUARANTINED` means **NOT APPROVED / DO NOT USE** unless the user explicitly approves that exact item again.
 - **Superseded PASS:** it may remain recorded as a true historical PASS, but it is not the current baseline and must not be copied, restored, or reused automatically.
 - **PENDING:** not approved until the user confirms the required tests. Publisher success and source/mirror equality alone are not user approval.
 - **Current status authority:** use only the current approved baseline at the top, verify it against live `latest.json`, source and mirror, and ignore stale baseline instructions in historical records. If an item's final disposition is unclear or contradictory, stop and verify it; do not assume PASS.
+
+---
+
+# Web 784 — Remove My Udhaar Hisab Outstanding Totals Line — 2026-12-26 — PENDING USER TESTS
+
+- User authorized removing only the displayed totals line: `Diya Baaki: ₹[amount] • Liya Baaki: ₹[amount]` from **My Udhaar Hisab**.
+- Exact code change: removed the conditional block that calculated and appended the `diary-me-feature-totals` display. The saved entry records, amount values, payment records, payment calculations, Save Entry form/flow, search/filter, and all other features remain unchanged.
+- Feature PR **#1079** merged as commit `d056c74673c74abf2c859e4b881e0e82d4573caf`. The PR patch shows only the same five-line display block removed from each of the two mirrored HTML files; no additions.
+- Pre-edit safety backup branch: `backup/pre-udhaar-hide-outstanding-text-web783-2026-12-26`. Register-update safety backup branch: `backup/pre-web784-register-update-2026-12-26`.
+- Web publisher workflow **#1247 / run ID 51907855919** completed **SUCCESS**. Publisher repaired the stale bundle checksum; the final published source and mirror are byte-identical at Git blob SHA `e0d7da8fc30e75668edeb82dff092714af26d378`, SHA-256 `f28e00e85cb54ebbd80a7615bd233b9e71631e7ae1c558b0a72471cc01adf350`. The manifest was corrected to advertise Web 784 with these verified bytes; APK metadata remains unchanged.
+- **Publisher verification: PASS. Source/mirror equality: PASS. Check for Update: PENDING USER CONFIRMATION. Phone Test: PENDING USER CONFIRMATION.** No APK build, native Android change, or MUAZZIN change.
+- My Diary only; MUAZZIN untouched.
+
 
 ---
 
