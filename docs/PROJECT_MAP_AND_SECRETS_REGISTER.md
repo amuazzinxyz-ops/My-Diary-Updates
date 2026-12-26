@@ -11,6 +11,19 @@
 
 
 
+# Web 790 — My Documents & My Memories Download Popup Style Match — 2026-12-26 — APPROVED PASS
+
+- User asked that the download-success popup use the same polished style as the other success popups. Live source comparison identified the existing green success-toast treatment; the download confirmation now uses a dark green gradient, white bold 16px text, a 2px light-green border, 14px rounded corners, and a visible shadow.
+- The popup remains **inside the existing download-status area** in both **My Documents** and **My Memories**. It is not a page overlay or centered popup. The × close control remains; the slight 4px upward offset is retained.
+- The shared helper changes only popup/message/close-control presentation. Download/save bridge calls, file handling, message text, failure/error messages, saved files/data, and other functionality remain unchanged.
+- Feature PR **#1085** merged as commit **0b2e94d5a938a05df4279cef0114cf685c83592c**. Only web-source/index.html and diary-web/index.html changed; both are byte-identical at Git blob SHA **a86c52edffda56e2741e488493f88cb79a9c731a**.
+- Pre-change code safety backup branch: `backup/pre-download-popup-style-web789-2026-12-26`. Register safety backup branch: `backup/pre-web790-approved-register-update-2026-12-26`.
+- Web-only publisher workflow **#1259 / run ID 51929957286: SUCCESS**. Live latest.json advertises Web 790 with SHA-256 `aaa706c82c2f1924900e60e353984f0678adb3afe3ebd830b48a0a1e02860d19`. Source/mirror equality and publication checksum verification: PASS. APK remains **1.0.237 / versionCode 236**, unchanged; no APK build or native changes.
+- **Check for Update: PASS (user-confirmed 2026-12-26). Phone Test: PASS (user-confirmed 2026-12-26). APPROVED PASS.**
+- My Diary only; MUAZZIN untouched.
+
+---
+
 # Web 788 — My Documents & My Memories Inline Download Success Popup — 2026-12-26 — APPROVED PASS
 
 - User authorized showing the successful image-download confirmation in **My Documents** and **My Memories** as a small popup **inside the same existing download-status area**. It must not appear as a page overlay, fixed-position popup, or elsewhere. The popup contains “Photo Downloads/Mobile Mein Save Ho Gayi.” and an **×** close control.
