@@ -3836,10 +3836,9 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
        e.preventDefault();e.stopPropagation();
        var bridge=window.DiaryAppActions;
        if(!bridge||typeof bridge.shareFile!=='function'){
-        meFeatureStatus.textContent='File Share ke liye My Diary ka naya APK install karein.';
         return;
        }
-       shareFileButton.disabled=true;meFeatureStatus.textContent='Share taiyaar ho raha hai…';
+       shareFileButton.disabled=true;
        var reader=new FileReader();
        reader.onload=function(){
         try{
@@ -3847,13 +3846,12 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
          if(!base64)throw new Error('Empty file');
          var shareName=String(record.fileName||record.title||(kind==='memories'?'memory':'document'));
          var shareType=String(record.fileType||'application/octet-stream');
-         var opened=bridge.shareFile(base64,shareName,shareType);
-         meFeatureStatus.textContent=opened?'Share menu khul raha hai.':'File share nahi ho saki.';
-        }catch(error){meFeatureStatus.textContent='File share nahi ho saki.';}
+         bridge.shareFile(base64,shareName,shareType);
+        }catch(error){}
         finally{shareFileButton.disabled=false;}
        };
-       reader.onerror=function(){meFeatureStatus.textContent='File read nahi ho saki.';shareFileButton.disabled=false;};
-       try{reader.readAsDataURL(record.fileBlob);}catch(error){meFeatureStatus.textContent='File read nahi ho saki.';shareFileButton.disabled=false;}
+       reader.onerror=function(){shareFileButton.disabled=false;};
+       try{reader.readAsDataURL(record.fileBlob);}catch(error){shareFileButton.disabled=false;}
       });
      }
      if(record.fileBlob){
