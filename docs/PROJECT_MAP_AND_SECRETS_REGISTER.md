@@ -40,7 +40,7 @@
 
 ---
 
-# Web 780 — Personal Calendar & Smart Reminder Search-Result Delete Button Right-Edge Clipping Fix — 2026-12-25 — PUBLISHED / USER TEST PENDING
+# Web 780 — Personal Calendar & Smart Reminder Search-Result Delete Button Right-Edge Clipping Fix — 2026-12-25 — APPROVED PASS
 
 - User reported that search-result entries were visible, but the right side of the **Hataayein/Delete** button was clipped in both Personal Calendar and Smart Reminder. This is distinct from the whole-page horizontal shift; Web 764's search/list containment and list-above-search behavior were retained.
 - Exact narrow fix: added one scoped CSS block, `web780-calendar-reminder-search-delete-button-fit`, for the existing Calendar/Smart Reminder saved-entry action row. The row can wrap within the available card width, and its Edit/Delete buttons can shrink within that row instead of being clipped at the right edge.
