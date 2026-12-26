@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 786,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "74b230f4c0225b5e324ef056c5d40c04bc3241d02a9d19744abcb6e8c44ec51e",
+  "webSha256": "3ca895cc6f6c3197ea21dc1489c8b6d354605884d6dbec705f48ed24248a814a",
   "webReleaseNotes": "Web 786: In My Documents and My Memories, keep the empty native file status hidden and show the selected filename after a file is chosen (hide it again on form reset). Match the Choose File button to the existing Edit / Hatayein button style. Native file selection and existing save/data behavior remain unchanged. No APK or native Android changes."
 }
