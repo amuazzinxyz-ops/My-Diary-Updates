@@ -1,7 +1,7 @@
 # MY DIARY — CURRENT MASTER STATUS (verified 2026-12-26)
 
-- **Latest advertised Web Update: 792 — APPROVED PASS (published 2026-12-26).** Main latest.json advertises Web 792 with verified web SHA-256 `3e71f1e90e70d1930319999760661badc210b3d7f213c6c6929ed797e8098141`.
-- **Latest approved PASS baseline: Web 792.** User confirmed Check for Update PASS and Phone Test PASS on 2026-12-26. Web 791 is the preceding approved PASS; Web 790 is the earlier approved PASS. Web 789 was superseded after the user reported no noticeable popup-position difference and is not an approved baseline.
+- **Latest advertised Web Update: 793 — APPROVED PASS (published 2026-12-26).** Main latest.json advertises Web 793 with verified web SHA-256 `0b4096918f225d1558dd8fffcd5cce05299e34c4582364c7774e1c8eb4050e41`.
+- **Latest approved PASS baseline: Web 793.** User confirmed Check for Update PASS and Phone Test PASS on 2026-12-26. Web 792 is the preceding approved PASS. Web 791 is the preceding approved PASS; Web 790 is the earlier approved PASS. Web 789 was superseded after the user reported no noticeable popup-position difference and is not an approved baseline.
 - **Web 790 popup-style correction:** In My Documents and My Memories, retain the successful image-download confirmation inside the same existing download-status area. Match the existing green success-toast appearance: dark green gradient, white bold 16px text, 2px light-green border, 14px rounded corners, and shadow; retain the × close control. Keep the slight 4px upward offset. No page overlay, centered popup, or movement outside the status area.
 - Feature PR **#1085** merged as commit **0b2e94d5a938a05df4279cef0114cf685c83592c**. Only web-source/index.html and diary-web/index.html changed; both are byte-identical at Git blob SHA **a86c52edffda56e2741e488493f88cb79a9c731a**. One shared helper is used by both Documents and Memories successful-download handlers. Download/save logic, message text, failure messages, and close behavior remain unchanged.
 - Pre-change code safety backup branch: `backup/pre-download-popup-style-web789-2026-12-26`. Register safety backup branch: `backup/pre-web790-approved-register-update-2026-12-26`.
@@ -10,6 +10,20 @@
 - My Diary only; MUAZZIN untouched.
 
 
+
+# Web 793 — My Documents & My Memories Share Status Text Removal — 2026-12-26 — APPROVED PASS
+
+- User requested removing the status text shown after pressing **Share** in **My Documents** and **My Memories** only. The Share button remains and continues to use the existing `DiaryAppActions.shareFile` bridge call with the selected file's data, name, and MIME type. Only the displayed status/error messages from this Share action were suppressed; the existing file-read flow and button disable/re-enable lifecycle remain.
+- No other section, button, download/save behavior, storage/data, PIN, notes, photos, Personal Calendar, Smart Reminder, native Android code, APK, or MUAZZIN project was changed.
+- Feature PR **#1091** merged as commit **cb8a0f6f5840b15ab4e1f0171f6d215e451121fd**. Only `web-source/index.html` was changed in the feature commit. Live source and mirror are byte-identical at Git blob SHA **8ff21cbf3135905f63afe832b527eab762200dd9**.
+- The five Share-action status messages (APK-related fallback, loading, share-menu success, share failure, and file-read failure) have zero occurrences in the published source. The existing `bridge.shareFile(base64,shareName,shareType)` call remains exactly once.
+- Pre-change Web 792 safety backup: `backup/web792-before-share-text-change-2026-12-26`. Register-update safety backup branch: `backup/pre-web793-approved-register-update-2026-12-26`.
+- Live Main `latest.json` advertises **Web 793** with verified web SHA-256 **0b4096918f225d1558dd8fffcd5cce05299e34c4582364c7774e1c8eb4050e41**. Source/mirror equality: PASS. Advertised checksum verification: PASS.
+- APK remains **My Diary 1.0.237 / versionCode 236**, package `com.personal.diaryapp`, APK SHA-256 `ce2d100b0904d25ddc897b804511ebd274fdfebc43e5cd9841df9e08f569404c`; unchanged. No APK build, signing, or native Android changes.
+- **Check for Update: PASS (user-confirmed 2026-12-26). Phone Test: PASS (user-confirmed 2026-12-26). Web 793 is APPROVED PASS and is now the latest approved baseline.**
+- My Diary only; MUAZZIN untouched.
+
+---
 
 # Web 791 — My Documents & My Memories Choose File Photo Save Confirmation Text — 2026-12-26 — APPROVED PASS
 
