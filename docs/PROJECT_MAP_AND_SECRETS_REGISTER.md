@@ -1,9 +1,9 @@
 # MY DIARY — CURRENT MASTER STATUS (verified 2026-12-26)
 
-- **Last approved Web PASS baseline: Web Update 781.**
-- **New published Web candidate: Web Update 782 — PENDING user Check for Update and Phone Test. Do not mark PASS until the user confirms both.**
+- **Last approved Web PASS baseline: Web Update 782.**
+- **Web Update 782: APPROVED PASS. User confirmed Check for Update PASS and Phone Test PASS on 2026-12-26.**
 - **Current APK: My Diary 1.0.237 / versionCode 236 (unchanged; no APK build).**
-- **Web 782:** publisher workflow #1243 completed SUCCESS; source and mirror are byte-identical; `latest.json` now advertises Web 782 and its SHA-256. User testing is still pending.
+- **Web 782:** publisher workflows #1243 and #1244 completed SUCCESS; source and mirror are byte-identical; `latest.json` advertises Web 782 and its verified SHA-256. User-confirmed Check for Update PASS and Phone Test PASS.
 - **Current manifest:** `latest.json` advertises Web 782 and APK 1.0.237.
 - **How to read this Register:** entries are arranged newest-to-oldest. A `PASS` written on an older Web means only that version passed at that time; it does **not** mean it is today's active version or may be reused as the starting point. Only the single current approved baseline stated at the top is active.
 - **Removed / rejected / failed / rolled-back / quarantined work:** never classify it as PASS or approved merely because an earlier publisher run succeeded, a historical note contains the word PASS, or a previous version once passed. Its final disposition controls: `FAILED`, `NOT APPROVED`, `REJECTED`, `ROLLED BACK`, `REMOVED`, or `QUARANTINED` means **NOT APPROVED / DO NOT USE** unless the user explicitly approves that exact item again.
@@ -13,7 +13,7 @@
 
 ---
 
-# Web 782 — Personal Calendar & Smart Reminder Buttons Match My Kharcha Size — 2026-12-26 — PENDING USER TEST
+# Web 782 — Personal Calendar & Smart Reminder Buttons Match My Kharcha Size — 2026-12-26 — APPROVED PASS
 
 - Exact user-authorized change: make the search-result action buttons in **Personal Calendar** and **Smart Reminder** match the existing **My Kharcha** button sizing: **13px** text, **6px × 11px** padding, and **8px** gap.
 - The existing one-line layout and width protection remain: `flex-wrap:nowrap`, `min-width:0`, `max-width:100%`, `box-sizing:border-box`, `flex:0 1 auto`, and `white-space:nowrap`.
@@ -21,7 +21,8 @@
 - PR **#1077** merged as commit **`1a2507cdcb11e40a1df0e1ef337ea533a01ecca5`**. The change contains only the scoped CSS sizing adjustment in the two web bundle copies.
 - Web-only publisher workflow **#1243 / run ID 51882378389** completed **SUCCESS**. Live source and mirror are byte-identical at Git blob SHA **`73f191ab8e4a83790a5211cd15e92308ebc6a315`**. The advertised web SHA-256 is **`9cb4134231e2721fa549db9004619732787d756f09d84934d83063c57bd3b1b1`**.
 - Manifest now advertises **Web 782**. APK remains **1.0.237 / versionCode 236**; no APK was built.
-- **Publisher workflow: SUCCESS. Source/mirror equality: PASS. Check for Update: USER TEST PENDING. Phone Test: USER TEST PENDING. Web 782 is NOT APPROVED until the user confirms both tests.**
+- **Publisher workflow: SUCCESS (workflows #1243 and #1244). Source/mirror equality: PASS. Check for Update: PASS (user-confirmed 2026-12-26). Phone Test: PASS (user-confirmed 2026-12-26).**
+- **Web 782 is now the current approved PASS baseline and supersedes Web 781.**
 - Pre-change safety backup: **`backup/pre-calendar-reminder-kharcha-button-size-2026-12-26`**.
 - My Diary only; MUAZZIN untouched.
 
