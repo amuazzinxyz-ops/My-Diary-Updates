@@ -1,7 +1,7 @@
 # MY DIARY — CURRENT MASTER STATUS (verified 2026-12-26)
 
-- **Latest advertised Web Update: 790 — APPROVED PASS (published 2026-12-26).** Main latest.json advertises Web 790 with verified web SHA-256 `aaa706c82c2f1924900e60e353984f0678adb3afe3ebd830b48a0a1e02860d19`.
-- **Latest approved PASS baseline: Web 790.** User confirmed Check for Update PASS and Phone Test PASS on 2026-12-26. Web 788 is the preceding approved PASS; Web 789 was superseded after the user reported no noticeable popup-position difference and is not an approved baseline.
+- **Latest advertised Web Update: 791 — APPROVED PASS (published 2026-12-26).** Main latest.json advertises Web 791 with verified web SHA-256 `478a7cc6b9e76c7b2e5d3b874cb676869c6dd6b91601dcf6bf2cda423a928844`.
+- **Latest approved PASS baseline: Web 791.** User confirmed Check for Update PASS and Phone Test PASS on 2026-12-26. Web 790 is the preceding approved PASS; Web 789 was superseded after the user reported no noticeable popup-position difference and is not an approved baseline.
 - **Web 790 popup-style correction:** In My Documents and My Memories, retain the successful image-download confirmation inside the same existing download-status area. Match the existing green success-toast appearance: dark green gradient, white bold 16px text, 2px light-green border, 14px rounded corners, and shadow; retain the × close control. Keep the slight 4px upward offset. No page overlay, centered popup, or movement outside the status area.
 - Feature PR **#1085** merged as commit **0b2e94d5a938a05df4279cef0114cf685c83592c**. Only web-source/index.html and diary-web/index.html changed; both are byte-identical at Git blob SHA **a86c52edffda56e2741e488493f88cb79a9c731a**. One shared helper is used by both Documents and Memories successful-download handlers. Download/save logic, message text, failure messages, and close behavior remain unchanged.
 - Pre-change code safety backup branch: `backup/pre-download-popup-style-web789-2026-12-26`. Register safety backup branch: `backup/pre-web790-approved-register-update-2026-12-26`.
@@ -9,6 +9,20 @@
 - **Publication and source/mirror/checksum verification: PASS. Check for Update: PASS (user-confirmed 2026-12-26). Phone Test: PASS (user-confirmed 2026-12-26). Web 790 is APPROVED PASS and is now the latest approved baseline.**
 - My Diary only; MUAZZIN untouched.
 
+
+
+# Web 791 — My Documents & My Memories Choose File Photo Save Confirmation Text — 2026-12-26 — APPROVED PASS
+
+- User requested one exact text change in **My Documents** and **My Memories**: when a photo/file is selected from the mobile device using **Choose File** and the entry is saved, replace the existing success message `Save ho gaya.` with exactly **`Photo Save Ho Gaya My Diary Me`**.
+- Scope is limited to the successful save path in those two sections when a file is selected (`kind==='documents'` or `kind==='memories'`, and `f` is present). Entries saved without a selected file continue to use the existing localized `Save ho gaya.` message. Other sections and reminder/calendar messages are unchanged.
+- Popup layout, style, duration, buttons, file handling, save/storage logic, saved data, PINs, notes, other sections, native Android code, and APK were not changed.
+- Feature PR **#1086** merged as commit **27a37ca796a24d44c8d04abdc0d9a1d2caf75459**. Only `web-source/index.html` and `diary-web/index.html` were changed; after publication they are byte-identical at Git blob SHA **f31838dadf1e1f1fde236dba4f308577dda0c427**. The exact new text occurs once in the shared targeted condition.
+- Code safety backup branch: `backup/pre-photo-save-success-text-web790-2026-12-26`. Register safety backup branch created immediately before this Register update: `backup/pre-web791-approved-register-update-2026-12-26`.
+- Web-only publisher workflow **#1261 / run ID 51932594332** completed **SUCCESS**. The HTML-bundle publication step completed successfully. Live Main `latest.json` advertises **Web 791** with web SHA-256 **478a7cc6b9e76c7b2e5d3b874cb676869c6dd6b91601dcf6bf2cda423a928844**. Source/mirror equality: PASS.
+- APK remains **My Diary 1.0.237 / versionCode 236**, package `com.personal.diaryapp`, APK SHA-256 `ce2d100b0904d25ddc897b804511ebd274fdfebc43e5cd9841df9e08f569404c`; unchanged. No APK build, signing, or native Android changes.
+- User explicitly confirmed on **2026-12-26**: **Check for Update: PASS** and **Phone Test: PASS** for Web Update **791**. These are user-confirmed device test results.
+- **Publisher verification: PASS. Source/mirror equality: PASS. Check for Update: PASS (user-confirmed 2026-12-26). Phone Test: PASS (user-confirmed 2026-12-26). Web 791 is APPROVED PASS and is now the latest approved baseline.**
+- My Diary only; MUAZZIN untouched.
 
 
 # Web 790 — My Documents & My Memories Download Popup Style Match — 2026-12-26 — APPROVED PASS
