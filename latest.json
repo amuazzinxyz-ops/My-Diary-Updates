@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 781,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "f9648a076724ecea4eb96b3089bffa5eb11f06032fa510ad73a6e026b091f7d4",
+  "webSha256": "9cb4134231e2721fa549db9004619732787d756f09d84934d83063c57bd3b1b1",
   "webReleaseNotes": "Web 781: Personal Calendar and Smart Reminder search-result Edit and Hataayein buttons stay on one line with compact button spacing. Saved-entry text, card width, search behavior, and app data are unchanged."
 }
