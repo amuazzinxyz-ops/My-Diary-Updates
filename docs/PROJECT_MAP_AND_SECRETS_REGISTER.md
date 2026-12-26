@@ -4752,3 +4752,18 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - **Publisher verification: PASS. Source/mirror equality: PASS. Check for Update: PASS (user-confirmed 2026-12-24). Phone Test: PASS (user-confirmed 2026-12-24).**
 - Register safety backup branch created immediately before this Register update: `backup/pre-web764-register-update-2026-12-24`; its Register blob SHA `496b7c860b6a3153d92fc39a8b5d610f89c34315` was verified identical to Main immediately before this edit.
 - My Diary only; MUAZZIN untouched.
+
+
+
+# My Diary — My Documents & My Memories Save Popup Manual Close — Web Update 792 — Publisher PASS — Device Tests Pending — 2026-12-26
+
+- User requested an × close control on the successful photo-save popup in **My Documents** and **My Memories**. The popup remains visible until the user presses ×; its previous 4-second automatic dismissal is disabled only for these two sections.
+- **Personal Calendar** and **Smart Reminder** continue using the previous popup behavior, including the 4-second automatic dismissal. The shared popup function was given an optional manual-close mode, and only the Documents/Memories save call enables it.
+- Feature PR **#1090** merged to Main as commit `399823b4bb856825ba530097d1d18b58f43b0e85`. A pre-edit backup branch was created: `backup/pre-documents-memories-save-popup-close-web791-2026-12-26`.
+- Main `web-source/index.html` and `diary-web/index.html` were fetched after merge and verified byte-identical at Git blob SHA `9f79a02ffe231bfc42d9924514a599844094bad7`. The Documents/Memories-only call-site and × close control were verified in the live source.
+- Web-only publisher workflow **#1263 / run ID 51940666620** completed **SUCCESS**. Live Main `latest.json` advertises **Web Update 792**, with web SHA-256 `3e71f1e90e70d1930319999760661badc210b3d7f213c6c6929ed797e8098141`.
+- APK remains **My Diary 1.0.237 / versionCode 236**, package `com.personal.diaryapp`, APK SHA-256 `ce2d100b0904d25ddc897b804511ebd274fdfebc43e5cd9841df9e08f569404c`. No APK build, signing, native Android, alarm, storage, PIN, notes, photos, or backup/restore changes were made.
+- **Publisher verification: PASS. Source/mirror equality: PASS. Check for Update: pending user confirmation. Phone Test: pending user confirmation.** These device tests have not been claimed as passed.
+- Register safety backup branch immediately before this documentation edit: `backup/pre-web792-register-update-2026-12-26`.
+- Register history note: before this entry, the latest dated Web Update entry found in this live Register was Web 764, while live `latest.json` already advertised Web 791. This Web 792 entry records only the presently verified change; it does not reconstruct or reclassify missing intermediate records.
+- My Diary only; MUAZZIN untouched.
