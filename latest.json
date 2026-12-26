@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 784,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "f28e00e85cb54ebbd80a7615bd233b9e71631e7ae1c558b0a72471cc01adf350",
+  "webSha256": "365958cdb3c714c675c24d0c72fd28b53617dbf718387cf4b7f653b976f9654b",
   "webReleaseNotes": "Web 784: Removed only the displayed Diya Baaki / Liya Baaki outstanding totals line from My Udhaar Hisab. Udhaar entries, amounts, payment records, calculations, Save Entry flow, all other features, APK, and saved data remain unchanged."
 }
