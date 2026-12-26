@@ -7,8 +7,8 @@
   "sha256": "ce2d100b0904d25ddc897b804511ebd274fdfebc43e5cd9841df9e08f569404c",
   "releaseNotes": "My Diary 1.0.237: update over My Diary 1.0.236 with app-level Notification and Exact Alarm permission requests and automatic restored-alarm scheduling for Personal Calendar and Smart Reminder. Bundles the complete approved Web Update 759. Preserves both sections’ existing alarm flows, the existing 10-option Home Screen Widget, app identity, signing certificate, PINs, notes, photos, backups, and saved data.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 787,
+  "webVersion": 788,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "1041d5ef0b58de4da85bca2d98ac1376361cc41fdb69cf92aa5c1e428d7d13e7",
-  "webReleaseNotes": "Web 787: In My Documents and My Memories, change the successful image-download message to “Photo Downloads/Mobile Mein Save Ho Gayi.” Download behavior and saved files/data remain unchanged. No APK or native Android changes."
+  "webReleaseNotes": "Web 788: In My Documents and My Memories, show “Photo Downloads/Mobile Mein Save Ho Gayi.” as a small dismissible inline popup in the existing download-status area. The popup stays inside that same area and closes with ×. Download/save behavior and failure messages remain unchanged. No APK or native Android changes."
 }
