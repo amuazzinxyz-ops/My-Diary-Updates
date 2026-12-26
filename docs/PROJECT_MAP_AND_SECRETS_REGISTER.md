@@ -1,14 +1,23 @@
 # MY DIARY — CURRENT MASTER STATUS (verified 2026-12-26)
 
-- **Latest advertised Web Update: 785 — PENDING USER TEST.** Publisher workflow **#1249 / run ID 51911237776** completed **SUCCESS**; live `latest.json` advertises Web 785 with SHA-256 `365958cdb3c714c675c24d0c72fd28b53617dbf718387cf4b7f653b976f9654b`.
-- **Latest approved PASS baseline remains Web 784** until the user confirms Check for Update and Phone Test for Web 785. Web 784 remains the last approved version.
-- **Web 785 change:** In My Documents and My Memories, hide the native empty-file status text and style the existing native Choose File control with a raised 3D appearance. File input and selection mechanism remain native. No file storage, save logic, existing saved data, PINs, notes, photos, other sections, native Android code, APK, or MUAZZIN project was changed.
-- Feature PR **#1080** merged as commit **245c20a53b6e6c3871d06a5b3859f5b7c1a4d5f6**. The scoped CSS block is `web785-documents-memories-file-picker-3d`.
-- Pre-change safety backup branch: `backup/pre-file-picker-3d-web784-2026-12-26`. Register/feed safety backup branch: `backup/pre-web785-feed-register-2026-12-26`.
-- Live `web-source/index.html` and `diary-web/index.html` are byte-identical at Git blob SHA `3db3d0b7435c4ce2517e92d954ca6a9ab3158b9c`. Advertised web SHA-256 is `365958cdb3c714c675c24d0c72fd28b53617dbf718387cf4b7f653b976f9654b`.
-- **Publisher verification: SUCCESS. Source/mirror equality: PASS. Manifest: Web 785 verified. Check for Update: PENDING USER CONFIRMATION. Phone Test: PENDING USER CONFIRMATION.**
+- **Latest advertised Web Update: 786 — PENDING USER TEST.** Main latest.json now advertises Web 786 with verified web SHA-256 `74b230f4c0225b5e324ef056c5d40c04bc3241d02a9d19744abcb6e8c44ec51e`.
+- **Latest approved PASS baseline remains Web 784** until the user confirms Check for Update and Phone Test for Web 786. Web 784 remains the last user-approved version; Web 785 was superseded before user testing and is not approved.
+- **Web 786 correction:** In My Documents and My Memories, keep the empty native file status hidden, reveal the selected filename after a file is chosen, and hide it again on form reset. Match the Choose File button to the existing Edit / Hatayein button style. Native file selection and existing save/data behavior remain unchanged.
+- Feature PR **#1081** merged as commit **5911372b8ab0726464e504cda8dab9035186fb76**. Only web-source/index.html and diary-web/index.html changed; both are byte-identical at Git blob SHA **e3e1e1d93990d0df9d2bfdbff83c5889b747ec58**. The selected-file visibility handler is scoped to Documents and Memories only.
+- Pre-change code safety backup: `backup/pre-web786-file-picker-name-style-2026-12-26`; Register/feed safety backup: `backup/pre-web786-feed-register-update-2026-12-26`.
+- **Source/mirror equality: PASS. Manifest: Web 786 and SHA-256 verified.** The GitHub Actions publisher workflow was not independently run/verified in this session; publication here is the live latest.json manifest pointing to the verified Main web source. Check for Update: PENDING USER CONFIRMATION. Phone Test: PENDING USER CONFIRMATION.
 - APK remains **My Diary 1.0.237 / versionCode 236**, unchanged. No APK build, signing, or native Android changes.
 - My Diary only; MUAZZIN untouched.
+
+# Web 786 — Restore Selected Filename & Match Choose File Button to Edit/Hatayein — 2026-12-26 — PUBLISHED / USER TEST PENDING
+
+- User requested that the Choose File button in My Documents and My Memories match the existing Edit / Hatayein buttons, and that the selected filename reappear after choosing a file. Only the empty native file-input status text remains hidden.
+- Exact implementation: the native file input remains in place. Its empty-state text stays hidden; a narrowly scoped change listener reveals the browser-provided selected filename after a file is chosen, and a form-reset listener hides it again. The Choose File pseudo-button now matches the existing action buttons: 13px bold text, 6px × 11px padding, 36px minimum height, 1px #c77 border, 9px radius, and the same pale red gradient.
+- No file picker mechanism, save logic, storage, existing saved files/data, PINs, notes, photos, other Diary sections, native Android code, APK, or MUAZZIN project was changed.
+- Pre-change code safety backup branch: `backup/pre-web786-file-picker-name-style-2026-12-26`. Feature PR #1081 merged as commit `5911372b8ab0726464e504cda8dab9035186fb76`. Only web-source/index.html and diary-web/index.html changed; live Main copies are byte-identical at Git blob SHA `e3e1e1d93990d0df9d2bfdbff83c5889b747ec58`.
+- Live latest.json advertises Web 786 with SHA-256 `74b230f4c0225b5e324ef056c5d40c04bc3241d02a9d19744abcb6e8c44ec51e`. APK metadata remains 1.0.237 / versionCode 236, unchanged.
+- **Source/mirror equality: PASS. Manifest version/hash: PASS. GitHub Actions publisher workflow: NOT RUN / NOT VERIFIED in this session. Check for Update: pending user confirmation. Phone Test: pending user confirmation.**
+- Register/feed safety backup branch: `backup/pre-web786-feed-register-update-2026-12-26`. My Diary only; MUAZZIN untouched.
 
 ---
 # Web 784 — PREVIOUS APPROVED PASS BASELINE (current approved PASS until Web 785 user tests)
