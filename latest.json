@@ -7,8 +7,8 @@
   "sha256": "ce2d100b0904d25ddc897b804511ebd274fdfebc43e5cd9841df9e08f569404c",
   "releaseNotes": "My Diary 1.0.237: update over My Diary 1.0.236 with app-level Notification and Exact Alarm permission requests and automatic restored-alarm scheduling for Personal Calendar and Smart Reminder. Bundles the complete approved Web Update 759. Preserves both sections’ existing alarm flows, the existing 10-option Home Screen Widget, app identity, signing certificate, PINs, notes, photos, backups, and saved data.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 783,
+  "webVersion": 784,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "f28e00e85cb54ebbd80a7615bd233b9e71631e7ae1c558b0a72471cc01adf350",
-  "webReleaseNotes": "Web 783: Set Diary Lock button label text is now 14.33px, matching Diary PIN Tala. Only this button's text size changed; button dimensions, styling, lock/PIN behavior, saved data, other features, and APK remain unchanged."
+  "webReleaseNotes": "Web 784: Removed only the displayed Diya Baaki / Liya Baaki outstanding totals line from My Udhaar Hisab. Udhaar entries, amounts, payment records, calculations, Save Entry flow, all other features, APK, and saved data remain unchanged."
 }
