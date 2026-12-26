@@ -1,7 +1,7 @@
 # MY DIARY — CURRENT MASTER STATUS (verified 2026-12-26)
 
-- **Latest advertised Web Update: 791 — APPROVED PASS (published 2026-12-26).** Main latest.json advertises Web 791 with verified web SHA-256 `478a7cc6b9e76c7b2e5d3b874cb676869c6dd6b91601dcf6bf2cda423a928844`.
-- **Latest approved PASS baseline: Web 791.** User confirmed Check for Update PASS and Phone Test PASS on 2026-12-26. Web 790 is the preceding approved PASS; Web 789 was superseded after the user reported no noticeable popup-position difference and is not an approved baseline.
+- **Latest advertised Web Update: 792 — APPROVED PASS (published 2026-12-26).** Main latest.json advertises Web 792 with verified web SHA-256 `3e71f1e90e70d1930319999760661badc210b3d7f213c6c6929ed797e8098141`.
+- **Latest approved PASS baseline: Web 792.** User confirmed Check for Update PASS and Phone Test PASS on 2026-12-26. Web 791 is the preceding approved PASS; Web 790 is the earlier approved PASS. Web 789 was superseded after the user reported no noticeable popup-position difference and is not an approved baseline.
 - **Web 790 popup-style correction:** In My Documents and My Memories, retain the successful image-download confirmation inside the same existing download-status area. Match the existing green success-toast appearance: dark green gradient, white bold 16px text, 2px light-green border, 14px rounded corners, and shadow; retain the × close control. Keep the slight 4px upward offset. No page overlay, centered popup, or movement outside the status area.
 - Feature PR **#1085** merged as commit **0b2e94d5a938a05df4279cef0114cf685c83592c**. Only web-source/index.html and diary-web/index.html changed; both are byte-identical at Git blob SHA **a86c52edffda56e2741e488493f88cb79a9c731a**. One shared helper is used by both Documents and Memories successful-download handlers. Download/save logic, message text, failure messages, and close behavior remain unchanged.
 - Pre-change code safety backup branch: `backup/pre-download-popup-style-web789-2026-12-26`. Register safety backup branch: `backup/pre-web790-approved-register-update-2026-12-26`.
@@ -4755,7 +4755,7 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 
 
 
-# My Diary — My Documents & My Memories Save Popup Manual Close — Web Update 792 — Publisher PASS — Device Tests Pending — 2026-12-26
+# My Diary — My Documents & My Memories Save Popup Manual Close — Web Update 792 — APPROVED PASS — 2026-12-26
 
 - User requested an × close control on the successful photo-save popup in **My Documents** and **My Memories**. The popup remains visible until the user presses ×; its previous 4-second automatic dismissal is disabled only for these two sections.
 - **Personal Calendar** and **Smart Reminder** continue using the previous popup behavior, including the 4-second automatic dismissal. The shared popup function was given an optional manual-close mode, and only the Documents/Memories save call enables it.
@@ -4763,7 +4763,7 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - Main `web-source/index.html` and `diary-web/index.html` were fetched after merge and verified byte-identical at Git blob SHA `9f79a02ffe231bfc42d9924514a599844094bad7`. The Documents/Memories-only call-site and × close control were verified in the live source.
 - Web-only publisher workflow **#1263 / run ID 51940666620** completed **SUCCESS**. Live Main `latest.json` advertises **Web Update 792**, with web SHA-256 `3e71f1e90e70d1930319999760661badc210b3d7f213c6c6929ed797e8098141`.
 - APK remains **My Diary 1.0.237 / versionCode 236**, package `com.personal.diaryapp`, APK SHA-256 `ce2d100b0904d25ddc897b804511ebd274fdfebc43e5cd9841df9e08f569404c`. No APK build, signing, native Android, alarm, storage, PIN, notes, photos, or backup/restore changes were made.
-- **Publisher verification: PASS. Source/mirror equality: PASS. Check for Update: pending user confirmation. Phone Test: pending user confirmation.** These device tests have not been claimed as passed.
+- **Publisher verification: PASS. Source/mirror equality: PASS. Check for Update: PASS (user-confirmed 2026-12-26). Phone Test: PASS (user-confirmed 2026-12-26). Web 792 is APPROVED PASS and is now the latest approved baseline.**
 - Register safety backup branch immediately before this documentation edit: `backup/pre-web792-register-update-2026-12-26`.
 - Register history note: before this entry, the latest dated Web Update entry found in this live Register was Web 764, while live `latest.json` already advertised Web 791. This Web 792 entry records only the presently verified change; it does not reconstruct or reclassify missing intermediate records.
 - My Diary only; MUAZZIN untouched.
