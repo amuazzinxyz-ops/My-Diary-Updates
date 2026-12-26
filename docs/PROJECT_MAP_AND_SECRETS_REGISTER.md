@@ -1,15 +1,15 @@
 # MY DIARY — CURRENT MASTER STATUS (verified 2026-12-26)
 
-- **Latest advertised Web Update: 786 — PENDING USER TEST.** Main latest.json now advertises Web 786 with verified web SHA-256 `74b230f4c0225b5e324ef056c5d40c04bc3241d02a9d19744abcb6e8c44ec51e`.
-- **Latest approved PASS baseline remains Web 784** until the user confirms Check for Update and Phone Test for Web 786. Web 784 remains the last user-approved version; Web 785 was superseded before user testing and is not approved.
+- **Latest advertised Web Update: 786 — APPROVED PASS (user-confirmed 2026-12-26).** Main latest.json advertises Web 786 with verified web SHA-256 `74b230f4c0225b5e324ef056c5d40c04bc3241d02a9d19744abcb6e8c44ec51e`.
+- **Latest approved PASS baseline: Web 786.** User confirmed both Check for Update PASS and Phone Test PASS on 2026-12-26. Web 784 remains a historical approved version; Web 785 was superseded before user testing and is not approved.
 - **Web 786 correction:** In My Documents and My Memories, keep the empty native file status hidden, reveal the selected filename after a file is chosen, and hide it again on form reset. Match the Choose File button to the existing Edit / Hatayein button style. Native file selection and existing save/data behavior remain unchanged.
 - Feature PR **#1081** merged as commit **5911372b8ab0726464e504cda8dab9035186fb76**. Only web-source/index.html and diary-web/index.html changed; both are byte-identical at Git blob SHA **e3e1e1d93990d0df9d2bfdbff83c5889b747ec58**. The selected-file visibility handler is scoped to Documents and Memories only.
 - Pre-change code safety backup: `backup/pre-web786-file-picker-name-style-2026-12-26`; Register/feed safety backup: `backup/pre-web786-feed-register-update-2026-12-26`.
-- **Publisher workflow #1252 / run ID 51912740172: SUCCESS.** Job `publish` and the HTML-bundle publication step completed successfully. Source/mirror equality: PASS. Manifest: Web 786 and SHA-256 verified. Check for Update: PENDING USER CONFIRMATION. Phone Test: PENDING USER CONFIRMATION.
+- **Publisher workflow #1252 / run ID 51912740172: SUCCESS.** Job `publish` and the HTML-bundle publication step completed successfully. Source/mirror equality: PASS. Manifest: Web 786 and SHA-256 verified. Check for Update: PASS (user-confirmed 2026-12-26). Phone Test: PASS (user-confirmed 2026-12-26). Web 786 is approved.
 - APK remains **My Diary 1.0.237 / versionCode 236**, unchanged. No APK build, signing, or native Android changes.
 - My Diary only; MUAZZIN untouched.
 
-# Web 786 — Restore Selected Filename & Match Choose File Button to Edit/Hatayein — 2026-12-26 — PUBLISHED / USER TEST PENDING
+# Web 786 — Restore Selected Filename & Match Choose File Button to Edit/Hatayein — 2026-12-26 — APPROVED PASS
 
 - User requested that the Choose File button in My Documents and My Memories match the existing Edit / Hatayein buttons, and that the selected filename reappear after choosing a file. Only the empty native file-input status text remains hidden.
 - Exact implementation: the native file input remains in place. Its empty-state text stays hidden; a narrowly scoped change listener reveals the browser-provided selected filename after a file is chosen, and a form-reset listener hides it again. The Choose File pseudo-button now matches the existing action buttons: 13px bold text, 6px × 11px padding, 36px minimum height, 1px #c77 border, 9px radius, and the same pale red gradient.
@@ -20,7 +20,7 @@
 - Register/feed safety backup branch: `backup/pre-web786-feed-register-update-2026-12-26`. My Diary only; MUAZZIN untouched.
 
 ---
-# Web 784 — PREVIOUS APPROVED PASS BASELINE (current approved PASS until Web 785 user tests)
+# Web 784 — HISTORICAL APPROVED PASS (SUPERSEDED BY WEB 786)
 
 - **Web Update 784 — APPROVED PASS at the time of user confirmation; it remains the latest approved PASS baseline while Web 785 is pending.**
 - **Web 784 publisher: SUCCESS.** Workflow #1247 / run ID 51907855919 completed successfully; live source and mirror are byte-identical at Git blob SHA `e0d7da8fc30e75668edeb82dff092714af26d378`; published bundle SHA-256 is `f28e00e85cb54ebbd80a7615bd233b9e71631e7ae1c558b0a72471cc01adf350`.
