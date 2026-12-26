@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 785,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "365958cdb3c714c675c24d0c72fd28b53617dbf718387cf4b7f653b976f9654b",
+  "webSha256": "74b230f4c0225b5e324ef056c5d40c04bc3241d02a9d19744abcb6e8c44ec51e",
   "webReleaseNotes": "Web 785: In My Documents and My Memories, hide the native empty-file status text and style the existing Choose File control with a raised 3D appearance. Native file selection and existing save/data behavior remain unchanged. No APK or native Android changes."
 }
