@@ -3706,11 +3706,6 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
     if(kind==='memories'||kind==='documents'||preserveScrollPosition){clearMeFeatureUrls();meFeatureList.replaceChildren();}
     var allRecords=records;
     var documentOriginalOrder={};if(kind==='documents'||kind==='memories')allRecords.forEach(function(record,index){documentOriginalOrder[String(record.id)]=index;});
-    if(kind==='udhaar'){
-     var givenOutstanding=allRecords.reduce(function(total,x){if(x.direction==='taken')return total;var paid=(x.payments||[]).reduce(function(sum,item){return sum+(Number(item.amount)||0);},0);return total+Math.max(0,Number(x.amount||0)-paid);},0);
-     var takenOutstanding=allRecords.reduce(function(total,x){if(x.direction!=='taken')return total;var paid=(x.payments||[]).reduce(function(sum,item){return sum+(Number(item.amount)||0);},0);return total+Math.max(0,Number(x.amount||0)-paid);},0);
-     meFeatureList.appendChild(mfEl('div',{class:'diary-me-feature-totals'},mf('totalGiven')+': ₹'+givenOutstanding.toFixed(2)+'  •  '+mf('totalTaken')+': ₹'+takenOutstanding.toFixed(2)));
-    }
     var query=(meFeatureSearchInput&&meFeatureSearchInput.value||'').trim().toLowerCase(),categoryChoice=meFeatureCategoryFilter&&meFeatureCategoryFilter.value||'',queryWords=query.split(/\s+/).filter(Boolean);
     records=allRecords.filter(function(x){var hay=[x.title,x.phone,x.direction,x.category,x.details,x.date,x.dueDate,x.time,x.fileName,x.type,x.amount,x.incomeAmount,x.expenseAmount].join(' ').toLowerCase();var queryMatches=!query||((kind==='memories'||kind==='documents'||kind==='kharcha'||kind==='udhaar')?queryWords.every(function(word){return hay.indexOf(word)>=0;}):hay.indexOf(query)>=0);return queryMatches&&(!categoryChoice||String(x.category||'')===categoryChoice);});
     if(kind==='memories'||kind==='documents'||kind==='kharcha'||kind==='udhaar')records.sort(function(a,b){return Number(!!b.isFavourite)-Number(!!a.isFavourite);});
