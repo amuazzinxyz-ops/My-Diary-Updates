@@ -1,9 +1,9 @@
 # MY DIARY — CURRENT MASTER STATUS (verified 2026-12-26)
 
-- **Latest Web Update: 784 — PENDING USER TESTS; not yet an approved PASS baseline.**
+- **Latest Web Update: 784 — APPROVED PASS; current approved Web baseline.**
 - **Web 784 publisher: SUCCESS.** Workflow #1247 / run ID 51907855919 completed successfully; live source and mirror are byte-identical at Git blob SHA `e0d7da8fc30e75668edeb82dff092714af26d378`; published bundle SHA-256 is `f28e00e85cb54ebbd80a7615bd233b9e71631e7ae1c558b0a72471cc01adf350`.
 - **Web 784 change:** removed only the displayed Diya Baaki / Liya Baaki outstanding totals line from My Udhaar Hisab. No entries, amounts, payment records, Save Entry flow, or other calculations/features were changed.
-- **Check for Update:** pending user confirmation. **Phone Test:** pending user confirmation. Do not call Web 784 approved PASS until both are confirmed.
+- **Check for Update: PASS (user-confirmed 2026-12-26). Phone Test: PASS (user-confirmed 2026-12-26).** Web 784 is approved and is the current baseline; it supersedes Web 783.
 - **Current APK:** My Diary 1.0.237 / versionCode 236, unchanged; no APK build, signing, or native Android change.
 - **Current manifest:** `latest.json` advertises Web 784 and APK 1.0.237.
 - **How to read this Register:** entries are arranged newest-to-oldest. A `PASS` written on an older Web means only that version passed at that time; it does **not** mean it is today's active version or may be reused as the starting point. Only the single current approved baseline stated at the top is active.
@@ -14,14 +14,14 @@
 
 ---
 
-# Web 784 — Remove My Udhaar Hisab Outstanding Totals Line — 2026-12-26 — PENDING USER TESTS
+# Web 784 — Remove My Udhaar Hisab Outstanding Totals Line — 2026-12-26 — APPROVED PASS
 
 - User authorized removing only the displayed totals line: `Diya Baaki: ₹[amount] • Liya Baaki: ₹[amount]` from **My Udhaar Hisab**.
 - Exact code change: removed the conditional block that calculated and appended the `diary-me-feature-totals` display. The saved entry records, amount values, payment records, payment calculations, Save Entry form/flow, search/filter, and all other features remain unchanged.
 - Feature PR **#1079** merged as commit `d056c74673c74abf2c859e4b881e0e82d4573caf`. The PR patch shows only the same five-line display block removed from each of the two mirrored HTML files; no additions.
 - Pre-edit safety backup branch: `backup/pre-udhaar-hide-outstanding-text-web783-2026-12-26`. Register-update safety backup branch: `backup/pre-web784-register-update-2026-12-26`.
 - Web publisher workflow **#1247 / run ID 51907855919** completed **SUCCESS**. Publisher repaired the stale bundle checksum; the final published source and mirror are byte-identical at Git blob SHA `e0d7da8fc30e75668edeb82dff092714af26d378`, SHA-256 `f28e00e85cb54ebbd80a7615bd233b9e71631e7ae1c558b0a72471cc01adf350`. The manifest was corrected to advertise Web 784 with these verified bytes; APK metadata remains unchanged.
-- **Publisher verification: PASS. Source/mirror equality: PASS. Check for Update: PENDING USER CONFIRMATION. Phone Test: PENDING USER CONFIRMATION.** No APK build, native Android change, or MUAZZIN change.
+- **Publisher verification: PASS. Source/mirror equality: PASS. Check for Update: PASS (user-confirmed 2026-12-26). Phone Test: PASS (user-confirmed 2026-12-26). Web 784 is the current approved PASS baseline and supersedes Web 783.** No APK build, native Android change, or MUAZZIN change.
 - My Diary only; MUAZZIN untouched.
 
 
