@@ -3267,7 +3267,7 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
   function mfShowDownloadSuccess(status){
    status.textContent='';
    var popup=mfEl('span',{role:'status','aria-live':'polite'});
-   popup.style.cssText='display:inline-flex;align-items:center;justify-content:space-between;gap:10px;max-width:100%;box-sizing:border-box;padding:7px 9px;border:1px solid #7da985;border-radius:9px;background:linear-gradient(145deg,#f2fff3,#dff3e2);color:#245b2c;font-weight:800;vertical-align:middle;';
+   popup.style.cssText='display:inline-flex;align-items:center;justify-content:space-between;gap:10px;max-width:100%;box-sizing:border-box;padding:7px 9px;border:1px solid #7da985;border-radius:9px;background:linear-gradient(145deg,#f2fff3,#dff3e2);color:#245b2c;font-weight:800;vertical-align:middle;transform:translateY(-4px);';
    var message=mfEl('span',{},'✅ Photo Downloads/Mobile Mein Save Ho Gayi.');
    message.style.cssText='min-width:0;overflow-wrap:anywhere;';
    var close=mfEl('button',{type:'button','aria-label':'Popup band karein'},'×');
