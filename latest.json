@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 787,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "3ca895cc6f6c3197ea21dc1489c8b6d354605884d6dbec705f48ed24248a814a",
+  "webSha256": "1041d5ef0b58de4da85bca2d98ac1376361cc41fdb69cf92aa5c1e428d7d13e7",
   "webReleaseNotes": "Web 787: In My Documents and My Memories, change the successful image-download message to “Photo Downloads/Mobile Mein Save Ho Gayi.” Download behavior and saved files/data remain unchanged. No APK or native Android changes."
 }
