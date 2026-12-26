@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 782,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "9cb4134231e2721fa549db9004619732787d756f09d84934d83063c57bd3b1b1",
+  "webSha256": "f82ad10da646cd94a4458632d6aff7541b4433dab66a2de4643582dea6df04ce",
   "webReleaseNotes": "Web 782: Personal Calendar and Smart Reminder search-result action buttons now match My Kharcha sizing (13px text, 6px × 11px padding, 8px gap), retaining the one-line layout and width-shrink protection. No APK, alarm, saved data, or unrelated feature changes."
 }
