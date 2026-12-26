@@ -7,8 +7,8 @@
   "sha256": "ce2d100b0904d25ddc897b804511ebd274fdfebc43e5cd9841df9e08f569404c",
   "releaseNotes": "My Diary 1.0.237: update over My Diary 1.0.236 with app-level Notification and Exact Alarm permission requests and automatic restored-alarm scheduling for Personal Calendar and Smart Reminder. Bundles the complete approved Web Update 759. Preserves both sections’ existing alarm flows, the existing 10-option Home Screen Widget, app identity, signing certificate, PINs, notes, photos, backups, and saved data.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 782,
+  "webVersion": 783,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "f82ad10da646cd94a4458632d6aff7541b4433dab66a2de4643582dea6df04ce",
-  "webReleaseNotes": "Web 782: Personal Calendar and Smart Reminder search-result action buttons now match My Kharcha sizing (13px text, 6px × 11px padding, 8px gap), retaining the one-line layout and width-shrink protection. No APK, alarm, saved data, or unrelated feature changes."
+  "webReleaseNotes": "Web 783: Set Diary Lock button label text is now 14.33px, matching Diary PIN Tala. Only this button's text size changed; button dimensions, styling, lock/PIN behavior, saved data, other features, and APK remain unchanged."
 }
