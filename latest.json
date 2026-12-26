@@ -7,8 +7,8 @@
   "sha256": "ce2d100b0904d25ddc897b804511ebd274fdfebc43e5cd9841df9e08f569404c",
   "releaseNotes": "My Diary 1.0.237: update over My Diary 1.0.236 with app-level Notification and Exact Alarm permission requests and automatic restored-alarm scheduling for Personal Calendar and Smart Reminder. Bundles the complete approved Web Update 759. Preserves both sections’ existing alarm flows, the existing 10-option Home Screen Widget, app identity, signing certificate, PINs, notes, photos, backups, and saved data.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 784,
+  "webVersion": 785,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "365958cdb3c714c675c24d0c72fd28b53617dbf718387cf4b7f653b976f9654b",
-  "webReleaseNotes": "Web 784: Removed only the displayed Diya Baaki / Liya Baaki outstanding totals line from My Udhaar Hisab. Udhaar entries, amounts, payment records, calculations, Save Entry flow, all other features, APK, and saved data remain unchanged."
+  "webReleaseNotes": "Web 785: In My Documents and My Memories, hide the native empty-file status text and style the existing Choose File control with a raised 3D appearance. Native file selection and existing save/data behavior remain unchanged. No APK or native Android changes."
 }
