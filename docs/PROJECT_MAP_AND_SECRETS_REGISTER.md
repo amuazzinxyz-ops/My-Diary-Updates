@@ -1,7 +1,7 @@
 # MY DIARY — CURRENT MASTER STATUS (verified 2026-12-26)
 
-- **Latest advertised Web Update: 788 — PENDING USER TEST (published 2026-12-26).** Main latest.json advertises Web 788 with verified web SHA-256 `1041d5ef0b58de4da85bca2d98ac1376361cc41fdb69cf92aa5c1e428d7d13e7`.
-- **Latest approved PASS baseline remains Web 787.** Web 788 is not approved until the user confirms Check for Update PASS and Phone Test PASS. Web 786 remains the preceding approved PASS; Web 784 is historical; Web 785 was superseded before user testing and is not approved.
+- **Latest advertised Web Update: 788 — APPROVED PASS (published 2026-12-26).** Main latest.json advertises Web 788 with verified web SHA-256 `1041d5ef0b58de4da85bca2d98ac1376361cc41fdb69cf92aa5c1e428d7d13e7`.
+- **Latest approved PASS baseline: Web 788.** User confirmed Check for Update PASS and Phone Test PASS on 2026-12-26. Web 787 is the preceding approved PASS; Web 786 remains earlier; Web 784 is historical; Web 785 was superseded before user testing and is not approved.
 - **Web 786 correction:** In My Documents and My Memories, keep the empty native file status hidden, reveal the selected filename after a file is chosen, and hide it again on form reset. Match the Choose File button to the existing Edit / Hatayein button style. Native file selection and existing save/data behavior remain unchanged.
 - Feature PR **#1081** merged as commit **5911372b8ab0726464e504cda8dab9035186fb76**. Only web-source/index.html and diary-web/index.html changed; both are byte-identical at Git blob SHA **e3e1e1d93990d0df9d2bfdbff83c5889b747ec58**. The selected-file visibility handler is scoped to Documents and Memories only.
 - Pre-change code safety backup: `backup/pre-web786-file-picker-name-style-2026-12-26`; Register/feed safety backup: `backup/pre-web786-feed-register-update-2026-12-26`.
@@ -11,14 +11,14 @@
 
 
 
-# Web 788 — My Documents & My Memories Inline Download Success Popup — 2026-12-26 — PENDING USER TEST
+# Web 788 — My Documents & My Memories Inline Download Success Popup — 2026-12-26 — APPROVED PASS
 
 - User authorized showing the successful image-download confirmation in **My Documents** and **My Memories** as a small popup **inside the same existing download-status area**. It must not appear as a page overlay, fixed-position popup, or elsewhere. The popup contains “Photo Downloads/Mobile Mein Save Ho Gayi.” and an **×** close control.
 - The implementation uses one shared inline helper, called only on successful image saves in the Documents and Memories download handlers. The close control clears that same status area. Download/save bridge calls, file handling, saved files/data, and all failure/error messages remain unchanged.
 - Feature PR **#1083** merged as commit **8ce78c278dd264ad0a318c5d6a978e218d4ebeaf**. Only web-source/index.html and diary-web/index.html changed; both are byte-identical at Git blob SHA **af5e628bb06ac444a9bf9d4e6eb498d2b2549351**.
 - Pre-change safety backup branch: **backup/pre-inline-download-popup-web787-2026-12-26**. Register-update safety backup branch: **backup/pre-web788-pending-register-update-2026-12-26**.
 - Web-only publisher workflow **#1255 / run ID 51920013970: SUCCESS**. The final live feed was set to **Web 788** and verified with SHA-256 **1041d5ef0b58de4da85bca2d98ac1376361cc41fdb69cf92aa5c1e428d7d13e7**. Live source and mirror are byte-identical. APK metadata remains **1.0.237 / versionCode 236**, unchanged. No APK build, signing, or native Android changes.
-- **Publication and source/mirror/checksum verification: PASS. Check for Update: PENDING USER TEST. Phone Test: PENDING USER TEST. Web 788 is not approved yet; Web 787 remains the latest approved PASS baseline.**
+- **Publication and source/mirror/checksum verification: PASS. Check for Update: PASS (user-confirmed 2026-12-26). Phone Test: PASS (user-confirmed 2026-12-26). Web 788 is APPROVED PASS and is now the latest approved baseline.**
 - My Diary only; MUAZZIN untouched.
 
 
