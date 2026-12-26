@@ -11,14 +11,14 @@
 - My Diary only; MUAZZIN untouched.
 
 ---
-# MY DIARY — CURRENT MASTER STATUS (verified 2026-12-26)
+# Web 784 — PREVIOUS APPROVED PASS BASELINE (current approved PASS until Web 785 user tests)
 
-- **Latest Web Update: 784 — APPROVED PASS; current approved Web baseline.**
+- **Web Update 784 — APPROVED PASS at the time of user confirmation; it remains the latest approved PASS baseline while Web 785 is pending.**
 - **Web 784 publisher: SUCCESS.** Workflow #1247 / run ID 51907855919 completed successfully; live source and mirror are byte-identical at Git blob SHA `e0d7da8fc30e75668edeb82dff092714af26d378`; published bundle SHA-256 is `f28e00e85cb54ebbd80a7615bd233b9e71631e7ae1c558b0a72471cc01adf350`.
 - **Web 784 change:** removed only the displayed Diya Baaki / Liya Baaki outstanding totals line from My Udhaar Hisab. No entries, amounts, payment records, Save Entry flow, or other calculations/features were changed.
 - **Check for Update: PASS (user-confirmed 2026-12-26). Phone Test: PASS (user-confirmed 2026-12-26).** Web 784 is approved and is the current baseline; it supersedes Web 783.
 - **Current APK:** My Diary 1.0.237 / versionCode 236, unchanged; no APK build, signing, or native Android change.
-- **Current manifest:** `latest.json` advertises Web 784 and APK 1.0.237.
+- **Manifest at the time of Web 784 approval:** `latest.json` advertised Web 784 and APK 1.0.237. It has since advanced to Web 785, which is pending user tests.
 - **How to read this Register:** entries are arranged newest-to-oldest. A `PASS` written on an older Web means only that version passed at that time; it does **not** mean it is today's active version or may be reused as the starting point. Only the single current approved baseline stated at the top is active.
 - **Removed / rejected / failed / rolled-back / quarantined work:** never classify it as PASS or approved merely because an earlier publisher run succeeded, a historical note contains the word PASS, or a previous version once passed. Its final disposition controls: `FAILED`, `NOT APPROVED`, `REJECTED`, `ROLLED BACK`, `REMOVED`, or `QUARANTINED` means **NOT APPROVED / DO NOT USE** unless the user explicitly approves that exact item again.
 - **Superseded PASS:** it may remain recorded as a true historical PASS, but it is not the current baseline and must not be copied, restored, or reused automatically.
