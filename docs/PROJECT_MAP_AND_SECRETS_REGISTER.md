@@ -1,13 +1,26 @@
 # MY DIARY — CURRENT MASTER STATUS (verified 2026-12-26)
 
-- **Latest advertised Web Update: 786 — APPROVED PASS (user-confirmed 2026-12-26).** Main latest.json advertises Web 786 with verified web SHA-256 `74b230f4c0225b5e324ef056c5d40c04bc3241d02a9d19744abcb6e8c44ec51e`.
-- **Latest approved PASS baseline: Web 786.** User confirmed both Check for Update PASS and Phone Test PASS on 2026-12-26. Web 784 remains a historical approved version; Web 785 was superseded before user testing and is not approved.
+- **Latest advertised Web Update: 787 — PENDING USER TEST (published 2026-12-26).** Main latest.json advertises Web 787 with verified web SHA-256 `3ca895cc6f6c3197ea21dc1489c8b6d354605884d6dbec705f48ed24248a814a`.
+- **Latest approved PASS baseline remains Web 786** until the user confirms Check for Update and Phone Test for Web 787. User confirmed both Check for Update PASS and Phone Test PASS on 2026-12-26. Web 784 remains a historical approved version; Web 785 was superseded before user testing and is not approved.
 - **Web 786 correction:** In My Documents and My Memories, keep the empty native file status hidden, reveal the selected filename after a file is chosen, and hide it again on form reset. Match the Choose File button to the existing Edit / Hatayein button style. Native file selection and existing save/data behavior remain unchanged.
 - Feature PR **#1081** merged as commit **5911372b8ab0726464e504cda8dab9035186fb76**. Only web-source/index.html and diary-web/index.html changed; both are byte-identical at Git blob SHA **e3e1e1d93990d0df9d2bfdbff83c5889b747ec58**. The selected-file visibility handler is scoped to Documents and Memories only.
 - Pre-change code safety backup: `backup/pre-web786-file-picker-name-style-2026-12-26`; Register/feed safety backup: `backup/pre-web786-feed-register-update-2026-12-26`.
 - **Publisher workflow #1252 / run ID 51912740172: SUCCESS.** Job `publish` and the HTML-bundle publication step completed successfully. Source/mirror equality: PASS. Manifest: Web 786 and SHA-256 verified. Check for Update: PASS (user-confirmed 2026-12-26). Phone Test: PASS (user-confirmed 2026-12-26). Web 786 is approved.
 - APK remains **My Diary 1.0.237 / versionCode 236**, unchanged. No APK build, signing, or native Android changes.
 - My Diary only; MUAZZIN untouched.
+
+
+# Web 787 — My Documents & My Memories Download Success Message — 2026-12-26 — PENDING USER TEST
+
+- User requested changing only the successful image-download message in **My Documents** and **My Memories** from `Photo Downloads/My Diary mein save ho gayi.` to `Photo Downloads/Mobile Mein Save Ho Gayi.`.
+- Exactly the four matching source/mirror string occurrences (two in each HTML file, covering both sections) were replaced. Download/save behavior, native bridge, file names, stored files/data, PINs, notes, photos, alarms, other sections, APK, and MUAZZIN were not changed.
+- Pre-edit safety backup branch: `backup/pre-mobile-download-success-text-web786-2026-12-26`. Feature PR **#1082** merged as commit `3938af67ea466c31debf9fbb9b362dd4ec4b91cb`.
+- Live `web-source/index.html` and `diary-web/index.html` are byte-identical at Git blob SHA `59c444a38b51f2b8a47e095e4bd610c6e6948f4e`. Old message occurrence count: 0. New message occurrence count: 2 in each file.
+- Web-only publisher workflow **#1253 / run ID 51919004486** completed **SUCCESS**. The publisher verified the HTML bundle and repaired the manifest checksum; the final live feed was then set to Web **787** with SHA-256 `3ca895cc6f6c3197ea21dc1489c8b6d354605884d6dbec705f48ed24248a814a`. APK metadata remains **1.0.237 / versionCode 236**, unchanged. No APK build, signing, or native Android changes.
+- **Publication and source/mirror/checksum verification: PASS. Check for Update: pending user confirmation. Phone Test: pending user confirmation.** Web 786 remains the latest approved PASS baseline until both user tests are confirmed.
+- Register-update safety backup branch: `backup/pre-web787-register-update-2026-12-26`. My Diary only; MUAZZIN untouched.
+
+---
 
 # Web 786 — Restore Selected Filename & Match Choose File Button to Edit/Hatayein — 2026-12-26 — APPROVED PASS
 
