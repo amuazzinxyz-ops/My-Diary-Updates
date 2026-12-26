@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 783,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "f82ad10da646cd94a4458632d6aff7541b4433dab66a2de4643582dea6df04ce",
+  "webSha256": "f28e00e85cb54ebbd80a7615bd233b9e71631e7ae1c558b0a72471cc01adf350",
   "webReleaseNotes": "Web 783: Set Diary Lock button label text is now 14.33px, matching Diary PIN Tala. Only this button's text size changed; button dimensions, styling, lock/PIN behavior, saved data, other features, and APK remain unchanged."
 }
