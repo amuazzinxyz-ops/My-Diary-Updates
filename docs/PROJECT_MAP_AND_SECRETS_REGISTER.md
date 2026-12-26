@@ -1,10 +1,9 @@
 # MY DIARY — CURRENT MASTER STATUS (verified 2026-12-26)
 
-- **Last approved Web PASS baseline: Web Update 782.**
-- **Web Update 782: APPROVED PASS. User confirmed Check for Update PASS and Phone Test PASS on 2026-12-26.**
+- **Last approved Web PASS baseline: Web Update 783.**
+- **Web Update 783: APPROVED PASS. User confirmed Check for Update PASS and Phone Test PASS on 2026-12-26.**
 - **Current APK: My Diary 1.0.237 / versionCode 236 (unchanged; no APK build).**
-- **Web 782:** publisher workflows #1243 and #1244 completed SUCCESS; source and mirror are byte-identical; `latest.json` advertises Web 782 and its verified SHA-256. User-confirmed Check for Update PASS and Phone Test PASS.
-- **Latest published candidate:** Web 783 is published but PENDING user confirmation of Check for Update and Phone Test. Until both pass, Web 782 remains the last approved PASS baseline.
+- **Web 783:** PR #1078 merged; publisher workflow #1245 / run ID 51885278354 completed SUCCESS; source and mirror are byte-identical at Git blob SHA `867f0eaee52396244ce6584ad1ab687aa6a029dd`; advertised SHA-256 `f82ad10da646cd94a4458632d6aff7541b4433dab66a2de4643582dea6df04ce`. User-confirmed Check for Update PASS and Phone Test PASS.
 - **Current manifest:** `latest.json` advertises Web 783 and APK 1.0.237.
 - **How to read this Register:** entries are arranged newest-to-oldest. A `PASS` written on an older Web means only that version passed at that time; it does **not** mean it is today's active version or may be reused as the starting point. Only the single current approved baseline stated at the top is active.
 - **Removed / rejected / failed / rolled-back / quarantined work:** never classify it as PASS or approved merely because an earlier publisher run succeeded, a historical note contains the word PASS, or a previous version once passed. Its final disposition controls: `FAILED`, `NOT APPROVED`, `REJECTED`, `ROLLED BACK`, `REMOVED`, or `QUARANTINED` means **NOT APPROVED / DO NOT USE** unless the user explicitly approves that exact item again.
@@ -14,13 +13,13 @@
 
 ---
 
-# Web 783 — Set Diary Lock Text Size Match — 2026-12-26 — PENDING USER TEST
+# Web 783 — Set Diary Lock Text Size Match — 2026-12-26 — APPROVED PASS
 
 - Based on approved Web 782. User requested that **🔐 Set Diary Lock** use the same label size as **🔐 Diary PIN Tala**.
 - Added one scoped CSS rule only: `#diaryDiaryMePanel #diaryLockSettingsBtn{font-size:14.33px!important}`. The existing Diary PIN Tala rule remains 14.33px. No button dimensions, styling, lock/PIN behavior, saved data, other features, native Android code, APK, or MUAZZIN project changes.
 - Safety backup branch: `backup/pre-set-diary-lock-text-14-33px-web782-2026-12-26`. Feature PR **#1078** merged as commit `20554e1982b75cf57226154db1729e9366b23851`.
 - Web publisher workflow **#1245 / run ID 51885278354** completed **SUCCESS**. Source and mirror are byte-identical at Git blob SHA `867f0eaee52396244ce6584ad1ab687aa6a029dd`. Feed advertises Web **783**, SHA-256 `f82ad10da646cd94a4458632d6aff7541b4433dab66a2de4643582dea6df04ce`. APK remains **1.0.237 / versionCode 236**, unchanged.
-- **Publisher verification: PASS. Source/mirror equality: PASS. Check for Update: PENDING USER CONFIRMATION. Phone Test: PENDING USER CONFIRMATION.** Web 782 remains the last approved PASS baseline until the user confirms both tests.
+- **Publisher verification: PASS. Source/mirror equality: PASS. Check for Update: PASS (user-confirmed 2026-12-26). Phone Test: PASS (user-confirmed 2026-12-26).** Web 783 is the current approved PASS baseline and supersedes Web 782.
 - My Diary only; MUAZZIN untouched.
 
 
