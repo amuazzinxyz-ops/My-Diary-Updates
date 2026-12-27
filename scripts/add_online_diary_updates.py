@@ -121,8 +121,8 @@ web_method = r"""
 
                     // Keep New and Pichla copies in separate files. Do not read, replace,
                     // rename, or delete index.html.previous or any Safe Version recovery state.
-                    getSharedPreferences("diary_web_updates", MODE_PRIVATE).edit()
-                        .putInt("webVersion", version)
+                    getSharedPreferences("diary_web_version_selection", MODE_PRIVATE).edit()
+                        .putInt("selectedWebVersion", version)
                         .putBoolean("webSelectionExplicit", true)
                         .apply()
 
@@ -230,22 +230,22 @@ handler = r"""
         override fun handle(path: String): WebResourceResponse? {
             return try {
                 val updated = File(filesDir, "diary-web/index.html")
-                val prefs = getSharedPreferences("diary_web_updates", MODE_PRIVATE)
+                val selectionPrefs = getSharedPreferences("diary_web_version_selection", MODE_PRIVATE)
                 val bundledVersion = try {
                     assets.open("web-bundle-version.txt").bufferedReader().use { it.readText().trim().toInt() }
                 } catch (_: Exception) { 0 }
-                val seenBundledVersion = prefs.getInt("apkBundledWebVersionSeen", 0)
+                val seenBundledVersion = selectionPrefs.getInt("apkBundledWebVersionSeen", 0)
                 if (bundledVersion > seenBundledVersion) {
                     // A newer APK now carries a newer approved bundle. Prefer that APK asset
-                    // once, without touching the independent Safe Version recovery files.
-                    prefs.edit()
+                    // once, without changing the separate Safe Version recovery preferences.
+                    selectionPrefs.edit()
                         .putInt("apkBundledWebVersionSeen", bundledVersion)
                         .putBoolean("webSelectionExplicit", false)
                         .apply()
                 }
                 val useDownloaded = updated.isFile && (
-                    prefs.getBoolean("webSelectionExplicit", false) ||
-                    prefs.getInt("webVersion", 0) >= bundledVersion
+                    selectionPrefs.getBoolean("webSelectionExplicit", false) ||
+                    selectionPrefs.getInt("selectedWebVersion", 0) >= bundledVersion
                 )
                 val stream = if (path == "index.html" && useDownloaded) updated.inputStream() else assets.open(path)
                 val mime = if (path.endsWith(".html", true)) "text/html" else android.webkit.MimeTypeMap.getSingleton().getMimeTypeFromExtension(path.substringAfterLast('.', "")) ?: "application/octet-stream"
