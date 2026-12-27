@@ -21,6 +21,18 @@
 ---
 
 
+# Web 798 — My Documents Optional Tafseel Field — 2026-12-27 — PENDING USER TEST
+
+- User identified that **My Documents** lacked the optional **Tafseel** field already present in **My Memories**, and requested the Documents field be added while checking and preserving the existing Memories behavior.
+- Added an optional `Tafseel` text field to My Documents after Tareekh and before File Chunein. Document details are saved with the record, displayed with the saved document entry, and restored into the field when editing. The existing file remains required for a new document entry and optional when editing an existing entry.
+- **My Memories is unchanged:** its existing Naam, Tareekh, Tafseel (optional), Photo Chunein form and its saved-entry actions remain as before. No change to its save/edit, photo, Share, Download, Favourite, Delete, or Open behavior.
+- Feature PR **#1097** merged to Main as commit **690d042fe2fbe0f040bbc2a5e4c92cd8db42403b**. Only `web-source/index.html` changed in the feature PR. Pre-edit code safety backup: `backup/pre-documents-details-web797-2026-12-27`.
+- Web-only publisher workflow **#1273 / run ID 52112022888: SUCCESS**. Main `web-source/index.html` and `diary-web/index.html` are byte-identical at Git blob SHA **`7c1a8402d76d8eaf2cb198ebb1d0743138acb48b` (834,439 characters). Publisher-verified Web 798 SHA-256: **`78b333066312c962e4a3d5ba649983bf2a96b6c3863057eea8f173c636ec15df`.
+- Live `latest.json` advertises candidate **Web 798**; **approved Web remains 797** and **APK remains My Diary 1.0.238 / versionCode 237**, with APK metadata and artifact unchanged. No APK build, signing, native Android, PIN, notes, photos, alarms, backup/restore, or MUAZZIN changes.
+- **Publisher: PASS. Source/mirror parity: PASS. Candidate checksum: PASS. Check for Update: pending user test. Phone Test: pending user test.** Do not promote Web 798 to approved PASS or change approved Web 797 until the user confirms both tests.
+- Register safety backup: `backup/pre-web798-register-update-2026-12-27`. My Diary only; MUAZZIN untouched.
+
+
 # Web 797 — My Documents & My Memories Edit Save Confirmation Text — 2026-12-27 — APPROVED PASS
 
 - User requested changing only the successful save popup text when editing an existing entry in **📁 My Documents** or **📒 My Memories** to exactly **Edit Entry Save ho gai**.
