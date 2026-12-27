@@ -11,9 +11,9 @@
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "78b333066312c962e4a3d5ba649983bf2a96b6c3863057eea8f173c636ec15df",
   "webReleaseNotes": "My Diary Web 798: My Documents now has an optional Tafseel field. Details are saved with the document, shown in its entry, and restored when editing. My Memories is unchanged.",
-  "approvedWebVersion": 797,
-  "approvedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/b941555dfae0c5fe3be854bfe11218ba629ae203/web-source/index.html",
-  "approvedWebSha256": "3f5ac0527962ff6190ca32d57c83705f5f9673b436454b64b74ace8375d57fd4",
+  "approvedWebVersion": 798,
+  "approvedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/690d042fe2fbe0f040bbc2a5e4c92cd8db42403b/web-source/index.html",
+  "approvedWebSha256": "78b333066312c962e4a3d5ba649983bf2a96b6c3863057eea8f173c636ec15df",
   "apkBundledWebVersion": 797,
   "apkBundledWebSha256": "3f5ac0527962ff6190ca32d57c83705f5f9673b436454b64b74ace8375d57fd4"
 }
