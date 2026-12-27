@@ -1,3 +1,15 @@
+# Web 800 — Diary PIN Tala Label 15.33px — 2026-12-27 — APPROVED PASS
+
+- User explicitly confirmed on **2026-12-27**: **Check for Update: PASS** and **Phone Test: PASS** for Web Update **800**. This is the user's device-test confirmation.
+- Requested change: change only the **🔐 Diary PIN Tala** label font size from **14.33px** to **15.33px**. Its button dimensions, other styling, and behavior remain unchanged. The separate **🔐 Set Diary Lock** label remains **15.33px**.
+- Feature PR **#1099** merged to Main as commit **d61f4ceb55214f69cb299f72b0daf2dea7cd4bbd**. The approved Web 800 bytes are pinned to this immutable commit.
+- Web-only publisher workflow **#1278 / run ID 52145945817: SUCCESS**. Published Web 800 SHA-256: **09ed1195865980ce93726061999712f434c9629145af95ce6b5180d0156cc656**. Main `web-source/index.html` and `diary-web/index.html` were verified byte-identical at Git blob SHA **f1f6dcee2ef8134515fb4d706592042a3b190d63**.
+- Live Main `latest.json` now advertises candidate **Web 800** and approved PASS **Web 800**. `approvedWebUrl` is pinned to the immutable feature commit above and `approvedWebSha256` matches the published Web 800 SHA-256.
+- APK remains **1.0.238 / versionCode 237**, unchanged; APK SHA-256 remains **82dfbbff112570be69691169665649085bfc8b167cb7ee06c71c098df8015059**. No APK rebuild was run. Separate MUAZZIN project was not touched.
+- Pre-update safety backup branch: `backup/pre-web800-phone-pass-register-update-2026-12-27`.
+
+---
+
 # Web 799 — Set Diary Lock Label 15.33px — 2026-12-27 — APPROVED PASS
 
 - User explicitly confirmed on **2026-12-27**: **Check for Update: PASS** and **Phone Test: PASS** for Web Update **799**. This is the user's device-test confirmation.
