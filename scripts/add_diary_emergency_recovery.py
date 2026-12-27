@@ -196,19 +196,46 @@ s = s.replace(anchor, helpers + anchor, 1)
 
 # A newer APK-embedded bundle outranks an older downloaded file; newer online updates win.
 old_handler = '''                val updated = File(filesDir, "diary-web/index.html")
-                val stream = if (path == "index.html" && updated.isFile) updated.inputStream() else assets.open(path)
-'''
-new_handler = '''                val updated = File(filesDir, "diary-web/index.html")
-                val prefs = getSharedPreferences("diary_web_updates", MODE_PRIVATE)
-                val bundledVersion = try { assets.open("web-bundle-version.txt").bufferedReader().use { it.readText().trim().toInt() } } catch (_: Exception) { 0 }
-                val activeVersion = if (prefs.getBoolean("webStartupPending", false)) prefs.getInt("pendingWebVersion", prefs.getInt("webVersion", 0)) else prefs.getInt("webVersion", 0)
-                val useDownloaded = updated.isFile && (prefs.getBoolean("forceDownloadedWebBundle", false) || bundledVersion <= 0 || activeVersion >= bundledVersion)
+                val selectionPrefs = getSharedPreferences("diary_web_version_selection", MODE_PRIVATE)
+                val bundledVersion = try {
+                    assets.open("web-bundle-version.txt").bufferedReader().use { it.readText().trim().toInt() }
+                } catch (_: Exception) { 0 }
+                val seenBundledVersion = selectionPrefs.getInt("apkBundledWebVersionSeen", 0)
+                if (bundledVersion > seenBundledVersion) {
+                    // A newer APK now carries a newer approved bundle. Prefer that APK asset
+                    // once, without changing the separate Safe Version recovery preferences.
+                    selectionPrefs.edit()
+                        .putInt("apkBundledWebVersionSeen", bundledVersion)
+                        .putBoolean("webSelectionExplicit", false)
+                        .apply()
+                }
+                val useDownloaded = updated.isFile && (
+                    selectionPrefs.getBoolean("webSelectionExplicit", false) ||
+                    selectionPrefs.getInt("selectedWebVersion", 0) >= bundledVersion
+                )
                 val stream = if (path == "index.html" && useDownloaded) updated.inputStream() else assets.open(path)
 '''
-if s.count(old_handler) != 1:
-    raise SystemExit("Could not safely update DiaryBundlePathHandler source selection")
-s = s.replace(old_handler, new_handler, 1)
-
+new_handler = '''                val updated = File(filesDir, "diary-web/index.html")
+                val safePrefs = getSharedPreferences("diary_web_updates", MODE_PRIVATE)
+                val selectionPrefs = getSharedPreferences("diary_web_version_selection", MODE_PRIVATE)
+                val bundledVersion = try { assets.open("web-bundle-version.txt").bufferedReader().use { it.readText().trim().toInt() } } catch (_: Exception) { 0 }
+                val seenBundledVersion = selectionPrefs.getInt("apkBundledWebVersionSeen", 0)
+                if (bundledVersion > seenBundledVersion) {
+                    selectionPrefs.edit()
+                        .putInt("apkBundledWebVersionSeen", bundledVersion)
+                        .putBoolean("webSelectionExplicit", false)
+                        .apply()
+                }
+                val safeVersion = if (safePrefs.getBoolean("webStartupPending", false)) safePrefs.getInt("pendingWebVersion", safePrefs.getInt("webVersion", 0)) else safePrefs.getInt("webVersion", 0)
+                val useDownloaded = updated.isFile && (
+                    safePrefs.getBoolean("forceDownloadedWebBundle", false) ||
+                    safePrefs.getBoolean("webStartupPending", false) ||
+                    selectionPrefs.getBoolean("webSelectionExplicit", false) ||
+                    selectionPrefs.getInt("selectedWebVersion", 0) >= bundledVersion ||
+                    safeVersion >= bundledVersion
+                )
+                val stream = if (path == "index.html" && useDownloaded) updated.inputStream() else assets.open(path)
+'''
 # A downloaded bundle is pending until the native startup health check succeeds.
 old_commit = '                    prefs.edit().putInt("webVersion", target).apply()'
 if s.count(old_commit) != 1:
