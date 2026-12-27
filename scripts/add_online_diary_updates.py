@@ -22,128 +22,205 @@ s = s.replace(old_toast, new_toast, 1)
 
 method_anchor = '        @JavascriptInterface fun downloadAndInstall() {'
 web_method = r"""
-        private fun downloadWebBundleIfAvailable(j: JSONObject) {
-            val target = j.optInt("webVersion", 0)
-            val prefs = getSharedPreferences("diary_web_updates", MODE_PRIVATE)
-            val expected = j.optString("webSha256").lowercase()
-            val link = j.optString("webUrl")
-            val trustedPrefix = "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html"
-            if (target < 1 || !expected.matches(Regex("[0-9a-f]{64}")) || !link.startsWith(trustedPrefix)) {
-                runOnUiThread { Toast.makeText(this@MainActivity, "Diary update details sahi nahi hain.", Toast.LENGTH_LONG).show() }
-                return
-            }
-            val installedFile = File(filesDir, "diary-web/index.html")
-            val installedHash = if (installedFile.isFile) {
-                try {
-                    val md = java.security.MessageDigest.getInstance("SHA-256")
-                    installedFile.inputStream().use { input ->
-                        val buffer = ByteArray(16384)
-                        while (true) {
-                            val count = input.read(buffer)
-                            if (count < 0) break
-                            md.update(buffer, 0, count)
-                        }
-                    }
-                    md.digest().joinToString("") { "%02x".format(it.toInt() and 0xff) }
-                } catch (_: Exception) { "" }
-            } else ""
-            if (installedHash == expected) {
-                prefs.edit().putInt("webVersion", target).apply()
-                // The file is current, but the WebView may still be displaying an older page
-                // kept alive in memory. Reload the same app-assets URL so the path handler
-                // serves the verified on-disk HTML immediately.
-                runOnUiThread {
-                    webView.post {
-                        // Save the open Me-menu state before refreshing the verified HTML.
-                        webView.evaluateJavascript("try{sessionStorage.setItem('diaryKeepMeOpenAfterUpdate','1')}catch(e){}") { _ ->
-                            webView.post {
-                                webView.stopLoading()
-                                webView.clearCache(true)
-                                webView.clearHistory()
-                                webView.loadUrl("https://appassets.androidplatform.net/assets/index.html?diaryRefresh=" + System.currentTimeMillis())
-                                Toast.makeText(this@MainActivity, "Diary pehle se update hai. Screen refresh kar di gayi hai.", Toast.LENGTH_LONG).show()
-                            }
-                        }
-                    }
+        private fun webFileSha256(file: File): String {
+            val digest = java.security.MessageDigest.getInstance("SHA-256")
+            file.inputStream().use { input ->
+                val buffer = ByteArray(16384)
+                while (true) {
+                    val count = input.read(buffer)
+                    if (count < 0) break
+                    digest.update(buffer, 0, count)
                 }
-                return
             }
+            return digest.digest().joinToString("") { "%02x".format(it.toInt() and 0xff) }
+        }
+
+        private fun validDiaryWebUrl(value: String): Boolean {
+            return value.matches(Regex("^https://raw\\\\.githubusercontent\\\\.com/amuazzinxyz-ops/My-Diary-Updates/[A-Za-z0-9._-]+/web-source/index\\\\.html$"))
+        }
+
+        private fun downloadAndApplyDiaryWebVersion(
+            version: Int,
+            url: String,
+            expected: String,
+            cacheName: String,
+            label: String
+        ) {
             Thread {
                 try {
-                    runOnUiThread { Toast.makeText(this@MainActivity, "Diary ka naya update download ho raha hai...", Toast.LENGTH_LONG).show() }
                     val dir = File(filesDir, "diary-web")
-                    if (!dir.exists() && !dir.mkdirs()) throw Exception("Update folder nahi bana")
-                    val part = File(dir, "index.html.part")
-                    val current = File(dir, "index.html")
-                    val backup = File(dir, "index.html.previous")
-                    val connection = URL(link + (if (link.contains("?")) "&" else "?") + "v=" + System.currentTimeMillis()).openConnection() as HttpURLConnection
-                    connection.connectTimeout = 25000
-                    connection.readTimeout = 90000
-                    connection.useCaches = false
-                    connection.instanceFollowRedirects = true
-                    connection.setRequestProperty("Cache-Control", "no-cache, no-store")
-                    connection.setRequestProperty("Accept-Encoding", "identity")
-                    connection.setRequestProperty("User-Agent", "MyDiaryWebUpdater/1.0")
-                    val digest = java.security.MessageDigest.getInstance("SHA-256")
-                    var total = 0L
-                    try {
-                        val response = connection.responseCode
-                        if (response !in 200..299) throw java.io.IOException("HTTP $response")
-                        val finalUrl = connection.url
-                        if (finalUrl.protocol != "https" || !(finalUrl.host == "raw.githubusercontent.com" || finalUrl.host == "githubusercontent.com" || finalUrl.host.endsWith(".githubusercontent.com"))) throw Exception("Untrusted update redirect")
-                        connection.inputStream.use { input ->
-                            part.outputStream().use { output ->
-                                val buffer = ByteArray(16384)
-                                while (true) {
-                                    val count = input.read(buffer)
-                                    if (count < 0) break
-                                    total += count
-                                    if (total > 35L * 1024L * 1024L) throw Exception("Diary update file bahut bada hai")
-                                    digest.update(buffer, 0, count)
-                                    output.write(buffer, 0, count)
+                    val versionsDir = File(dir, "versions")
+                    if (!versionsDir.exists() && !versionsDir.mkdirs()) throw Exception("Update folder nahi bana")
+                    val cached = File(versionsDir, cacheName)
+                    val part = File(versionsDir, "$cacheName.part")
+                    if (!cached.isFile || webFileSha256(cached) != expected) {
+                        if (part.exists()) part.delete()
+                        val connection = URL(url).openConnection() as HttpURLConnection
+                        connection.connectTimeout = 25000
+                        connection.readTimeout = 90000
+                        connection.useCaches = false
+                        connection.instanceFollowRedirects = true
+                        connection.setRequestProperty("Cache-Control", "no-cache, no-store")
+                        connection.setRequestProperty("Accept-Encoding", "identity")
+                        connection.setRequestProperty("User-Agent", "MyDiaryWebVersionSelector/1.0")
+                        val digest = java.security.MessageDigest.getInstance("SHA-256")
+                        var total = 0L
+                        try {
+                            val response = connection.responseCode
+                            if (response !in 200..299) throw java.io.IOException("HTTP $response")
+                            val finalUrl = connection.url
+                            if (finalUrl.protocol != "https" || !(finalUrl.host == "raw.githubusercontent.com" || finalUrl.host == "githubusercontent.com" || finalUrl.host.endsWith(".githubusercontent.com"))) throw Exception("Untrusted update redirect")
+                            connection.inputStream.use { input ->
+                                part.outputStream().use { output ->
+                                    val buffer = ByteArray(16384)
+                                    while (true) {
+                                        val count = input.read(buffer)
+                                        if (count < 0) break
+                                        total += count
+                                        if (total > 35L * 1024L * 1024L) throw Exception("Diary update file bahut bada hai")
+                                        digest.update(buffer, 0, count)
+                                        output.write(buffer, 0, count)
+                                    }
+                                    output.flush()
                                 }
-                                output.flush()
                             }
+                        } finally { connection.disconnect() }
+                        if (total < 1000L) throw Exception("Diary update file adhura hai")
+                        val actual = digest.digest().joinToString("") { "%02x".format(it.toInt() and 0xff) }
+                        if (actual != expected) throw Exception("Diary update SHA-256 match nahi hua")
+                        val head = part.inputStream().use { input ->
+                            val bytes = ByteArray(4096)
+                            val count = input.read(bytes).coerceAtLeast(0)
+                            String(bytes, 0, count, Charsets.UTF_8)
                         }
-                    } finally { connection.disconnect() }
-                    if (total < 1000L) throw Exception("Diary update file adhura hai")
-                    val actual = digest.digest().joinToString("") { "%02x".format(it.toInt() and 0xff) }
-                    if (actual != expected) throw Exception("Diary update SHA-256 match nahi hua")
-                    val head = part.inputStream().use { input -> ByteArray(4096).also { input.read(it) }.toString(Charsets.UTF_8) }
-                    if (!head.contains("<html", true) && !head.contains("<!doctype", true)) throw Exception("Downloaded Diary file valid HTML nahi hai")
-                    if (backup.exists()) backup.delete()
-                    if (current.exists() && !current.renameTo(backup)) throw Exception("Purana Diary version safe nahi ho saka")
-                    if (!part.renameTo(current)) {
-                        if (backup.exists()) backup.renameTo(current)
-                        throw Exception("Naya Diary update apply nahi hua")
+                        if (!head.contains("<html", true) && !head.contains("<!doctype", true)) throw Exception("Downloaded Diary file valid HTML nahi hai")
+                        if (cached.exists() && !cached.delete()) throw Exception("Purani saved copy replace nahi hui")
+                        if (!part.renameTo(cached)) throw Exception("Nayi saved copy tayyar nahi hui")
                     }
-                    prefs.edit().putInt("webVersion", target).apply()
+
+                    val active = File(dir, "index.html")
+                    val staged = File(dir, "index.switch.part")
+                    val activeSwitchBackup = File(dir, "index.switch-backup.tmp")
+                    if (staged.exists()) staged.delete()
+                    cached.inputStream().use { input ->
+                        staged.outputStream().use { output -> input.copyTo(output) }
+                    }
+                    if (webFileSha256(staged) != expected) throw Exception("Saved copy verification fail hua")
+                    val activeAlreadyMatches = active.isFile && webFileSha256(active) == expected
+                    if (!activeAlreadyMatches) {
+                        if (activeSwitchBackup.exists()) activeSwitchBackup.delete()
+                        if (active.exists() && !active.renameTo(activeSwitchBackup)) throw Exception("Current Diary page safe nahi ho saka")
+                        if (!staged.renameTo(active)) {
+                            if (activeSwitchBackup.exists()) activeSwitchBackup.renameTo(active)
+                            throw Exception("Selected Diary version apply nahi hua")
+                        }
+                        if (activeSwitchBackup.exists()) activeSwitchBackup.delete()
+                    } else {
+                        staged.delete()
+                    }
+
+                    // Keep New and Pichla copies in separate files. Do not read, replace,
+                    // rename, or delete index.html.previous or any Safe Version recovery state.
+                    getSharedPreferences("diary_web_updates", MODE_PRIVATE).edit()
+                        .putInt("webVersion", version)
+                        .putBoolean("webSelectionExplicit", true)
+                        .apply()
+
                     runOnUiThread {
-                        Toast.makeText(this@MainActivity, "My Diary update lag gaya. App refresh ho rahi hai...", Toast.LENGTH_LONG).show()
-                        webView.postDelayed({
+                        Toast.makeText(this@MainActivity, "$label Web $version lag gaya. Diary refresh ho rahi hai...", Toast.LENGTH_LONG).show()
+                        webView.post {
                             webView.evaluateJavascript("try{sessionStorage.setItem('diaryKeepMeOpenAfterUpdate','1')}catch(e){}") { _ ->
                                 webView.post {
                                     webView.stopLoading()
                                     webView.clearCache(true)
                                     webView.clearHistory()
-                                    webView.loadUrl("https://appassets.androidplatform.net/assets/index.html?diaryRefresh=" + System.currentTimeMillis())
+                                    webView.loadUrl("https://appassets.androidplatform.net/assets/index.html?diaryVersion=" + System.currentTimeMillis())
                                 }
                             }
-                        }, 700)
+                        }
                     }
-                } catch (e: Exception) {
-                    File(filesDir, "diary-web/index.html.part").delete()
-                    val reason = e.message?.take(160) ?: "Unknown error"
+                } catch (error: Exception) {
+                    File(filesDir, "diary-web/versions/$cacheName.part").delete()
+                    File(filesDir, "diary-web/index.switch.part").delete()
+                    val reason = error.message?.take(160) ?: "Unknown error"
                     runOnUiThread {
                         AlertDialog.Builder(this@MainActivity)
-                            .setTitle("Diary update nahi ho saka")
-                            .setMessage("Wajah: $reason\nAapke notes, photos aur PIN data ko touch nahi kiya gaya.")
+                            .setTitle("Diary version nahi lag saka")
+                            .setMessage("Wajah: $reason\\nAapke notes, photos, PIN aur Safe Version recovery ko change nahi kiya gaya.")
                             .setPositiveButton("Theek hai", null).show()
                     }
                 }
             }.start()
         }
+
+        private fun confirmDiaryWebVersion(
+            version: Int,
+            url: String,
+            expected: String,
+            cacheName: String,
+            label: String
+        ) {
+            AlertDialog.Builder(this@MainActivity)
+                .setTitle("$label Web $version")
+                .setMessage("Kya aap Web $version ko abhi My Diary mein lagana chahte hain?\\n\\nAap baad mein doosra version bhi chun sakte hain.")
+                .setPositiveButton("Haan, Lagayein") { _, _ ->
+                    downloadAndApplyDiaryWebVersion(version, url, expected, cacheName, label)
+                }
+                .setNegativeButton("Cancel", null)
+                .show()
+        }
+
+        private fun downloadWebBundleIfAvailable(j: JSONObject) {
+            val candidateVersion = j.optInt("webVersion", 0)
+            val candidateHash = j.optString("webSha256").lowercase()
+            val candidateUrl = j.optString("webUrl")
+            val approvedVersion = j.optInt("approvedWebVersion", 0)
+            val approvedHash = j.optString("approvedWebSha256").lowercase()
+            val approvedUrl = j.optString("approvedWebUrl")
+            if (candidateVersion < 1 || approvedVersion < 1 || candidateVersion < approvedVersion ||
+                !candidateHash.matches(Regex("[0-9a-f]{64}")) ||
+                !approvedHash.matches(Regex("[0-9a-f]{64}")) ||
+                !validDiaryWebUrl(candidateUrl) || !validDiaryWebUrl(approvedUrl) ||
+                (candidateVersion == approvedVersion && candidateHash != approvedHash)) {
+                runOnUiThread {
+                    AlertDialog.Builder(this@MainActivity)
+                        .setTitle("Diary update details sahi nahi hain")
+                        .setMessage("New Update aur Pichla Update ki version/checksum jankari verify nahi ho saki. Koi file install nahi ki gayi.")
+                        .setPositiveButton("Theek hai", null).show()
+                }
+                return
+            }
+
+            val message = if (candidateVersion > approvedVersion) {
+                "New Update: Web $candidateVersion\\n\\nPichla Update: Web $approvedVersion (Approved PASS)\\n\\nEk waqt mein sirf ek Web version active rahega."
+            } else {
+                "New Update: Abhi koi naya Web update nahi hai.\\n\\nPichla Update: Web $approvedVersion (Latest Approved PASS)\\n\\nEk waqt mein sirf ek Web version active rahega."
+            }
+            runOnUiThread {
+                val dialog = AlertDialog.Builder(this@MainActivity)
+                    .setTitle("My Diary — Web Update")
+                    .setMessage(message)
+                    .setPositiveButton("New Update", null)
+                    .setNeutralButton("Pichla Update", null)
+                    .setNegativeButton("Cancel", null)
+                    .create()
+                dialog.setOnShowListener {
+                    val newButton = dialog.getButton(AlertDialog.BUTTON_POSITIVE)
+                    newButton.isEnabled = candidateVersion > approvedVersion
+                    newButton.setOnClickListener {
+                        dialog.dismiss()
+                        confirmDiaryWebVersion(candidateVersion, candidateUrl, candidateHash, "index-new.html", "New Update")
+                    }
+                    dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener {
+                        dialog.dismiss()
+                        confirmDiaryWebVersion(approvedVersion, approvedUrl, approvedHash, "index-approved.html", "Pichla Update")
+                    }
+                }
+                dialog.show()
+            }
+        }
 """
+
 if s.count(method_anchor) != 1:
     raise SystemExit("Could not safely locate native updater method insertion point")
 s = s.replace(method_anchor, web_method + "\n" + method_anchor, 1)
@@ -153,7 +230,24 @@ handler = r"""
         override fun handle(path: String): WebResourceResponse? {
             return try {
                 val updated = File(filesDir, "diary-web/index.html")
-                val stream = if (path == "index.html" && updated.isFile) updated.inputStream() else assets.open(path)
+                val prefs = getSharedPreferences("diary_web_updates", MODE_PRIVATE)
+                val bundledVersion = try {
+                    assets.open("web-bundle-version.txt").bufferedReader().use { it.readText().trim().toInt() }
+                } catch (_: Exception) { 0 }
+                val seenBundledVersion = prefs.getInt("apkBundledWebVersionSeen", 0)
+                if (bundledVersion > seenBundledVersion) {
+                    // A newer APK now carries a newer approved bundle. Prefer that APK asset
+                    // once, without touching the independent Safe Version recovery files.
+                    prefs.edit()
+                        .putInt("apkBundledWebVersionSeen", bundledVersion)
+                        .putBoolean("webSelectionExplicit", false)
+                        .apply()
+                }
+                val useDownloaded = updated.isFile && (
+                    prefs.getBoolean("webSelectionExplicit", false) ||
+                    prefs.getInt("webVersion", 0) >= bundledVersion
+                )
+                val stream = if (path == "index.html" && useDownloaded) updated.inputStream() else assets.open(path)
                 val mime = if (path.endsWith(".html", true)) "text/html" else android.webkit.MimeTypeMap.getSingleton().getMimeTypeFromExtension(path.substringAfterLast('.', "")) ?: "application/octet-stream"
                 val noCacheHeaders = mapOf(
                     "Cache-Control" to "no-store, no-cache, must-revalidate, max-age=0",
@@ -167,6 +261,7 @@ handler = r"""
         }
     }
 """
+
 class_start = s.find("class MainActivity")
 if class_start < 0:
     raise SystemExit("MainActivity class declaration missing")
