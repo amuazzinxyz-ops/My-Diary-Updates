@@ -1,13 +1,13 @@
 # MY DIARY — CURRENT MASTER STATUS (verified 2026-12-27)
 
-# Web 796 — Remove Private Locker Notes Filter Dropdown — 2026-12-27 — Publication PASS / Device Test Pending
+# Web 796 — Remove Private Locker Notes Filter Dropdown — 2026-12-27 — APPROVED PASS
 
 - User authorized removing only the dropdown directly below the **Private Locker Search** bar: **📚 Sabhi Notes / ⭐ Favourite**. The dropdown UI and its filter-only event/logic were removed. Search continues to search all saved entries by name and entry text. Each entry's **⭐ Favourite** button and saved Favourite state remain unchanged.
 - No saved notes/entries, PIN, lock, encryption, recovery, save/edit/delete behavior, photos, bulk actions, other Diary sections, native Android code, APK artifacts, or MUAZZIN project were changed.
 - Approved base: Web **795**. Pre-edit code safety backup branch: `backup/pre-private-locker-filter-removal-web795-2026-12-27`. Feature PR **#1094** merged to Main as `0466bf515b56fd0e674b95fe3c9a0ec3f95676b0`. The PR changed only `web-source/index.html` and its mirror `diary-web/index.html`, with 3 additions and 8 deletions in each file. No `viewFilter` or `filterWrap` references remain in the Private Locker entry-rendering section; the Search input handler and per-entry Favourite control remain present.
 - Web-only publisher workflow **#1268 / run ID 52092775376: SUCCESS**. Main `web-source/index.html` and `diary-web/index.html` are byte-identical at Git blob SHA `5814959175561bb423f993d2f3ab507a8dda23af`. Independently computed UTF-8 SHA-256 is `33477f1b4aff3e5b859e0a11098519f1833a01080eef0a6953898028f163bef7`; Main `latest.json` advertises **Web 796** with this exact checksum. Release metadata commit: `7fa7c884a1621d4bc729db609e2c74b663ebc786`.
 - APK remains **My Diary 1.0.237 / versionCode 236**, package `com.personal.diaryapp`, APK SHA-256 `ce2d100b0904d25ddc897b804511ebd274fdfebc43e5cd9841df9e08f569404c`. No APK build, signing, or native Android change was performed.
-- **Publisher verification: PASS. Source/mirror equality: PASS. Manifest version/checksum: PASS. Check for Update: PENDING. Phone Test: PENDING.** Web **795** remains the latest approved PASS baseline until the user confirms Web 796 on the phone.
+- **Publisher verification: PASS. Source/mirror equality: PASS. Manifest version/checksum: PASS. Check for Update: PASS (user-confirmed 2026-12-27). Phone Test: PASS (user-confirmed 2026-12-27). Web 796 is APPROVED PASS and is now the latest approved baseline.**
 - Register-update safety backup branch: `backup/pre-web796-register-update-final-2026-12-27`. My Diary only; MUAZZIN untouched.
 
 ---
@@ -25,8 +25,8 @@
 
 ---
 
-- **Latest advertised Web Update: 796 — PUBLISHED / DEVICE TEST PENDING (2026-12-27).** Main latest.json advertises Web 796 with verified web SHA-256 `33477f1b4aff3e5b859e0a11098519f1833a01080eef0a6953898028f163bef7`. Check for Update and Phone Test are pending user confirmation.
-- **Latest approved PASS baseline: Web 795.** Web 796 is published but is not yet marked approved PASS. Web 794 is the preceding approved PASS; Web 793, Web 792, Web 791, and Web 790 are earlier approved PASS versions.
+- **Latest advertised Web Update: 796 — APPROVED PASS (2026-12-27).** Main latest.json advertises Web 796 with verified web SHA-256 `33477f1b4aff3e5b859e0a11098519f1833a01080eef0a6953898028f163bef7`. User confirmed Check for Update PASS and Phone Test PASS on 2026-12-27.
+- **Latest approved PASS baseline: Web 796.** Web 795 is the preceding approved PASS; Web 794, Web 793, Web 792, Web 791, and Web 790 are earlier approved PASS versions.
 - **Current APK unchanged:** My Diary 1.0.237 / versionCode 236, APK SHA-256 `ce2d100b0904d25ddc897b804511ebd274fdfebc43e5cd9841df9e08f569404c`. No APK build, signing, or native Android changes.
 - **Web 794 scope:** New Note's two formatting toolbars are now accessed through one `✍️ Likhai Design` button and one panel. Inside are separate Cover/Name and Details/Text choices. The original independent formatting controls, cover/detail formatting state, and saved `coverTextFormat` / `detailTextFormat` fields remain intact. The existing **🖼️ Note Cover Photo** and **🖼️ Tafseel ki Photo** controls and image handling remain unchanged.
 - Feature PR **#1092** merged as commit **d8528df201fddeaae27e8208bc3e7f47cf9e77fb**. Only `web-source/index.html` changed in the feature PR. Web-only publisher workflow **#1265 / run ID 52067869784: SUCCESS**; publisher commit **ac5dd06fe8fffedfeb7d0f811f32c97d061cbb84** advanced the feed to Web 794 and synchronized the mirror. Source/mirror Git blob SHA: **4d0ebeb62ff54d64ef3d0b9f2c5090646bf84c36** (byte-identical). Published SHA-256 verification: **f128b1d422db13c41d1823dbb18a9b2aa74415bbca5c650603b06ba9b31608a7**.
