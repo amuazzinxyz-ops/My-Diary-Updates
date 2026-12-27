@@ -4901,6 +4901,12 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
    formatCoverTab.style.color=cover?'#fff':'#432b66';
    formatDetailTab.style.background=cover?'#fff':'linear-gradient(145deg,#d9c4ff,#8c5bc5)';
    formatDetailTab.style.color=cover?'#432b66':'#fff';
+   /* Keep the selected formatting target visible on the shared button, even after the panel is closed. */
+   formatOpenButton.textContent='✍️ '+t(cover?'formatCoverHeading':'formatTextHeading')+' ✓';
+   formatOpenButton.style.background='linear-gradient(145deg,#d9c4ff,#8c5bc5)';
+   formatOpenButton.style.color='#fff';
+   formatOpenButton.style.borderColor='#8c5bc5';
+   formatOpenButton.setAttribute('aria-label',t(cover?'formatCoverHeading':'formatTextHeading')+' — selected');
   }
   formatPanel.appendChild(formatTabs);formatTabs.appendChild(formatCoverTab);formatTabs.appendChild(formatDetailTab);
   formatPanel.appendChild(coverFormatControls.element);formatPanel.appendChild(detailFormatControls.element);
