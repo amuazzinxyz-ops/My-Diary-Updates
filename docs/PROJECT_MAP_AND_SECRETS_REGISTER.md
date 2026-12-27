@@ -1,5 +1,25 @@
 # MY DIARY — CURRENT MASTER STATUS (verified 2026-12-27)
 
+# APK 1.0.238 — New Update / Pichla Update Selector — 2026-12-27 — BUILD/PUBLISH PASS; PHONE TEST PENDING
+
+- User authorized the complete New Update / Pichla Update implementation and requested that work continue through publication and APK readiness without repeated prompts.
+- Feature PR **#1096** merged to Main as commit **53e7174576e2df0e005a00fa859056f25939a276**. The release publisher commit is **4e0a77032a050679959e23f60df4b62cbba6c5fc**.
+- New native **Check for Update** dialog provides **New Update** and **Pichla Update**, followed by a separate confirmation before applying the chosen Web. Only one Web page is active at a time.
+- **New Update** means the newest available candidate from `webVersion`, `webUrl`, and `webSha256`. It is available only when its version is greater than the approved version. **Pichla Update** means the latest user-approved PASS baseline from `approvedWebVersion`, `approvedWebUrl`, and `approvedWebSha256`. Pending, failed, rejected, removed, or rolled-back candidates must never be promoted to Pichla.
+- The approved Web URL is pinned to an immutable Git commit so a later change to `main/web-source/index.html` cannot overwrite the Pichla copy. New and approved files are stored separately under `filesDir/diary-web/versions/` as `index-new.html` and `index-approved.html`; the selected bytes are copied to the single active `index.html`. Switching versions does not delete or overwrite the other saved copy.
+- Selector state uses the separate `diary_web_version_selection` preferences. The existing Safe Version recovery helpers and `index.html.previous` backup remain independent; the selector does not replace or delete that backup or rewrite Safe Version recovery state. The path handler continues to honor the existing Safe Version fallback flags.
+- APK now embeds **approved Web 797** (publisher-verified SHA-256 `3f5ac0527962ff6190ca32d57c83705f5f9673b436454b64b74ace8375d57fd4`). This brings all approved Web changes after the old APK's embedded Web 759 into the APK. The source and mirror remain byte-identical at Git blob SHA **`2414c0ac01c2d818ef84f98acd1396b8d1527ba4`**.
+- Live `latest.json` schema now separates candidate, approved baseline, and APK-embedded Web: `webVersion/webUrl/webSha256` = newest candidate; `approvedWebVersion/approvedWebUrl/approvedWebSha256` = latest user-approved PASS; `apkBundledWebVersion/apkBundledWebSha256` = Web embedded in the current APK. Update the approved fields only after the user confirms the required Check for Update and Phone Test PASS. For a new approval, pin the approved URL to the immutable commit containing those exact bytes. A failed or pending candidate must leave the approved fields unchanged.
+- Current candidate and approved baseline are both **Web 797**. Therefore **New Update is currently unavailable/disabled** until a newer candidate is published; **Pichla Update** points to approved Web 797. When a future candidate (for example Web 798) is published, New Update will point to that candidate while Pichla remains Web 797 until the user confirms PASS.
+- New APK: **My Diary 1.0.238 / versionCode 237**, package `com.personal.diaryapp`. APK SHA-256: **`82dfbbff112570be69691169665649085bfc8b167cb7ee06c71c098df8015059`**. Download URL: `https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/My-Diary-1.0.238.apk`. Both `My-Diary-1.0.238.apk` and `My-Diary.apk` exist and point to the same Git blob SHA **`7681c9e7b54b441c4d12ffc8428a23394737ddce`** (2,155,574 bytes).
+- APK build/release workflow **#715 / run ID 52102191609: SUCCESS**. Approved Web checksum verification, native source checks, Android debug build, signed Release build, existing release-certificate fingerprint verification, publication, and artifact upload all passed. Isolated branch validation workflow **#714 / run ID 52101776413: SUCCESS**. The release artifact was produced only after the isolated build passed.
+- Existing 10-option Home Screen Widget baseline, alarms, PINs, notes, photos, saved data, signing identity, and MUAZZIN separation were preserved. No additional widget experiments or unrelated features were introduced.
+- **Build: PASS. Signing/certificate: PASS. Publish/latest.json: PASS. APK file and alias: PASS. Approved Web 797 embedded: PASS. Source/mirror parity: PASS. Check for Update and Phone Test on the user's phone: PENDING USER CONFIRMATION — do not mark PASS until the user confirms.**
+- Code safety backup branch before implementation: `backup/pre-new-pichla-update-apk-2026-12-27`. Register-update safety backup branch: `backup/pre-new-pichla-apk-register-update-2026-12-27`. My Diary only; MUAZZIN untouched.
+
+---
+
+
 # Web 797 — My Documents & My Memories Edit Save Confirmation Text — 2026-12-27 — APPROVED PASS
 
 - User requested changing only the successful save popup text when editing an existing entry in **📁 My Documents** or **📒 My Memories** to exactly **Edit Entry Save ho gai**.
