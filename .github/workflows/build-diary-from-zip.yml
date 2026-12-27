@@ -480,7 +480,7 @@ jobs:
           if "bridge.saveMemoryImage(base64" not in generated_html or "kind==='memories'" not in generated_html or "reader.readAsDataURL(record.fileBlob)" not in generated_html:
               raise SystemExit("BLOCKED: My Memories Download button is not connected to the native Downloads save bridge")
           if "if(kind==='memories'||kind==='documents'||kind==='kharcha'||kind==='udhaar'){var memoryTools=meFeatureTools(kind),memoryForm=meFeatureForm(kind);" not in generated_html or "memoryTools.style.order='1'" not in generated_html or "memoryForm.style.order='3'" not in generated_html or "meFeatureContent.append(memoryTools,meFeatureList,memoryForm,meFeatureStatus);" not in generated_html:
-              raise SystemExit("BLOCKED: My Memories search tools must appear before the entry form in the current approved Web 759 layout")
+              raise SystemExit("BLOCKED: My Memories search tools must appear before the entry form in the current approved Web bundle layout")
           if "diary-memories-search-download-repair" not in generated_html or "My Memories — Search Saved Images" not in generated_html or "diary-memory-download-status" not in generated_html:
               raise SystemExit("BLOCKED: My Memories search visibility and per-image download feedback repair is missing")
           if "val chooser = Intent.createChooser(viewIntent, \"Open document\")" not in kotlin or kotlin.count("clipData = grantClip") < 2 or "val extensionType = android.webkit.MimeTypeMap.getSingleton()" not in kotlin:
@@ -546,10 +546,12 @@ jobs:
                   raise SystemExit("BLOCKED: unanswered-alarm automatic repeat is incomplete: " + required)
           print("PASS: AlarmClock scheduler, unanswered-alarm auto-repeat, standard notification tap, wake-only activity, per-reminder ringtone/file selection, sound persistence, manifest receivers and permissions verified")
           PY
+          python3 -m py_compile scripts/add_online_diary_updates.py
           python3 scripts/add_online_diary_updates.py
           python3 -m py_compile scripts/add_diary_emergency_recovery.py
           python3 scripts/add_diary_emergency_recovery.py
           python3 - <<'PY'
+          import json
           from pathlib import Path
           kotlin = Path("diary-project/app/src/main/java/com/muazzin/diary/MainActivity.kt").read_text(encoding="utf-8")
           bundle_version = Path("diary-project/app/src/main/assets/web-bundle-version.txt").read_text(encoding="utf-8").strip()
@@ -647,7 +649,7 @@ jobs:
       - name: Apply independent Diary Android identity
         run: python3 scripts/apply_diary_identity.py
 
-      - name: Set approved next Diary release version 1.0.238 (versionCode 236)
+      - name: Set approved next Diary release version 1.0.238 (versionCode 237)
         working-directory: diary-project
         run: |
           python3 - <<'PY'
