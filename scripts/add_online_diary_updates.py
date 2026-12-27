@@ -243,10 +243,7 @@ handler = r"""
                         .putBoolean("webSelectionExplicit", false)
                         .apply()
                 }
-                val useDownloaded = updated.isFile && (
-                    selectionPrefs.getBoolean("webSelectionExplicit", false) ||
-                    selectionPrefs.getInt("selectedWebVersion", 0) >= bundledVersion
-                )
+                val useDownloaded = updated.isFile && selectionPrefs.getBoolean("webSelectionExplicit", false)
                 val stream = if (path == "index.html" && useDownloaded) updated.inputStream() else assets.open(path)
                 val mime = if (path.endsWith(".html", true)) "text/html" else android.webkit.MimeTypeMap.getSingleton().getMimeTypeFromExtension(path.substringAfterLast('.', "")) ?: "application/octet-stream"
                 val noCacheHeaders = mapOf(
