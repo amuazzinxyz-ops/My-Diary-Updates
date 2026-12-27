@@ -1,6 +1,6 @@
 # MY DIARY — CURRENT MASTER STATUS (verified 2026-12-27)
 
-# Web 797 — My Documents & My Memories Edit Save Confirmation Text — 2026-12-27 — PUBLISHED / DEVICE TEST PENDING
+# Web 797 — My Documents & My Memories Edit Save Confirmation Text — 2026-12-27 — APPROVED PASS
 
 - User requested changing only the successful save popup text when editing an existing entry in **📁 My Documents** or **📒 My Memories** to exactly **Edit Entry Save ho gai**.
 - The shared save handler now checks whether the record is an existing edit in either of these two sections before selecting the success message. New photo/file saves still show **Photo Save Ho Gaya My Diary Me**; new entries without a selected file retain the existing localized **Save ho gaya.** message.
@@ -8,7 +8,8 @@
 - Safety backup branch before feature edit: `backup/pre-documents-memories-edit-save-text-web796-2026-12-27`. Feature PR **#1095** merged to Main as `b941555dfae0c5fe3be854bfe11218ba629ae203`. Only `web-source/index.html` and `diary-web/index.html` changed; both were verified byte-identical at Git blob SHA `2414c0ac01c2d818ef84f98acd1396b8d1527ba4`.
 - Web-only publisher workflow **#1270 / run ID 52094304181: SUCCESS**. Main `latest.json` now advertises **Web 797** with publisher-verified web SHA-256 `3f5ac0527962ff6190ca32d57c83705f5f9673b436454b64b74ace8375d57fd4`. Main source and mirror remain byte-identical; the exact edit confirmation text and existing new-photo confirmation text are both present.
 - APK remains **My Diary 1.0.237 / versionCode 236**, APK SHA-256 `ce2d100b0904d25ddc897b804511ebd274fdfebc43e5cd9841df9e08f569404c`; unchanged. No APK build, signing, or native Android change was performed.
-- **Publisher verification: PASS. Source/mirror equality: PASS. Manifest Web 797/version/checksum: PASS. Check for Update: PENDING. Phone Test: PENDING.** Web **796** remains the latest approved PASS baseline until the user confirms Web 797 on the phone.
+- **Publisher verification: PASS. Source/mirror equality: PASS. Manifest Web 797/version/checksum: PASS. Check for Update: PASS (user-confirmed 2026-12-27). Phone Test: PASS (user-confirmed 2026-12-27). Web 797 is APPROVED PASS and is now the latest approved PASS baseline.**
+- **User device confirmation received 2026-12-27:** Check for Update PASS; Phone Test PASS. Web 797 is approved for future work as the current PASS baseline.
 - Register-update safety backup branch: `backup/pre-web797-register-update-2026-12-27`. My Diary only; MUAZZIN untouched.
 
 ---
@@ -38,8 +39,8 @@
 
 ---
 
-- **Latest advertised Web Update: 797 — PUBLISHED / DEVICE TEST PENDING (2026-12-27).** Main latest.json advertises Web 797 with publisher-verified web SHA-256 `3f5ac0527962ff6190ca32d57c83705f5f9673b436454b64b74ace8375d57fd4`. Check for Update and Phone Test are pending user confirmation.
-- **Latest approved PASS baseline: Web 796.** Web 797 is published but not yet approved PASS; Web 796 is the preceding approved PASS baseline. Web 795, Web 794, Web 793, Web 792, Web 791, and Web 790 are earlier approved PASS versions.
+- **Latest advertised Web Update: 797 — APPROVED PASS (2026-12-27).** Main latest.json advertises Web 797 with publisher-verified web SHA-256 `3f5ac0527962ff6190ca32d57c83705f5f9673b436454b64b74ace8375d57fd4`. Check for Update: PASS and Phone Test: PASS, both user-confirmed on 2026-12-27.
+- **Latest approved PASS baseline: Web 797.** Web 796 and earlier versions remain historical approved PASS entries.
 - **Current APK unchanged:** My Diary 1.0.237 / versionCode 236, APK SHA-256 `ce2d100b0904d25ddc897b804511ebd274fdfebc43e5cd9841df9e08f569404c`. No APK build, signing, or native Android changes.
 - **Web 794 scope:** New Note's two formatting toolbars are now accessed through one `✍️ Likhai Design` button and one panel. Inside are separate Cover/Name and Details/Text choices. The original independent formatting controls, cover/detail formatting state, and saved `coverTextFormat` / `detailTextFormat` fields remain intact. The existing **🖼️ Note Cover Photo** and **🖼️ Tafseel ki Photo** controls and image handling remain unchanged.
 - Feature PR **#1092** merged as commit **d8528df201fddeaae27e8208bc3e7f47cf9e77fb**. Only `web-source/index.html` changed in the feature PR. Web-only publisher workflow **#1265 / run ID 52067869784: SUCCESS**; publisher commit **ac5dd06fe8fffedfeb7d0f811f32c97d061cbb84** advanced the feed to Web 794 and synchronized the mirror. Source/mirror Git blob SHA: **4d0ebeb62ff54d64ef3d0b9f2c5090646bf84c36** (byte-identical). Published SHA-256 verification: **f128b1d422db13c41d1823dbb18a9b2aa74415bbca5c650603b06ba9b31608a7**.
