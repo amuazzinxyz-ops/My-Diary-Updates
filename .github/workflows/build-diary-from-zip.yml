@@ -569,9 +569,9 @@ jobs:
           kotlin = Path("diary-project/app/src/main/java/com/muazzin/diary/MainActivity.kt").read_text(encoding="utf-8")
           if "diaryKeepMeOpenAfterUpdate" not in html:
               raise SystemExit("BLOCKED: Diary HTML cannot restore the Me menu after update refresh")
-          if kotlin.count("diaryKeepMeOpenAfterUpdate") != 2 or kotlin.count("evaluateJavascript") < 2:
-              raise SystemExit("BLOCKED: native updater must save Me-menu state before both verified refresh paths")
-          print("PASS: Me menu state is saved before both native verified web refresh paths and restored by Diary HTML")
+          if "diaryKeepMeOpenAfterUpdate" not in kotlin or kotlin.count("evaluateJavascript") < 3:
+              raise SystemExit("BLOCKED: shared New/Pichla refresh must preserve Me-menu state and retain native Safe Version health checks")
+          print("PASS: shared New/Pichla refresh preserves Me-menu state; native Safe Version health-check JavaScript remains present")
           PY
           echo "---- Android app identity (before branding adjustment) ----"
           grep -RInE 'applicationId|namespace|android:label|app_name' diary-project/app/build.gradle.kts diary-project/app/src/main/AndroidManifest.xml diary-project/app/src/main/res/values* 2>/dev/null || true
