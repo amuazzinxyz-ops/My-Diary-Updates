@@ -9,6 +9,6 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 796,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "33477f1b4aff3e5b859e0a11098519f1833a01080eef0a6953898028f163bef7",
+  "webSha256": "3f5ac0527962ff6190ca32d57c83705f5f9673b436454b64b74ace8375d57fd4",
   "webReleaseNotes": "My Diary: removed only the Sabhi Notes / Favourite dropdown below Private Locker search. Search and per-entry Favourite remain."
 }
