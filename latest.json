@@ -10,5 +10,10 @@
   "webVersion": 797,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "3f5ac0527962ff6190ca32d57c83705f5f9673b436454b64b74ace8375d57fd4",
-  "webReleaseNotes": "My Diary: In My Documents and My Memories, editing an existing entry now shows 'Edit Entry Save ho gai'. New photo/file save confirmation remains unchanged."
+  "webReleaseNotes": "My Diary: In My Documents and My Memories, editing an existing entry now shows 'Edit Entry Save ho gai'. New photo/file save confirmation remains unchanged.",
+  "approvedWebVersion": 797,
+  "approvedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/b941555dfae0c5fe3be854bfe11218ba629ae203/web-source/index.html",
+  "approvedWebSha256": "3f5ac0527962ff6190ca32d57c83705f5f9673b436454b64b74ace8375d57fd4",
+  "apkBundledWebVersion": 759,
+  "apkBundledWebSha256": "b7fc330ff4b87cdaf0867c4bbf6e7c513b89e021ecf43dff692d6c972ee07f8e"
 }
