@@ -1,11 +1,11 @@
 {
   "appName": "My Diary",
   "packageName": "com.personal.diaryapp",
-  "versionCode": 236,
-  "versionName": "1.0.237",
-  "apkUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/My-Diary-1.0.237.apk",
-  "sha256": "ce2d100b0904d25ddc897b804511ebd274fdfebc43e5cd9841df9e08f569404c",
-  "releaseNotes": "My Diary 1.0.237: update over My Diary 1.0.236 with app-level Notification and Exact Alarm permission requests and automatic restored-alarm scheduling for Personal Calendar and Smart Reminder. Bundles the complete approved Web Update 759. Preserves both sections’ existing alarm flows, the existing 10-option Home Screen Widget, app identity, signing certificate, PINs, notes, photos, backups, and saved data.",
+  "versionCode": 237,
+  "versionName": "1.0.238",
+  "apkUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/My-Diary-1.0.238.apk",
+  "sha256": "82dfbbff112570be69691169665649085bfc8b167cb7ee06c71c098df8015059",
+  "releaseNotes": "My Diary 1.0.238: update over 1.0.237. Adds New Update and Pichla Update choices with a confirmation before switching. Embeds latest approved Web 797; New and Pichla Web copies are kept separately. Existing Safe Version recovery, 10-option Home Screen Widget, alarm flows, app identity, signing certificate, PINs, notes, photos, backups and saved data are preserved.",
   "minimumSupportedVersionCode": 1,
   "webVersion": 797,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
@@ -14,6 +14,6 @@
   "approvedWebVersion": 797,
   "approvedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/b941555dfae0c5fe3be854bfe11218ba629ae203/web-source/index.html",
   "approvedWebSha256": "3f5ac0527962ff6190ca32d57c83705f5f9673b436454b64b74ace8375d57fd4",
-  "apkBundledWebVersion": 759,
-  "apkBundledWebSha256": "b7fc330ff4b87cdaf0867c4bbf6e7c513b89e021ecf43dff692d6c972ee07f8e"
+  "apkBundledWebVersion": 797,
+  "apkBundledWebSha256": "3f5ac0527962ff6190ca32d57c83705f5f9673b436454b64b74ace8375d57fd4"
 }
