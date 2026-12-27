@@ -1,3 +1,16 @@
+# Web 799 — Set Diary Lock Label 15.33px — 2026-12-27 — APPROVED PASS
+
+- User explicitly confirmed on **2026-12-27**: **Check for Update: PASS** and **Phone Test: PASS** for Web Update **799**. This is the user's device-test confirmation.
+- Requested change: change only the **🔐 Set Diary Lock** label font size from **14.33px** to **15.33px**. Button dimensions, styling other than the label font size, and all button behavior remain unchanged.
+- Feature PR **#1098** merged to Main as commit **2022a72425e786b5a024e88cac10680a52c6bc7f**. The exact approved Web 799 bytes are pinned to this immutable commit.
+- Web-only publisher workflow **#1276 / run ID 52144677071: SUCCESS**. Published Web 799 SHA-256: **7aa7bc5225fe8b031fc3372a242e14d41b0b0fa779a81bac48d170346aec0e51**. Main `web-source/index.html` and `diary-web/index.html` were verified byte-identical at Git blob SHA **3c77c6718f401ec97960b5f5516eed4d5003e247**.
+- Live Main `latest.json` now advertises candidate **Web 799** and approved PASS **Web 799**. `approvedWebUrl` is pinned to the immutable feature commit above and `approvedWebSha256` matches the publisher-verified Web 799 checksum. Read-back verification is required after this Register update.
+- APK remains **My Diary 1.0.238 / versionCode 237**, SHA-256 **82dfbbff112570be69691169665649085bfc8b167cb7ee06c71c098df8015059**; unchanged. No APK build, signing, or native Android changes were made.
+- **Publisher: PASS. Source/mirror parity: PASS. Web 799 checksum: PASS. Check for Update: PASS (user-confirmed 2026-12-27). Phone Test: PASS (user-confirmed 2026-12-27). Web 799 is now the latest approved PASS baseline.**
+- Register-update safety backup branch: `backup/pre-web799-phone-pass-register-update-2026-12-27`, created from Main immediately before the approval-record update. My Diary only; MUAZZIN untouched.
+
+---
+
 # MY DIARY — CURRENT MASTER STATUS (verified 2026-12-27)
 
 # APK 1.0.238 — New Update / Pichla Update Selector — 2026-12-27 — APPROVED PASS
