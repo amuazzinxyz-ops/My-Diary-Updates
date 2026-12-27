@@ -7,8 +7,8 @@
   "sha256": "ce2d100b0904d25ddc897b804511ebd274fdfebc43e5cd9841df9e08f569404c",
   "releaseNotes": "My Diary 1.0.237: update over My Diary 1.0.236 with app-level Notification and Exact Alarm permission requests and automatic restored-alarm scheduling for Personal Calendar and Smart Reminder. Bundles the complete approved Web Update 759. Preserves both sections’ existing alarm flows, the existing 10-option Home Screen Widget, app identity, signing certificate, PINs, notes, photos, backups, and saved data.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 795,
+  "webVersion": 796,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "33477f1b4aff3e5b859e0a11098519f1833a01080eef0a6953898028f163bef7",
-  "webReleaseNotes": "My Diary: selected formatting target indicator for Naam Ka Design and Likhai Ka Design."
+  "webReleaseNotes": "My Diary: removed only the Sabhi Notes / Favourite dropdown below Private Locker search. Search and per-entry Favourite remain."
 }
