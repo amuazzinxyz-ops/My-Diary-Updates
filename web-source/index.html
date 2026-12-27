@@ -4882,6 +4882,32 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
   var note=el('textarea',{id:'diaryMyNotesText',dir:'auto',spellcheck:'true',placeholder:t('noteBody')});
   note.addEventListener('input',updateDiaryDraftClearXVisibility);
   var detailFormatControls=makeDiaryTextFormatControls('detail','diaryMyNotesText');
+  var formatOpenButton=el('button',{id:'diaryMyNotesFormatToggle',type:'button','aria-expanded':'false'},'✍️ '+t('formatTextHeading'));
+  formatOpenButton.style.cssText='display:block;width:max-content;max-width:100%;margin:7px 0;padding:7px 13px;min-height:36px;border:1px solid #bda7d5;border-radius:9px;background:linear-gradient(145deg,#fff,#eee5fb);color:#432b66;font-size:13px;font-weight:900;';
+  var formatPanel=el('div',{id:'diaryMyNotesFormatPanel'});
+  formatPanel.style.cssText='display:none;box-sizing:border-box;width:100%;max-width:100%;margin:5px 0 10px;padding:8px;border:1px solid #d8c8e8;border-radius:11px;background:linear-gradient(145deg,#fffdf5,#f5f0ff);';
+  var formatTabs=el('div',{class:'diary-diary-format-tabs'});
+  formatTabs.style.cssText='display:flex;gap:7px;flex-wrap:wrap;margin-bottom:6px;';
+  var formatCoverTab=el('button',{type:'button','aria-pressed':'true'},t('formatCoverHeading'));
+  var formatDetailTab=el('button',{type:'button','aria-pressed':'false'},t('formatTextHeading'));
+  [formatCoverTab,formatDetailTab].forEach(function(button){button.style.cssText='flex:1 1 110px;min-width:0;min-height:34px;padding:6px 9px;border:1px solid #cdbbdf;border-radius:8px;background:#fff;color:#432b66;font-size:12px;font-weight:900;';});
+  function selectDiaryFormatTarget(kind){
+   var cover=kind==='cover';
+   coverFormatControls.element.style.display=cover?'flex':'none';
+   detailFormatControls.element.style.display=cover?'none':'flex';
+   formatCoverTab.setAttribute('aria-pressed',cover?'true':'false');
+   formatDetailTab.setAttribute('aria-pressed',cover?'false':'true');
+   formatCoverTab.style.background=cover?'linear-gradient(145deg,#d9c4ff,#8c5bc5)':'#fff';
+   formatCoverTab.style.color=cover?'#fff':'#432b66';
+   formatDetailTab.style.background=cover?'#fff':'linear-gradient(145deg,#d9c4ff,#8c5bc5)';
+   formatDetailTab.style.color=cover?'#432b66':'#fff';
+  }
+  formatPanel.appendChild(formatTabs);formatTabs.appendChild(formatCoverTab);formatTabs.appendChild(formatDetailTab);
+  formatPanel.appendChild(coverFormatControls.element);formatPanel.appendChild(detailFormatControls.element);
+  selectDiaryFormatTarget('cover');
+  formatOpenButton.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var opening=formatPanel.style.display==='none';formatPanel.style.display=opening?'block':'none';formatOpenButton.setAttribute('aria-expanded',opening?'true':'false');});
+  formatCoverTab.addEventListener('click',function(){selectDiaryFormatTarget('cover');});
+  formatDetailTab.addEventListener('click',function(){selectDiaryFormatTarget('detail');});
   var detailPicker=makeDiaryImageSection('Detail',t('detailImage'));
   var detailButton=detailPicker.querySelector('#diaryDiaryDetailBtn');
   var detailInput=detailPicker.querySelector('#diaryDiaryDetailFile');
@@ -4899,7 +4925,7 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
   var editViewBtn=el('button',{id:'diaryMyNotesEditView',type:'button',class:'secondary'},t('editAction'));editViewBtn.hidden=true;actions.appendChild(editViewBtn);
   var status=el('div',{id:'diaryMyNotesStatus','aria-live':'polite'});
   var list=el('div',{id:'diaryMyNotesList'});
-  editor.appendChild(label1Row);editor.appendChild(title);editor.appendChild(coverFormatControls.element);if(coverInput)editor.appendChild(coverInput);editor.appendChild(label2Row);editor.appendChild(note);editor.appendChild(detailFormatControls.element);if(detailInput)editor.appendChild(detailInput);editor.appendChild(photoBtn);attachDiaryColourChooser(photoBtn,photoInput,'Photo');editor.appendChild(photoInput);editor.appendChild(photoPreview);editor.appendChild(actions);
+  editor.appendChild(label1Row);editor.appendChild(title);if(coverInput)editor.appendChild(coverInput);editor.appendChild(label2Row);editor.appendChild(note);editor.appendChild(formatOpenButton);editor.appendChild(formatPanel);if(detailInput)editor.appendChild(detailInput);editor.appendChild(photoBtn);attachDiaryColourChooser(photoBtn,photoInput,'Photo');editor.appendChild(photoInput);editor.appendChild(photoPreview);editor.appendChild(actions);
   var tools=el('div',{id:'diaryMyNotesTools'});
   var categoryFilter=el('select',{id:'diaryMyNotesCategoryFilter','aria-label':t('categoryLabel')});
   categoryFilter.appendChild(el('option',{value:'all','data-i18n':'allCategories'},t('allCategories')));
