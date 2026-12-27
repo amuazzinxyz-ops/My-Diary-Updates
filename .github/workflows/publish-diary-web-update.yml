@@ -52,6 +52,7 @@ jobs:
               raise SystemExit("Cannot verify prior approved Web baseline before rotation: " + str(error))
           old_approved = int(old_meta.get("approvedWebVersion", 0))
           new_approved = int(meta.get("approvedWebVersion", 0))
+          rotation_changed = False
           if new_approved > old_approved:
               old_url = old_meta.get("approvedWebUrl", "")
               old_sha = old_meta.get("approvedWebSha256", "").lower()
@@ -60,6 +61,7 @@ jobs:
               meta["previousApprovedWebVersion"] = old_approved
               meta["previousApprovedWebUrl"] = old_url
               meta["previousApprovedWebSha256"] = old_sha
+              rotation_changed = True
               print("Rotated previous approved PASS to Web", old_approved)
           previous_approved = int(meta.get("previousApprovedWebVersion", 0))
           previous_url = meta.get("previousApprovedWebUrl", "")
@@ -100,7 +102,7 @@ jobs:
           mirror = Path("diary-web/index.html")
           actual_sha = hashlib.sha256(data).hexdigest()
           mirror_matches = mirror.is_file() and mirror.read_bytes() == data
-          if mirror_matches and meta.get("webSha256", "").lower() == actual_sha:
+          if mirror_matches and meta.get("webSha256", "").lower() == actual_sha and not rotation_changed:
               Path("/tmp/diary-web-publish-skipped").write_text("mirror and checksum already current")
               print("SKIP: published mirror and advertised checksum already match source")
               raise SystemExit(0)
