@@ -209,10 +209,7 @@ old_handler = '''                val updated = File(filesDir, "diary-web/index.h
                         .putBoolean("webSelectionExplicit", false)
                         .apply()
                 }
-                val useDownloaded = updated.isFile && (
-                    selectionPrefs.getBoolean("webSelectionExplicit", false) ||
-                    selectionPrefs.getInt("selectedWebVersion", 0) >= bundledVersion
-                )
+                val useDownloaded = updated.isFile && selectionPrefs.getBoolean("webSelectionExplicit", false)
                 val stream = if (path == "index.html" && useDownloaded) updated.inputStream() else assets.open(path)
 '''
 new_handler = '''                val updated = File(filesDir, "diary-web/index.html")
@@ -226,16 +223,14 @@ new_handler = '''                val updated = File(filesDir, "diary-web/index.h
                         .putBoolean("webSelectionExplicit", false)
                         .apply()
                 }
-                val safeVersion = if (safePrefs.getBoolean("webStartupPending", false)) safePrefs.getInt("pendingWebVersion", safePrefs.getInt("webVersion", 0)) else safePrefs.getInt("webVersion", 0)
                 val useDownloaded = updated.isFile && (
                     safePrefs.getBoolean("forceDownloadedWebBundle", false) ||
                     safePrefs.getBoolean("webStartupPending", false) ||
-                    selectionPrefs.getBoolean("webSelectionExplicit", false) ||
-                    selectionPrefs.getInt("selectedWebVersion", 0) >= bundledVersion ||
-                    safeVersion >= bundledVersion
+                    selectionPrefs.getBoolean("webSelectionExplicit", false)
                 )
                 val stream = if (path == "index.html" && useDownloaded) updated.inputStream() else assets.open(path)
 '''
+
 # A downloaded bundle is pending until the native startup health check succeeds.
 if "private fun downloadAndApplyDiaryWebVersion(" not in s:
     old_commit = '                    prefs.edit().putInt("webVersion", target).apply()'
