@@ -588,6 +588,19 @@ jobs:
           if "diaryKeepMeOpenAfterUpdate" not in kotlin or kotlin.count("evaluateJavascript") < 3:
               raise SystemExit("BLOCKED: shared New/Pichla refresh must preserve Me-menu state and retain native Safe Version health checks")
           print("PASS: shared New/Pichla refresh preserves Me-menu state; native Safe Version health-check JavaScript remains present")
+          selector_required = (
+              'val latestPassVersion = j.optInt("approvedWebVersion", 0)',
+              'val previousPassVersion = j.optInt("previousApprovedWebVersion", 0)',
+              'previousApprovedWebSha256',
+              'previousApprovedWebUrl',
+              'isEnabled = true',
+              '"index-new.html"',
+              '"index-previous.html"',
+          )
+          missing_selector = [item for item in selector_required if item not in kotlin]
+          if missing_selector or "candidateVersion > approvedVersion" in kotlin:
+              raise SystemExit("BLOCKED: New/Pichla must use only latest and previous approved PASS Web versions, with both choices active: " + ", ".join(missing_selector))
+          print("PASS: New Update=latest approved PASS; Pichla Update=previous approved PASS; pending candidate is never selectable.")
           PY
           echo "---- Android app identity (before branding adjustment) ----"
           grep -RInE 'applicationId|namespace|android:label|app_name' diary-project/app/build.gradle.kts diary-project/app/src/main/AndroidManifest.xml diary-project/app/src/main/res/values* 2>/dev/null || true
