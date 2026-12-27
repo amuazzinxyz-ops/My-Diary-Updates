@@ -6,6 +6,7 @@ on:
   push:
     branches:
       - main
+      - work/new-pichla-update-apk-2026-12-27
     paths:
       - "Diary-Android-Project-v13 (6).zip"
       - ".github/workflows/build-diary-from-zip.yml"
@@ -814,7 +815,7 @@ jobs:
           rm -f app/diary-release.jks
 
       - name: Publish verified Diary update 1.0.238 after release verification PASS
-        if: env.DIARY_RELEASE_READY == 'true'
+        if: env.DIARY_RELEASE_READY == 'true' && github.ref == 'refs/heads/main'
         shell: bash
         run: |
           set -euo pipefail
