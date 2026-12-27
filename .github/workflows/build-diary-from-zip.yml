@@ -556,7 +556,7 @@ jobs:
           from pathlib import Path
           kotlin = Path("diary-project/app/src/main/java/com/muazzin/diary/MainActivity.kt").read_text(encoding="utf-8")
           bundle_version = Path("diary-project/app/src/main/assets/web-bundle-version.txt").read_text(encoding="utf-8").strip()
-          required = ("DIARY_WEB_STARTUP_RECOVERY_V1", "prepareDiaryWebStartupRecovery()", "scheduleDiaryWebStartupHealthCheck(view: WebView)", "restorePreviousDiaryHtml(): Boolean", "handleDiaryWebStartupFailure(reason: String)", "showNativeDiaryRepairDialog(reason: String)", "webStartupPending", "pendingWebVersion", "previousWebVersion", "forceDownloadedWebBundle", "recoveryPinnedBundleVersion", "onReceivedError", "diaryMyNotesOverlay", "current.exists() && !current.delete()", "diaryHomeEntryHost", "APK wala safe Diary kholein", "web-bundle-version.txt")
+          required = ("DIARY_WEB_STARTUP_RECOVERY_V1", "prepareDiaryWebStartupRecovery()", "scheduleDiaryWebStartupHealthCheck(view: WebView)", "restorePreviousDiaryHtml(): Boolean", "handleDiaryWebStartupFailure(reason: String)", "showNativeDiaryRepairDialog(reason: String)", "webStartupPending", "pendingWebVersion", "previousWebVersion", "forceDownloadedWebBundle", "recoveryPinnedBundleVersion", "onReceivedError", "diaryMyNotesOverlay", "if (current.exists()) current.delete()", "diaryHomeEntryHost", "APK wala safe Diary kholein", "web-bundle-version.txt")
           missing = [item for item in required if item not in kotlin]
           expected_bundle = str(json.loads(Path("latest.json").read_text(encoding="utf-8")).get("approvedWebVersion", 0))
           if missing or bundle_version != expected_bundle:
