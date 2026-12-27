@@ -237,48 +237,58 @@ new_handler = '''                val updated = File(filesDir, "diary-web/index.h
                 val stream = if (path == "index.html" && useDownloaded) updated.inputStream() else assets.open(path)
 '''
 # A downloaded bundle is pending until the native startup health check succeeds.
-old_commit = '                    prefs.edit().putInt("webVersion", target).apply()'
-if s.count(old_commit) != 1:
-    raise SystemExit(f"Expected one new-bundle version-commit point, found {s.count(old_commit)}")
-s = s.replace(old_commit, '                    prefs.edit().putBoolean("webStartupPending", true).putInt("pendingWebVersion", target).apply()', 1)
-
-# Preserve the last known-good active file, or the APK's bundled HTML if it is newer.
-old_swap = '''                    if (backup.exists()) backup.delete()
-                    if (current.exists() && !current.renameTo(backup)) throw Exception("Purana Diary version safe nahi ho saka")
-                    if (!part.renameTo(current)) {
-                        if (backup.exists()) backup.renameTo(current)
-                        throw Exception("Naya Diary update apply nahi hua")
-                    }
-'''
-new_swap = '''                    if (backup.exists()) backup.delete()
-                    val bundledVersion = try { assets.open("web-bundle-version.txt").bufferedReader().use { it.readText().trim().toInt() } } catch (_: Exception) { 0 }
-                    val installedVersion = prefs.getInt("webVersion", 0)
-                    val keepActiveDownloaded = prefs.getBoolean("forceDownloadedWebBundle", false) || bundledVersion <= 0 || installedVersion >= bundledVersion
-                    val backupVersion = if (current.isFile && keepActiveDownloaded) installedVersion else bundledVersion
-                    if (current.isFile && keepActiveDownloaded) {
-                        current.copyTo(backup, overwrite = true)
-                    } else {
-                        assets.open("index.html").use { input -> backup.outputStream().use { output -> input.copyTo(output) } }
-                    }
-                    prefs.edit().putInt("previousWebVersion", backupVersion).putBoolean("webStartupPending", true).putInt("pendingWebVersion", target).apply()
-                    if (current.exists() && !current.delete()) throw Exception("Purana Diary version replace nahi ho saka")
-                    if (!part.renameTo(current)) {
-                        if (backup.exists()) backup.copyTo(current, overwrite = true)
-                        prefs.edit().putBoolean("webStartupPending", false).remove("pendingWebVersion").apply()
-                        throw Exception("Naya Diary update apply nahi hua")
-                    }
-'''
-if s.count(old_swap) != 1:
-    raise SystemExit("Could not safely stage new bundle with last-known-good fallback")
-s = s.replace(old_swap, new_swap, 1)
+if "private fun downloadAndApplyDiaryWebVersion(" not in s:
+    old_commit = '                    prefs.edit().putInt("webVersion", target).apply()'
+    if s.count(old_commit) != 1:
+        raise SystemExit(f"Expected one new-bundle version-commit point, found {s.count(old_commit)}")
+    s = s.replace(old_commit, '                    prefs.edit().putBoolean("webStartupPending", true).putInt("pendingWebVersion", target).apply()', 1)
+    
+    # Preserve the last known-good active file, or the APK's bundled HTML if it is newer.
+    old_swap = '''                    if (backup.exists()) backup.delete()
+                        if (current.exists() && !current.renameTo(backup)) throw Exception("Purana Diary version safe nahi ho saka")
+                        if (!part.renameTo(current)) {
+                            if (backup.exists()) backup.renameTo(current)
+                            throw Exception("Naya Diary update apply nahi hua")
+                        }
+    '''
+    new_swap = '''                    if (backup.exists()) backup.delete()
+                        val bundledVersion = try { assets.open("web-bundle-version.txt").bufferedReader().use { it.readText().trim().toInt() } } catch (_: Exception) { 0 }
+                        val installedVersion = prefs.getInt("webVersion", 0)
+                        val keepActiveDownloaded = prefs.getBoolean("forceDownloadedWebBundle", false) || bundledVersion <= 0 || installedVersion >= bundledVersion
+                        val backupVersion = if (current.isFile && keepActiveDownloaded) installedVersion else bundledVersion
+                        if (current.isFile && keepActiveDownloaded) {
+                            current.copyTo(backup, overwrite = true)
+                        } else {
+                            assets.open("index.html").use { input -> backup.outputStream().use { output -> input.copyTo(output) } }
+                        }
+                        prefs.edit().putInt("previousWebVersion", backupVersion).putBoolean("webStartupPending", true).putInt("pendingWebVersion", target).apply()
+                        if (current.exists() && !current.delete()) throw Exception("Purana Diary version replace nahi ho saka")
+                        if (!part.renameTo(current)) {
+                            if (backup.exists()) backup.copyTo(current, overwrite = true)
+                            prefs.edit().putBoolean("webStartupPending", false).remove("pendingWebVersion").apply()
+                            throw Exception("Naya Diary update apply nahi hua")
+                        }
+    '''
+    if s.count(old_swap) != 1:
+        raise SystemExit("Could not safely stage new bundle with last-known-good fallback")
+    s = s.replace(old_swap, new_swap, 1)
+else:
+    # New/Pichla stores each verified Web copy separately and does not modify
+    # index.html.previous or the independent Safe Version recovery preferences.
+    if 'getSharedPreferences("diary_web_version_selection"' not in s or 'putBoolean("webSelectionExplicit", true)' not in s:
+        raise SystemExit("BLOCKED: New/Pichla selector is not isolated from Safe Version recovery")
 
 prepare_start = s.index("private fun prepareDiaryWebStartupRecovery()")
 prepare_end = s.index("private fun scheduleDiaryWebStartupHealthCheck", prepare_start)
 prepare_body = s[prepare_start:prepare_end]
 if 'putBoolean("webStartupPending", true)' in prepare_body or "if (diaryUpdatedHtmlFile().isFile)" in prepare_body:
     raise SystemExit("BLOCKED: ordinary app startup must not re-arm Web rollback")
-if 'putBoolean("webStartupPending", true).putInt("pendingWebVersion", target)' not in s:
-    raise SystemExit("BLOCKED: new downloaded bundles must still be marked pending for health verification")
+if "private fun downloadAndApplyDiaryWebVersion(" in s:
+    if 'getSharedPreferences("diary_web_version_selection"' not in s or 'putBoolean("webSelectionExplicit", true)' not in s:
+        raise SystemExit("BLOCKED: New/Pichla selector preference isolation is incomplete")
+else:
+    if 'putBoolean("webStartupPending", true).putInt("pendingWebVersion", target)' not in s:
+        raise SystemExit("BLOCKED: new downloaded bundles must still be marked pending for health verification")
 
 p.write_text(s, encoding="utf-8")
 print("PASS: startup rollback is armed only for a newly staged Web bundle; normal cold starts do not re-arm it")
