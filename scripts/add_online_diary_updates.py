@@ -36,7 +36,7 @@ web_method = r"""
         }
 
         private fun validDiaryWebUrl(value: String): Boolean {
-            return value.matches(Regex("^https://raw\\\\.githubusercontent\\\\.com/amuazzinxyz-ops/My-Diary-Updates/[A-Za-z0-9._-]+/web-source/index\\\\.html$"))
+            return value.matches(Regex("^https://raw\\.githubusercontent\\.com/amuazzinxyz-ops/My-Diary-Updates/[A-Za-z0-9._-]+/web-source/index\\.html$"))
         }
 
         private fun downloadAndApplyDiaryWebVersion(
@@ -146,7 +146,7 @@ web_method = r"""
                     runOnUiThread {
                         AlertDialog.Builder(this@MainActivity)
                             .setTitle("Diary version nahi lag saka")
-                            .setMessage("Wajah: $reason\\nAapke notes, photos, PIN aur Safe Version recovery ko change nahi kiya gaya.")
+                            .setMessage("Wajah: $reason\nAapke notes, photos, PIN aur Safe Version recovery ko change nahi kiya gaya.")
                             .setPositiveButton("Theek hai", null).show()
                     }
                 }
@@ -162,7 +162,7 @@ web_method = r"""
         ) {
             AlertDialog.Builder(this@MainActivity)
                 .setTitle("$label Web $version")
-                .setMessage("Kya aap Web $version ko abhi My Diary mein lagana chahte hain?\\n\\nAap baad mein doosra version bhi chun sakte hain.")
+                .setMessage("Kya aap Web $version ko abhi My Diary mein lagana chahte hain?\n\nAap baad mein doosra version bhi chun sakte hain.")
                 .setPositiveButton("Haan, Lagayein") { _, _ ->
                     downloadAndApplyDiaryWebVersion(version, url, expected, cacheName, label)
                 }
@@ -192,9 +192,9 @@ web_method = r"""
             }
 
             val message = if (candidateVersion > approvedVersion) {
-                "New Update: Web $candidateVersion\\n\\nPichla Update: Web $approvedVersion (Approved PASS)\\n\\nEk waqt mein sirf ek Web version active rahega."
+                "New Update: Web $candidateVersion\n\nPichla Update: Web $approvedVersion (Approved PASS)\n\nEk waqt mein sirf ek Web version active rahega."
             } else {
-                "New Update: Abhi koi naya Web update nahi hai.\\n\\nPichla Update: Web $approvedVersion (Latest Approved PASS)\\n\\nEk waqt mein sirf ek Web version active rahega."
+                "New Update: Abhi koi naya Web update nahi hai.\n\nPichla Update: Web $approvedVersion (Latest Approved PASS)\n\nEk waqt mein sirf ek Web version active rahega."
             }
             runOnUiThread {
                 val dialog = AlertDialog.Builder(this@MainActivity)
