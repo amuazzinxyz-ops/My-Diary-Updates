@@ -1,6 +1,6 @@
 # MY DIARY — CURRENT MASTER STATUS (verified 2026-12-27)
 
-# APK 1.0.238 — New Update / Pichla Update Selector — 2026-12-27 — BUILD/PUBLISH PASS; PHONE TEST PENDING
+# APK 1.0.238 — New Update / Pichla Update Selector — 2026-12-27 — APPROVED PASS
 
 - User authorized the complete New Update / Pichla Update implementation and requested that work continue through publication and APK readiness without repeated prompts.
 - Feature PR **#1096** merged to Main as commit **53e7174576e2df0e005a00fa859056f25939a276**. The release publisher commit is **4e0a77032a050679959e23f60df4b62cbba6c5fc**.
@@ -14,7 +14,8 @@
 - New APK: **My Diary 1.0.238 / versionCode 237**, package `com.personal.diaryapp`. APK SHA-256: **`82dfbbff112570be69691169665649085bfc8b167cb7ee06c71c098df8015059`**. Download URL: `https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/My-Diary-1.0.238.apk`. Both `My-Diary-1.0.238.apk` and `My-Diary.apk` exist and point to the same Git blob SHA **`7681c9e7b54b441c4d12ffc8428a23394737ddce`** (2,155,574 bytes).
 - APK build/release workflow **#715 / run ID 52102191609: SUCCESS**. Approved Web checksum verification, native source checks, Android debug build, signed Release build, existing release-certificate fingerprint verification, publication, and artifact upload all passed. Isolated branch validation workflow **#714 / run ID 52101776413: SUCCESS**. The release artifact was produced only after the isolated build passed.
 - Existing 10-option Home Screen Widget baseline, alarms, PINs, notes, photos, saved data, signing identity, and MUAZZIN separation were preserved. No additional widget experiments or unrelated features were introduced.
-- **Build: PASS. Signing/certificate: PASS. Publish/latest.json: PASS. APK file and alias: PASS. Approved Web 797 embedded: PASS. Source/mirror parity: PASS. Check for Update and Phone Test on the user's phone: PENDING USER CONFIRMATION — do not mark PASS until the user confirms.**
+- User explicitly confirmed on 2026-12-27: **APK 1.0.237 ke upar APK 1.0.238 update PASS; Check for Update displayed APK 1.0.238 and Web 797 PASS; Phone Test PASS.** This is the user's phone-test confirmation; do not infer additional test cases beyond this confirmation.
+- **Build: PASS. Signing/certificate: PASS. Publish/latest.json: PASS. APK file and alias: PASS. Approved Web 797 embedded: PASS. Source/mirror parity: PASS. User-confirmed APK update PASS: PASS. Check for Update APK 1.0.238 + Web 797: PASS. Phone Test: PASS (user-confirmed 2026-12-27).**
 - Code safety backup branch before implementation: `backup/pre-new-pichla-update-apk-2026-12-27`. Register-update safety backup branch: `backup/pre-new-pichla-apk-register-update-2026-12-27`. My Diary only; MUAZZIN untouched.
 
 ---
