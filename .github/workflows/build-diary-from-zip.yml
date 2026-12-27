@@ -195,10 +195,10 @@ jobs:
           Path("diary-project/app/src/main/assets/web-bundle-version.txt").write_text(str(approved_version)+"\n",encoding="utf-8")
           actual=approved_actual
           print(f"PASS: APK embeds latest approved Web {approved_version}; previous approved PASS Web {previous_version} is separately verified; unapproved candidate {candidate_version} is not selectable.")
-          required_web_759=("#diaryDiaryMePanel #diaryDiaryMasterPinBtn{font-size:14.33px!important}",)
-          missing_web_759=[x for x in required_web_759 if x not in html]
-          if missing_web_759:
-              raise SystemExit("BLOCKED: cumulative approved Diary PIN Tala 14.33px rule is missing")
+          required_web_800=("#diaryDiaryMePanel #diaryDiaryMasterPinBtn{font-size:15.33px!important}",)
+          missing_web_800=[x for x in required_web_800 if x not in html]
+          if missing_web_800:
+              raise SystemExit("BLOCKED: approved Web 800 Diary PIN Tala 15.33px rule is missing")
           required_web_797=("Edit Entry Save ho gai","Photo Save Ho Gaya My Diary Me")
           missing_web_797=[x for x in required_web_797 if x not in html]
           if missing_web_797:
