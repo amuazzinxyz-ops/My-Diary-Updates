@@ -22,6 +22,8 @@ jobs:
     steps:
       - name: Checkout Diary update channel
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Verify and publish HTML bundle without rebuilding APK
         shell: bash
@@ -40,6 +42,35 @@ jobs:
               raise SystemExit("Diary web bundle is not an HTML document")
           meta_path = Path("latest.json")
           meta = json.loads(meta_path.read_text(encoding="utf-8"))
+          # When a new Web version is explicitly promoted to approved PASS, rotate
+          # the former approved PASS into the previous-approved slot exactly once.
+          import subprocess
+          try:
+              old_raw = subprocess.check_output(["git", "show", "HEAD^:latest.json"], text=True)
+              old_meta = json.loads(old_raw)
+          except Exception as error:
+              raise SystemExit("Cannot verify prior approved Web baseline before rotation: " + str(error))
+          old_approved = int(old_meta.get("approvedWebVersion", 0))
+          new_approved = int(meta.get("approvedWebVersion", 0))
+          if new_approved > old_approved:
+              old_url = old_meta.get("approvedWebUrl", "")
+              old_sha = old_meta.get("approvedWebSha256", "").lower()
+              if old_approved < 1 or not old_url or len(old_sha) != 64:
+                  raise SystemExit("Cannot rotate previous PASS: prior approved Web metadata is incomplete")
+              meta["previousApprovedWebVersion"] = old_approved
+              meta["previousApprovedWebUrl"] = old_url
+              meta["previousApprovedWebSha256"] = old_sha
+              print("Rotated previous approved PASS to Web", old_approved)
+          previous_approved = int(meta.get("previousApprovedWebVersion", 0))
+          previous_url = meta.get("previousApprovedWebUrl", "")
+          previous_sha = meta.get("previousApprovedWebSha256", "").lower()
+          approved_url = meta.get("approvedWebUrl", "")
+          approved_sha = meta.get("approvedWebSha256", "").lower()
+          if (previous_approved < 1 or previous_approved >= new_approved or
+              not previous_url.startswith("https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/") or
+              not approved_url.startswith("https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/") or
+              len(previous_sha) != 64 or len(approved_sha) != 64):
+              raise SystemExit("Latest/previous approved PASS metadata is missing or invalid")
           if meta.get("appName") != "My Diary" or meta.get("packageName") != "com.personal.diaryapp":
               raise SystemExit("Wrong app identity in update feed")
           # This feature changes the native JavaScript bridge. Do not expose its
