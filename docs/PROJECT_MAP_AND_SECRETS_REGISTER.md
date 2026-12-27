@@ -1,3 +1,16 @@
+# My Diary — APK 1.0.239 + New/Pichla Web Selector — 2026-12-28 — APPROVED PASS
+
+- User explicitly confirmed on **2026-12-28**: **APK 1.0.239 over APK 1.0.238: PASS**. In **Check for Update**, APK **1.0.239**, **New Update Web 800**, and **Pichla Update Web 799** all displayed/worked as expected: **PASS**. This is the user's device-test confirmation.
+- Requested selector behavior is now verified by the user: **New Update** selects the latest approved PASS Web **800**; **Pichla Update** selects the previous approved PASS Web **799**. Both choices are active and independently use their matching immutable URL and SHA-256. Unapproved/pending candidates are not promoted into either selectable approved slot.
+- Implementation PR **#1100** merged to Main as commit **929da6345ce267483adf4249e7741ed870b97b48**. Follow-up PR **#1101** merged the publisher rotation persistence and transient-download retry correction. Follow-up PR **#1102** aligned the build QA guard with the approved Web 800 Diary PIN Tala font size of **15.33px**.
+- APK build workflow **#718 / run ID 52156903185: SUCCESS**. Debug build, signed Release configuration, signed APK upload, translation audit upload, and APK upload completed successfully. The release publication step completed **SUCCESS** only after release verification.
+- Published APK: **My Diary 1.0.239 / versionCode 238**, package `com.personal.diaryapp`, based on APK **1.0.238 / versionCode 237**. Live Main `latest.json` was read back and advertises the 1.0.239 APK URL `https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/My-Diary-1.0.239.apk` and SHA-256 **`8e6e5d2feff13fbafadf7f115550e22fc6a5b642748487095dd49dad10505200`**.
+- The APK embeds approved Web **800**, SHA-256 **`09ed1195865980ce93726061999712f434c9629145af95ce6b5180d0156cc656`**. Live Main `latest.json` independently records **approvedWebVersion 800** and **previousApprovedWebVersion 799**, with Web 799 SHA-256 **`7aa7bc5225fe8b031fc3372a242e14d41b0b0fa779a81bac48d170346aec0e51`**. Both Web URLs are pinned to their immutable feature commits.
+- **Build: PASS. Signed Release: PASS. Release verification: PASS. Publication/latest.json read-back: PASS. APK artifact upload: PASS. New Update Web 800: PASS (user-confirmed 2026-12-28). Pichla Update Web 799: PASS (user-confirmed 2026-12-28). APK 1.0.239 over 1.0.238: PASS (user-confirmed 2026-12-28). Check for Update: PASS (user-confirmed 2026-12-28). Phone Test: PASS (user-confirmed 2026-12-28).**
+- Register-update safety backup branch: `backup/pre-apk1239-selector-pass-register-update-2026-12-28`, created from Main commit `48d8da425f857049ff7dc2c257abe273798ace03` immediately before this Register edit. Register update branch: `docs/register-apk1239-selector-pass-2026-12-28`. My Diary only; MUAZZIN untouched.
+
+---
+
 # Web 800 — Diary PIN Tala Label 15.33px — 2026-12-27 — APPROVED PASS
 
 - User explicitly confirmed on **2026-12-27**: **Check for Update: PASS** and **Phone Test: PASS** for Web Update **800**. This is the user's device-test confirmation.
