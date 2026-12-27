@@ -1,7 +1,20 @@
 # MY DIARY — CURRENT MASTER STATUS (verified 2026-12-27)
 
-- **Latest advertised Web Update: 794 — APPROVED PASS (published 2026-12-27).** Main latest.json advertises Web 794 with verified web SHA-256 `f128b1d422db13c41d1823dbb18a9b2aa74415bbca5c650603b06ba9b31608a7`. User explicitly confirmed Check for Update PASS and Phone Test PASS on 2026-12-27.
-- **Latest approved PASS baseline: Web 794.** Web 793 is the immediately preceding approved PASS; Web 792, Web 791, and Web 790 are earlier approved PASS versions.
+# Web 795 — Selected Formatting Target Indicator — 2026-12-27 — APPROVED PASS
+
+- User requested a visible indication of which formatting target is selected, so they do not have to remember whether they selected **Naam Ka Design** or **Likhai Ka Design**. User explicitly confirmed on **2026-12-27**: **Check for Update: PASS** and **Phone Test: PASS** for Web Update **795**.
+- When a target is selected, the shared formatting button displays that target's heading plus a checkmark and selected styling; the indicator remains visible after the panel closes. Selecting the other target updates the indicator accordingly.
+- The change is limited to selected-target indication inside `selectDiaryFormatTarget(kind)`. Formatting behavior, B/I/U, size, font, colour, independent formatting state and persistence, photos/image controls, saved data, PINs, notes, other sections, native Android code, and APK artifacts were not changed.
+- Approved base: Web **794**. Pre-change code safety backup branch: `backup/pre-format-selection-indicator-web794-2026-12-27`. Feature PR **#1093** merged as commit `2e998c1cdb4bd0433ce3cb1c81e914fa736520ac`; only `web-source/index.html` changed in the feature PR. The release metadata commit is `5e59d23713382d3821a77327760e396f26a6ee02`.
+- Web-only publisher workflow **#1267 / run ID 52071959587: SUCCESS**. Main `latest.json` advertises **Web 795** with SHA-256 `aa210872091615ccd1f193a19504ac4016431da1bbcfa525cb8803c1b0ae42b0`. Main `web-source/index.html` and `diary-web/index.html` were fetched after publication and verified byte-identical at Git blob SHA `3eefd383f061b5614c699ddd4f98bec5c45b9280` (both 834,892 bytes).
+- APK remains **My Diary 1.0.237 / versionCode 236**, APK SHA-256 `ce2d100b0904d25ddc897b804511ebd274fdfebc43e5cd9841df9e08f569404c`; unchanged. No APK build, signing, or native Android change was performed.
+- **Publisher verification: PASS. Source/mirror equality: PASS. Manifest version/checksum: PASS. Check for Update: PASS (user-confirmed 2026-12-27). Phone Test: PASS (user-confirmed 2026-12-27). Web 795 is APPROVED PASS and is now the latest approved baseline.**
+- Register-update safety backup branch created immediately before this documentation update: `backup/pre-web795-register-update-2026-12-27`. My Diary only; MUAZZIN untouched.
+
+---
+
+- **Latest advertised Web Update: 795 — APPROVED PASS (published 2026-12-27).** Main latest.json advertises Web 795 with verified web SHA-256 `aa210872091615ccd1f193a19504ac4016431da1bbcfa525cb8803c1b0ae42b0`. User explicitly confirmed Check for Update PASS and Phone Test PASS on 2026-12-27.
+- **Latest approved PASS baseline: Web 795.** Web 794 is the immediately preceding approved PASS; Web 793, Web 792, Web 791, and Web 790 are earlier approved PASS versions.
 - **Current APK unchanged:** My Diary 1.0.237 / versionCode 236, APK SHA-256 `ce2d100b0904d25ddc897b804511ebd274fdfebc43e5cd9841df9e08f569404c`. No APK build, signing, or native Android changes.
 - **Web 794 scope:** New Note's two formatting toolbars are now accessed through one `✍️ Likhai Design` button and one panel. Inside are separate Cover/Name and Details/Text choices. The original independent formatting controls, cover/detail formatting state, and saved `coverTextFormat` / `detailTextFormat` fields remain intact. The existing **🖼️ Note Cover Photo** and **🖼️ Tafseel ki Photo** controls and image handling remain unchanged.
 - Feature PR **#1092** merged as commit **d8528df201fddeaae27e8208bc3e7f47cf9e77fb**. Only `web-source/index.html` changed in the feature PR. Web-only publisher workflow **#1265 / run ID 52067869784: SUCCESS**; publisher commit **ac5dd06fe8fffedfeb7d0f811f32c97d061cbb84** advanced the feed to Web 794 and synchronized the mirror. Source/mirror Git blob SHA: **4d0ebeb62ff54d64ef3d0b9f2c5090646bf84c36** (byte-identical). Published SHA-256 verification: **f128b1d422db13c41d1823dbb18a9b2aa74415bbca5c650603b06ba9b31608a7**.
