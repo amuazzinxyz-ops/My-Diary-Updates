@@ -1,3 +1,14 @@
+# Web 802 — Recently Deleted Close Button Matches My Kharcha — 2026-12-28 — PUBLISHED CANDIDATE / PHONE TEST PENDING
+
+- User requested that the **✕ Band Karein** control shown after opening **🗑️ Delete Ki Huwi Note** use the same appearance as the existing **💰 My Kharcha** Me-menu button. Changed only one isolated CSS rule targeting `#diaryMyNotesPanel.diary-trash-fullscreen #diaryMyNotesClose`: matching purple border, rounded shape, lavender gradient, bold 16px text, full-width 44px minimum height, and raised 3D shadow/pressed appearance. The existing button text, click handler, close action, note/trash logic, layout of other controls, data/storage, PINs, APK/native source, and MUAZZIN project were not changed.
+- Feature PR **#1111** merged to Main as commit **1c7897fa522361c67ab384112c8915d6e4433840**. The publisher commit **5e19cc080ad2428ede49a7b244f61aaf4542b66a** refreshed the candidate SHA-256. Main `web-source/index.html` and `diary-web/index.html` are byte-identical at Git blob SHA **df66d6ba473b99ff65d70914a3eaf6f4e107b073**.
+- Live Main `latest.json` now advertises candidate **Web 802**, SHA-256 **456ff4fd0cc3b0c31274e9b075b133779112384edd47558b0c6dd5883a1cf568**. Metadata PR **#1112** merged as commit **5a2008195f10ed8c50b3d55b6f56a3532d35db2d**. Latest read-back confirms `webVersion=802`, `approvedWebVersion=801`, and `previousApprovedWebVersion=800`. Approved Web 801 URL/SHA and previous approved Web 800 URL/SHA remain unchanged.
+- APK remains **My Diary 1.0.240 / versionCode 239**; embedded Web remains **800**. No APK/native build was required for this Web-only CSS change.
+- **Source/mirror parity: PASS. Candidate metadata read-back: PASS. Web 802 publication: PASS. Check for Update: PENDING. Phone Test: PENDING.** Do not promote Web 802 to approved until the user confirms the update and phone test.
+- Pre-edit backup branch: `backup/pre-trash-close-button-style-web802-2026-12-28`. Register safety backup branch: `backup/pre-web802-trash-close-register-2026-12-28`. My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — APK 1.0.240 + Web 801 / Pichla Web 800 — USER-CONFIRMED PASS — 2026-12-28
 
 - User explicitly confirmed on **2026-12-28**: installing **APK 1.0.240 over APK 1.0.239: PASS**. On **Check for Update**, the app displayed **APK 1.0.240**, **New Update Web 801**, and **Pichla Update Web 800**: **PASS**. User also confirmed **Phone Test: PASS**. These are user-confirmed device results.
