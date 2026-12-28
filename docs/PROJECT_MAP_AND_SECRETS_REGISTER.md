@@ -10,7 +10,7 @@
 
 ---
 
-# APK 1.0.240 — New Update Web 801 / Pichla Update Web 800 — 2026-12-28 — PUBLISHED / PHONE TEST PENDING
+# APK 1.0.240 — New Update Web 801 / Pichla Update Web 800 — 2026-12-28 — PUBLISHED; PHONE PASS RECORDED IN APPROVAL ENTRY ABOVE
 
 - User authorized correcting the New Update / Pichla Update selector and building the next APK. Root cause in APK 1.0.239: its selector incorrectly read `approvedWebVersion` for New Update and `previousApprovedWebVersion` for Pichla Update, so it displayed Web 800 / Web 799 while published candidate Web 801 was ignored.
 - Corrected only the native selector generator `scripts/add_online_diary_updates.py` and the APK build workflow. **New Update** now reads candidate `webVersion/webUrl/webSha256` (Web **801**, trusted main URL, SHA-256 verified); it is labelled as a new candidate with phone test pending. **Pichla Update** now reads latest approved `approvedWebVersion/approvedWebUrl/approvedWebSha256` (Web **800**, immutable commit URL, SHA-256 verified). Historical `previousApprovedWebVersion` 799 is not used as Pichla. If no newer candidate exists, New Update is disabled.
