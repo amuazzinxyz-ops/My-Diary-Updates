@@ -899,7 +899,7 @@ jobs:
           if current_web != build_web:
               raise SystemExit("BLOCKED: live candidate/approved Web feed changed during APK build; refusing stale or unapproved APK publication")
           meta["releaseNotes"] = (
-              "My Diary 1.0.241: update over 1.0.240. New Update and Pichla Update are both selectable; New Update uses the hash-verified published candidate, while Pichla Update uses the latest approved PASS Web. If both point to the same Web version, matching SHA-256 is required."
+              "My Diary 1.0.241: update over 1.0.240. New Update and Pichla Update are both selectable; New Update uses the hash-verified published candidate, while Pichla Update uses the latest approved PASS Web. If both point to the same Web version, matching SHA-256 is required. "
               "Embeds latest approved Web " + str(build_web["approvedWebVersion"]) +
               "; candidate and latest approved Web versions are independently hash-verified. Existing Safe Version recovery, 10-option Home Screen Widget, "
               "alarm flows, app identity, signing certificate, PINs, notes, photos, backups and saved data are preserved."
