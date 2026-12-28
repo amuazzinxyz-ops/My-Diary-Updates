@@ -1,3 +1,15 @@
+# Web 806 — Sab Notes ✕ Band Karein Button Matches Recently Deleted — 2026-12-28 — PUBLISHED CANDIDATE / PHONE TEST PENDING
+
+- User authorized changing only the existing **✕ Band Karein** button shown after opening **📚 Sab Notes**. Its CSS now matches the approved Web 805 Recently Deleted button finish: purple 2px border, 11px radius, white-to-lavender gradient, dark purple text, bold centered **16px** label, **44px** height, matching raised purple 3D shadow, and matching pressed/active state.
+- Only the existing CSS selector `#diaryMyNotesPanel.diary-all-notes-fullscreen #diaryMyNotesAllNotesClose` and its `:active` rule were changed. Existing button ID, text, position/order, creation, click handler, open/close behavior, and all other buttons remain unchanged. No JavaScript, notes/data/storage, PIN, APK/native source, or MUAZZIN project changes.
+- Feature PR **#1125** merged to Main as commit **cec2492189036bbcad58a0bfeee3ad2cf3ee5d06**. Publisher follow-up PRs **#1126** and **#1127** restored the pre-change mirror and triggered the normal web-only publisher so it could synchronize the new source and increment the candidate version. The initial publisher run **#1293 / 52287366104** only repaired the Web 805 checksum because source and mirror had initially both been updated; it did not publish a new version. The corrected web-only publisher run **#1294 / 52287552378** completed **SUCCESS** and prepared **Web 806**.
+- Live Main `latest.json` advertises candidate **webVersion 806**, SHA-256 **b7ff883185dfb520eaf87acb046c99a1bda215d8564fb0e7fb9987e80a79401f**. The latest approved baseline remains **approvedWebVersion 805**, SHA-256 **1fef9807ce57fe1696a93c00864c6eab76f4d223f2de558cd883926373954f9a**. Do not change approved fields until the user confirms Check for Update PASS and Phone Test PASS.
+- After publication, `web-source/index.html` and `diary-web/index.html` were fetched from Main and verified byte-identical at Git blob SHA **cec4500ad19f5f84c76a8afc0cf4b3e796c357b4** (835,991 characters). The new CSS selector and pressed-state rule are present. Publisher workflow: **SUCCESS**; source/mirror parity: **PASS**; candidate version/hash read-back: **PASS**.
+- APK remains **My Diary 1.0.240 / versionCode 239**, bundled Web **800**; no APK build or native change. **Check for Update: PENDING user confirmation. Phone Test: PENDING user confirmation. Web 806 is published but NOT APPROVED yet.**
+- Code safety backup branch: `backup/pre-web806-sab-notes-close-style-2026-12-28`. Register safety backup branch: `backup/pre-web806-register-update-2026-12-28`. My Diary only; MUAZZIN untouched.
+
+---
+
 # Web 805 — Fix Final CSS Cascade for Centered Recently Deleted Button Text — 2026-12-28 — APPROVED PASS
 
 - User reported that Web 804 updated but the **✕ Band Karein** text was still not centered. Live-source inspection found the exact cause: a later Web 803 CSS block, appearing after the Web 804 rule, still applied `justify-content:flex-start!important` and `text-align:left!important`, overriding the earlier centering.
