@@ -4,7 +4,10 @@
 - Changed only the existing Web 803 CSS rule for `#diaryMyNotesPanel.diary-trash-fullscreen #diaryMyNotesTrash` by adding `text-align:center!important`. Existing flex centering, button dimensions, position, colors, styling, text, DOM element, click handler, and open/close behavior remain unchanged.
 - No new button, JavaScript, note/trash logic, saved data, storage, PIN, APK/native code, or MUAZZIN project changes.
 - Pre-edit safety backup branch: `backup/pre-web804-center-trash-button-text-2026-12-28`. Feature branch: `fix/web804-center-trash-button-label-2026-12-28`.
-- Web-only publisher will create the next candidate from the merged source. **Check for Update: PENDING. Phone Test: PENDING.** Do not approve until the user confirms both tests.
+- Feature PR **#1118** merged as **3b1f6d3f97579ee8dff663ff7cfd4fb28c1a4075**. Web-only publisher workflow **#1289 / run ID 52273361195** completed **SUCCESS**.
+- Live Main `latest.json` advertises Web Update **804**, SHA-256 **c8c2dbecf0614859f543288f826985a79670de1f4d4162355ed2a499078f0676**. `web-source/index.html` and `diary-web/index.html` were verified byte-identical at Git blob SHA **283ae581cfc532dd0f8f08129968ce59631c5018**.
+- Approved Web remains **803**; Web 804 is a testing candidate only. APK remains **My Diary 1.0.240 / versionCode 239**, bundled Web remains **800**; no APK build or native changes.
+- **Source/mirror parity: PASS. Publisher workflow: PASS. Candidate metadata: PASS. Check for Update: PENDING. Phone Test: PENDING.** Do not approve Web 804 until the user confirms both tests.
 - My Diary only; MUAZZIN untouched.
 
 ---
