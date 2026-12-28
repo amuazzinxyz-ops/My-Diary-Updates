@@ -171,38 +171,47 @@ web_method = r"""
         }
 
         private fun downloadWebBundleIfAvailable(j: JSONObject) {
-            // New Update is the newest published candidate for testing.
-            // Pichla Update is the latest user-approved PASS baseline.
-            // Never promote the candidate into the approved slot here.
+            // New Update is always the newest published candidate.
+            // While a candidate is pending, Pichla is the latest approved PASS.
+            // Once the candidate is approved, Pichla rotates to the previous approved PASS.
+            // Failed/withdrawn candidates are skipped when the next candidate is published.
             val candidateVersion = j.optInt("webVersion", 0)
             val candidateHash = j.optString("webSha256").lowercase()
             val candidateUrl = j.optString("webUrl")
             val approvedVersion = j.optInt("approvedWebVersion", 0)
             val approvedHash = j.optString("approvedWebSha256").lowercase()
             val approvedUrl = j.optString("approvedWebUrl")
+            val previousVersion = j.optInt("previousApprovedWebVersion", 0)
+            val previousHash = j.optString("previousApprovedWebSha256").lowercase()
+            val previousUrl = j.optString("previousApprovedWebUrl")
 
             val trustedCandidateUrl = "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html"
-            if (candidateVersion < 1 || approvedVersion < 1 ||
-                candidateVersion < approvedVersion ||
+            if (candidateVersion < 1 || approvedVersion < 1 || previousVersion < 1 ||
+                candidateVersion < approvedVersion || previousVersion >= approvedVersion ||
                 !candidateHash.matches(Regex("[0-9a-f]{64}")) ||
                 !approvedHash.matches(Regex("[0-9a-f]{64}")) ||
-                !validDiaryWebUrl(approvedUrl) ||
+                !previousHash.matches(Regex("[0-9a-f]{64}")) ||
+                !validDiaryWebUrl(approvedUrl) || !validDiaryWebUrl(previousUrl) ||
                 candidateUrl != trustedCandidateUrl ||
                 (candidateVersion == approvedVersion && candidateHash != approvedHash)) {
                 runOnUiThread {
                     AlertDialog.Builder(this@MainActivity)
                         .setTitle("Diary update details sahi nahi hain")
-                        .setMessage("New Update candidate aur latest approved PASS version/checksum verify nahi hua. Koi file install nahi ki gayi.")
+                        .setMessage("New Update aur dono approved PASS Web ke version/checksum verify nahi hue. Koi file install nahi ki gayi.")
                         .setPositiveButton("Theek hai", null).show()
                 }
                 return
             }
 
             val hasNewCandidate = candidateVersion > approvedVersion
+            val pichlaVersion = if (hasNewCandidate) approvedVersion else previousVersion
+            val pichlaHash = if (hasNewCandidate) approvedHash else previousHash
+            val pichlaUrl = if (hasNewCandidate) approvedUrl else previousUrl
+            val pichlaStatus = if (hasNewCandidate) "Latest Approved PASS" else "Previous Approved PASS"
             val message = "New Update: Web $candidateVersion" +
-                (if (hasNewCandidate) " (Naya Candidate — Phone Test Pending)" else " (Koi Naya Update Nahi)") +
-                "\n\nPichla Update: Web $approvedVersion (Latest Approved PASS)\n\n" +
-                "New Update ko test kar sakte hain. Pichla Update approved PASS rahega."
+                (if (hasNewCandidate) " (Naya Candidate — Phone Test Pending)" else " (Latest PASS)") +
+                "\n\nPichla Update: Web $pichlaVersion ($pichlaStatus)\n\n" +
+                "Dono choices alag-alag Web aur SHA-256 verify karke khulti hain."
             runOnUiThread {
                 val dialog = AlertDialog.Builder(this@MainActivity)
                     .setTitle("My Diary — Web Update")
@@ -213,16 +222,19 @@ web_method = r"""
                     .create()
                 dialog.setOnShowListener {
                     dialog.getButton(AlertDialog.BUTTON_POSITIVE).apply {
-                        // Keep both choices available; same-version selection is safe because candidate and approved SHA-256 values must match.
+                        // New Update stays active even when it is the latest approved PASS.
                         isEnabled = true
                         setOnClickListener {
                             dialog.dismiss()
                             confirmDiaryWebVersion(candidateVersion, candidateUrl, candidateHash, "index-new.html", "New Update")
                         }
                     }
-                    dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener {
-                        dialog.dismiss()
-                        confirmDiaryWebVersion(approvedVersion, approvedUrl, approvedHash, "index-approved.html", "Pichla Update")
+                    dialog.getButton(AlertDialog.BUTTON_NEUTRAL).apply {
+                        isEnabled = true
+                        setOnClickListener {
+                            dialog.dismiss()
+                            confirmDiaryWebVersion(pichlaVersion, pichlaUrl, pichlaHash, "index-approved.html", "Pichla Update")
+                        }
                     }
                 }
                 dialog.show()

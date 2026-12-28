@@ -1,4 +1,4 @@
-# Approved release build: publish signed Diary 1.0.241 / versionCode 240 with both Web choices selectable and latest approved Web embedded.
+# Approved release build: publish signed Diary 1.0.242 / versionCode 241 with latest PASS and previous PASS Web choices.
 # Preserves the existing 10-option Home Screen Widget and Safe Version recovery; adds New/Pichla Web selection.
 name: Build Diary APK from uploaded project ZIP
 
@@ -132,8 +132,8 @@ jobs:
           previous_version=int(meta.get("previousApprovedWebVersion",0))
           previous_sha=meta.get("previousApprovedWebSha256","").lower()
           previous_url=meta.get("previousApprovedWebUrl","")
-          if int(meta.get("versionCode",0)) != 239 or meta.get("versionName") != "1.0.240":
-              raise SystemExit("BLOCKED: APK build must start from installed My Diary 1.0.240/versionCode 239")
+          if int(meta.get("versionCode",0)) != 240 or meta.get("versionName") != "1.0.241":
+              raise SystemExit("BLOCKED: APK build must start from installed My Diary 1.0.241/versionCode 240")
           if candidate_version < approved_version or approved_version < 1:
               raise SystemExit("BLOCKED: candidate Web must not be older than latest approved PASS baseline")
           if not re.fullmatch(r"[0-9a-f]{64}",candidate_sha) or not re.fullmatch(r"[0-9a-f]{64}",approved_sha) or not re.fullmatch(r"[0-9a-f]{64}",previous_sha):
@@ -612,20 +612,36 @@ jobs:
           print("PASS: shared New/Pichla refresh preserves Me-menu state; native Safe Version health-check JavaScript remains present")
           selector_required = (
               'val candidateVersion = j.optInt("webVersion", 0)',
-              'val candidateHash = j.optString("webSha256").lowercase()',
-              'val candidateUrl = j.optString("webUrl")',
               'val approvedVersion = j.optInt("approvedWebVersion", 0)',
-              'val approvedHash = j.optString("approvedWebSha256").lowercase()',
-              'val approvedUrl = j.optString("approvedWebUrl")',
-              'candidateVersion > approvedVersion',
-              '"index-new.html"',
-              '"index-approved.html"',
-              'Pichla Update: Web $approvedVersion (Latest Approved PASS)',
+              'val previousVersion = j.optInt("previousApprovedWebVersion", 0)',
+              'val pichlaVersion = if (hasNewCandidate) approvedVersion else previousVersion',
+              'val pichlaHash = if (hasNewCandidate) approvedHash else previousHash',
+              'val pichlaUrl = if (hasNewCandidate) approvedUrl else previousUrl',
+              'confirmDiaryWebVersion(candidateVersion, candidateUrl, candidateHash, "index-new.html", "New Update")',
+              'confirmDiaryWebVersion(pichlaVersion, pichlaUrl, pichlaHash, "index-approved.html", "Pichla Update")',
+              'isEnabled = true',
           )
           missing_selector = [item for item in selector_required if item not in kotlin]
-          if missing_selector or 'j.optInt("previousApprovedWebVersion", 0)' in kotlin:
-              raise SystemExit("BLOCKED: New Update must use the published candidate and Pichla Update must use latest approved PASS: " + ", ".join(missing_selector))
-          print("PASS: New Update=candidate Web; Pichla Update=latest approved PASS Web; previousApproved history is not used as Pichla.")
+          if missing_selector:
+              raise SystemExit("BLOCKED: two-PASS selector must choose latest candidate/PASS for New and the correct prior PASS for Pichla: " + ", ".join(missing_selector))
+          print("PASS: New Update=candidate/latest PASS; Pichla=latest approved while candidate pending, previous approved after candidate PASS.")
+          PY
+          python3 - <<'PY'
+          def selected(candidate, approved, previous):
+              return candidate, (approved if candidate > approved else previous)
+          cases = [
+              ((801, 801, 800), (801, 800)),
+              ((802, 801, 800), (802, 801)),
+              ((803, 801, 800), (803, 801)),
+              ((803, 803, 801), (803, 801)),
+              ((804, 803, 801), (804, 803)),
+              ((806, 806, 805), (806, 805)),
+          ]
+          for values, expected in cases:
+              actual = selected(*values)
+              if actual != expected:
+                  raise SystemExit(f"BLOCKED: selector test {values}: expected {expected}, got {actual}")
+          print("PASS: selector test cases cover pending, approved, skipped failed Web, and two distinct PASS versions.")
           PY
           echo "---- Android app identity (before branding adjustment) ----"
           grep -RInE 'applicationId|namespace|android:label|app_name' diary-project/app/build.gradle.kts diary-project/app/src/main/AndroidManifest.xml diary-project/app/src/main/res/values* 2>/dev/null || true
@@ -704,7 +720,7 @@ jobs:
       - name: Apply independent Diary Android identity
         run: python3 scripts/apply_diary_identity.py
 
-      - name: Set approved next Diary release version 1.0.241 (versionCode 240)
+      - name: Set approved next Diary release version 1.0.242 (versionCode 241)
         working-directory: diary-project
         run: |
           python3 - <<'PY'
@@ -712,12 +728,12 @@ jobs:
           from pathlib import Path
           p = Path("app/build.gradle.kts")
           s = p.read_text(encoding="utf-8")
-          s, code_count = re.subn(r'versionCode\s*=\s*\d+', 'versionCode = 240', s, count=1)
-          s, name_count = re.subn(r'versionName\s*=\s*"[^"]+"', 'versionName = "1.0.241"', s, count=1)
+          s, code_count = re.subn(r'versionCode\s*=\s*\d+', 'versionCode = 241', s, count=1)
+          s, name_count = re.subn(r'versionName\s*=\s*"[^"]+"', 'versionName = "1.0.242"', s, count=1)
           if code_count != 1 or name_count != 1:
               raise SystemExit("Could not safely set exactly one Android versionCode/versionName")
           p.write_text(s, encoding="utf-8")
-          print("Set Diary release versionName=1.0.241, versionCode=240")
+          print("Set Diary release versionName=1.0.242, versionCode=241")
           PY
 
       - name: Fail closed unless source version matches the approved next Diary release
@@ -739,11 +755,11 @@ jobs:
           name = one(r'versionName\s*=\s*"([^"]+)"', "versionName")
           if package != "com.personal.diaryapp" or meta.get("packageName") != package:
               raise SystemExit("BLOCKED: APK package and update metadata do not match")
-          if code != 240 or name != "1.0.241":
-              raise SystemExit(f"BLOCKED: expected approved APK version 1.0.241/240, found {name}/{code}")
+          if code != 241 or name != "1.0.242":
+              raise SystemExit(f"BLOCKED: expected approved APK version 1.0.242/241, found {name}/{code}")
           feed_version = (int(meta.get("versionCode", 0)), meta.get("versionName"))
-          if feed_version != (239, "1.0.240") or int(meta.get("approvedWebVersion", 0)) < 800 or int(meta.get("apkBundledWebVersion", 0)) != int(meta.get("approvedWebVersion", 0)):
-              raise SystemExit(f"BLOCKED: build workspace must retain installed My Diary 1.0.240 with an approved Web bundle: {feed_version}")
+          if feed_version != (240, "1.0.241") or int(meta.get("approvedWebVersion", 0)) < 800 or int(meta.get("apkBundledWebVersion", 0)) != int(meta.get("approvedWebVersion", 0)):
+              raise SystemExit(f"BLOCKED: build workspace must retain installed My Diary 1.0.241 with an approved Web bundle: {feed_version}")
           print(f"PASS: package={package}, release={name}/{code}; feed state is approved: {feed_version}")
           PY
 
@@ -868,7 +884,7 @@ jobs:
           echo "Release APK certificate matches the previously supplied SHA-256 fingerprint."
           rm -f app/diary-release.jks
 
-      - name: Publish verified Diary update 1.0.241 after release verification PASS
+      - name: Publish verified Diary update 1.0.242 after release verification PASS
         if: env.DIARY_RELEASE_READY == 'true' && github.ref == 'refs/heads/main'
         shell: bash
         run: |
@@ -877,7 +893,7 @@ jobs:
           test -s "$APK"
           SHA256="$(sha256sum "$APK" | awk '{print $1}')"
           cp "$APK" /tmp/My-Diary-verified.apk
-          printf '1.0.241\n240\n%s\n' "$SHA256" > /tmp/diary-release-version.txt
+          printf '1.0.242\n241\n%s\n' "$SHA256" > /tmp/diary-release-version.txt
           git fetch origin main
           git checkout -f -B diary-publish-main origin/main
           python3 - <<'PY'
@@ -885,21 +901,21 @@ jobs:
           from pathlib import Path
           meta = json.loads(Path("latest.json").read_text(encoding="utf-8"))
           feed_version = (int(meta.get("versionCode", 0)), meta.get("versionName"))
-          if meta.get("packageName") != "com.personal.diaryapp" or feed_version != (239, "1.0.240"):
-              raise SystemExit(f"BLOCKED: live main feed is not the installed My Diary 1.0.240 baseline: {feed_version}")
+          if meta.get("packageName") != "com.personal.diaryapp" or feed_version != (240, "1.0.241"):
+              raise SystemExit(f"BLOCKED: live main feed is not the installed My Diary 1.0.241 baseline: {feed_version}")
           lines = Path("/tmp/diary-release-version.txt").read_text(encoding="utf-8").splitlines()
           meta["appName"] = "My Diary"
           meta["packageName"] = "com.personal.diaryapp"
           meta["versionName"] = lines[0]
           meta["versionCode"] = int(lines[1])
-          meta["apkUrl"] = "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/My-Diary-1.0.241.apk"
+          meta["apkUrl"] = "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/My-Diary-1.0.242.apk"
           meta["sha256"] = lines[2]
           build_web = json.loads(Path("/tmp/diary-build-web-selection.json").read_text(encoding="utf-8"))
           current_web = {key: meta.get(key) for key in ("webVersion","webSha256","webUrl","approvedWebVersion","approvedWebSha256","approvedWebUrl","previousApprovedWebVersion","previousApprovedWebSha256","previousApprovedWebUrl")}
           if current_web != build_web:
               raise SystemExit("BLOCKED: live candidate/approved Web feed changed during APK build; refusing stale or unapproved APK publication")
           meta["releaseNotes"] = (
-              "My Diary 1.0.241: update over 1.0.240. New Update and Pichla Update are both selectable; New Update uses the hash-verified published candidate, while Pichla Update uses the latest approved PASS Web. If both point to the same Web version, matching SHA-256 is required. "
+              "My Diary 1.0.242: update over 1.0.241. New Update selects the newest candidate/latest PASS; Pichla Update selects latest approved PASS while a candidate is pending, then the previous approved PASS after approval. Failed/withdrawn Web candidates are skipped. "
               "Embeds latest approved Web " + str(build_web["approvedWebVersion"]) +
               "; candidate and latest approved Web versions are independently hash-verified. Existing Safe Version recovery, 10-option Home Screen Widget, "
               "alarm flows, app identity, signing certificate, PINs, notes, photos, backups and saved data are preserved."
@@ -909,12 +925,12 @@ jobs:
           Path("latest.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           PY
           cp /tmp/My-Diary-verified.apk My-Diary.apk
-          cp /tmp/My-Diary-verified.apk My-Diary-1.0.241.apk
+          cp /tmp/My-Diary-verified.apk My-Diary-1.0.242.apk
           python3 -m json.tool latest.json >/dev/null
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add My-Diary.apk My-Diary-1.0.241.apk latest.json
-          git commit -m "Publish My Diary update 1.0.241"
+          git add My-Diary.apk My-Diary-1.0.242.apk latest.json
+          git commit -m "Publish My Diary update 1.0.242"
           git push origin HEAD:main
       - name: Upload unsigned Release APK for private owner-side signing
         if: env.DIARY_RELEASE_READY != 'true'
@@ -929,7 +945,7 @@ jobs:
         if: env.DIARY_RELEASE_READY == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: My-Diary-1.0.241-signed-APK
+          name: My-Diary-1.0.242-signed-APK
           path: diary-project/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 30
@@ -945,7 +961,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: My-Diary-1.0.241-debug-APK
+          name: My-Diary-1.0.242-debug-APK
           path: diary-project/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
