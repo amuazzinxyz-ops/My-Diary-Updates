@@ -5078,3 +5078,13 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - **Publisher verification: PASS. Source/mirror parity: PASS. Check for Update: PASS (user-confirmed 2026-12-28). Phone Test: PASS (user-confirmed 2026-12-28).**
 - Register safety backup branch created immediately before this documentation update: `backup/pre-web808-register-update-2026-12-28`.
 - My Diary only; MUAZZIN untouched.
+
+
+# My Diary — Web 807 and Web 808 Approval / New-Pichla Rotation — 2026-12-28
+
+- User had already explicitly confirmed **Check for Update: PASS** and **Phone Test: PASS** for Web **807** and Web **808**. The two tested releases were published, but their approval metadata had not been advanced. This caused the selector to show an older Pichla version. Corrected in order without changing application HTML, APK, or MUAZZIN.
+- **Web 807 approval:** PR **#1144**, merged as `1f9c2de1111479b2a47b6f432fdcb433b521af45`. The exact Web 807 HTML is pinned to publisher commit `acab625fabcc6031e114a311f816b26ba844d9d0`, SHA-256 `d3bb7f61f06bd4b06b7a77e7c60b20344431c1ac8c6affb8cda79d901b4e2a66`. Approval/rotation publisher workflow **#1302 / run 52351434640** completed **SUCCESS** and promoted Web 807; prior approved Web 806 was retained in the previous-approved slot.
+- **Web 808 approval:** PR **#1145**, merged as `91d764d125d877a838280b92b7e3bba42f61d5af`. Exact Web 808 HTML is pinned to immutable commit `a2349ceb4907a73c584dba3ded16e3b40ee34803`, SHA-256 `23ad572bf29dfd0860b9e9a4cf3ce8fd54866aed1b41aee18b09310543f315c9`. Source and mirror remain byte-identical at Git blob SHA `284ce651f2e209353465c374e739183bbe3ffb4e). Approval/rotation publisher workflow **#1303 / run 52351621790** completed **SUCCESS**.
+- Live Main `latest.json` read-back confirms: **webVersion 808; approvedWebVersion 808; previousApprovedWebVersion 807**. New Update therefore selects Web **808** and Pichla Update selects Web **807**. The exact approved and previous-approved URLs/checksums are pinned independently.
+- APK remains **My Diary 1.0.242 / versionCode 241**, with APK-bundled Web **806** and unchanged APK SHA-256 `653ee4f8327332928173b52b10709408c1732aab5ea587a96a32c65dd341ab49`. No APK build, APK/native source change, or MUAZZIN change was made.
+- Register safety backup branch immediately before this documentation edit: `backup/pre-web807-808-approval-register-2026-12-28`; its Register blob SHA `2f140e4da02ec67e231354dac26fcf138bb406ff` was verified identical to Main immediately before the edit. My Diary only; MUAZZIN untouched.
