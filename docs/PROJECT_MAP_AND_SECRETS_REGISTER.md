@@ -5065,3 +5065,16 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - **Publisher verification: PASS. Source/mirror equality: PASS. Check for Update: PASS (user-confirmed 2026-12-28). Phone Test: PASS (user-confirmed 2026-12-28).**
 - Register safety backup branch immediately before this Register update: `backup/pre-web807-register-update-clean-2026-12-28`.
 - My Diary only; MUAZZIN untouched.
+
+
+# My Diary — Set Diary Lock Text Left Alignment — Web Update 808 — Check for Update PASS / Phone Test PASS — 2026-12-28
+
+- User requested the existing **🔐 Set Diary Lock** button label be left-aligned to match **🔐 Diary PIN Tala**, without changing the button's position, size, visual styling, text, click handler, or function.
+- Implementation is limited to one scoped CSS rule for `#diaryDiaryMePanel #diaryLockSettingsBtn`: flex layout, left justification, vertical centering, border-box sizing, 44px minimum height, 9px 11px padding, and left text alignment. No JavaScript or other feature code was changed.
+- Web-only publisher workflow **#1300 / run ID 52347161190 / job 161905114005** completed **SUCCESS**. Live Main `latest.json` advertises **Web Update 808** with SHA-256 **23ad572bf29dfd0860b9e9a4cf3ce8fd54866aed1b41aee18b09310543f315c9**.
+- Main `web-source/index.html` and `diary-web/index.html` were fetched after publication and verified byte-identical at Git blob SHA **284ce651f2e209353465c374e739183bbe3ffb4e**. The Web 808 CSS marker `set-diary-lock-left-align-with-diary-pin-tala-web808` appears exactly once in the live source.
+- APK remains **My Diary 1.0.242 / versionCode 241**, bundled Web **806**. Approved Web remains **806** and previous approved Web remains **805**; Web 808 was a pending candidate at the time of this record. No APK build or native Android change was performed.
+- User explicitly confirmed on **2026-12-28**: **Check for Update: PASS** and **Phone Test: PASS** for Web Update **808**. These are user-confirmed device test results.
+- **Publisher verification: PASS. Source/mirror parity: PASS. Check for Update: PASS (user-confirmed 2026-12-28). Phone Test: PASS (user-confirmed 2026-12-28).**
+- Register safety backup branch created immediately before this documentation update: `backup/pre-web808-register-update-2026-12-28`.
+- My Diary only; MUAZZIN untouched.
