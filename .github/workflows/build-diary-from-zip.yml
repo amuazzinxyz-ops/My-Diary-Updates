@@ -132,7 +132,7 @@ jobs:
           previous_version=int(meta.get("previousApprovedWebVersion",0))
           previous_sha=meta.get("previousApprovedWebSha256","").lower()
           previous_url=meta.get("previousApprovedWebUrl","")
-          if int(meta.get("versionCode",0)) != 239 or meta.get("versionName") != "1.0.240":
+          if int(meta.get("versionCode",0)) != 240 or meta.get("versionName") != "1.0.241":
               raise SystemExit("BLOCKED: APK build must start from installed My Diary 1.0.241/versionCode 240")
           if candidate_version < approved_version or approved_version < 1:
               raise SystemExit("BLOCKED: candidate Web must not be older than latest approved PASS baseline")
@@ -643,7 +643,6 @@ jobs:
                   raise SystemExit(f"BLOCKED: selector test {values}: expected {expected}, got {actual}")
           print("PASS: selector test cases cover pending, approved, skipped failed Web, and two distinct PASS versions.")
           PY
-          PY
           echo "---- Android app identity (before branding adjustment) ----"
           grep -RInE 'applicationId|namespace|android:label|app_name' diary-project/app/build.gradle.kts diary-project/app/src/main/AndroidManifest.xml diary-project/app/src/main/res/values* 2>/dev/null || true
 
@@ -721,7 +720,7 @@ jobs:
       - name: Apply independent Diary Android identity
         run: python3 scripts/apply_diary_identity.py
 
-      - name: Set approved next Diary release version 1.0.241 (versionCode 240)
+      - name: Set approved next Diary release version 1.0.242 (versionCode 241)
         working-directory: diary-project
         run: |
           python3 - <<'PY'
@@ -760,7 +759,7 @@ jobs:
               raise SystemExit(f"BLOCKED: expected approved APK version 1.0.242/241, found {name}/{code}")
           feed_version = (int(meta.get("versionCode", 0)), meta.get("versionName"))
           if feed_version != (240, "1.0.241") or int(meta.get("approvedWebVersion", 0)) < 800 or int(meta.get("apkBundledWebVersion", 0)) != int(meta.get("approvedWebVersion", 0)):
-              raise SystemExit(f"BLOCKED: build workspace must retain installed My Diary 1.0.240 with an approved Web bundle: {feed_version}")
+              raise SystemExit(f"BLOCKED: build workspace must retain installed My Diary 1.0.241 with an approved Web bundle: {feed_version}")
           print(f"PASS: package={package}, release={name}/{code}; feed state is approved: {feed_version}")
           PY
 
@@ -902,8 +901,8 @@ jobs:
           from pathlib import Path
           meta = json.loads(Path("latest.json").read_text(encoding="utf-8"))
           feed_version = (int(meta.get("versionCode", 0)), meta.get("versionName"))
-          if meta.get("packageName") != "com.personal.diaryapp" or feed_version != (239, "1.0.240"):
-              raise SystemExit(f"BLOCKED: live main feed is not the installed My Diary 1.0.240 baseline: {feed_version}")
+          if meta.get("packageName") != "com.personal.diaryapp" or feed_version != (240, "1.0.241"):
+              raise SystemExit(f"BLOCKED: live main feed is not the installed My Diary 1.0.241 baseline: {feed_version}")
           lines = Path("/tmp/diary-release-version.txt").read_text(encoding="utf-8").splitlines()
           meta["appName"] = "My Diary"
           meta["packageName"] = "com.personal.diaryapp"
@@ -926,7 +925,7 @@ jobs:
           Path("latest.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           PY
           cp /tmp/My-Diary-verified.apk My-Diary.apk
-          cp /tmp/My-Diary-verified.apk My-Diary-1.0.241.apk
+          cp /tmp/My-Diary-verified.apk My-Diary-1.0.242.apk
           python3 -m json.tool latest.json >/dev/null
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -946,7 +945,7 @@ jobs:
         if: env.DIARY_RELEASE_READY == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: My-Diary-1.0.241-signed-APK
+          name: My-Diary-1.0.242-signed-APK
           path: diary-project/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 30
@@ -962,7 +961,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: My-Diary-1.0.241-debug-APK
+          name: My-Diary-1.0.242-debug-APK
           path: diary-project/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
