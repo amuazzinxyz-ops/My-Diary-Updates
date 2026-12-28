@@ -1,3 +1,14 @@
+# Web 804 — Center Existing Recently Deleted Button Text — 2026-12-28 — PUBLISHED CANDIDATE / PHONE TEST PENDING
+
+- User requested that the existing **✕ Band Karein** label be centered within its existing button.
+- Changed only the existing Web 803 CSS rule for `#diaryMyNotesPanel.diary-trash-fullscreen #diaryMyNotesTrash` by adding `text-align:center!important`. Existing flex centering, button dimensions, position, colors, styling, text, DOM element, click handler, and open/close behavior remain unchanged.
+- No new button, JavaScript, note/trash logic, saved data, storage, PIN, APK/native code, or MUAZZIN project changes.
+- Pre-edit safety backup branch: `backup/pre-web804-center-trash-button-text-2026-12-28`. Feature branch: `fix/web804-center-trash-button-label-2026-12-28`.
+- Web-only publisher will create the next candidate from the merged source. **Check for Update: PENDING. Phone Test: PENDING.** Do not approve until the user confirms both tests.
+- My Diary only; MUAZZIN untouched.
+
+---
+
 # Web 803 — Existing Recently Deleted Button Matches My Kharcha — 2026-12-28 — APPROVED PASS
 
 - Corrected the exact target after identifying the mistake: the existing button is `#diaryMyNotesTrash`; it is created once, appended to the existing Me menu, and its existing click handler changes its text to **✕ Band Karein** while opening the Recently Deleted list. Web 803 changes only the visual CSS of that same existing button so it matches the existing **💰 My Kharcha** / `.diary-me-feature-btn` purple raised style. Same DOM element, parent, click handler, close/open behavior, and position. No extra button, new markup, JavaScript, data/storage, PIN, note logic, APK/native code, or MUAZZIN changes.
