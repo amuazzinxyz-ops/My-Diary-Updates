@@ -1,3 +1,14 @@
+# Web 801 — Sab Notes Label Text 17px — 2026-12-28 — PUBLISHED CANDIDATE / PHONE TEST PENDING
+
+- User requested changing only the **Sab Notes** (“Sab Notes / All Notes”) label text size from **15px to 17px**. Feature commit **6f32dd384e700dd9ed8db70e8b6df83d3580565d** changes only the `font-size` value for `#diaryMyNotesAllNotes` in both `web-source/index.html` and `diary-web/index.html`; no other CSS properties or behavior changed.
+- Main source and mirror were fetched after publication and are byte-identical at Git blob SHA **879b254590d935a1ee899bcb9c29aeb017d4597c** (834,451 characters).
+- Web-only publisher workflow **#1282 / run ID 52254509355: SUCCESS**. Its log confirms **Prepared web-only update 801** and pushed publish commit **2bb36eea9a8162428b29ff1312669f1b309c3090**. Live Main `latest.json` was read back: candidate `webVersion` **801**, Web SHA-256 **078828eb196ae4b1ef0d15dcb080061a6fdbcac12b4792e5b5cde63baf4724bd**. APK remains **1.0.239 / versionCode 238**; no APK build or native code change was made.
+- **Important selector boundary:** current APK 1.0.239 deliberately reads only `approvedWebVersion` for New Update and ignores the unapproved `webVersion` candidate. Therefore it still shows approved Web **800** as New Update and Web **799** as Pichla Update. Do not change `approvedWebVersion` or `previousApprovedWebVersion` until the user has a valid way to test Web 801 and explicitly confirms Check for Update PASS and Phone Test PASS. Web 801 is **published but not approved**; phone test is **PENDING**, not PASS.
+- First publisher run **#1281 / run ID 52254330519** repaired the stale candidate checksum while retaining version 800; the subsequent publisher run **#1282** correctly incremented and published candidate 801. No APK or MUAZZIN project changes.
+- Register safety backup branch created immediately before this documentation edit: `backup/pre-web801-pending-register-2026-12-28`; its Register blob SHA **e19d87e421ed2eda94ffd260ab7bd06084cc68b2** matches the pre-edit Main Register exactly. My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — APK 1.0.239 + New/Pichla Web Selector — 2026-12-28 — APPROVED PASS
 
 - User explicitly confirmed on **2026-12-28**: **APK 1.0.239 over APK 1.0.238: PASS**. In **Check for Update**, APK **1.0.239**, **New Update Web 800**, and **Pichla Update Web 799** all displayed/worked as expected: **PASS**. This is the user's device-test confirmation.
