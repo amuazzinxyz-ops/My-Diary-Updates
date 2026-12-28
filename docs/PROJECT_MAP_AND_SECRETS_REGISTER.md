@@ -1,4 +1,16 @@
-# APK 1.0.240 — New Update Web 801 / Pichla Update Web 800 — 2026-12-28 — PUBLISHED / PHONE TEST PENDING
+# My Diary — APK 1.0.240 + Web 801 / Pichla Web 800 — USER-CONFIRMED PASS — 2026-12-28
+
+- User explicitly confirmed on **2026-12-28**: installing **APK 1.0.240 over APK 1.0.239: PASS**. On **Check for Update**, the app displayed **APK 1.0.240**, **New Update Web 801**, and **Pichla Update Web 800**: **PASS**. User also confirmed **Phone Test: PASS**. These are user-confirmed device results.
+- The New/Pichla selector behavior is now confirmed on the user's phone: **New Update** selects published Web **801**; **Pichla Update** selects the latest previously approved Web **800**. Web 801 is now approved only after this explicit confirmation.
+- Live Main `latest.json` was updated: `approvedWebVersion` = **801**, pinned to immutable commit **2bb36eea9a8162428b29ff1312669f1b309c3090**, with SHA-256 **078828eb196ae4b1ef0d15dcb080061a6fdbcac12b4792e5b5cde63baf4724bd**. `previousApprovedWebVersion` = **800**, retaining its immutable URL and SHA-256 **09ed1195865980ce93726061999712f434c9629145af95ce6b5180d0156cc656**.
+- APK remains **My Diary 1.0.240 / versionCode 239**, SHA-256 **32bac48f182116cf736080e4a48d058c91ee4bf3a68eecf555fc5e8a9903d945**. Its embedded Web remains **800**; `apkBundledWebVersion` and `apkBundledWebSha256` were intentionally left unchanged. No new APK build or source change was needed for this approval.
+- Web 801's immutable-commit file, current Main `web-source/index.html`, and `diary-web/index.html` were verified to have the same Git blob SHA **879b254590d935a1ee899bcb9c29aeb017d4597c**. Candidate Web checksum remains **078828eb196ae4b1ef0d15dcb080061a6fdbcac12b4792e5b5cde63baf4724bd**.
+- **APK 1.0.240 over 1.0.239: PASS (user-confirmed). Check for Update APK 1.0.240 + New Web 801 + Pichla Web 800: PASS (user-confirmed). Phone Test: PASS (user-confirmed). Web 801: APPROVED PASS. Previous approved baseline: Web 800.**
+- Register-update safety backup branch: `backup/pre-web801-phone-pass-register-update-2026-12-28`. My Diary only; MUAZZIN untouched.
+
+---
+
+# APK 1.0.240 — New Update Web 801 / Pichla Update Web 800 — 2026-12-28 — PUBLISHED; PHONE PASS RECORDED IN APPROVAL ENTRY ABOVE
 
 - User authorized correcting the New Update / Pichla Update selector and building the next APK. Root cause in APK 1.0.239: its selector incorrectly read `approvedWebVersion` for New Update and `previousApprovedWebVersion` for Pichla Update, so it displayed Web 800 / Web 799 while published candidate Web 801 was ignored.
 - Corrected only the native selector generator `scripts/add_online_diary_updates.py` and the APK build workflow. **New Update** now reads candidate `webVersion/webUrl/webSha256` (Web **801**, trusted main URL, SHA-256 verified); it is labelled as a new candidate with phone test pending. **Pichla Update** now reads latest approved `approvedWebVersion/approvedWebUrl/approvedWebSha256` (Web **800**, immutable commit URL, SHA-256 verified). Historical `previousApprovedWebVersion` 799 is not used as Pichla. If no newer candidate exists, New Update is disabled.
