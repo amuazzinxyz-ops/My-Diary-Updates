@@ -5088,3 +5088,46 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - Live Main `latest.json` read-back confirms: **webVersion 808; approvedWebVersion 808; previousApprovedWebVersion 807**. New Update therefore selects Web **808** and Pichla Update selects Web **807**. The exact approved and previous-approved URLs/checksums are pinned independently.
 - APK remains **My Diary 1.0.242 / versionCode 241**, with APK-bundled Web **806** and unchanged APK SHA-256 `653ee4f8327332928173b52b10709408c1732aab5ea587a96a32c65dd341ab49`. No APK build, APK/native source change, or MUAZZIN change was made.
 - Register safety backup branch immediately before this documentation edit: `backup/pre-web807-808-approval-register-2026-12-28`; its Register blob SHA `2f140e4da02ec67e231354dac26fcf138bb406ff` was verified identical to Main immediately before the edit. My Diary only; MUAZZIN untouched.
+
+
+# My Diary — Permanent Web Work Order — Follow Every Step — 2026-12-28
+
+This is the mandatory sequence for every future My Diary Web task. Do not skip, reorder, combine, or assume any step. Re-read live Main files at the start of each task; this section is the operating procedure, not a substitute for live verification.
+
+## A. Before changing anything
+1. Read this Master Register and live Main `latest.json`.
+2. Record the live candidate Web version, approved Web version, previous-approved Web version, and their exact SHA-256 values/immutable URLs. Confirm which versions are currently New Update and Pichla Update.
+3. Confirm the latest approved PASS baseline from live metadata and Register history. Never use chat memory or an unapproved candidate as the baseline.
+4. Create a pre-edit safety backup branch from the exact Main commit being used. Verify the backup Register/source blob matches Main before editing.
+5. Inspect the exact requested target in live source. Make only the requested minimum change; preserve all unrelated features, buttons, data, PINs, notes, photos, and behavior. Do not touch MUAZZIN. Do not build an APK for a Web-only task unless the user explicitly asks.
+
+## B. After the Web change, before user testing
+6. Review the diff and confirm only the intended files/lines changed.
+7. Verify `web-source/index.html` and `diary-web/index.html` are byte-identical; record their Git blob SHA.
+8. Run the Web publisher workflow and wait for SUCCESS. Re-fetch live Main `latest.json`, both source/mirror files, and the published Web bytes. Verify candidate version, SHA-256, immutable URL, source/mirror equality, and actual New Update availability. Do not call it PASS if any check fails or is unverified.
+9. Stop at the candidate stage and ask the user to test. Do not approve the candidate or rotate Pichla yet.
+
+## C. Only after the user's two explicit confirmations
+10. Wait for BOTH user confirmations for that exact Web version: **Check for Update PASS** AND **Phone Test PASS**. Never infer either result and never mark Phone Test PASS yourself.
+11. Approve Web versions strictly in ascending order, one version at a time. If multiple Web candidates have already received both user PASS confirmations, process the oldest unapproved eligible version first, then the next version. Never approve a newer version before an earlier eligible version.
+12. For each version separately: pin its exact tested HTML to its immutable commit URL and matching SHA-256; run the normal approval/rotation publisher workflow to SUCCESS; then re-fetch live `latest.json`.
+13. Verify after EACH approval that `approvedWebVersion` equals the version just approved, `previousApprovedWebVersion` equals the immediately preceding approved PASS version, and both approved/previous URLs and SHA-256 values match those exact immutable releases. Do not proceed to the next approval until this check passes.
+14. This ordering prevents the Web 807/808 mistake: approving 807 first must rotate the previous slot to 807's predecessor; approving 808 next must then set New/approved 808 and Pichla 807. Never jump directly to 808 while 807 remains an unapproved eligible PASS.
+
+## D. Register and final verification
+15. After approvals and rotation are verified, update this Master Register with the tested version(s), user-confirmed results, approval workflow results, immutable URLs, SHA-256 values, and the resulting New/Pichla versions. Create and verify a separate Register backup immediately before the Register edit.
+16. Re-fetch the live Main Register and `latest.json`. Confirm the new Register entry is present and New Update, Pichla Update, approved version, previous-approved version, immutable URLs, and SHA-256 values all agree.
+17. Report only verified results. If any workflow, source, hash, backup, approval, rotation, or read-back cannot be verified, stop and state exactly what remains unverified; never guess or claim PASS.
+
+## Permanent selector rule
+- **New Update** is the newest published candidate.
+- **Pichla Update** is the latest approved PASS while a newer candidate is pending; once the candidate is approved, it becomes the immediately previous approved PASS.
+- Failed, withdrawn, or superseded candidates are never promoted into approved/previous-approved history.
+- Keep APK-bundled Web version separate from the Web New/Pichla selector versions; a Web-only update does not imply an APK rebuild.
+
+## Current verified selector state when this procedure was added
+- Live Main `latest.json`: candidate/Web **808**, approved Web **808**, previous-approved Web **807**.
+- Therefore **New Update = 808** and **Pichla Update = 807**.
+- This is a dated snapshot only. At the start of every later task, fetch live metadata again and use the then-current values.
+- Register safety backup for this procedure: `backup/pre-web-work-order-register-2026-12-28`.
+- My Diary only; MUAZZIN untouched.
