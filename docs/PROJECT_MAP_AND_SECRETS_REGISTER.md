@@ -1,4 +1,16 @@
-# Web 804 — Center Existing Recently Deleted Button Text — 2026-12-28 — PUBLISHED CANDIDATE / PHONE TEST PENDING
+# Web 805 — Fix Final CSS Cascade for Centered Recently Deleted Button Text — 2026-12-28 — PUBLISHED CANDIDATE / PHONE TEST PENDING
+
+- User reported that Web 804 updated but the **✕ Band Karein** text was still not centered. Live-source inspection found the exact cause: a later Web 803 CSS block, appearing after the Web 804 rule, still applied `justify-content:flex-start!important` and `text-align:left!important`, overriding the earlier centering.
+- Corrected only those two values in that final, later existing CSS rule to `justify-content:center!important` and `text-align:center!important`. This preserves the same existing button, position, dimensions, styling, label, DOM, click handler, and behavior. No JavaScript, note/trash logic, data/storage, PIN, APK/native code, or MUAZZIN project changes.
+- Feature PR **#1120** merged as **aad7c93b38e792593b3ebcae160e5faa8637bfac**. Web-only publisher workflow **#1290 / run ID 52274933423** completed **SUCCESS**.
+- Live Main `latest.json` advertises **Web 805**, SHA-256 **1fef9807ce57fe1696a93c00864c6eab76f4d223f2de558cd883926373954f9a**. `web-source/index.html` and `diary-web/index.html` were fetched after publication and verified byte-identical at Git blob SHA **22c4673a185739552ae7f279302c3c8f41ad3d45**.
+- Approved Web remains **803**; Web 805 is a testing candidate only. APK remains **My Diary 1.0.240 / versionCode 239**, bundled Web remains **800**; no APK build or native changes.
+- **Source/mirror parity: PASS. Publisher workflow: PASS. Candidate metadata: PASS. Check for Update: PENDING. Phone Test: PENDING.** Do not approve Web 805 until the user confirms both tests.
+- Register safety backup branch: `backup/pre-web805-register-update-2026-12-28`. My Diary only; MUAZZIN untouched.
+
+---
+
+# Web 804 — Center Existing Recently Deleted Button Text — 2026-12-28 — SUPERSEDED / CASCADE OVERRIDE FOUND
 
 - User requested that the existing **✕ Band Karein** label be centered within its existing button.
 - Changed only the existing Web 803 CSS rule for `#diaryMyNotesPanel.diary-trash-fullscreen #diaryMyNotesTrash` by adding `text-align:center!important`. Existing flex centering, button dimensions, position, colors, styling, text, DOM element, click handler, and open/close behavior remain unchanged.
@@ -7,7 +19,7 @@
 - Feature PR **#1118** merged as **3b1f6d3f97579ee8dff663ff7cfd4fb28c1a4075**. Web-only publisher workflow **#1289 / run ID 52273361195** completed **SUCCESS**.
 - Live Main `latest.json` advertises Web Update **804**, SHA-256 **c8c2dbecf0614859f543288f826985a79670de1f4d4162355ed2a499078f0676**. `web-source/index.html` and `diary-web/index.html` were verified byte-identical at Git blob SHA **283ae581cfc532dd0f8f08129968ce59631c5018**.
 - Approved Web remains **803**; Web 804 is a testing candidate only. APK remains **My Diary 1.0.240 / versionCode 239**, bundled Web remains **800**; no APK build or native changes.
-- **Source/mirror parity: PASS. Publisher workflow: PASS. Candidate metadata: PASS. Check for Update: PENDING. Phone Test: PENDING.** Do not approve Web 804 until the user confirms both tests.
+- Web 804 did not visibly achieve the requested centering because the later Web 803 rule overrode it. It is superseded by Web 805 and must not be treated as a successful visual result.
 - My Diary only; MUAZZIN untouched.
 
 ---
