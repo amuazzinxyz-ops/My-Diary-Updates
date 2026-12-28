@@ -16,7 +16,7 @@
   "approvedWebSha256": "1fef9807ce57fe1696a93c00864c6eab76f4d223f2de558cd883926373954f9a",
   "apkBundledWebVersion": 800,
   "apkBundledWebSha256": "09ed1195865980ce93726061999712f434c9629145af95ce6b5180d0156cc656",
-  "previousApprovedWebVersion": 801,
-  "previousApprovedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/2bb36eea9a8162428b29ff1312669f1b309c3090/web-source/index.html",
-  "previousApprovedWebSha256": "078828eb196ae4b1ef0d15dcb080061a6fdbcac12b4792e5b5cde63baf4724bd"
+  "previousApprovedWebVersion": 803,
+  "previousApprovedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
+  "previousApprovedWebSha256": "c18acbae29c23dde257192055f79a6d2bad5db43f79111a7cd3ea27b8f58b0b7"
 }
