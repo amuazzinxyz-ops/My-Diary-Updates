@@ -134,8 +134,8 @@ jobs:
           previous_url=meta.get("previousApprovedWebUrl","")
           if int(meta.get("versionCode",0)) != 238 or meta.get("versionName") != "1.0.239":
               raise SystemExit("BLOCKED: APK build must start from installed My Diary 1.0.239/versionCode 238")
-          if candidate_version < approved_version or approved_version < 1:
-              raise SystemExit("BLOCKED: candidate Web version is older than or missing the latest approved PASS baseline")
+          if candidate_version <= approved_version or approved_version < 1:
+              raise SystemExit("BLOCKED: APK selector release requires a newer Web candidate than the latest approved PASS baseline")
           if not re.fullmatch(r"[0-9a-f]{64}",candidate_sha) or not re.fullmatch(r"[0-9a-f]{64}",approved_sha) or not re.fullmatch(r"[0-9a-f]{64}",previous_sha):
               raise SystemExit("BLOCKED: candidate/latest/previous approved Web SHA-256 metadata is invalid")
           if previous_version < 1 or previous_version >= approved_version:
@@ -892,7 +892,7 @@ jobs:
           meta["releaseNotes"] = (
               "My Diary 1.0.240: update over 1.0.239. New Update selects the hash-verified latest published Web candidate for testing; Pichla Update selects the latest approved PASS Web, each with confirmation. "
               "Embeds latest approved Web " + str(build_web["approvedWebVersion"]) +
-              "; both approved Web versions are independently hash-verified. Existing Safe Version recovery, 10-option Home Screen Widget, "
+              "; candidate and latest approved Web versions are independently hash-verified. Existing Safe Version recovery, 10-option Home Screen Widget, "
               "alarm flows, app identity, signing certificate, PINs, notes, photos, backups and saved data are preserved."
           )
           meta["apkBundledWebVersion"] = int(build_web["approvedWebVersion"])
