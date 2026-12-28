@@ -132,7 +132,7 @@ jobs:
           previous_version=int(meta.get("previousApprovedWebVersion",0))
           previous_sha=meta.get("previousApprovedWebSha256","").lower()
           previous_url=meta.get("previousApprovedWebUrl","")
-          if int(meta.get("versionCode",0)) != 238 or meta.get("versionName") != "1.0.240":
+          if int(meta.get("versionCode",0)) != 239 or meta.get("versionName") != "1.0.240":
               raise SystemExit("BLOCKED: APK build must start from installed My Diary 1.0.240/versionCode 239")
           if candidate_version < approved_version or approved_version < 1:
               raise SystemExit("BLOCKED: candidate Web must not be older than latest approved PASS baseline")
