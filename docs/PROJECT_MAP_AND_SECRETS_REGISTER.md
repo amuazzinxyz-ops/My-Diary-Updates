@@ -6,6 +6,7 @@
 - Live Main `latest.json` advertises **Web 805**, SHA-256 **1fef9807ce57fe1696a93c00864c6eab76f4d223f2de558cd883926373954f9a**. `web-source/index.html` and `diary-web/index.html` were fetched after publication and verified byte-identical at Git blob SHA **22c4673a185739552ae7f279302c3c8f41ad3d45**.
 - User confirmed on **2026-12-28**: **Check for Update: PASS** and **Phone Test: PASS** for Web 805. Web 805 is now approved PASS; Web 803 becomes previous approved PASS after publisher rotation. APK remains **My Diary 1.0.240 / versionCode 239**, bundled Web remains **800**; no APK build or native changes.
 - **Source/mirror parity: PASS. Publisher workflow: PASS. Candidate metadata: PASS. Check for Update: PASS (user-confirmed 2026-12-28). Phone Test: PASS (user-confirmed 2026-12-28). Approval: PASS.**
+- Approval-feed audit: workflow run **#1291 / 52275694404** failed during the metadata-only approval push. The live `latest.json` was independently re-fetched and verified with **approvedWebVersion=805**, **previousApprovedWebVersion=803**, and matching current/previous SHA-256 values; source and mirror remain byte-identical. The feed values were corrected and verified on Main; no web bundle or APK rebuild was needed.
 - Register safety backup branch: `backup/pre-web805-register-update-2026-12-28`. My Diary only; MUAZZIN untouched.
 
 ---
