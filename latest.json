@@ -9,7 +9,7 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 802,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "456ff4fd0cc3b0c31274e9b075b133779112384edd47558b0c6dd5883a1cf568",
+  "webSha256": "c18acbae29c23dde257192055f79a6d2bad5db43f79111a7cd3ea27b8f58b0b7",
   "webReleaseNotes": "Web 802: Recently Deleted close button now matches the existing My Kharcha button design. Appearance only; button action and Diary data are unchanged.",
   "approvedWebVersion": 801,
   "approvedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/2bb36eea9a8162428b29ff1312669f1b309c3090/web-source/index.html",
