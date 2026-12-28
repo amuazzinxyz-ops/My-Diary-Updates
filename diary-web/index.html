@@ -7143,13 +7143,17 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
 </style>
 
 <style id="web499-sab-notes-close-button">
-/* A separate top close control keeps the Web 497 All Notes trigger and opening flow untouched. */
+/* Web 806: match only the existing Sab Notes close button to the approved Web 805 Recently Deleted close-button finish. Keep its DOM, position and click handler unchanged. */
 #diaryMyNotesPanel.diary-all-notes-fullscreen #diaryMyNotesAllNotesClose{
- display:flex!important;flex:0 0 42px!important;align-items:center!important;justify-content:center!important;
- width:100%!important;min-width:0!important;min-height:42px!important;height:42px!important;max-height:42px!important;
- margin:0!important;padding:0 12px!important;border:2px solid #b99a4b!important;border-radius:12px!important;
- background:linear-gradient(145deg,#fff8df,#f1dfaa)!important;color:#49350b!important;
- font-size:14px!important;font-weight:1000!important;box-shadow:0 3px 0 #b99a4b,0 6px 12px #5d4a1d20!important;
+ display:flex!important;flex:0 0 44px!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;min-width:0!important;min-height:44px!important;height:44px!important;max-height:44px!important;
+ margin:0!important;padding:9px 11px!important;border:2px solid #7540b8!important;border-radius:11px!important;
+ background:linear-gradient(145deg,#fff,#eadcff)!important;color:#35145f!important;
+ font-size:16px!important;font-weight:1000!important;text-align:center!important;white-space:normal!important;
+ box-shadow:inset 0 1px 0 #fff,0 3px 0 #4e247f,0 5px 8px #39204b22!important;
+}
+#diaryMyNotesPanel.diary-all-notes-fullscreen #diaryMyNotesAllNotesClose:active{
+ transform:translateY(2px)!important;box-shadow:inset 0 1px 0 #fff,0 1px 0 #4e247f!important;
 }
 </style>
 <style id="diary-me-menu-below-full-heading-border-web674">
