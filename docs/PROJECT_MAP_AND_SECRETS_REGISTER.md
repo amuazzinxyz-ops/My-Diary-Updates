@@ -1,3 +1,19 @@
+# My Diary — Set Diary Lock Text Left Alignment — Web Update 808 — Check for Update PASS / Phone Test PASS — 2026-12-28
+
+- User requested the existing **🔐 Set Diary Lock** button label be aligned to the left, matching the text alignment used for **🔐 Diary PIN Tala**. The change is limited to the existing button's text alignment and internal padding; its location, dimensions, visual styling, text, click handler, and functionality are preserved.
+- Implementation is one scoped CSS rule for `#diaryDiaryMePanel #diaryLockSettingsBtn`, using flex alignment, left justification, border-box sizing, 44px minimum height, 9px 11px padding, and left text alignment. No JavaScript or other feature code was changed.
+- Pre-change code safety backup branch: `backup/pre-set-diary-lock-left-align-web808-2026-12-28`. Feature changes were merged and duplicate CSS was cleaned up; the final live source contains exactly one Web 808 marker/rule: `set-diary-lock-left-align-with-diary-pin-tala-web808`.
+- Web-only publisher workflow **#1300 / run ID 52347161190 / job 161905114005** completed **SUCCESS**. Live Main `latest.json` advertises Web Update **808**, with web SHA-256 `23ad572bf29dfd0860b9e9a4cf3ce8fd54866aed1b41aee18b09310543f315c9`.
+- Main `web-source/index.html` and `diary-web/index.html` were fetched after publication and verified byte-identical at Git blob SHA `284ce651f2e209353465c374e739183bbe3ffb4e` (837,004 characters). Both contain exactly one instance of the Web 808 CSS marker.
+- APK remains **My Diary 1.0.242 / versionCode 241**, package `com.personal.diaryapp`, SHA-256 `653ee4f8327332928173b52b10709408c1732aab5ea587a96a32c65dd341ab49`. No APK build, signing, native Android, or APK-bundled Web change was performed.
+- Live Main `latest.json` retains `approvedWebVersion=806`, `previousApprovedWebVersion=805`, and `apkBundledWebVersion=806`. Web 808 is a published candidate; it is not marked approved by this Register entry.
+- User explicitly confirmed on **2026-12-28**: **Check for Update: PASS** and **Phone Test: PASS** for Web Update **808**. These are user-confirmed device test results.
+- **Publisher verification: PASS. Source/mirror equality: PASS. Check for Update: PASS (user-confirmed 2026-12-28). Phone Test: PASS (user-confirmed 2026-12-28).**
+- Register safety backup branch `backup/pre-web808-register-update-2026-12-28` was created immediately before this edit; its Register blob SHA `0cd995bac54142d015fa77188f8d614c66649d9e` was verified identical to Main immediately before this Register update.
+- My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — APK 1.0.242 / Web 806 — TWO LATEST PASS WEB CHOICES — BUILD AND PUBLICATION PASS; PHONE TEST PENDING — 2026-12-28
 
 - User's required permanent selector rule is implemented: **New Update** selects the newest published candidate (which is the latest PASS Web once approved); **Pichla Update** selects the latest approved PASS while a newer candidate is pending, then automatically rotates to `previousApprovedWebVersion` once candidate and approved versions match. Both buttons stay enabled. Each selection retains its own immutable URL/checksum validation and separate cache file.
