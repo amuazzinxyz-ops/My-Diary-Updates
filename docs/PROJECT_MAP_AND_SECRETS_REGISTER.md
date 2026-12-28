@@ -5034,3 +5034,18 @@ The user has repeatedly requested strict separation: **MUAZZIN path separate; My
 - Register safety backup branch immediately before this documentation edit: `backup/pre-web792-register-update-2026-12-26`.
 - Register history note: before this entry, the latest dated Web Update entry found in this live Register was Web 764, while live `latest.json` already advertised Web 791. This Web 792 entry records only the presently verified change; it does not reconstruct or reclassify missing intermediate records.
 - My Diary only; MUAZZIN untouched.
+
+
+
+# My Diary — Diary PIN Tala Text Left Alignment — Web Update 807 — Check for Update PASS / Phone Test PASS — 2026-12-28
+
+- User requested only to align the text inside **🔐 Diary PIN Tala** to the same left starting edge as **📒 My Memories**. The adjustment changes text alignment/padding only; button size, position, font size, color, border, click behavior, and functionality remain unchanged.
+- Implementation was limited to the scoped CSS rule `#diaryDiaryMePanel #diaryDiaryMasterPinBtn` in `web-source/index.html`: flex layout, left justification, vertical centering, border-box sizing, 44px minimum height, 9px 11px padding, and left text alignment. No JavaScript or other feature code was changed.
+- Pre-edit safety backup branch: `backup/pre-diary-pin-text-left-align-web807-2026-12-28`. Feature PR **#1135** merged to Main as commit `ff0a9608a6beaa669651bb64986959913678e3bc`.
+- Web-only publisher workflow **run 52345150080 / job 161898229938** completed **SUCCESS** and published Web Update **807**. Live Main `latest.json` advertises Web 807 with SHA-256 `d3bb7f61f06bd4b06b7a77e7c60b20344431c1ac8c6affb8cda79d901b4e2a66`.
+- Main `web-source/index.html` and `diary-web/index.html` were fetched and verified byte-identical at Git blob SHA `1e17c0f3c44ca402b708b01657cea6935c63d310`; both contain the scoped Web 807 CSS marker `web807-diary-pin-tala-align-with-my-memories`.
+- APK remains **My Diary 1.0.242 / versionCode 241**, package `com.personal.diaryapp`, SHA-256 `653ee4f8327332928173b52b10709408c1732aab5ea587a96a32c65dd341ab49`. No APK build, signing, native Android, or APK-bundled Web change was performed.
+- User explicitly confirmed on **2026-12-28**: **Check for Update: PASS** and **Phone Test: PASS** for Web Update **807**. These are user-confirmed device test results.
+- **Publisher verification: PASS. Source/mirror equality: PASS. Check for Update: PASS (user-confirmed 2026-12-28). Phone Test: PASS (user-confirmed 2026-12-28).**
+- Register safety backup branch immediately before this Register update: `backup/pre-web807-register-update-clean-2026-12-28`.
+- My Diary only; MUAZZIN untouched.
