@@ -213,7 +213,8 @@ web_method = r"""
                     .create()
                 dialog.setOnShowListener {
                     dialog.getButton(AlertDialog.BUTTON_POSITIVE).apply {
-                        isEnabled = hasNewCandidate
+                        // Keep both choices available; same-version selection is safe because candidate and approved SHA-256 values must match.
+                        isEnabled = true
                         setOnClickListener {
                             dialog.dismiss()
                             confirmDiaryWebVersion(candidateVersion, candidateUrl, candidateHash, "index-new.html", "New Update")
