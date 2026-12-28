@@ -1,11 +1,12 @@
-# Web 803 — Existing Recently Deleted Button Matches My Kharcha — 2026-12-28 — PUBLISHED CANDIDATE / PHONE TEST PENDING
+# Web 803 — Existing Recently Deleted Button Matches My Kharcha — 2026-12-28 — APPROVED PASS
 
 - Corrected the exact target after identifying the mistake: the existing button is `#diaryMyNotesTrash`; it is created once, appended to the existing Me menu, and its existing click handler changes its text to **✕ Band Karein** while opening the Recently Deleted list. Web 803 changes only the visual CSS of that same existing button so it matches the existing **💰 My Kharcha** / `.diary-me-feature-btn` purple raised style. Same DOM element, parent, click handler, close/open behavior, and position. No extra button, new markup, JavaScript, data/storage, PIN, note logic, APK/native code, or MUAZZIN changes.
 - Removed the incorrect Web 802 CSS targeting `#diaryMyNotesClose`. The existing Recently Deleted button remains the only button; Web 802 is separately marked withdrawn below and must not be tested or reused.
 - Feature correction PR **#1114** merged as **93c6324b48ff5eda36b60fe5cfea879f46b0a490**. Web-only publisher run **#1286** / run ID **52270313069** completed **successfully**. Main `web-source/index.html` and `diary-web/index.html` are byte-identical at Git blob SHA **5db3614b0874851a78312f08a9fc2297ef579e39**.
 - Candidate checksum from the publisher: **c18acbae29c23dde257192055f79a6d2bad5db43f79111a7cd3ea27b8f58b0b7**. Candidate metadata is Web **803**; approved Web remains **801** and previous approved Web remains **800**.
 - APK remains **My Diary 1.0.240 / versionCode 239**, bundled Web remains **800**. No APK build is needed for this CSS-only web correction.
-- **Source/mirror parity: PASS. Web-only publish workflow: PASS. Candidate metadata: PASS. Check for Update: PENDING. Phone Test: PENDING.** Do not promote Web 803 to approved until user confirms the update and tests this exact button on the phone.
+- User explicitly confirmed on **2026-12-28**: **Check for Update: PASS** and **Phone Test: PASS** for Web Update **803**. These are user-confirmed device test results.
+- **Source/mirror parity: PASS. Web-only publish workflow: PASS. Candidate metadata: PASS. Check for Update: PASS (user-confirmed 2026-12-28). Phone Test: PASS (user-confirmed 2026-12-28). Web 803 is APPROVED PASS and is now the latest approved baseline.**
 - Safety backup branch: `backup/pre-web803-correct-button-register-2026-12-28`. Prior feature backup branch: `backup/pre-web803-correct-trash-button-target-2026-12-28`. My Diary only; MUAZZIN untouched.
 
 ---

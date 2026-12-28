@@ -11,12 +11,12 @@
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "c18acbae29c23dde257192055f79a6d2bad5db43f79111a7cd3ea27b8f58b0b7",
   "webReleaseNotes": "Web 803: Corrected the existing 🗑️ Delete Ki Huwi Note / ✕ Band Karein button itself to match the 💰 My Kharcha button appearance. Same button, same position and same action; appearance only.",
-  "approvedWebVersion": 801,
-  "approvedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/2bb36eea9a8162428b29ff1312669f1b309c3090/web-source/index.html",
-  "approvedWebSha256": "078828eb196ae4b1ef0d15dcb080061a6fdbcac12b4792e5b5cde63baf4724bd",
+  "approvedWebVersion": 803,
+  "approvedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
+  "approvedWebSha256": "c18acbae29c23dde257192055f79a6d2bad5db43f79111a7cd3ea27b8f58b0b7",
   "apkBundledWebVersion": 800,
   "apkBundledWebSha256": "09ed1195865980ce93726061999712f434c9629145af95ce6b5180d0156cc656",
-  "previousApprovedWebVersion": 800,
-  "previousApprovedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/d61f4ceb55214f69cb299f72b0daf2dea7cd4bbd/web-source/index.html",
-  "previousApprovedWebSha256": "09ed1195865980ce93726061999712f434c9629145af95ce6b5180d0156cc656"
+  "previousApprovedWebVersion": 801,
+  "previousApprovedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/2bb36eea9a8162428b29ff1312669f1b309c3090/web-source/index.html",
+  "previousApprovedWebSha256": "078828eb196ae4b1ef0d15dcb080061a6fdbcac12b4792e5b5cde63baf4724bd"
 }
