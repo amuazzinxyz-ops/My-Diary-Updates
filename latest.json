@@ -10,7 +10,7 @@
   "webVersion": 813,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "6ef757dc2ca50e2668cb0ea21d5b4ae490e8653d8bb75596bc120ed9d1e4971b",
-  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved.",
+  "webReleaseNotes": "Web 813 approved PASS: Me-feature PIN recovery prompt text updated. Existing saved data and app identity are preserved.",
   "approvedWebVersion": 813,
   "approvedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/147f6f7daa767182f1aee335471371e0f8d21d/web-source/index.html",
   "approvedWebSha256": "6ef757dc2ca50e2668cb0ea21d5b4ae490e8653d8bb75596bc120ed9d1e4971b",
