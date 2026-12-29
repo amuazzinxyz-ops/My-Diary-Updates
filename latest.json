@@ -10,7 +10,7 @@
   "webVersion": 811,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "7f6d4fdfbf0116b93a8cfa9fd275bf3522ab3fcc9b8fe103752106869853a0d6",
-  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved.",
+  "webReleaseNotes": "My Diary Web 811: Removed the duplicate 13px PIN prompt label in Personal Calendar, My Kharcha, My Udhaar Hisaab, My Documents and My Memories. Existing 16px prompt, PIN entry and unlock behavior preserved.",
   "approvedWebVersion": 811,
   "approvedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/3dc3587a9cddf7762f0b28257f7460d0dfeb1700/web-source/index.html",
   "approvedWebSha256": "7f6d4fdfbf0116b93a8cfa9fd275bf3522ab3fcc9b8fe103752106869853a0d6",
