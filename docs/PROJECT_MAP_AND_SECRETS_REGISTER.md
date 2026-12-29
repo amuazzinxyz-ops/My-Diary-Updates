@@ -5131,3 +5131,17 @@ This is the mandatory sequence for every future My Diary Web task. Do not skip, 
 - This is a dated snapshot only. At the start of every later task, fetch live metadata again and use the then-current values.
 - Register safety backup for this procedure: `backup/pre-web-work-order-register-2026-12-28`.
 - My Diary only; MUAZZIN untouched.
+
+
+# My Diary — Individual Smart Reminder / Personal Calendar Alarm ON-OFF — Web Update 809 — Check for Update PASS / Phone Test PASS — 2026-12-29
+
+- User requested an independent ON/OFF checkbox for each existing **Smart Reminder** alarm and each alarm-enabled **Personal Calendar** entry. Tapping the checkbox changes only that record's alarm state; its saved time, repeat, ringtone, and other settings remain stored. ON reschedules that record; OFF cancels only that record's scheduled alarm. A short **“Alarm ON” / “Alarm OFF”** status is shown for 3 seconds. No APK/native changes were made.
+- Implementation adds the per-record control in the existing My Diary feature list, the alarm toggle handler, and scoped CSS. The helper persists `alarmEnabled` with the existing record and uses the existing scheduling/cancel paths. No unrelated features, PINs, notes, photos, backups, or MUAZZIN files were intentionally changed.
+- Pre-edit source safety backup branch: `backup/pre-alarm-individual-on-off-web809-2026-12-29`. Feature PR **#1148** merged as commit `da04ad93a27814c294b0d687cb032ad542060d40`; the Web 809 publisher workflow **#1304 / run 52479009418** completed **SUCCESS** and published candidate Web **809** with SHA-256 `589707a2ae86c0ed7822e8db02d450857ed2b380de9c3f24798632a4aa8c4521`. Main source and mirror were verified byte-identical at Git blob SHA `e09f2509bbfb148d57f614a7ce2997a7521ad864`.
+- User explicitly confirmed on **2026-12-29**: **Check for Update: PASS** and **Phone Test: PASS** for Web **809**.
+- Web 809 approval PR **#1149** merged as `132abe89deab8cf16417df4dc5f479421aa3b50e`. The exact tested HTML is pinned to immutable commit `77297fbc3ff2023493b2171d2747ef0c57d85812`, URL `https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/77297fbc3ff2023493b2171d2747ef0c57d85812/web-source/index.html`, SHA-256 `589707a2ae86c0ed7822e8db02d450857ed2b380de9c3f24798632a4aa8c4521`.
+- Live Main `latest.json` read-back confirms **webVersion 809; approvedWebVersion 809; previousApprovedWebVersion 808**. New Update = **809** and Pichla Update = **808**. Previous-approved Web 808 remains pinned to immutable commit `a2349ceb4907a73c584dba3ded16e3b40ee34803`, SHA-256 `23ad572bf29dfd0860b9e9a4cf3ce8fd54866aed1b41aee18b09310543f315c9`.
+- Approval publisher workflow **#1307 / run 52480070169** did **not** complete PASS: its first attempt failed because the approval metadata was already committed and the workflow's `git commit` step reported “nothing to commit”; a rerun was initiated and was still in progress at the time of this Register entry. The approval PR merge and live selector metadata read-back above are verified; do not describe workflow #1307 as PASS unless a later live check confirms success.
+- APK remains **My Diary 1.0.242 / versionCode 241**, APK-bundled Web **806**. No APK build or native Android change was performed.
+- Register safety backup branch immediately before this Register edit: `backup/pre-web809-register-update-2026-12-29`; its Register blob SHA `f6b38d9bcc467797c1f5932de38e7610d32a6919` was verified identical to Main before editing.
+- My Diary only; MUAZZIN untouched.
