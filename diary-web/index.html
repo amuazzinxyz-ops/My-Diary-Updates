@@ -3611,7 +3611,7 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
     meFeatureAskNewPin(kind,function(){showMeFeaturePage(kind);},function(){showMeFeaturePage(kind);});
    }else{
     form.appendChild(mfEl('strong',{},mf('pinPrompt')));
-    var pin=mfField(form,mf('pinPrompt'),'password','pin',true);pin.setAttribute('aria-label',mf('pinPrompt'));pin.parentNode.firstElementChild.hidden=true;pin.inputMode='numeric';pin.maxLength=config.digits===4?4:8;pin.placeholder=mf('pinPlaceholder');
+    var pin=mfField(form,mf('pinPrompt'),'password','pin',true);pin.inputMode='numeric';pin.maxLength=config.digits===4?4:8;pin.placeholder=mf('pinPlaceholder');
     var submit=mfEl('button',{type:'submit',class:'diary-me-feature-save'},mf('unlock'));submit.hidden=true;form.appendChild(submit);
     pin.addEventListener('input',function(){if(pin.value.length===pin.maxLength&&submit.dataset.autoSubmitted!=='1'){submit.dataset.autoSubmitted='1';submit.click();}});
     var forgot=mfEl('button',{type:'button',class:'diary-me-feature-report'},mf('pinForgot'));
