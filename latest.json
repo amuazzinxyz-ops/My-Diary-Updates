@@ -10,7 +10,7 @@
   "webVersion": 812,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "6ef757dc2ca50e2668cb0ea21d5b4ae490e8653d8bb75596bc120ed9d1e4971b",
-  "webReleaseNotes": "My Diary Web 812: Note PIN recovery prompt changed to “Copy Kiya Huwa Pin Daalein”. Only the Roman Note recovery prompt text changed; the separate Me PIN recovery prompt and existing PIN behavior are preserved. User confirmed Check for Update PASS and Phone Test PASS on 2026-12-29.",
+  "webReleaseNotes": "Publisher handoff for the Me PIN recovery prompt text update.",
   "approvedWebVersion": 812,
   "approvedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/711b368c686429b2107bc58dc89dca5a1bfe89ff/web-source/index.html",
   "approvedWebSha256": "74d0ac8027b0004c6c7215d291e409e7681063bc00b92451409df6c47b9bef53",
