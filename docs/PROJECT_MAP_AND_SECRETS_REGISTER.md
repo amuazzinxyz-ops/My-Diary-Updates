@@ -5160,3 +5160,20 @@ This is the mandatory sequence for every future My Diary Web task. Do not skip, 
 - APK remains **My Diary 1.0.242 / versionCode 241**, APK-bundled Web **806**. No APK build, signing, native Android, PIN, notes, photos, saved-data, or MUAZZIN changes were made.
 - **Publisher verification: PASS. Source/mirror equality: PASS. Web 810 approval and selector read-back: PASS. Check for Update: PASS (user-confirmed 2026-12-29). Phone Test: PASS (user-confirmed 2026-12-29).**
 - My Diary only; MUAZZIN untouched.
+
+
+
+# My Diary — Remove Duplicate PIN Prompt Label in Five Me Sections — Web Update 811 — APPROVED PASS — 2026-12-29
+
+- User requested keeping the existing **16px PIN prompt** and removing only the duplicate **13px PIN field label**. The shared PIN screen is used by exactly five sections: **Personal Calendar**, **My Kharcha**, **My Udhaar Hisaab**, **My Documents**, and **My Memories**.
+- Implementation: retained the existing 16px prompt heading and PIN input size; hid only the duplicate field label and retained an accessible `aria-label` on the PIN input. PIN entry, automatic submit, PIN verification, forgot-PIN, and unlock behavior were not intentionally changed. No other section or unrelated control was changed.
+- Pre-edit safety backup branch: `backup/pre-pin-label-16px-web811-2026-12-29`. Feature PR **#1154** merged as commit `3dc3587a9cddf7762f0b28257f7460d0dfeb1700`. The PR diff confirms one source-line change in `web-source/index.html`; the same exact source was synced to `diary-web/index.html`.
+- Web-only publisher workflow **#1311 / run ID 52535236758** completed **SUCCESS** and published Web **811**. Live `latest.json` advertises Web 811 with SHA-256 `7f6d4fdfbf0116b93a8cfa9fd275bf3522ab3fcc9b8fe103752106869853a0d6`. The exact tested HTML is pinned to immutable commit `3dc3587a9cddf7762f0b28257f7460d0dfeb1700`, URL `https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/3dc3587a9cddf7762f0b28257f7460d0dfeb1700/web-source/index.html`.
+- Main `web-source/index.html` and `diary-web/index.html`, and the immutable Web 811 source, were fetched and verified identical at Git blob SHA `d121de23a8ea37cfea0e26f88a2c0d6edcf41325`.
+- User explicitly confirmed on **2026-12-29** for Web **811**: **Check for Update: PASS** and **Phone Test: PASS**.
+- Web 811 approval PR **#1155** merged as commit `ddcec4f55ba081106cdfad04e09203405b27a8b6`. Approval publisher workflow **#1313 / run ID 52537096020** initially failed because the approval metadata was already committed and the workflow had nothing left to commit; it was not counted as PASS. A metadata-only release-note follow-up PR **#1156** merged as `f94b95feb340763bcaf675de1d97c914b0c07475`; publisher workflow **#1314 / run ID 52537241351** then completed **SUCCESS**.
+- Live Main `latest.json` read-back confirms **webVersion 811; approvedWebVersion 811; previousApprovedWebVersion 810**. Therefore **New Update = 811** and **Pichla Update = 810**. Approved Web 811 SHA-256 is `7f6d4fdfbf0116b93a8cfa9fd275bf3522ab3fcc9b8fe103752106869853a0d6`; previous-approved Web 810 remains pinned to immutable commit `84b0a1d05f086ecb15980d3fa5ee02f002e647f0`, SHA-256 `e8de91b45ba9c249ef814658faecd259af6cac659fe1f4c5197efa0c1f2b9fef`.
+- APK remains **My Diary 1.0.242 / versionCode 241**, APK-bundled Web **806**, SHA-256 `653ee4f8327332928173b52b10709408c1732aab5ea587a96a32c65dd341ab49`. No APK build, signing, native Android, or MUAZZIN change was made.
+- Register safety backup branch immediately before this Register edit: `backup/pre-web811-register-update-2026-12-29`; its Register blob SHA `b64a4e7dd9474c2818ee06927e43a1942fc625b9` and `latest.json` blob SHA `4f55687c68a9c480727c93336b1ac7dea300e496` were verified identical to Main immediately before the edit.
+- **Publisher verification: PASS. Source/mirror/immutable-source equality: PASS. Web 811 approval and selector rotation read-back: PASS. Check for Update: PASS (user-confirmed 2026-12-29). Phone Test: PASS (user-confirmed 2026-12-29).**
+- My Diary only; MUAZZIN untouched.
