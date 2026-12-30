@@ -1,3 +1,19 @@
+# My Diary — Save Karein Ke Baad Notes Full-Screen — Web Update 817 — APPROVED PASS — 2026-12-30
+
+- User requested that after successfully tapping **💾 Save Karein**, the Notes list should open in the same full-screen view already used by **📚 Sab Notes**. The existing **📚 Sab Notes** button behavior and full-screen design remain unchanged.
+- Exact implementation: after a successful save, the existing Notes list is opened by invoking the existing **📚 Sab Notes** button handler. The newly saved Note remains expanded as before. The full-screen layout, close control, scrolling behavior, Notes content, search/filter behavior, and all unrelated functions were not otherwise changed.
+- Only **web-source/index.html** was changed in the feature PR. Feature safety backup branch: `backup/pre-save-notes-fullscreen-web816-2026-12-30`. Feature PR **#1183** merged as source commit **08cb59245048c4708b66279ad1b088482b3023dc**. The exact source and published mirror are byte-identical at Git blob SHA **80fb7371b3cf8e551657039fa458661232a05359** (841,094 characters).
+- Web-only publisher workflow **#1330 / run ID 52769631331** completed **SUCCESS** and published candidate Web **817** with SHA-256 **2bebc6d2b1b5567d50e268e6d9b578e6655b4ee0dec3b1a8f02b6dabf79c50ff**. No APK rebuild was performed.
+- User explicitly confirmed on **2026-12-30** for Web **817**: **Check for Update: PASS** and **Phone Test: PASS**.
+- Web 817 approval PR **#1184** merged as commit **df1cf6b6a41462bdb4c3710ea38c16f3e00e13c0**. Approval/rotation publisher workflow **#1331 / run ID 52771434121** completed **SUCCESS**.
+- Final live Main `latest.json` read-back confirms **webVersion=817; approvedWebVersion=817; previousApprovedWebVersion=816**. Therefore **New Update = 817** and **Pichla Update = 816**. Approved Web 817 is pinned to immutable URL `https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/08cb59245048c4708b66279ad1b088482b3023dc/web-source/index.html`, SHA-256 **2bebc6d2b1b5567d50e268e6d9b578e6655b4ee0dec3b1a8f02b6dabf79c50ff**. Previous-approved Web 816 remains pinned to immutable URL `https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/0e6db949dbe21265789d41447437437ae947046b/web-source/index.html`, SHA-256 **67a9bcdd460ed8ce29905f7679a52c4b89ea14fe88b5798de8fc07753696e6d6**.
+- APK remains **My Diary 1.0.242 / versionCode 241**, APK-bundled Web **806**. No APK build, signing, native Android, saved-data, or MUAZZIN project change was made.
+- Register safety backup branch immediately before this Register edit: `backup/pre-web817-register-final-2026-12-30`; its Register blob SHA **c5872c76e1a45f30056120bf6076a9a177345d8c** was verified identical to Main immediately before editing.
+- **Exact Save Karein full-screen behavior: PASS. Existing Sab Notes full-screen handler unchanged: PASS. Feature PR #1183 merge: PASS. Web-only publication #1330: SUCCESS. Source/mirror byte parity: PASS. Candidate SHA-256/read-back: PASS. Check for Update: PASS (user-confirmed 2026-12-30). Phone Test: PASS (user-confirmed 2026-12-30). Approval PR #1184 merge: PASS. Approval publisher #1331: SUCCESS. Web 817 approval and selector rotation/read-back: PASS.**
+- My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — Interface Colours: Custom Colour Button Label — Web Update 816 — APPROVED PASS — 2026-12-30
 
 - User requested replacing the existing custom colour picker label **“Apna rang chunein”** with **“Custom Colour Button”** in Roman English and the equivalent localized wording in each supported language. The exact label values are: Roman/English **Custom Colour Button**; Hindi **कस्टम कलर बटन**; Urdu **کسٹم کلر بٹن**; Arabic **زر اللون المخصص**; Bengali **কাস্টম কালার বাটন**; Gujarati **કસ્ટમ કલર બટન**; Marathi **कस्टम कलर बटण**; Tamil **தனிப்பயன் நிற பொத்தான்**; Telugu **కస్టమ్ కలర్ బటన్**.
