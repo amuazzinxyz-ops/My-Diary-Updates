@@ -1,3 +1,18 @@
+# My Diary — Interface Colours: Two Buttons Per Row — Web Update 814 — PUBLISHED CANDIDATE; PHONE TEST PENDING — 2026-12-30
+
+- User authorized changing only the expanded **🎨 Interface Colours** panel layout: show the existing theme buttons in **two columns (two buttons per row)** instead of a vertical one-button-per-row list. Only the final scoped CSS display rule for `#diaryMyNotesPanel #diaryDiaryMePanel #diaryInterfaceColoursPanel:not([hidden])` changed from a vertical flex column to a two-column CSS grid using `repeat(2,minmax(0,1fr))` and the existing 6px gap.
+- The existing individual colour buttons, their labels, theme values, click handlers, saved theme preferences, and colour application logic remain unchanged. Existing full-width rules for the Original Colour/reset option and Custom Colour label/input remain in place. No other feature, button, data, PIN, notes, photos, alarms, APK/native files, or MUAZZIN project was intentionally changed.
+- Pre-change code safety backup branch: `backup/pre-interface-colours-2-column-web814-2026-12-30`; its source blob SHA was verified identical to Main before editing: `e1938f20e3187c23e2d7774e518c1f2980b489d1`.
+- Feature PR **#1173** merged as commit `578a1e492cfbfad1a995d7b51ba5dd4d489b1dbb`. The PR diff verified exactly one file changed (`web-source/index.html`) with one line added and one line removed.
+- Web-only publisher workflow **#1324 / run ID 52665296540** completed **SUCCESS**. It published candidate **Web 814** with SHA-256 `cfd26ee738dfacca9be7288d92dee75e67074911308076819630772cabaf6119`. Main `web-source/index.html` and `diary-web/index.html` were fetched after publication and verified byte-identical at Git blob SHA `6e8ead65e88abdab26a0f56133fe1f70ed254e86`. The published source contains the two-column rule.
+- Live Main `latest.json` read-back confirms **webVersion=814**, **approvedWebVersion=813**, and **previousApprovedWebVersion=812**. Therefore **New Update = 814** and **Pichla Update = 813** while Web 814 awaits user testing/approval. Approved Web 813 remains pinned to its existing immutable URL and SHA-256; no approved selector metadata was changed.
+- APK remains **My Diary 1.0.242 / versionCode 241**, APK-bundled Web **806**. No APK build, signing, or native Android change was performed.
+- Register safety backup branch immediately before this Register edit: `backup/pre-web814-register-update-2026-12-30`; its Register blob SHA `724b5ce6ee457c132d6a97b4b50e075d1fa5d0c8` was verified identical to Main immediately before this edit.
+- **Feature PR merge: PASS. Web-only publisher: PASS. Source/mirror equality: PASS. Candidate Web 814 and checksum read-back: PASS. Check for Update: PENDING user confirmation. Phone Test: PENDING user confirmation. Approval: PENDING.**
+- My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — Set Diary Lock Text Left Alignment — Web Update 808 — Check for Update PASS / Phone Test PASS — 2026-12-28
 
 - User requested the existing **🔐 Set Diary Lock** button label be aligned to the left, matching the text alignment used for **🔐 Diary PIN Tala**. The change is limited to the existing button's text alignment and internal padding; its location, dimensions, visual styling, text, click handler, and functionality are preserved.
