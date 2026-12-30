@@ -5719,9 +5719,9 @@ if(patternPanel)box.appendChild(patternPanel);
   document.getElementById('diaryMyNotesDelete').style.display=activeId?'':'none';
   document.getElementById('diaryMyNotesStatus').textContent=ok?t('saved'):t('storageSaveError');
   showingTrash=false;var allNotesList=document.getElementById('diaryMyNotesList'),allNotesButton=document.getElementById('diaryMyNotesAllNotes');var trashButton=document.getElementById('diaryMyNotesTrash');if(allNotesButton)allNotesButton.style.display='';if(trashButton)trashButton.setAttribute('aria-expanded','false');
-  if(ok&&allNotesList&&allNotesButton){allNotesList.style.display='';allNotesButton.setAttribute('aria-expanded','true');}
   renderList();
   updateNoteSaveDiagnostic(beforeNoteIds,ok,!!found);
+  if(ok&&allNotesList&&allNotesButton){allNotesList.style.display='none';allNotesButton.setAttribute('aria-expanded','false');allNotesButton.click();}
   return ok;
  }
  function updateNoteSaveDiagnostic(beforeIds,writeOk,isEdit){
