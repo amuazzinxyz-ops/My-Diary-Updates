@@ -498,7 +498,7 @@ jobs:
           kotlin = Path("diary-project/app/src/main/java/com/muazzin/diary/MainActivity.kt").read_text(encoding="utf-8")
           generated_html = Path("diary-project/app/src/main/assets/index.html").read_text(encoding="utf-8")
           permission_request = "requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), DIARY_NOTIFICATION_PERMISSION_REQUEST_CODE)"
-          permission_callback = "override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray)"
+          permission_callback = "override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray)"
           exact_after_grant = "DiaryNativeActions().requestExactAlarmPermission()"
           if permission_request not in kotlin or permission_callback not in kotlin or exact_after_grant not in kotlin:
               raise SystemExit("BLOCKED: granting Android notification permission must immediately open exact-alarm permission settings")
