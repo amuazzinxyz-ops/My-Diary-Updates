@@ -1,3 +1,16 @@
+# My Diary — Interface Colours: Custom Colour Picker Label — Web Update 815 — PUBLISHED CANDIDATE; PHONE TEST PENDING — 2026-12-30
+
+- User authorized one exact UI adjustment: remove the separate “Apna rang chunein” label/button above and place that same localized label on the existing lower native colour-picker control. Tapping the visible labeled control continues to open the same native system colour picker.
+- Only the existing label/input DOM placement and scoped presentation CSS were changed. The existing `diaryCustomColourInput` remains the same single native `input type="color"`; its existing input event handler and `applyDiaryInterfaceTheme('custom', ...)` behaviour remain unchanged. Preset colour buttons, Original Colour/reset control, saved custom colour/theme logic, and unrelated features are untouched.
+- Feature safety backup branch: `backup/pre-custom-colour-picker-label-web815-2026-12-30`. Register safety backup immediately before this candidate entry: `backup/pre-web815-register-candidate-2026-12-30`; Register blob SHA before edit: `8e044d4383db8d6bc0dedbe5f6cec7369329420c`.
+- Feature PR **#1175** merged as commit **b53d93bb230fb7e25ebe4a7bac2f8e83b1492a75**. PR diff changed only `web-source/index.html` (7 additions, 1 deletion); no APK/native or MUAZZIN project changes.
+- Web-only publisher workflow **#1326 / run ID 52733458726** completed **SUCCESS**. Live Main `latest.json` read-back confirms **webVersion=815**, **approvedWebVersion=814**, and **previousApprovedWebVersion=813**. Candidate Web 815 SHA-256: **a78fb5eeacdf3d58855d1f9b424d39cd1ed51e9accdc446d233daff927ae0965**. Main `web-source/index.html` and `diary-web/index.html` were fetched after publication and verified byte-identical at Git blob SHA **a96cda84fce6d9055d0b359968b747417b7807d0** (841,088 characters).
+- New Update is Web **815**. Approved/Pichla Update remains Web **814** until the user confirms Check for Update PASS and Phone Test PASS. No approved selector promotion was made. APK remains **My Diary 1.0.242 / versionCode 241**, APK-bundled Web **806**; no APK build/native change was performed.
+- **Exact feature change: PASS. PR merge: PASS. Web-only publication: PASS. Source/mirror byte parity: PASS. Candidate SHA-256/read-back: PASS. Check for Update: PENDING user confirmation. Phone Test: PENDING user confirmation. Approval: PENDING.**
+- My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — Interface Colours: Two Buttons Per Row — Web Update 814 — APPROVED PASS — 2026-12-30
 
 - User explicitly confirmed: **Check for Update: PASS** and **Phone Test: PASS** for Web Update **814**. These are user-confirmed real-device results.
