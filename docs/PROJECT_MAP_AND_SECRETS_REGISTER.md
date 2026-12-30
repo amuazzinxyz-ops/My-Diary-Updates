@@ -1,3 +1,18 @@
+# My Diary — Interface Colours: Two Buttons Per Row — Web Update 814 — APPROVED PASS — 2026-12-30
+
+- User explicitly confirmed: **Check for Update: PASS** and **Phone Test: PASS** for Web Update **814**. These are user-confirmed real-device results.
+- The exact authorized change is limited to the existing expanded **🎨 Interface Colours** panel: its existing separate theme buttons display in **two columns (two buttons per row)**. Only the scoped CSS layout rule changed to `display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px`. Original Colour/reset and Custom Colour controls retain their existing full-width styling. Theme names, buttons, click handlers, colour values, saved preferences, and apply logic are unchanged.
+- No other app feature, button, data, PIN, notes, photos, alarms, APK/native source, or MUAZZIN project was changed for this task.
+- Feature PR **#1173** merged as commit **578a1e492cfbfad1a995d7b51ba5dd4d489b1dbb**; the PR diff changed only `web-source/index.html` (one CSS line replaced).
+- Web-only publisher workflow **#1324 / run ID 52665296540** completed **SUCCESS**. Candidate Web **814** SHA-256: **cfd26ee738dfacca9be7288d92dee75e67074911308076819630772cabaf6119**. Published `web-source/index.html` and `diary-web/index.html` were verified byte-identical at Git blob SHA **6e8ead65e88abdab26a0f56133fe1f70ed254e86**. Immutable approved URL is pinned to publisher commit **439eafb17e0af7b7d6592a8832889a6b657fcbde**.
+- User-confirmed **Check for Update PASS** and **Phone Test PASS** received on **2026-12-30**. Web 814 is promoted to **APPROVED PASS**; Web 813 becomes the previous approved PASS. Approval metadata update is made in `latest.json` with the immutable Web 814 URL and checksum; the normal web-only publisher workflow performs the previous-approved rotation and read-back.
+- APK remains **My Diary 1.0.242 / versionCode 241**, APK-bundled Web **806**. No APK build or native change was performed.
+- Code safety backup branch: `backup/pre-interface-colours-2-column-web814-2026-12-30`. Register safety backup branch immediately before this approval/Register update: `backup/pre-web814-phone-pass-approval-2026-12-30`; its Register blob SHA **656f4d0b0c5cec14b781b07931db4b43ceaeae18** was verified identical to Main before this update.
+- **Feature change: PASS. Web-only publication: PASS. Source/mirror parity: PASS. Check for Update: PASS (user-confirmed). Phone Test: PASS (user-confirmed). Web 814: APPROVED PASS.**
+- My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — Interface Colours: Two Buttons Per Row — Web Update 814 — PUBLISHED CANDIDATE; PHONE TEST PENDING — 2026-12-30
 
 - User authorized changing only the expanded **🎨 Interface Colours** panel layout: show the existing theme buttons in **two columns (two buttons per row)** instead of a vertical one-button-per-row list. Only the final scoped CSS display rule for `#diaryMyNotesPanel #diaryDiaryMePanel #diaryInterfaceColoursPanel:not([hidden])` changed from a vertical flex column to a two-column CSS grid using `repeat(2,minmax(0,1fr))` and the existing 6px gap.
