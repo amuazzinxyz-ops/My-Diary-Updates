@@ -212,7 +212,7 @@ jobs:
           if restore_start < 0 or restore_end <= restore_start:
               raise SystemExit("BLOCKED: backup restore scheduling section not found")
           restore_code = html[restore_start:restore_end]
-          required_backup_restore = ("newCalendar.push(restored)", "newReminders.push(restored)", "if(record.remind&&calendarScheduleAlarms(record))", "if(mfScheduleSavedReminder(record))")
+          required_backup_restore = ("newCalendar.push(restored)", "newReminders.push(restored)", "if(record.remind&&record.alarmEnabled!==false&&calendarScheduleAlarms(record))", "if(record.alarmEnabled!==false&&mfScheduleSavedReminder(record))")
           missing_backup_restore = [marker for marker in required_backup_restore if marker not in restore_code]
           if missing_backup_restore:
               raise SystemExit("BLOCKED: backup restore must reschedule both Personal Calendar and Smart Reminder: " + ", ".join(missing_backup_restore))
