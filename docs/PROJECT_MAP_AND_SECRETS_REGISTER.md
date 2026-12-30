@@ -1,3 +1,17 @@
+# My Diary — APK 1.0.243 — Android Notification then Exact Alarm Permission — BUILD/PUBLISH PASS — 2026-12-30
+
+- User explicitly authorized building and publishing APK **1.0.243 / versionCode 242**, using current approved Web **817**, while preserving APK **1.0.242 / versionCode 241** as the previous known-good baseline.
+- Exact native task: after Android notification permission is granted on first app open, immediately open Android exact-alarm permission settings. Notification permission callback uses the Kotlin signature validated by the successful build; notification request code **7322** remains separate from existing sound-file picker request code **7321**. Existing reminder scheduling and alarm repeat logic were not rewritten.
+- Workflow **#729 / run ID 52786140524** completed **SUCCESS** on commit **36a0f74d537f4f96d4cce08b9b93ad978a544402**. Approved Web 817 inclusion/hash check, native bridge patch validation, debug build, signed APK upload, APK upload, and workflow publication step all completed successfully.
+- Live Main `latest.json` read-back confirms **versionName=1.0.243; versionCode=242; webVersion=817; approvedWebVersion=817; previousApprovedWebVersion=816; apkBundledWebVersion=817**. APK SHA-256: **1e6dab0dfdd081d8eef3591b7008fd68d9d97323524ca1a5f5b7ed0e892a7708**. Bundled Web 817 SHA-256: **2bebc6d2b1b5567d50e268e6d9b578e6655b4ee0dec3b1a8f02b6dabf79c50ff**.
+- APK URL: `https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/My-Diary-1.0.243.apk`. Previous approved Web 816 remains pinned in `latest.json` at its existing immutable URL and SHA-256.
+- Run artifacts include **My-Diary-1.0.243-signed-APK** and **My-Diary-1.0.243-debug-APK**. Workflow reports signed APK upload and publication step successful. APK 1.0.242 was not overwritten as the previous known-good baseline.
+- **Build: PASS. APK signing/upload step: PASS. APK publication workflow step: PASS. latest.json read-back: PASS.** **Check for Update and Phone Test for APK 1.0.243: NOT YET USER-CONFIRMED**; do not mark either PASS until user tests the phone.
+- Safety backup branch immediately before this Register edit: `backup/pre-apk-1.0.243-register-2026-12-30`, created from Main commit **fd4ebdec9ee96fefb4f8b0a74991e0449765a4aa**. No MUAZZIN project changes.
+- My Diary only.
+
+---
+
 # My Diary — Save Karein Ke Baad Notes Full-Screen — Web Update 817 — APPROVED PASS — 2026-12-30
 
 - User requested that after successfully tapping **💾 Save Karein**, the Notes list should open in the same full-screen view already used by **📚 Sab Notes**. The existing **📚 Sab Notes** button behavior and full-screen design remain unchanged.
