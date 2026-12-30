@@ -819,7 +819,7 @@ native = r"""
             runOnUiThread {
                 if (android.os.Build.VERSION.SDK_INT >= 33 &&
                     checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
-                    requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 7321)
+                    requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), DIARY_NOTIFICATION_PERMISSION_REQUEST_CODE)
                 }
             }
         }
@@ -904,6 +904,7 @@ outer = r"""
     private val DIARY_BACKUP_REQUEST_CODE = 7319
     private val DIARY_REMINDER_SOUND_RINGTONE_REQUEST_CODE = 7320
     private val DIARY_REMINDER_SOUND_FILE_REQUEST_CODE = 7321
+    private val DIARY_NOTIFICATION_PERMISSION_REQUEST_CODE = 7322
 
     private fun notifyDiaryReminderSoundPicked(uri: String, label: String) {
         runOnUiThread {
@@ -976,6 +977,18 @@ outer = r"""
     private fun notifyDiaryBackupResult(saved: Boolean) {
         runOnUiThread {
             webView.evaluateJavascript("window.diaryBackupSaveResult && window.diaryBackupSaveResult($saved);", null)
+        }
+    }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode != DIARY_NOTIFICATION_PERMISSION_REQUEST_CODE) return
+        // Continue immediately after Android reports that notification access was granted.
+        // Keep the exact-alarm request in the native Activity callback so it is not
+        // launched concurrently with the notification permission dialog.
+        if (android.os.Build.VERSION.SDK_INT >= 33 &&
+            checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            DiaryNativeActions().requestExactAlarmPermission()
         }
     }
 
