@@ -980,7 +980,7 @@ outer = r"""
         }
     }
 
-    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode != DIARY_NOTIFICATION_PERMISSION_REQUEST_CODE) return
         // Continue immediately after Android reports that notification access was granted.
