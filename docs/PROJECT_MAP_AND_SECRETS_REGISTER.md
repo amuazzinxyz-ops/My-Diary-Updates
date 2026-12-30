@@ -1,3 +1,19 @@
+# My Diary — Interface Colours: Custom Colour Button Label — Web Update 816 — APPROVED PASS — 2026-12-30
+
+- User requested replacing the existing custom colour picker label **“Apna rang chunein”** with **“Custom Colour Button”** in Roman English and the equivalent localized wording in each supported language. The exact label values are: Roman/English **Custom Colour Button**; Hindi **कस्टम कलर बटन**; Urdu **کسٹم کلر بٹن**; Arabic **زر اللون المخصص**; Bengali **কাস্টম কালার বাটন**; Gujarati **કસ્ટમ કલર બટન**; Marathi **कस्टम कलर बटण**; Tamil **தனிப்பயன் நிற பொத்தான்**; Telugu **కస్టమ్ కలర్ బటన్**.
+- Only the existing localized `customColourLabel` strings were changed in `web-source/index.html`. The native colour input, event handler, colour-picker function, preset colour controls, reset control, layout, and all unrelated features remain unchanged. No APK/native or MUAZZIN project changes were made.
+- Feature safety backup branch: `backup/pre-custom-colour-button-label-web816-2026-12-30`. Feature PR **#1180** merged as immutable source commit **0e6db949dbe21265789d41447437437ae947046b**. The PR changed only the localized custom-colour label strings.
+- Web-only publisher workflow **#1328 / run ID 52756137818** completed **SUCCESS** and published candidate Web **816**. Candidate SHA-256: **67a9bcdd460ed8ce29905f7679a52c4b89ea14fe88b5798de8fc07753696e6d6**. Main `web-source/index.html`, `diary-web/index.html`, and the immutable Web 816 source were re-fetched and verified byte-identical at Git blob SHA **739da81a3418f32f661b806106ce8715c006a2ac** (841,066 characters).
+- User explicitly confirmed on **2026-12-30** for Web **816**: **Check for Update: PASS** and **Phone Test: PASS**.
+- Web 816 approval PR **#1181** merged as commit **0fa155eb4ed2f9efb55ce9dc12b1dde9182ad5bb**. Approval/rotation publisher workflow **#1329 / run ID 52758089327** completed **SUCCESS**.
+- Final live Main `latest.json` read-back confirms **webVersion=816; approvedWebVersion=816; previousApprovedWebVersion=815**. Therefore **New Update = 816** and **Pichla Update = 815**. Approved Web 816 is pinned to immutable URL `https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/0e6db949dbe21265789d41447437437ae947046b/web-source/index.html`, SHA-256 **67a9bcdd460ed8ce29905f7679a52c4b89ea14fe88b5798de8fc07753696e6d6**. Previous-approved Web 815 remains pinned to immutable URL `https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/b53d93bb230fb7e25ebe4a7bac2f8e83b1492a75/web-source/index.html`, SHA-256 **a78fb5eeacdf3d58855d1f9b424d39cd1ed51e9accdc446d233daff927ae0965**.
+- APK remains **My Diary 1.0.242 / versionCode 241**, APK-bundled Web **806**. No APK build, signing, or native Android change was performed.
+- Register safety backup branch immediately before this Register edit: `backup/pre-web816-register-final-update-2026-12-30`; its Register blob SHA **aae982032e4f410304d84f00facbb87ff76c7c5c** was verified identical to Main immediately before editing.
+- **Exact label/localization change: PASS. Feature PR #1180 merge: PASS. Web-only publication #1328: SUCCESS. Source/mirror/immutable-source byte parity: PASS. Candidate SHA-256/read-back: PASS. Check for Update: PASS (user-confirmed 2026-12-30). Phone Test: PASS (user-confirmed 2026-12-30). Approval PR #1181 merge: PASS. Approval publisher #1329: SUCCESS. Web 816 approval and selector rotation/read-back: PASS.**
+- My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — Interface Colours: Custom Colour Picker Label — Web Update 815 — APPROVED PASS — 2026-12-30
 
 - User authorized one exact UI adjustment: remove the separate “Apna rang chunein” label/button above and place that same localized label on the existing lower native colour-picker control. Tapping the visible labeled control continues to open the same native system colour picker.
