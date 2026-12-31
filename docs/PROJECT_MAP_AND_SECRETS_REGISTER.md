@@ -1,3 +1,17 @@
+# My Diary — Heading Background Colour Auto-Save Status Fine Center Adjustment — Web Update 825 — APPROVED PASS — 2026-12-31
+
+- User requested a small leftward correction to the lower line **“Colour Select Karne Par Khud Save Hoga”** after the earlier Web 824 shift looked too far left. Web 825 reduced the horizontal shift from **12px to 6px left** (CSS transform translateX(-6px)). The upper line **“Heading ka background colour chunein”** was left unchanged.
+- Only the lower status line's horizontal transform value was changed in this final adjustment. Both exact texts, font sizes, font weights, colours, padding, panel layout, colour picker, auto-save behaviour, buttons, saved data, and unrelated features remain unchanged.
+- Pre-edit source safety backup branch: backup/pre-heading-status-adjust-web825-2026-12-31. Web 825 source commit: **3b89816aa3e47051fc12b6dd0572ae8c1aed0839**. Exact tested source URL: https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/3b89816aa3e47051fc12b6dd0572ae8c1aed0839/web-source/index.html; SHA-256 **11a556c2c76fd5908e34929a4638e1ee157cba49030a288fac01cea2b51e6554**.
+- Web-only publisher workflow **#1350 / run ID 52932433714** completed **SUCCESS**. Main web-source/index.html and diary-web/index.html were re-fetched and verified byte-identical at Git blob SHA **fc1757d293f31aef771a7e8389d26addde213795**. No APK build was performed.
+- User explicitly confirmed on **2026-12-31** for Web **825**: **Check for Update: PASS** and **Phone Test: PASS**.
+- APK remains **My Diary 1.0.243 / versionCode 242**, APK-bundled Web **817**. No APK build, signing, native Android, or MUAZZIN project change was performed.
+- Register safety backup branch immediately before this approval/Register update: backup/pre-web825-register-approval-2026-12-31. Its Register blob SHA **ac6b0280c0c14c48bbda4e798664ed874c40c487** and latest.json blob SHA **f1e2c7cc92aa5ad75a59e901e8f1a79c90ae37b7** were verified identical to Main before this edit.
+- **Exact -6px adjustment: PASS. Upper line unchanged: PASS. Web-only publication: SUCCESS. Source/mirror byte parity: PASS. Candidate SHA-256/read-back: PASS. Check for Update: PASS (user-confirmed 2026-12-31). Phone Test: PASS (user-confirmed 2026-12-31). Web 825 approval selector update: recorded in this change.**
+- My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — Heading Background Colour Label Center Alignment — Web Update 823 — APPROVED PASS — 2026-12-31
 
 - User requested that the two existing lines in the Heading Background Colour panel have matching left/right spacing. Inspection confirmed both were already **10px**, but the heading label was left-aligned while the auto-save status was centered. The exact fix changed only the heading label's CSS `text-align:left` to `text-align:center`, matching the status line. Both now use 10px and centered alignment.
