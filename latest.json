@@ -10,7 +10,7 @@
   "webVersion": 824,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "e4f3ba213c7acd5b94d232fd59d380d5f8fd44b207939ae47fcfa62338789791",
-  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved.",
+  "webReleaseNotes": "My Diary Web 825: reduced the left shift of the Heading Background Colour auto-save status text for improved visual centering. Existing app functions and saved data are preserved.",
   "approvedWebVersion": 823,
   "approvedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/ad018f7da750066e745878dfb5001ec549e802a0/web-source/index.html",
   "approvedWebSha256": "512d72421445a6234f6ce4876446687d6dfb27fa7a6e5836e228bc5ff5ac4343",
