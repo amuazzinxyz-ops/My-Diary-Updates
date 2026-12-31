@@ -10,7 +10,7 @@
   "webVersion": 829,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "3c17499d838e2bd9a6a26ae7da011051badfe33791fa93f3d834b9cea47e6d02",
-  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved.",
+  "webReleaseNotes": "My Diary Web 829 candidate, based on approved Web 825: adjusting the already-saved Heading image with Zoom −, Zoom +, Beech Mein or finger movement changes the editor preview only. The Heading keeps its old saved position until Set Karein is pressed; Set Karein saves and applies the adjusted position. Original controls and finger-drag direction are unchanged.",
   "approvedWebVersion": 825,
   "approvedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/3b89816aa3e47051fc12b6dd0572ae8c1aed0839/web-source/index.html",
   "approvedWebSha256": "11a556c2c76fd5908e34929a4638e1ee157cba49030a288fac01cea2b51e6554",
