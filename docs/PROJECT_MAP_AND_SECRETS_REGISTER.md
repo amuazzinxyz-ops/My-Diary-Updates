@@ -5457,3 +5457,16 @@ This is the mandatory sequence for every future My Diary Web task. Do not skip, 
 - APK remains **My Diary 1.0.242 / versionCode 241**, APK-bundled Web **806**. No APK build, signing, native Android, alarms, saved data, or MUAZZIN change was made.
 - **Publisher verification: PASS. Source/mirror equality: PASS. Web 813 approval and selector rotation read-back: PASS. Approval publisher follow-up: SUCCESS. Check for Update: PASS (user-confirmed 2026-12-29). Phone Test: PASS (user-confirmed 2026-12-29).**
 - My Diary only; MUAZZIN untouched.
+
+
+# My Diary — Gallery Tap Hint on Image Size Popup — Web Update 833 — APPROVED PASS — 2026-12-31
+
+- User requested removing the **×** control from the popup opened by **📷 Mobile se Image Lagayein**, adding the one-line hint **“Gallery kholne Tap Karein”** above the existing popup text, and making a tap anywhere in the popup open Gallery. The existing three text lines, Copy label/design, and remaining popup content were kept unchanged. The Copy button retains its copy action; tapping it also triggers the popup's Gallery-open behavior as specified by the user.
+- Pre-change source safety backup branch: `backup/before-web833-gallery-tap-2026-12-31`. Register-edit safety backup branch: `backup/pre-web833-register-update-2026-12-31`; its Register blob SHA `fe1062e47825776917eb3177045a45a61c65da88` and latest.json blob SHA `cb980035d89d02051ba1f39c2e14aa322656712b` were verified identical to Main immediately before this approval/Register update.
+- Feature PR **#1236** merged as commit `adf29c3b194a1d810db62f89549aa3a52748875f`. The change was limited to `web-source/index.html`; Main `web-source/index.html` and `diary-web/index.html` were fetched and verified byte-identical at Git blob SHA `9252958800d32e98bd875ec280e4349cbc5648cc`.
+- Published candidate Web **833** SHA-256 was independently recomputed from the live Main source and matched `c50d43ff3f2b10c4e28a2ad19c52313d7af2a85671ef099a8a0347582afc097a`. Live Main `latest.json` advertised `webVersion: 833` and the same SHA-256 before approval.
+- User explicitly confirmed on **2026-12-31** for Web **833**: **Check for Update: PASS** and **Phone Test: PASS**.
+- Approval selector update: **New Update = 833; Pichla Update = 832**. Web 833 is pinned to immutable commit `adf29c3b194a1d810db62f89549aa3a52748875f` and SHA-256 above. Previous-approved Web 832 remains pinned to immutable commit `4effa2febd9310376572306053cf97f9df72d957`, SHA-256 `ec0ea270cda0c174133e42f5a6af26aa3527acdaf5f1671a65fa26e9db10d3bd`.
+- APK remains **My Diary 1.0.243 / versionCode 242**, APK-bundled Web **817**. No APK build, signing, native Android, PIN, notes, photos, alarms, saved-data, or MUAZZIN changes were made.
+- **Source/mirror equality: PASS. SHA-256: PASS. Check for Update: PASS (user-confirmed 2026-12-31). Phone Test: PASS (user-confirmed 2026-12-31).**
+- My Diary only; MUAZZIN untouched.
