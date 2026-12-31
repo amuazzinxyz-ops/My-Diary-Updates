@@ -1,3 +1,17 @@
+# My Diary — Web 840 — My Kharcha: Dated Expense History Within One Entry — APPROVED PASS — 2026-12-31
+
+- Exact scope: update only **My Kharcha** so repeated edits add separately dated expense-history items inside the same original entry. The original entry date and original amount remain preserved; each edit appends only the newly entered expense with its date. Total Kharcha and Baqi are calculated from the complete history. No separate main record is created for each edit. Existing legacy entries remain compatible.
+- User explicitly confirmed on **2026-12-31**: **Check for Update: PASS** and **Phone Test: PASS** for Web **840**.
+- Safety backup before Register approval update: `backup/pre-web840-register-pass-2026-12-31`, created from Main before the Register edit.
+- Feature PR **#1246** merged as `7ef0f0c33f594e313053a3d2e93e9649b03b7c07`. The feature change was limited to the synchronized web bundle files `web-source/index.html` and `diary-web/index.html`; no APK, native Android code, My Udhaar Hisaab, or MUAZZIN project changes were made.
+- Live Main source and mirror were re-fetched and verified byte-identical at Git blob SHA **c8587fa451b2b7442eb09c6bb3f2c0155c0fb211**. Published Web 840 SHA-256: **21fda745a7daeb01ed4deec80ec95858030f4ac8bbcfe71beb69a3efa870e458**. Immutable source commit: `d70c1b59579ee830c5dafed5dce9e893a5aa91f3`; URL: https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/d70c1b59579ee830c5dafed5dce9e893a5aa91f3/web-source/index.html.
+- Before approval, live `latest.json` showed **webVersion=840**, **approvedWebVersion=837**, **previousApprovedWebVersion=834**. After approval, selectors are **New Update = Web 840 approved PASS** and **Pichla Update = Web 837 previous approved PASS**. Web 840 is pinned to the immutable source URL and SHA-256 above; previous-approved Web 837 remains pinned to commit `46b76cd000092dbad64c70a27a9bf1299c3b239a`, SHA-256 `c4861cd9389d0a9bd0f8f09f758a685100fd128c25cce6b96e827e8aa822f3f5`.
+- APK remains **My Diary 1.0.243 / versionCode 242**, APK-bundled Web **817**. No APK build, signing, native Android, PIN, notes, photos, alarms, saved-data, or MUAZZIN changes.
+- **Feature PR #1246 merged: PASS. Source/mirror byte parity: PASS. Published Web 840 checksum/read-back: PASS. Check for Update: PASS (user-confirmed 2026-12-31). Phone Test: PASS (user-confirmed 2026-12-31). Web 840: APPROVED PASS.**
+- My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — Web 837 — My Udhaar Hisaab: Isolate Existing Jama History Snapshot During Edit — APPROVED PASS — 2026-12-31
 
 - Exact scope: fix only **My Udhaar Hisaab** Edit Entry. When the user opens Edit, the app now captures an independent copy of the existing payment history, including each payment's amount and date, and uses that snapshot as the edit baseline. A new payment typed into **Aaj Nayi Jama Raqam (₹)** is appended to the captured history as a separate payment dated today. This prevents the Edit form from depending on the mutable record object displayed in the live list. No other feature or behavior is intentionally changed.
