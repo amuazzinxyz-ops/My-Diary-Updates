@@ -1,3 +1,15 @@
+# My Diary — Web 831 — Heading Image Size Popup Text Layout — PENDING USER TEST — 2026-12-31
+
+- Exact requested scope: in the existing “📷 Mobile se Image Lagayein” size popup, move “Image ka perfect size” slightly lower while keeping it on one line; reduce “1400 × 900 Pixels” from 22px to 16px and keep it on one line; bring the size text closer above the existing Copy button. Preserve the popup/card overall dimensions, existing Copy button dimensions and behavior, close-to-image-picker flow, and all unrelated features.
+- Only three inline style values in the existing popup code in `web-source/index.html` changed: heading margin `3px 0 9px` → `11px 0 5px`; size text margin/font `0 0 13px / 22px` → `0 0 4px / 16px` with `white-space:nowrap`; card bottom padding `15px` → `20px` to compensate for spacing changes and retain the original overall card height. Copy button style and all event handlers remain unchanged.
+- Safety backup branch created before the edit: `backup/before-web831-heading-image-size-popup-2026-12-31`.
+- Feature PR **#1233** merged successfully as **81eef193e7dfadc8ed6efb5e6c7d940d3d2a204f**. Only `web-source/index.html` changed (3 additions, 3 deletions). No APK build, native Android code, PIN, notes, photos, alarms, saved data, or MUAZZIN project changed.
+- Publisher workflow **#1368 / run ID 52951507577** completed **SUCCESS**; all publish job steps passed. Live `latest.json`: **webVersion=831; approvedWebVersion=830; previousApprovedWebVersion=825**. Web831 is a candidate only and is NOT approved PASS yet.
+- Post-publish source/mirror read-back: `web-source/index.html` and `diary-web/index.html` are byte-identical at Git blob SHA **f9fe1e1087b53c8bcfcf78c09fa0714f52ed3185**. `latest.json` advertises Web831 SHA-256 **f26cea727931da917318c7102703340ea4fbbeea8e3c629fccf223a83d5da179**. APK remains **1.0.243 / versionCode 242**, bundled Web **817**.
+- **Code scope/read-back: PASS. Publisher workflow: SUCCESS. Source/mirror parity: PASS. Check for Update: PENDING USER TEST. Phone Test: PENDING USER TEST. Approval/Register PASS promotion: PENDING USER CONFIRMATION.**
+
+---
+
 # My Diary — Web 830 — Heading Image Moves Live; Band Karein Restores Saved Position — PASS — 2026-12-31
 
 - User clarified that the Heading image **must visibly move on the actual Heading while editing**, just like Clock, Me Button, and My Diary title positions move live. The requirement is not to freeze the image on the Heading.
