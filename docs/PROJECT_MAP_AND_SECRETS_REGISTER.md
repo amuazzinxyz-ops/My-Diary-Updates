@@ -1,3 +1,18 @@
+# My Diary — Web 835 — My Udhaar Hisaab New Entry and Edit Entry Date Clarity — PENDING USER TEST — 2026-12-31
+
+- Exact scope: improve only **My Udhaar Hisaab** New Entry and Edit Entry date handling/display. New Entry date label is now **Udhaar ki Asal Tareekh** (translated in Roman Hindi, Hindi, and English). Saved entry cards display this original transaction date.
+- On Edit Entry, the original transaction date is shown read-only and is preserved. A separate **Edit ki Tareekh** field is shown with today's date; the value is saved as `lastEditedDate` only when the edit is saved. Saved cards display the last edit date separately. Existing older entries remain compatible: they show their original date and show an edit date only after the next successful edit.
+- Existing total amount, paid amount, remaining balance, and Jama History/payment-array calculation are unchanged. No payment is added just by opening Edit; the existing payment difference logic remains as before.
+- Safety backup before code work: `backup/before-web835-udhaar-entry-edit-dates-2026-12-31`. Feature PR **#1240** merged as **a90248cfa906addd9f1954c5f5ce8c666b5b74f1**. Only `web-source/index.html` was changed by the feature PR (**9 additions, 8 deletions**); publisher-synchronized `diary-web/index.html` was verified byte-identical.
+- Web **835** candidate SHA-256: `9ab344aaf8c226299e59fdb5c247c1f31a1012042e95d64bde09474a89b54cfe`. Source/mirror Git blob SHA: `723d0cd8708211101f02f6ae9c0c43d3d1f1c` (verified identical); immutable source URL: https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/a90248cfa906addd9f1954c5f5ce8c666b5b74f1/web-source/index.html.
+- Live `latest.json` verified: **webVersion=835**, **approvedWebVersion=834**, **previousApprovedWebVersion=833**. Thus **New Update = 835 candidate**, **Pichla Update = 834 approved PASS**. Web 835 is not approved PASS until user confirms Check for Update and Phone Test.
+- Immediately-before-Register-update backup branch: `backup/pre-web835-register-update-2026-12-31`. Register blob SHA `b5f084e9ecc682a8f642098926d7c98a22372750` and `latest.json` blob SHA `87b9758cd7764ad4bc6a1dbe87f7258b7254827f` were verified identical to Main before this Register edit.
+- APK remains **My Diary 1.0.243 / versionCode 242**, APK-bundled Web **817**. No APK build, signing, native Android code, PIN, notes, photos, alarms, saved user data, or MUAZZIN project changes.
+- **Targeted source checks: PASS. PR #1240 merged: PASS. Source/mirror byte parity: PASS. Independently calculated SHA-256/feed match: PASS. Check for Update: PENDING USER TEST. Phone Test: PENDING USER TEST. Web 835 is NOT approved PASS.**
+- My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — Gallery Tap Indicator and Image Size Popup Spacing — Web Update 834 — APPROVED PASS — 2026-12-31
 
 - User confirmed on **2026-12-31** for Web **834**: **Check for Update: PASS** and **Phone Test: PASS**.
