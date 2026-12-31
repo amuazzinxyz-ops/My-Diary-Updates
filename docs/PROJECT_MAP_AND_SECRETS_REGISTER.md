@@ -1,4 +1,18 @@
-# My Diary — Web 836 — My Udhaar Hisaab: Each Edit Payment Gets Its Own Jama History Entry — PENDING USER TEST — 2026-12-31
+# My Diary — Web 837 — My Udhaar Hisaab: Isolate Existing Jama History Snapshot During Edit — PENDING USER TEST — 2026-12-31
+
+- Exact scope: fix only **My Udhaar Hisaab** Edit Entry. When the user opens Edit, the app now captures an independent copy of the existing payment history, including each payment's amount and date, and uses that snapshot as the edit baseline. A new payment typed into **Aaj Nayi Jama Raqam (₹)** is appended to the captured history as a separate payment dated today. This prevents the Edit form from depending on the mutable record object displayed in the live list. No other feature or behavior is intentionally changed.
+- User's required example: preserve the earlier **26-12-2026 ₹200.00** payment and add **31-12-2026 ₹300.00** as a separate item; expected Kul Jama **₹500.00**, Baaki **₹1500.00** on Udhaar ₹2000.
+- Safety backup before code work: `backup/before-web837-udhaar-payment-snapshot-2026-12-31`. Feature PR **#1242** merged as **46b76cd000092dbad64c70a27a9bf1299c3b239a**. The final PR diff changed only the Udhaar Edit handler in `web-source/index.html` (**1 addition, 1 deletion**); other edit handlers were checked unchanged.
+- Publisher workflow **#1377 / run ID 52975535693** completed **SUCCESS**. Publisher synchronized `diary-web/index.html`; live source and mirror were re-fetched and verified byte-identical at Git blob SHA **5b4a4e03d7be5fca6e2102ce4a00bc58a0b6fbd8**.
+- Live `latest.json`: **webVersion=837**, candidate SHA-256 **c4861cd9389d0a9bd0f8f09f758a685100fd128c25cce6b96e827e8aa822f3f5**, **approvedWebVersion=834**, **previousApprovedWebVersion=833**. Therefore **New Update = Web 837 candidate**, **Pichla Update = Web 834 approved PASS**. Web 837 is NOT approved PASS until user confirms Check for Update and Phone Test.
+- Immediately-before-Register-update backup branch: `backup/pre-web837-register-update-2026-12-31`.
+- APK remains **My Diary 1.0.243 / versionCode 242**, APK-bundled Web **817**. No APK build, signing, native Android code, PIN, notes, photos, alarms, saved user data, or MUAZZIN project changes.
+- **Targeted edit-handler change: PASS. PR #1242 merged: PASS. Publisher workflow #1377: SUCCESS. Source/mirror byte parity: PASS. Web 837 candidate published/read-back: PASS. Check for Update: PENDING USER TEST. Phone Test: PENDING USER TEST. Web 837 is NOT approved PASS.**
+- My Diary only; MUAZZIN untouched.
+
+---
+
+# My Diary — Web 836 — My Udhaar Hisaab: Each Edit Payment Gets Its Own Jama History Entry — FAILED USER TEST — 2026-12-31
 
 - Exact scope: correct only **My Udhaar Hisaab** payment entry behavior. New Entry continues to save any initial Jama amount as a separate payment dated on the entry date. In Edit Entry, the Jama field is now a blank **Aaj Nayi Jama Raqam (₹)** field (translated in Roman Hindi, Hindi, and English), rather than showing the cumulative paid total. Each amount entered during an Edit is appended as a separate payment with today's date; earlier payment records and their dates are preserved unchanged. Editing other fields with the new-payment field left blank does not create a payment.
 - Validation: previous payment total + the newly entered payment must not exceed the Udhaar total. The saved card continues to calculate total Jama and Baaki from the complete payment history. The original New Entry field label is restored after Edit Save or Cancel.
@@ -8,6 +22,7 @@
 - Immediately-before-Register-update backup branch: `backup/pre-web836-register-update-2026-12-31`. Register blob SHA **1ffbfe1bbe4a736fb15157a8c134bdfba0219ef8** and `latest.json` blob SHA **708cd2dea1a669cd7167d8b7b78e1bcd9b5be88b** were fetched before this Register update.
 - APK remains **My Diary 1.0.243 / versionCode 242**, APK-bundled Web **817**. No APK build, signing, native Android code, PIN, notes, photos, alarms, saved user data, or MUAZZIN project changes.
 - **Targeted source logic review: PASS. PR #1241 merged: PASS. Publisher workflow #1376: SUCCESS. Source/mirror byte parity: PASS. Web 836 candidate published/read-back: PASS. Check for Update: PENDING USER TEST. Phone Test: PENDING USER TEST. Web 836 is NOT approved PASS.**
+- **User test result (2026-12-31): FAIL.** User reported that the pre-existing Jama History item `26-12-2026 ₹200.00` became `26-12-2026 ₹500.00` after entering a new payment of ₹300 on 31-12-2026, while another `31-12-2026 ₹300.00` item was also shown. Expected history: 26-12-2026 ₹200.00 and 31-12-2026 ₹300.00 (Kul Jama ₹500; Baaki ₹1500). Web 836 must not be treated as approved or reintroduced as a PASS baseline.
 - My Diary only; MUAZZIN untouched.
 
 ---
