@@ -11,12 +11,12 @@
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "af9b77be0918ad529b544b450aec4777fd3533a485d1c998fce45ac64aacdac9",
   "webReleaseNotes": "My Diary Web 830 candidate: Heading image adjustments (Zoom −, Zoom +, Beech Mein, finger movement) are visible live on the Heading while editing, like Clock/Me/Title positioning. Band Karein restores the previously saved position; Set Karein saves and keeps the new position. Original drag direction and controls are unchanged.",
-  "approvedWebVersion": 825,
-  "approvedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/3b89816aa3e47051fc12b6dd0572ae8c1aed0839/web-source/index.html",
-  "approvedWebSha256": "11a556c2c76fd5908e34929a4638e1ee157cba49030a288fac01cea2b51e6554",
+  "approvedWebVersion": 830,
+  "approvedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/5ea88e8bdc4694f967c9e5317d74beca29b52aae/web-source/index.html",
+  "approvedWebSha256": "af9b77be0918ad529b544b450aec4777fd3533a485d1c998fce45ac64aacdac9",
   "apkBundledWebVersion": 817,
   "apkBundledWebSha256": "2bebc6d2b1b5567d50e268e6d9b578e6655b4ee0dec3b1a8f02b6dabf79c50ff",
-  "previousApprovedWebVersion": 823,
-  "previousApprovedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/ad018f7da750066e745878dfb5001ec549e802a0/web-source/index.html",
-  "previousApprovedWebSha256": "512d72421445a6234f6ce4876446687d6dfb27fa7a6e5836e228bc5ff5ac4343"
+  "previousApprovedWebVersion": 825,
+  "previousApprovedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/3b89816aa3e47051fc12b6dd0572ae8c1aed0839/web-source/index.html",
+  "previousApprovedWebSha256": "11a556c2c76fd5908e34929a4638e1ee157cba49030a288fac01cea2b51e6554"
 }
