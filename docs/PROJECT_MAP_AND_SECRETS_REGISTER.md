@@ -1,3 +1,18 @@
+# My Diary — Heading Background Colour Label Font Size — Web Update 819 — APPROVED PASS — 2026-12-31
+
+- User requested exactly one UI text-size adjustment: **“Heading ka background colour chunein”** changed from **12px to 10px**. Only that label's existing CSS font-size value changed; its font weight, colour, alignment, no-wrap behaviour, letter spacing, surrounding panel, and colour-picker function remain unchanged.
+- Feature PR **#1191** merged as commit **ee26bbbde06900fafad4a47ac302f38e9778df72**. The exact tested source is pinned to immutable URL `https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/ee26bbbde06900fafad4a47ac302f38e9778df72/web-source/index.html`, SHA-256 **b7aecf80947ffe90e87d6d9bda994e1190a1788fc89365eef6de905a75787260**. Publisher handoff PR **#1192** merged as **9350d1182a5b8362fb9c6d6b744d65a98b72976b**.
+- Web-only publisher workflow **#1334 / run ID 52909020150** completed **SUCCESS**. Main `web-source/index.html` and `diary-web/index.html` were re-fetched after publication and verified byte-identical at Git blob SHA **c7d96716ca3574d724813a21b976a019a7037fd4** (841,120 characters). The published source contains the requested **10px** label.
+- User explicitly confirmed on **2026-12-31** for Web **819**: **Check for Update: PASS** and **Phone Test: PASS**.
+- Web 819 approval PR **#1193** merged as commit **fa715411a99db6a2c1e7efa19b80cb06305fff96**. Approval/rotation publisher workflow **#1335 / run ID 52909796253** completed **SUCCESS**.
+- Final live Main `latest.json` read-back confirms **webVersion=819; approvedWebVersion=819; previousApprovedWebVersion=817; apkBundledWebVersion=817**. Therefore **New Update = 819** and **Pichla Update = 817**. Approved Web 819 is pinned to the immutable URL and SHA-256 above. Previous-approved Web 817 remains pinned to immutable URL `https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/08cb59245048c4708b66279ad1b088482b3023dc/web-source/index.html`, SHA-256 **2bebc6d2b1b5567d50e268e6d9b578e6655b4ee0dec3b1a8f02b6dabf79c50ff**.
+- APK remains **My Diary 1.0.243 / versionCode 242**, SHA-256 **1e6dab0dfdd081d8eef3591b7008fd68d9d97323524ca1a5f5b7ed0e892a7708**. APK-bundled Web remains **817**. No APK build, signing, native Android, or MUAZZIN project change was performed.
+- Register safety backup branch immediately before this Register edit: `backup/pre-web819-register-final-2026-12-31`; its Register blob SHA **a3b596135d85da37de014af4f45121eb68a9291d** was verified identical to Main immediately before editing.
+- **Exact 10px label change: PASS. Feature PR #1191 merge: PASS. Web-only publication #1334: SUCCESS. Source/mirror byte parity: PASS. Candidate SHA-256/read-back: PASS. Check for Update: PASS (user-confirmed 2026-12-31). Phone Test: PASS (user-confirmed 2026-12-31). Approval PR #1193 merge: PASS. Approval publisher #1335: SUCCESS. Web 819 approval and selector rotation/read-back: PASS.**
+- My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — APK 1.0.243 — Android Notification then Exact Alarm Permission — BUILD/PUBLISH PASS — 2026-12-30
 
 - User explicitly authorized building and publishing APK **1.0.243 / versionCode 242**, using current approved Web **817**, while preserving APK **1.0.242 / versionCode 241** as the previous known-good baseline.
