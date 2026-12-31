@@ -1,3 +1,16 @@
+# My Diary — Fresh Web 826 Candidate from Approved Web 825 — PENDING USER TEST — 2026-12-31
+
+- This is a **new, separate Web 826 candidate**, freshly based on the exact approved Web 825 source commit `3b89816aa3e47051fc12b6dd0572ae8c1aed0839`. It does **not** reuse the withdrawn historical Web 826 code or its implementation.
+- Exact requested scope: preserve the existing **📷 Mobile se Image Lagayein** flow, size popup, Zoom −, Zoom +, Beech Mein, and finger-drag controls. Only the commit timing changes: selecting a new image creates a temporary preview; the image already applied to the Heading remains unchanged. Zoom/center/drag update only the preview and do not save. Only **Set Karein** saves the selected image and its current zoom/position and applies it to the Heading. If storage fails, the previously saved image/settings/colour values are restored.
+- Only `web-source/index.html` and its mirror `diary-web/index.html` were changed. They were re-fetched and verified byte-identical at Git blob SHA **51890113d33119bbfc6f3b7b8b0fefc4a1076031**. Web 826 candidate SHA-256: **26388bf299c8544322765be09a1cf6a9cc19bb86c4d87200057a5addee2ef329**.
+- Feature PR **#1221** merged as commit **03af1be095c9cdb73071a8eecf0a17a5c15faf28**. Web publisher workflow **#1357 / run ID 52942098942** completed **SUCCESS** and repaired the published source checksum. The feed was then explicitly advanced to the fresh candidate version **826** (the withdrawn historical Web 826 is not reactivated). Publisher workflow **#1358 / run ID 52942249477** completed **SUCCESS**; it verified the source, mirror, and advertised checksum already match.
+- Live `latest.json` read-back: **webVersion=826; approvedWebVersion=825; previousApprovedWebVersion=823**. Therefore **New Update = fresh Web 826 candidate**, **approved PASS remains Web 825**, and **Pichla Update = Web 823**. APK remains **My Diary 1.0.243 / versionCode 242**, APK-bundled Web **817**. No APK build, native Android code, PIN, notes, photos, alarms, saved data, or MUAZZIN project was changed.
+- Safety backup branch immediately before this Register entry: `backup/before-fresh-web826-register-pending-2026-12-31`, created from Main commit **92aedfde4f6018db5ff4b925f4889cce2f925c4b**.
+- **Code merge: PASS. Web publisher workflow #1357: SUCCESS. Candidate metadata #1358: SUCCESS. Source/mirror parity: PASS. Candidate SHA-256/read-back: PASS. Check for Update: PENDING USER TEST. Phone Test: PENDING USER TEST. This candidate is NOT yet approved PASS.**
+- My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — Withdraw Web Update 826 — Candidate Removed; Web 825 Retained — 2026-12-31
 
 - User requested that Web 826 be removed because its heading-image selection behavior was not correct. Web 826 is withdrawn from the active update selector and is **not** recorded as PASS.
