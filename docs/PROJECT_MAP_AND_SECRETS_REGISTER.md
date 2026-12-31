@@ -1,3 +1,15 @@
+# My Diary — Withdraw Web Update 826 — Candidate Removed; Web 825 Retained — 2026-12-31
+
+- User requested that Web 826 be removed because its heading-image selection behavior was not correct. Web 826 is withdrawn from the active update selector and is **not** recorded as PASS.
+- The live Master Register records **Web 825 as APPROVED PASS**, with user-confirmed **Check for Update: PASS** and **Phone Test: PASS**. The Register does not record Web 824 as an approved PASS. The previous-approved selector therefore remains **Web 823**, exactly as recorded in the approved-version history; no Web 824 approval is invented.
+- Before this rollback, the exact Main state was backed up at branch `backup-before-remove-web-826-20261231`, created from commit `e1dfdee10fd6e675e323b1b4ed3a143cc187fdf2`.
+- Restored `web-source/index.html` and `diary-web/index.html` to the exact approved Web 825 source from commit `3b89816aa3e47051fc12b6dd0572ae8c1aed0839`. The two restored files are byte-identical at Git blob SHA `fc1757d293f31aef771a7e8389d26addde213795`; Web 825 SHA-256 is `11a556c2c76fd5908e34929a4638e1ee157cba49030a288fac01cea2b51e6554`.
+- Reset `latest.json` active Web selector to **webVersion 825** with the Web 825 SHA-256. **approvedWebVersion remains 825** and **previousApprovedWebVersion remains 823**. Thus **New Update = Web 825** and **Pichla Update = Web 823**.
+- Web 826's historical commits remain preserved in Git history and in the safety backup branch, but Web 826 is no longer the active source or selectable update. No APK, Android/native code, APK version, PIN, notes, photos, alarms, saved data, or MUAZZIN project was changed.
+- This is a withdrawal/rollback record only; it does not claim a new Check for Update or Phone Test result for the removal operation.
+
+---
+
 # My Diary — Heading Background Colour Auto-Save Status Fine Center Adjustment — Web Update 825 — APPROVED PASS — 2026-12-31
 
 - User requested a small leftward correction to the lower line **“Colour Select Karne Par Khud Save Hoga”** after the earlier Web 824 shift looked too far left. Web 825 reduced the horizontal shift from **12px to 6px left** (CSS transform translateX(-6px)). The upper line **“Heading ka background colour chunein”** was left unchanged.
