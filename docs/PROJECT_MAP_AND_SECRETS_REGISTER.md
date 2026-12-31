@@ -1,3 +1,17 @@
+# My Diary — Heading Colour Auto-Save Status Horizontal Fit — Web Update 821 — APPROVED PASS — 2026-12-31
+
+- User requested only a left-right layout adjustment for the existing status message **“Colour Select Karne Par Khud Save Hoga”**. The exact text and **10px** font size from Web 820 were preserved. The status element now uses full width with border-box sizing, 2px horizontal padding, no wrapping, and visible overflow so the complete text stays on one line without clipping at either side. No text wording, font size, colour selection, auto-save logic, buttons, saved data, or unrelated feature was changed.
+- Safety backup branch created before the Web 821 source edit: **backup/pre-heading-status-horizontal-fit-web821-2026-12-31**. Its Register blob SHA was verified as **186a2f4e7590a0fe3cf6ea508bd3f9751f1ad699**, matching the live Register before this update.
+- Feature PR **#1200** merged as commit **4c4ab96a855a434706997bf231ec34d907f4161b**. The exact Web 821 source is pinned to immutable URL `https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/4c4ab96a855a434706997bf231ec34d907f4161b/web-source/index.html`, SHA-256 **bb461ff85238990839dd174aca25c1f2f6ced98560fb770d3bfe1164b0cc4401**.
+- Web-only publisher workflow **#1339 / run ID 52921975604** completed **SUCCESS**. Main `web-source/index.html` and `diary-web/index.html` were re-fetched and verified byte-identical at Git blob SHA **3a32810ec0f9e99a3ea4d206138e534c1a5988b4**. The exact status text and 10px font size were verified in the published source. No APK build was performed.
+- User explicitly confirmed on **2026-12-31** for Web **821**: **Check for Update: PASS** and **Phone Test: PASS**.
+- APK remains **My Diary 1.0.243 / versionCode 242**, APK-bundled Web **817**. No APK build, signing, native Android, or MUAZZIN project change was performed.
+- At the time of this Register entry, live `latest.json` confirms **webVersion=821; approvedWebVersion=820; previousApprovedWebVersion=819; apkBundledWebVersion=817**. Web 821 approval and selector rotation are the next required workflow step; after that, the final approved version and previous-approved version must be read back from live `latest.json`.
+- **Exact one-line horizontal fit adjustment: PASS. Text unchanged: PASS. Font size 10px unchanged: PASS. Feature PR #1200 merge: PASS. Web-only publication #1339: SUCCESS. Source/mirror byte parity: PASS. Candidate SHA-256/read-back: PASS. Check for Update: PASS (user-confirmed 2026-12-31). Phone Test: PASS (user-confirmed 2026-12-31).**
+- My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — Heading Colour Auto-Save Message Text and Font Size — Web Update 820 — APPROVED PASS — 2026-12-31
 
 - User requested one exact UI text adjustment in the Heading Background Colour panel: change **“Colour select karne par khud save ho jayega.”** to **“Colour Select Karne Par Khud Save Hoga”**, and reduce its font size from **11px to 10px**. Only this message text and its font-size value were changed. The colour selection and automatic-save behaviour, colour picker, other labels/styles, buttons, saved data, and unrelated app features were left unchanged.
