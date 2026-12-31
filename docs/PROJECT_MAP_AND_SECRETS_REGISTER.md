@@ -1,3 +1,17 @@
+# My Diary — Web 836 — My Udhaar Hisaab: Each Edit Payment Gets Its Own Jama History Entry — PENDING USER TEST — 2026-12-31
+
+- Exact scope: correct only **My Udhaar Hisaab** payment entry behavior. New Entry continues to save any initial Jama amount as a separate payment dated on the entry date. In Edit Entry, the Jama field is now a blank **Aaj Nayi Jama Raqam (₹)** field (translated in Roman Hindi, Hindi, and English), rather than showing the cumulative paid total. Each amount entered during an Edit is appended as a separate payment with today's date; earlier payment records and their dates are preserved unchanged. Editing other fields with the new-payment field left blank does not create a payment.
+- Validation: previous payment total + the newly entered payment must not exceed the Udhaar total. The saved card continues to calculate total Jama and Baaki from the complete payment history. The original New Entry field label is restored after Edit Save or Cancel.
+- Safety backup before code work: `backup/before-web836-udhaar-payment-each-edit-2026-12-31`. Feature PR **#1241** merged as **e2af9f7905f83e927e92719b33eefca1ec8e7d5e**. The PR changed only `web-source/index.html` (**7 additions, 7 deletions**); no other source file was changed by the feature PR.
+- Publisher workflow **#1376 / run ID 52971703586** completed **SUCCESS**. Publisher synchronized `diary-web/index.html`; live source and mirror were re-fetched and verified byte-identical at Git blob SHA **b16f11866f527f0fe0f0652f403f237e4ce188c4**.
+- Live `latest.json`: **webVersion=836**, candidate SHA-256 **f0426e3f8928206bbf8af8dd3f2765b9e336a8227ccff428dfde526b949e9281**, **approvedWebVersion=834**, **previousApprovedWebVersion=833**. Therefore **New Update = Web 836 candidate**, **Pichla Update = Web 834 approved PASS**. Web 836 is NOT approved PASS until user confirms Check for Update and Phone Test.
+- Immediately-before-Register-update backup branch: `backup/pre-web836-register-update-2026-12-31`. Register blob SHA **1ffbfe1bbe4a736fb15157a8c134bdfba0219ef8** and `latest.json` blob SHA **708cd2dea1a669cd7167d8b7b78e1bcd9b5be88b** were fetched before this Register update.
+- APK remains **My Diary 1.0.243 / versionCode 242**, APK-bundled Web **817**. No APK build, signing, native Android code, PIN, notes, photos, alarms, saved user data, or MUAZZIN project changes.
+- **Targeted source logic review: PASS. PR #1241 merged: PASS. Publisher workflow #1376: SUCCESS. Source/mirror byte parity: PASS. Web 836 candidate published/read-back: PASS. Check for Update: PENDING USER TEST. Phone Test: PENDING USER TEST. Web 836 is NOT approved PASS.**
+- My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — Web 835 — My Udhaar Hisaab New Entry and Edit Entry Date Clarity — PENDING USER TEST — 2026-12-31
 
 - Exact scope: improve only **My Udhaar Hisaab** New Entry and Edit Entry date handling/display. New Entry date label is now **Udhaar ki Asal Tareekh** (translated in Roman Hindi, Hindi, and English). Saved entry cards display this original transaction date.
