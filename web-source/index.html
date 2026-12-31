@@ -4582,7 +4582,7 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
     {name:'Charcoal',value:'linear-gradient(135deg,#242833,#434a59 58%,#606979)'},
     {name:'Chocolate',value:'linear-gradient(135deg,#4a2c1e,#795038 58%,#9e6b4b)'}
    ];
-   var headingColourCurrent=null,headingImageCurrent=null;
+   var headingColourCurrent=null,headingImageCurrent=null,headingImagePending=null;
    var headingImageKey='diaryHeadingBackgroundImageV1';
    var headingImageSettingsKey='diaryHeadingBackgroundImageSettingsV1';
    var headingImageSettings={zoom:1,x:50,y:50};
@@ -4602,15 +4602,15 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
     return {width:headingImageNatural.width*scale,height:headingImageNatural.height*scale};
    }
    function renderHeadingImage(){
-    if(!headingImageCurrent||!headingImageNatural)return;
-    function paint(box){if(!box)return;var m=headingImageMetrics(box);if(!m)return;
-     box.style.setProperty('background-image','url("'+headingImageCurrent+'")','important');
-     box.style.setProperty('background-size',m.width+'px '+m.height+'px','important');
-     box.style.setProperty('background-position',headingImageSettings.x+'% '+headingImageSettings.y+'%','important');
-     box.style.setProperty('background-repeat','no-repeat','important');
+    if(!headingImageNatural||!headingImagePreview)return;
+    var m=headingImageMetrics(headingImagePreview);
+    headingImagePreview.style.height=Math.max(60,head.clientHeight||90)+'px';
+    if(m){
+     headingImagePreview.style.setProperty('background-image','url("'+(headingImagePending||headingImageCurrent)+'")','important');
+     headingImagePreview.style.setProperty('background-size',m.width+'px '+m.height+'px','important');
+     headingImagePreview.style.setProperty('background-position',headingImageSettings.x+'% '+headingImageSettings.y+'%','important');
+     headingImagePreview.style.setProperty('background-repeat','no-repeat','important');
     }
-    paint(head);
-    if(headingImagePreview){headingImagePreview.style.height=Math.max(60,head.clientHeight||90)+'px';paint(headingImagePreview);}
    }
    function applyHeadingColour(value){
     if(value)head.style.setProperty('background',value,'important');
@@ -4621,7 +4621,7 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
    }
    function applyHeadingImage(dataUrl){
     if(!dataUrl){applyHeadingColour(headingColourCurrent);return;}
-    var image=new Image();image.onload=function(){headingImageNatural={width:image.naturalWidth||image.width,height:image.naturalHeight||image.height};renderHeadingImage();};
+    var image=new Image();image.onload=function(){headingImageNatural={width:image.naturalWidth||image.width,height:image.naturalHeight||image.height};var m=headingImageMetrics(head);if(m){head.style.setProperty('background-image','url("'+dataUrl+'")','important');head.style.setProperty('background-size',m.width+'px '+m.height+'px','important');head.style.setProperty('background-position',headingImageSettings.x+'% '+headingImageSettings.y+'%','important');head.style.setProperty('background-repeat','no-repeat','important');}renderHeadingImage();};
     image.onerror=function(){head.style.setProperty('background','url("'+dataUrl+'") center center / cover no-repeat','important');};
     image.src=dataUrl;
    }
@@ -4665,7 +4665,7 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
       localStorage.setItem(headingColourKey,choice.value);
       localStorage.removeItem(headingImageKey);localStorage.removeItem(headingImageSettingsKey);
       headingImageSettings={zoom:1,x:50,y:50};headingImageNatural=null;headingImageEditor.hidden=true;headingImageEditor.style.display='none';
-      headingColourCurrent=choice.value;headingImageCurrent=null;
+      headingColourCurrent=choice.value;headingImageCurrent=null;headingImagePending=null;
       headingColourStatus.textContent=choice.name+' colour save ho gaya.';
       refreshHeadingColourSelection();
      }catch(err){
@@ -4743,23 +4743,12 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
        var ctx=canvas.getContext('2d');if(!ctx)throw new Error('Canvas unavailable');
        ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
        var dataUrl=canvas.toDataURL('image/jpeg',0.8);
-       var previousImage=headingImageCurrent,previousColour=headingColourCurrent;
-       var previousImageStorage=localStorage.getItem(headingImageKey),previousSettingsStorage=localStorage.getItem(headingImageSettingsKey);
        try{
-        headingImageSettings={zoom:1,x:50,y:50};localStorage.setItem(headingImageKey,dataUrl);
-        if(!saveHeadingImageSettings())throw new Error('Image settings save failed');
-        localStorage.removeItem(headingColourKey);
-        headingImageCurrent=dataUrl;headingColourCurrent=null;headingImageNatural=null;
-        headingImageEditor.hidden=false;headingImageEditor.style.display='block';
-        applyHeadingImage(dataUrl);refreshHeadingColourSelection();
-        headingColourStatus.textContent='Heading ki image save ho gayi. Ab zoom aur position set karein.';
-       }catch(storageError){
-        if(previousImageStorage===null)localStorage.removeItem(headingImageKey);else localStorage.setItem(headingImageKey,previousImageStorage);
-        if(previousSettingsStorage===null)localStorage.removeItem(headingImageSettingsKey);else localStorage.setItem(headingImageSettingsKey,previousSettingsStorage);
-        headingImageSettings={zoom:1,x:50,y:50};loadHeadingImageSettings();headingImageCurrent=previousImage;headingColourCurrent=previousColour;headingImageNatural=null;
-        if(previousImage)applyHeadingImage(previousImage);else applyHeadingColour(previousColour);
-        headingColourStatus.textContent='Image save nahi hui. Chhoti image chunein.';
-       }
+        headingImagePending=dataUrl;headingImageSettings={zoom:1,x:50,y:50};
+        headingImageNatural={width:img.naturalWidth||img.width,height:img.naturalHeight||img.height};
+        headingImageEditor.hidden=false;headingImageEditor.style.display='block';renderHeadingImage();
+        headingColourStatus.textContent='Image select hui. Zoom aur position set karein, phir Set Karein dabayein.';
+       }catch(previewError){headingImagePending=null;headingImageNatural=null;headingColourStatus.textContent='Image preview nahi ho saki. Doosri image chunein.';}
       }catch(processError){headingColourStatus.textContent='Image taiyar nahi ho saki. Doosri image chunein.';}
       headingImageInput.value='';
      };
@@ -4770,10 +4759,10 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
     reader.readAsDataURL(file);
    });
    headingColourPanel.appendChild(headingImageButton);headingColourPanel.appendChild(headingImageEditor);headingColourPanel.appendChild(headingImageSizePopup);headingColourPanel.appendChild(headingImageInput);
-    function commitHeadingImageSettings(){if(!saveHeadingImageSettings()){headingColourStatus.textContent='Image ki setting save nahi hui.';return false;}renderHeadingImage();headingColourStatus.textContent='Image ki setting save ho gayi.';return true;}
-    headingImageZoomOut.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();headingImageSettings.zoom=Math.max(1,Math.round((headingImageSettings.zoom-0.1)*10)/10);commitHeadingImageSettings();});
-    headingImageZoomIn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();headingImageSettings.zoom=Math.min(4,Math.round((headingImageSettings.zoom+0.1)*10)/10);commitHeadingImageSettings();});
-    headingImageCenter.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();headingImageSettings.x=50;headingImageSettings.y=50;commitHeadingImageSettings();});
+    function commitHeadingImageSettings(){var imageToCommit=headingImagePending||headingImageCurrent;if(!imageToCommit){headingColourStatus.textContent='Pehle image chunein.';return false;}try{localStorage.setItem(headingImageKey,imageToCommit);if(!saveHeadingImageSettings())throw new Error('Image settings save failed');localStorage.removeItem(headingColourKey);headingImageCurrent=imageToCommit;headingImagePending=null;headingColourCurrent=null;applyHeadingImage(headingImageCurrent);refreshHeadingColourSelection();headingColourStatus.textContent='Heading ki image set aur save ho gayi.';return true;}catch(saveError){headingColourStatus.textContent='Image save nahi hui. Dobara Set Karein dabayein.';return false;}}
+    headingImageZoomOut.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();headingImageSettings.zoom=Math.max(1,Math.round((headingImageSettings.zoom-0.1)*10)/10);renderHeadingImage();});
+    headingImageZoomIn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();headingImageSettings.zoom=Math.min(4,Math.round((headingImageSettings.zoom+0.1)*10)/10);renderHeadingImage();});
+    headingImageCenter.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();headingImageSettings.x=50;headingImageSettings.y=50;renderHeadingImage();});
     headingImageSet.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();commitHeadingImageSettings();});
     var headingImageDrag=null;
     headingImagePreview.addEventListener('pointerdown',function(e){if(!headingImageNatural)return;e.preventDefault();headingImageDrag={id:e.pointerId,startX:e.clientX,startY:e.clientY,baseX:headingImageSettings.x,baseY:headingImageSettings.y};try{headingImagePreview.setPointerCapture(e.pointerId);}catch(_){}});
@@ -4787,7 +4776,7 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
       headingImageSettings.y=Math.max(0,Math.min(100,headingImageDrag.baseY-(e.clientY-headingImageDrag.startY)/overflowY*100));
      }renderHeadingImage();
     });
-    function finishHeadingImageDrag(){if(!headingImageDrag)return;headingImageDrag=null;commitHeadingImageSettings();}
+    function finishHeadingImageDrag(){if(!headingImageDrag)return;headingImageDrag=null;renderHeadingImage();}
     headingImagePreview.addEventListener('pointerup',finishHeadingImageDrag);headingImagePreview.addEventListener('pointercancel',finishHeadingImageDrag);
     loadHeadingImageSettings();
     if(headingImageCurrent){headingImageEditor.hidden=false;headingImageEditor.style.display='block';}
@@ -4803,7 +4792,7 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
     e.preventDefault();e.stopPropagation();
     try{
      localStorage.removeItem(headingColourKey);localStorage.removeItem(headingImageKey);localStorage.removeItem(headingImageSettingsKey);
-     headingImageSettings={zoom:1,x:50,y:50};headingImageNatural=null;headingImageEditor.hidden=true;headingImageEditor.style.display='none';
+     headingImageSettings={zoom:1,x:50,y:50};headingImageNatural=null;headingImagePending=null;headingImageEditor.hidden=true;headingImageEditor.style.display='none';
      headingColourCurrent=null;headingImageCurrent=null;applyHeadingColour(null);
      headingColourStatus.textContent='Original heading colour wapas aa gaya.';
      refreshHeadingColourSelection();
