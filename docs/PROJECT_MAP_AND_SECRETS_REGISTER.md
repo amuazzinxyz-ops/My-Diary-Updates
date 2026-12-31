@@ -1,3 +1,18 @@
+# My Diary — Gallery Tap Indicator and Image Size Popup Spacing — Web Update 834 — APPROVED PASS — 2026-12-31
+
+- User confirmed on **2026-12-31** for Web **834**: **Check for Update: PASS** and **Phone Test: PASS**.
+- Exact requested scope: keep the existing **“Gallery kholne Tap Karein”** text and existing tap-to-open-Gallery behavior unchanged; add a centered **👆** tap indicator immediately below it; move **“Image ka perfect size”** slightly lower; reduce **“1400 × 900 Pixels”** from **16px to 14px** and move it slightly lower. Existing Copy button text/design and Copy handler remain unchanged.
+- Only the existing popup text layout in `web-source/index.html` changed: **3 additions and 2 deletions** in the targeted code block. The publisher-generated `diary-web/index.html` mirror was synchronized. Existing Gallery tap handler and Copy handler were verified unchanged. No other app feature or code region was intentionally changed.
+- Pre-code safety backup branch: `backup/before-web834-gallery-hint-indicator-2026-12-31`. Feature PR **#1238** merged as `936dd89131017b0ce930df07c4a345912c8edc16`. Publisher workflow **#1373 / run ID 52956522961** completed **SUCCESS**; all publish job steps completed successfully.
+- Published Web **834** SHA-256: `d234fe599df553a109565be1fe0a212563543362b41c1fcd63d1df23b54e758b`. Publisher commit: `30e60684826e5804d6c57b8ddb812ed5eae97410`; immutable source URL: https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/30e60684826e5804d6c57b8ddb812ed5eae97410/web-source/index.html. Main source and mirror were re-fetched and verified byte-identical at Git blob SHA `9553d35b9d8b3f2dc255bca8bb57ae49bc4a42a1`.
+- Live `latest.json` before approval confirmed **webVersion=834**, candidate SHA-256 above, **approvedWebVersion=833**, and **previousApprovedWebVersion=832**. After this approval, selectors are **New Update = 834** and **Pichla Update = 833**. Approved Web 834 is pinned to the immutable source URL and SHA-256 above. Previous-approved Web 833 remains pinned to commit `adf29c3b194a1d810db62f89549aa3a52748875f`, SHA-256 `c50d43ff3f2b10c4e28a2ad19c52313d7af2a85671ef099a8a0347582afc097a`.
+- Register safety backup branch immediately before this approval/Register update: `backup/pre-web834-register-update-2026-12-31`; its Register blob SHA `39e86f240ea389d7bdc6db167c0bf8ee4d20c23d` and `latest.json` blob SHA `e8051e98e8331d846c177d3a86ef4b47a0a71b53` were verified identical to Main before the Register edit.
+- APK remains **My Diary 1.0.243 / versionCode 242**, APK-bundled Web **817**. No APK build, signing, native Android, PIN, notes, photos, alarms, saved-data, or MUAZZIN project changes were made.
+- **Code scope/diff: PASS. Publisher workflow #1373: SUCCESS. Source/mirror byte parity: PASS. Published candidate SHA-256/read-back: PASS. Check for Update: PASS (user-confirmed 2026-12-31). Phone Test: PASS (user-confirmed 2026-12-31). Web 834 approved PASS.**
+- My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — Web 832 — Heading Image Size Popup Text Layout — APPROVED PASS — 2026-12-31
 
 - Exact requested scope: in the existing “📷 Mobile se Image Lagayein” size popup, move “Image ka perfect size” slightly lower while keeping it on one line; reduce “1400 × 900 Pixels” from 22px to 16px and keep it on one line; place the size text close above the existing Copy button. Preserve the popup/card overall dimensions, Copy button dimensions and behavior, close-to-image-picker flow, and all unrelated features.
