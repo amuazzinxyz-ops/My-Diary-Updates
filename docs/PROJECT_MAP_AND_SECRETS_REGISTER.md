@@ -6,7 +6,7 @@
 - Restored `web-source/index.html` and `diary-web/index.html` to the exact approved Web 825 source from commit `3b89816aa3e47051fc12b6dd0572ae8c1aed0839`. The two restored files are byte-identical at Git blob SHA `fc1757d293f31aef771a7e8389d26addde213795`; Web 825 SHA-256 is `11a556c2c76fd5908e34929a4638e1ee157cba49030a288fac01cea2b51e6554`.
 - Reset `latest.json` active Web selector to **webVersion 825** with the Web 825 SHA-256. **approvedWebVersion remains 825** and **previousApprovedWebVersion remains 823**. Thus **New Update = Web 825** and **Pichla Update = Web 823**.
 - Web 826's historical commits remain preserved in Git history and in the safety backup branch, but Web 826 is no longer the active source or selectable update. No APK, Android/native code, APK version, PIN, notes, photos, alarms, saved data, or MUAZZIN project was changed.
-- This is a withdrawal/rollback record only; it does not claim a new Check for Update or Phone Test result for the removal operation.
+- After Web 826 was withdrawn and Web 825 restored, the user explicitly confirmed on **2026-12-31**: **Check for Update: PASS** and **Phone Test: PASS**. These are the user's post-restoration test results; no new code change or APK build was made for this confirmation.
 
 ---
 
