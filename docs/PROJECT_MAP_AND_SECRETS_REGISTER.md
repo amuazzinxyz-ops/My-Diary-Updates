@@ -1,3 +1,15 @@
+# My Diary — Web 829 — Existing Heading Image Position Applies Only on Set Karein — PENDING USER TEST — 2026-12-31
+
+- User clarified the exact target: start again from the approved Web 825 source. The issue is the **already-saved image on the Heading**: when the user opens Heading BG Colour and adjusts the image using Zoom −, Zoom +, Beech Mein, or finger movement, the adjustment must remain only in the editor preview. The actual Heading must retain its old saved image position until **Set Karein** is pressed.
+- Web 829 implements this exact behavior from the immutable approved Web 825 source commit **3b89816aa3e47051fc12b6dd0572ae8c1aed0839**. Preview adjustments no longer save or paint onto the actual Heading. **Set Karein** saves the adjusted zoom/position and applies it to the Heading. The original finger-drag X/Y formulas and direction are unchanged.
+- The original Web 825 image picker/upload flow, size popup, Zoom −, Zoom +, Beech Mein, and finger-drag controls remain; no unrelated feature code was changed. Web 826–828 heading-image implementation changes were not carried forward. Only `web-source/index.html` was changed by the feature PR; publisher generated the mirror.
+- Feature PR **#1227** merged as **19cc6b070040d34986fc0c2b6557493bc9d528c5**. Safety backup of the pre-work Main state: `backup/before-web829-web825-heading-set-only-2026-12-31`. Register-update safety backup: `backup/before-web829-register-2026-12-31`.
+- Publisher workflow **#1363 / run ID 52946439268** completed **SUCCESS**. Live `web-source/index.html` and `diary-web/index.html` are byte-identical at Git blob SHA **6eb9923d2d665c32371ead01f9145551aa9c14f7**. Live `latest.json`: **webVersion=829; approvedWebVersion=825; previousApprovedWebVersion=823**. Advertised Web 829 SHA-256: **3c17499d838e2bd9a6a26ae7da011051badfe33791fa93f3d834b9cea47e6d02**.
+- APK remains **My Diary 1.0.243 / versionCode 242**, bundled Web **817**. No APK build, Android/native code, PIN, notes, photos, alarms, saved user data, or MUAZZIN project was changed.
+- **Web825-based exact-scope code merge: PASS. Publisher workflow #1363: SUCCESS. Source/mirror parity: PASS. Candidate checksum/read-back: PASS. Check for Update: PENDING USER TEST. Phone Test: PENDING USER TEST. Web 829 is NOT approved PASS.**
+
+---
+
 # My Diary — Web 828 — Keep Existing Heading Until Set Karein — PENDING USER TEST — 2026-12-31
 
 - User reported that Web 827 still showed the newly selected image on the actual Heading before pressing **Set Karein**. Inspection found the cause: localStorage writes were deferred, but `renderHeadingImage()` still painted the pending image onto the actual Heading immediately.
