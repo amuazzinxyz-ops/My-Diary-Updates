@@ -1,4 +1,4 @@
-# My Diary — Web 832 — Heading Image Size Popup Text Layout — PENDING USER TEST — 2026-12-31
+# My Diary — Web 832 — Heading Image Size Popup Text Layout — APPROVED PASS — 2026-12-31
 
 - Exact requested scope: in the existing “📷 Mobile se Image Lagayein” size popup, move “Image ka perfect size” slightly lower while keeping it on one line; reduce “1400 × 900 Pixels” from 22px to 16px and keep it on one line; place the size text close above the existing Copy button. Preserve the popup/card overall dimensions, Copy button dimensions and behavior, close-to-image-picker flow, and all unrelated features.
 - Final popup styles: heading margin `11px 0 5px`; size text margin `0 0 4px`, font size **16px**, `white-space:nowrap`; card bottom padding **27px** to compensate for the smaller text and retain the original overall card height. Copy button style and all event handlers remain unchanged.
@@ -6,7 +6,9 @@
 - Initial text layout PR **#1233** merged as **81eef193e7dfadc8ed6efb5e6c7d940d3d2a204f**. Popup-height compensation PR **#1234** merged as **4effa2febd9310376572306053cf97f9df72d957**. Changes limited to existing popup inline styles in `web-source/index.html`; no APK build, native Android code, PIN, notes, photos, alarms, saved data, or MUAZZIN project changed.
 - Publisher workflow **#1369 / run ID 52951645149** completed **SUCCESS**; all publish job steps passed. Live `latest.json`: **webVersion=832; approvedWebVersion=830; previousApprovedWebVersion=825**. Web832 is a candidate only and is NOT approved PASS yet.
 - Post-publish source/mirror read-back: `web-source/index.html` and `diary-web/index.html` are byte-identical at Git blob SHA **54280ab45f88792e94622d82bee9df139b2e21fa**. Live `latest.json` advertises Web832 SHA-256 **ec0ea270cda0c174133e42f5a6af26aa3527acdaf5f1671a65fa26e9db10d3bd**. APK remains **1.0.243 / versionCode 242**, bundled Web **817**.
-- **Code scope/read-back: PASS. Publisher workflow: SUCCESS. Source/mirror parity: PASS. Check for Update: PENDING USER TEST. Phone Test: PENDING USER TEST. Approval/Register PASS promotion: PENDING USER CONFIRMATION.**
+- User explicitly confirmed on **2026-12-31** for Web **832**: **Check for Update: PASS** and **Phone Test: PASS**.
+- Web 832 approval: **APPROVED PASS**. `latest.json` selector is promoted to **approvedWebVersion=832**, and previous approved Web becomes **830**. Approved Web 832 is pinned to source commit `4effa2febd9310376572306053cf97f9df72d957`, SHA-256 `ec0ea270cda0c174133e42f5a6af26aa3527acdaf5f1671a65fa26e9db10d3bd`.
+- **Code scope/read-back: PASS. Publisher workflow #1369: SUCCESS. Source/mirror parity: PASS. Check for Update: PASS (user-confirmed 2026-12-31). Phone Test: PASS (user-confirmed 2026-12-31). Web 832 approved PASS.**
 
 ---
 
