@@ -11,12 +11,12 @@
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "ec0ea270cda0c174133e42f5a6af26aa3527acdaf5f1671a65fa26e9db10d3bd",
   "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved.",
-  "approvedWebVersion": 830,
-  "approvedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/5ea88e8bdc4694f967c9e5317d74beca29b52aae/web-source/index.html",
-  "approvedWebSha256": "af9b77be0918ad529b544b450aec4777fd3533a485d1c998fce45ac64aacdac9",
+  "approvedWebVersion": 832,
+  "approvedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/4effa2febd9310376572306053cf97f9df72d957/web-source/index.html",
+  "approvedWebSha256": "ec0ea270cda0c174133e42f5a6af26aa3527acdaf5f1671a65fa26e9db10d3bd",
   "apkBundledWebVersion": 817,
   "apkBundledWebSha256": "2bebc6d2b1b5567d50e268e6d9b578e6655b4ee0dec3b1a8f02b6dabf79c50ff",
-  "previousApprovedWebVersion": 825,
-  "previousApprovedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/3b89816aa3e47051fc12b6dd0572ae8c1aed0839/web-source/index.html",
-  "previousApprovedWebSha256": "11a556c2c76fd5908e34929a4638e1ee157cba49030a288fac01cea2b51e6554"
+  "previousApprovedWebVersion": 830,
+  "previousApprovedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/5ea88e8bdc4694f967c9e5317d74beca29b52aae/web-source/index.html",
+  "previousApprovedWebSha256": "af9b77be0918ad529b544b450aec4777fd3533a485d1c998fce45ac64aacdac9"
 }
