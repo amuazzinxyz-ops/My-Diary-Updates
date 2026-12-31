@@ -1,3 +1,15 @@
+# My Diary — Web 828 — Keep Existing Heading Until Set Karein — PENDING USER TEST — 2026-12-31
+
+- User reported that Web 827 still showed the newly selected image on the actual Heading before pressing **Set Karein**. Inspection found the cause: localStorage writes were deferred, but `renderHeadingImage()` still painted the pending image onto the actual Heading immediately.
+- Corrected this exact issue: while a newly selected image is pending, rendering now updates only the editor preview and does not paint over the currently saved Heading. The previously saved Heading image/colour therefore remains visible until **Set Karein**. After Set Karein commits successfully, pending state is cleared and the same render applies the new image to the Heading. The image-load fallback also targets the preview while pending.
+- Only **two lines** in `renderHeadingImage()` and the image-load error fallback were changed in `web-source/index.html`; no picker, size popup, zoom, center, finger-drag math/direction, or unrelated feature code was changed. Original Web 825 drag calculations remain untouched. Feature PR **#1224** merged as **651175d9845a97e0a76b244dbffaaa7785383286**. Safety backup branch: `backup/before-web828-heading-image-visual-commit-fix-2026-12-31`, created from Main commit **0ac6911f821603ee0ec6ae5aaad9a80b57724cf1**.
+- Publisher workflow **#1361 / run ID 52945137776** completed **SUCCESS**. It published **Web 828**. Source and mirror are byte-identical at Git blob SHA **8e84a4066cb0938901774b2582e16074f1a85c58**. Advertised Web 828 SHA-256: **d7540489ca5d5ce74afabe573cc0503c5092fe4914771ae1d58e672cf7c7da13**.
+- Live `latest.json`: **webVersion=828; approvedWebVersion=825; previousApprovedWebVersion=823**. New Update is Web 828; approved PASS remains Web 825; Pichla Update remains Web 823. Web 827 is superseded and not approved. APK remains **My Diary 1.0.243 / versionCode 242**, bundled Web 817.
+- No APK build, native Android code, PIN, notes, photos, alarms, saved data, or MUAZZIN project was changed.
+- **Root cause identified: PASS. Pending image no longer paints the saved Heading before Set Karein: source inspection PASS. Original picker/zoom/center/drag handlers untouched: source diff PASS. Feature PR #1224: MERGED. Publisher workflow #1361: SUCCESS. Source/mirror parity and SHA read-back: PASS. Check for Update: PENDING USER TEST. Phone Test: PENDING USER TEST. Web 828 is NOT approved PASS.**
+
+---
+
 # My Diary — Web 827 — Original Heading Image Controls Restored; Save Only on Set Karein — PENDING USER TEST — 2026-12-31
 
 - User clarified that the existing Web 825 image-selection, zoom, center, and finger-drag interaction must remain unchanged; only permanent saving must wait for **Set Karein**. The separate preview-only rendering model from the superseded Web 826 candidate was removed.
