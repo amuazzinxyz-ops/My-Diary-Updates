@@ -10,7 +10,7 @@
   "webVersion": 825,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "11a556c2c76fd5908e34929a4638e1ee157cba49030a288fac01cea2b51e6554",
-  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved.",
+  "webReleaseNotes": "My Diary Web 825 approved after Check for Update PASS and Phone Test PASS. Existing saved data and app identity are preserved.",
   "approvedWebVersion": 825,
   "approvedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/3b89816aa3e47051fc12b6dd0572ae8c1aed0839/web-source/index.html",
   "approvedWebSha256": "11a556c2c76fd5908e34929a4638e1ee157cba49030a288fac01cea2b51e6554",
