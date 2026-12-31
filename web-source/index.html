@@ -4665,7 +4665,7 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
       localStorage.setItem(headingColourKey,choice.value);
       localStorage.removeItem(headingImageKey);localStorage.removeItem(headingImageSettingsKey);
       headingImageSettings={zoom:1,x:50,y:50};headingImageNatural=null;headingImageEditor.hidden=true;headingImageEditor.style.display='none';
-      headingColourCurrent=choice.value;headingImageCurrent=null;
+      headingColourCurrent=choice.value;headingImageCurrent=null;headingImagePending=false;headingImageSavedCurrent=null;headingImageSettings={zoom:1,x:50,y:50};headingImageSavedSettings={zoom:1,x:50,y:50};headingImageSavedColour=choice.value;
       headingColourStatus.textContent=choice.name+' colour save ho gaya.';
       refreshHeadingColourSelection();
      }catch(err){
@@ -4827,7 +4827,7 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
     try{
      localStorage.removeItem(headingColourKey);localStorage.removeItem(headingImageKey);localStorage.removeItem(headingImageSettingsKey);
      headingImageSettings={zoom:1,x:50,y:50};headingImageNatural=null;headingImageEditor.hidden=true;headingImageEditor.style.display='none';
-     headingColourCurrent=null;headingImageCurrent=null;applyHeadingColour(null);
+     headingColourCurrent=null;headingImageCurrent=null;headingImagePending=false;headingImageSavedCurrent=null;headingImageSavedSettings={zoom:1,x:50,y:50};headingImageSavedColour=null;applyHeadingColour(null);
      headingColourStatus.textContent='Original heading colour wapas aa gaya.';
      refreshHeadingColourSelection();
     }catch(err){headingColourStatus.textContent='Reset save nahi hua. Dobara koshish karein.';}
