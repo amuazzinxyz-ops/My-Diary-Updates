@@ -4586,14 +4586,16 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
    var headingImageKey='diaryHeadingBackgroundImageV1';
    var headingImageSettingsKey='diaryHeadingBackgroundImageSettingsV1';
    var headingImageSettings={zoom:1,x:50,y:50};
-   var headingImageNatural=null,headingImagePreview=null,headingImageEditor=null,headingImageSettingsPending=false;
+   var headingImageNatural=null,headingImagePreview=null,headingImageEditor=null,headingImageSettingsPending=false,headingImageSettingsSaved={zoom:1,x:50,y:50};
    function loadHeadingImageSettings(){
     try{var saved=JSON.parse(localStorage.getItem(headingImageSettingsKey)||'null');if(saved&&typeof saved==='object'){
      headingImageSettings.zoom=Math.max(1,Math.min(4,Number(saved.zoom)||1));
      headingImageSettings.x=Math.max(0,Math.min(100,Number(saved.x)||0));
      headingImageSettings.y=Math.max(0,Math.min(100,Number(saved.y)||0));
     }}catch(_){headingImageSettings={zoom:1,x:50,y:50};}
+    headingImageSettingsSaved={zoom:headingImageSettings.zoom,x:headingImageSettings.x,y:headingImageSettings.y};
    }
+   function restoreSavedHeadingImageSettings(){headingImageSettings={zoom:headingImageSettingsSaved.zoom,x:headingImageSettingsSaved.x,y:headingImageSettingsSaved.y};headingImageSettingsPending=false;renderHeadingImage();}
    function saveHeadingImageSettings(){try{localStorage.setItem(headingImageSettingsKey,JSON.stringify(headingImageSettings));return true;}catch(_){return false;}}
    function headingImageMetrics(box){
     if(!headingImageNatural||!box)return null;
@@ -4609,7 +4611,7 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
      box.style.setProperty('background-position',headingImageSettings.x+'% '+headingImageSettings.y+'%','important');
      box.style.setProperty('background-repeat','no-repeat','important');
     }
-    if(!headingImageSettingsPending)paint(head);
+    paint(head);
     if(headingImagePreview){headingImagePreview.style.height=Math.max(60,head.clientHeight||90)+'px';paint(headingImagePreview);}
    }
    function applyHeadingColour(value){
@@ -4771,7 +4773,7 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
    });
    headingColourPanel.appendChild(headingImageButton);headingColourPanel.appendChild(headingImageEditor);headingColourPanel.appendChild(headingImageSizePopup);headingColourPanel.appendChild(headingImageInput);
     function previewHeadingImageSettings(){headingImageSettingsPending=true;renderHeadingImage();}
-    function commitHeadingImageSettings(){if(!saveHeadingImageSettings()){headingColourStatus.textContent='Image ki setting save nahi hui.';return false;}headingImageSettingsPending=false;renderHeadingImage();headingColourStatus.textContent='Image ki setting save ho gayi.';return true;}
+    function commitHeadingImageSettings(){if(!saveHeadingImageSettings()){headingColourStatus.textContent='Image ki setting save nahi hui.';return false;}headingImageSettingsSaved={zoom:headingImageSettings.zoom,x:headingImageSettings.x,y:headingImageSettings.y};headingImageSettingsPending=false;renderHeadingImage();headingColourStatus.textContent='Image ki setting save ho gayi.';return true;}
     headingImageZoomOut.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();headingImageSettings.zoom=Math.max(1,Math.round((headingImageSettings.zoom-0.1)*10)/10);previewHeadingImageSettings();});
     headingImageZoomIn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();headingImageSettings.zoom=Math.min(4,Math.round((headingImageSettings.zoom+0.1)*10)/10);previewHeadingImageSettings();});
     headingImageCenter.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();headingImageSettings.x=50;headingImageSettings.y=50;previewHeadingImageSettings();});
@@ -4804,7 +4806,7 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
     e.preventDefault();e.stopPropagation();
     try{
      localStorage.removeItem(headingColourKey);localStorage.removeItem(headingImageKey);localStorage.removeItem(headingImageSettingsKey);
-     headingImageSettings={zoom:1,x:50,y:50};headingImageNatural=null;headingImageSettingsPending=false;headingImageEditor.hidden=true;headingImageEditor.style.display='none';
+     headingImageSettings={zoom:1,x:50,y:50};headingImageSettingsSaved={zoom:1,x:50,y:50};headingImageNatural=null;headingImageSettingsPending=false;headingImageEditor.hidden=true;headingImageEditor.style.display='none';
      headingColourCurrent=null;headingImageCurrent=null;applyHeadingColour(null);
      headingColourStatus.textContent='Original heading colour wapas aa gaya.';
      refreshHeadingColourSelection();
@@ -4812,6 +4814,7 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
    });
    headingColourClose.addEventListener('click',function(e){
     e.preventDefault();e.stopPropagation();
+    restoreSavedHeadingImageSettings();
     headingColourPanel.hidden=true;headingColourPanel.style.display='none';
     headingColourButton.setAttribute('aria-expanded','false');
    });
@@ -4822,8 +4825,7 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
    mePanel.insertBefore(headingColourPanel,checkUpdatesBtn);
    headingColourButton.addEventListener('click',function(e){
     e.preventDefault();e.stopPropagation();
-    headingColourPanel.hidden=!headingColourPanel.hidden;
-    headingColourPanel.style.display=headingColourPanel.hidden?'none':'block';
+    if(headingColourPanel.hidden){headingColourPanel.hidden=false;headingColourPanel.style.display='block';}else{restoreSavedHeadingImageSettings();headingColourPanel.hidden=true;headingColourPanel.style.display='none';}
     headingColourButton.setAttribute('aria-expanded',headingColourPanel.hidden?'false':'true');
    });
    function refresh(){size.max=selected==='clock'?'120':'160';size.value=String(Math.round(layout[selected].size*100));sizeValue.textContent=size.value+'%';move.disabled=false;move.textContent=editMode?'Position badalna band karein':'Position badalne ke liye';}
