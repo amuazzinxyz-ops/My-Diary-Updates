@@ -10,7 +10,7 @@
   "webVersion": 828,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "d7540489ca5d5ce74afabe573cc0503c5092fe4914771ae1d58e672cf7c7da13",
-  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved.",
+  "webReleaseNotes": "My Diary Web 828 candidate: the currently saved Heading image/colour stays unchanged while a new image is selected and adjusted. The new image appears in the editor preview and is applied to the Heading only after Set Karein. Existing image picker, zoom, center and finger-drag controls remain unchanged.",
   "approvedWebVersion": 825,
   "approvedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/3b89816aa3e47051fc12b6dd0572ae8c1aed0839/web-source/index.html",
   "approvedWebSha256": "11a556c2c76fd5908e34929a4638e1ee157cba49030a288fac01cea2b51e6554",
