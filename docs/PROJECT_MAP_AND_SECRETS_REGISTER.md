@@ -1,3 +1,15 @@
+# My Diary — Web 827 — Original Heading Image Controls Restored; Save Only on Set Karein — PENDING USER TEST — 2026-12-31
+
+- User clarified that the existing Web 825 image-selection, zoom, center, and finger-drag interaction must remain unchanged; only permanent saving must wait for **Set Karein**. The separate preview-only rendering model from the superseded Web 826 candidate was removed.
+- Restored the approved Web 825 shared heading/preview rendering and original image metrics and finger-drag calculations, including the exact original X/Y direction formulas. The original image picker/size popup, Zoom −, Zoom +, Beech Mein, and finger-drag controls remain in place. Selecting an image and adjusting it now changes only the in-memory working image/settings; no image/settings localStorage write occurs until **Set Karein**. Set Karein saves the image and its current settings together. A storage failure restores the previous saved image/settings/colour.
+- Only the heading-image code block in `web-source/index.html` was changed relative to approved Web 825; no other code region was changed. Feature PR **#1222** merged as **da9b0b84c84a0f1619160f4c231777633da7bf2c**. Safety backup branch before the code correction: `backup/before-web827-heading-image-interaction-fix-2026-12-31`, created from Main commit **e1659c6b704266c88175d0162f16223484bfaf4c**.
+- Web publisher workflow **#1359 / run ID 52944094718** completed **SUCCESS**. It generated the synchronized `diary-web/index.html` mirror and advanced the active candidate to **Web 827**. Source and mirror were re-fetched and verified byte-identical at Git blob SHA **d837a4f7b4ad8bc01c682f2fc51587a9d8768ce6** (842,996 characters). Advertised Web 827 SHA-256: **0d6547156223b706cb7467ddacda9eff6784fc7dee0f565f709c59db30b701c5**.
+- Live `latest.json`: **webVersion=827; approvedWebVersion=825; previousApprovedWebVersion=823**. Therefore **New Update = Web 827 candidate**, **approved PASS remains Web 825**, and **Pichla Update = Web 823**. Web 826 remains an unapproved, superseded candidate and is not reactivated. APK remains **My Diary 1.0.243 / versionCode 242**, APK-bundled Web **817**.
+- No APK build, native Android code, PIN, notes, photos, alarms, saved user data, or MUAZZIN project was changed. Only My Diary web source and its publisher-generated mirror/update feed were involved.
+- **Original interaction/direction formula restored: source inspection PASS. Only Set Karein persists image/settings: source inspection PASS. Feature PR #1222 merge: PASS. Publisher workflow #1359: SUCCESS. Source/mirror byte parity: PASS. Candidate SHA-256/read-back: PASS. Check for Update: PENDING USER TEST. Phone Test: PENDING USER TEST. Web 827 is NOT approved PASS.**
+
+---
+
 # My Diary — Fresh Web 826 Candidate from Approved Web 825 — PENDING USER TEST — 2026-12-31
 
 - This is a **new, separate Web 826 candidate**, freshly based on the exact approved Web 825 source commit `3b89816aa3e47051fc12b6dd0572ae8c1aed0839`. It does **not** reuse the withdrawn historical Web 826 code or its implementation.
