@@ -1,13 +1,13 @@
-# My Diary — Web 830 — Heading Image Moves Live; Band Karein Restores Saved Position — PENDING USER TEST — 2026-12-31
+# My Diary — Web 830 — Heading Image Moves Live; Band Karein Restores Saved Position — PASS — 2026-12-31
 
 - User clarified that the Heading image **must visibly move on the actual Heading while editing**, just like Clock, Me Button, and My Diary title positions move live. The requirement is not to freeze the image on the Heading.
 - Web 830: while Heading BG Colour is open, Zoom −, Zoom +, Beech Mein, and finger-drag update the image live on the Heading and editor preview. These adjustments do not write saved position settings. Pressing **Band Karein** or toggling Heading BG Colour closed restores the previously saved zoom/position, matching the existing header-button Cancel behavior. Pressing **Set Karein** saves the current zoom/position and keeps it applied.
 - Original finger-drag X/Y formulas and direction are unchanged. Existing controls remain. Only eight additions and six deletions in the heading-image code region of `web-source/index.html`; no unrelated feature code changed.
-- Feature PR **#1230** merged as **5ea88e8bdc4694f967c9e5317d74beca29b52aae**. Safety backup before Web830 code: `backup/before-web830-heading-image-cancel-restore-2026-12-31`. Register backup: `backup/before-web830-register-2026-12-31`.
+- Feature PR **#1230** merged as **5ea88e8bdc4694f967c9e5317d74beca29b52aae**. Safety backup before Web830 code: `backup/before-web830-heading-image-cancel-restore-2026-12-31`. Register backup: `backup/before-web830-register-2026-12-31`. Additional pre-PASS Register backup: `backup/before-web830-register-pass-2026-12-31`.
 - Publisher workflow **#1365 / run ID 52947594074** completed **SUCCESS**. Live source and mirror are byte-identical at Git blob SHA **c17f183728cd2539225a929ef7c89b81c00bfe53**. Advertised Web830 SHA-256: **af9b77be0918ad529b544b450aec4777fd3533a485d1c998fce45ac64aacdac9**.
-- Live `latest.json`: **webVersion=830; approvedWebVersion=825; previousApprovedWebVersion=823**. Web830 is a candidate only; approved Web825 and previous Web823 remain unchanged. Web829's heading-image behavior is superseded by Web830.
+- Live `latest.json` after approval: **webVersion=830; approvedWebVersion=830; previousApprovedWebVersion=825**. Web830 is now the latest approved PASS; Web825 is the previous approved PASS. Web823 remains in history. Web829's heading-image behavior is superseded by Web830.
 - APK remains **My Diary 1.0.243 / versionCode 242**, bundled Web **817**. No APK build, native Android code, PIN, notes, photos, alarms, saved data, or MUAZZIN project was changed.
-- **Web825-based live-move/cancel-restore code merge: PASS. Publisher workflow #1365: SUCCESS. Source/mirror parity: PASS. Candidate checksum/read-back: PASS. Check for Update: PENDING USER TEST. Phone Test: PENDING USER TEST. Web830 is NOT approved PASS.**
+- **Web825-based live-move/cancel-restore code merge: PASS. Publisher workflow #1365: SUCCESS. Source/mirror parity: PASS. Candidate checksum/read-back: PASS. User-confirmed Check for Update: PASS. User-confirmed Phone Test: PASS. Web830 approved PASS.**
 
 ---
 
