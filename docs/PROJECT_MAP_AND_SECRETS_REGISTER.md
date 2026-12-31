@@ -1,3 +1,18 @@
+# My Diary — Heading Colour Auto-Save Message Text and Font Size — Web Update 820 — APPROVED PASS — 2026-12-31
+
+- User requested one exact UI text adjustment in the Heading Background Colour panel: change **“Colour select karne par khud save ho jayega.”** to **“Colour Select Karne Par Khud Save Hoga”**, and reduce its font size from **11px to 10px**. Only this message text and its font-size value were changed. The colour selection and automatic-save behaviour, colour picker, other labels/styles, buttons, saved data, and unrelated app features were left unchanged.
+- Feature PR **#1195** merged as commit **ab280ad54afc9f6ee4ee524492e6a8fdb3579b43**. The exact tested Web 820 source is pinned to immutable URL `https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/ab280ad54afc9f6ee4ee524492e6a8fdb3579b43/web-source/index.html`, SHA-256 **55bcd3786500f08a1e1a9f5dec211b599866ffb4686dc054fc1f8a4a4f325cf9**. The new wording is present; the old wording is absent; the requested message CSS is 10px.
+- Web-only publisher workflow **#1337 / run ID 52916900960** completed **SUCCESS** and published Web **820**. Main `web-source/index.html` and `diary-web/index.html` were re-fetched and verified byte-identical at Git blob SHA **7acd18439bb886de10740da463475fb49f799f0f**. No APK build was performed.
+- User explicitly confirmed on **2026-12-31** for Web **820**: **Check for Update: PASS** and **Phone Test: PASS**.
+- Web 820 approval PR **#1198** merged as commit **444afe120c8c88e8f6b8868ae92af15c1d2bf397**. Approval/rotation publisher workflow **#1338 / run ID 52917563806** completed **SUCCESS**.
+- Final live Main `latest.json` read-back confirms **webVersion=820; approvedWebVersion=820; previousApprovedWebVersion=819; apkBundledWebVersion=817**. Therefore **New Update = 820** and **Pichla Update = 819**. Approved Web 820 is pinned to the immutable URL and SHA-256 above. Previous-approved Web 819 is pinned to immutable URL `https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/ee26bbbde06900fafad4a47ac302f38e9778df72/web-source/index.html`, SHA-256 **b7aecf80947ffe90e87d6d9bda994e1190a1788fc89365eef6de905a75787260**.
+- APK remains **My Diary 1.0.243 / versionCode 242**, APK-bundled Web **817**. No APK build, signing, native Android, or MUAZZIN project change was performed.
+- Register safety backup branch immediately before this Register edit: `backup/pre-web820-register-update-2026-12-31`; its Register blob SHA **3fc32b61e1949704e70f72530378216a3bed38a8** was verified identical to Main immediately before editing.
+- **Exact text and 10px change: PASS. Feature PR #1195 merge: PASS. Web-only publication #1337: SUCCESS. Source/mirror byte parity: PASS. Candidate SHA-256/read-back: PASS. Check for Update: PASS (user-confirmed 2026-12-31). Phone Test: PASS (user-confirmed 2026-12-31). Approval PR #1198 merge: PASS. Approval publisher #1338: SUCCESS. Web 820 approval and selector rotation/read-back: PASS.**
+- My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — Heading Background Colour Label Font Size — Web Update 819 — APPROVED PASS — 2026-12-31
 
 - User requested exactly one UI text-size adjustment: **“Heading ka background colour chunein”** changed from **12px to 10px**. Only that label's existing CSS font-size value changed; its font weight, colour, alignment, no-wrap behaviour, letter spacing, surrounding panel, and colour-picker function remain unchanged.
