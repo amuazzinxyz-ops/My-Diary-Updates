@@ -1,3 +1,17 @@
+# My Diary — Web 842 — My Kharcha: Move Naam Field Above Tareekh — APPROVED PASS — 2027-01-01
+
+- Exact scope: move the existing **My Kharcha** `Naam` field to the first position in the form, above `Tareekh`. The field remains hidden in New Entry as before and remains available in Edit Entry as before. Existing name fill/save behavior and all other form fields remain unchanged.
+- User explicitly confirmed on **2027-01-01**: **Check for Update: PASS** and **Phone Test: PASS** for Web **842**.
+- Safety backup before Register approval update: `backup/pre-web842-register-pass-2027-01-01`. Safety backup before code work: `backup/before-web842-kharcha-name-top-2027-01-01`.
+- Feature PR **#1251** merged as `603fbd02933eaeee37be4294c194e9179816231e`. The PR changed only the My Kharcha form field creation order in `web-source/index.html` (2 additions, 2 deletions); no other feature or source file was changed by the feature PR.
+- Live Main `web-source/index.html` and `diary-web/index.html` were re-fetched and verified byte-identical at Git blob SHA **68dbf5001112bb53914f91ac50b5666259ebcbcb**. Published Web 842 SHA-256: **7f8a3e836d4967edd5ef9643742b8787e57ea7542accffa1838c1d58f514bab6**. Immutable source URL: https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/603fbd02933eaeee37be4294c194e9179816231e/web-source/index.html.
+- Before approval, live `latest.json` showed **webVersion=842**, **approvedWebVersion=841**. After approval, selectors are **New Update = Web 842 approved PASS** and **Pichla Update = Web 841 previous approved PASS**. Web 842 is pinned to the immutable source URL and SHA-256 above; previous-approved Web 841 remains pinned to commit `6ff909e53bfe68e2e2f9cbcd4e38fab46927533f`, SHA-256 `3d6d0f5210c00f24e6d0cf35e9b9f3b895d690f352423075be7062794789811a`.
+- APK remains **My Diary 1.0.243 / versionCode 242**, APK-bundled Web **817**. No APK build, signing, native Android code, PIN, notes, photos, alarms, saved data, or MUAZZIN project changes.
+- **Feature PR #1251 merged: PASS. Source/mirror byte parity: PASS. Web 842 SHA-256/read-back: PASS. Check for Update: PASS (user-confirmed 2027-01-01). Phone Test: PASS (user-confirmed 2027-01-01). Web 842: APPROVED PASS.**
+- My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — Web 841 — My Kharcha: Edit Button Scope Fix and Entry Name/Date Editing — APPROVED PASS — 2027-01-01
 
 - Exact scope: continue the Web 840 My Kharcha dated-expense-history behavior. In Edit Entry, the user can edit the entry name and original date while preserving the original amount and all existing dated expense-history items. A new expense entered during Edit continues to append as a separate history item dated today. New Save Entry behavior remains unchanged.
