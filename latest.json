@@ -9,7 +9,7 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 848,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "a6853e7c1e89a3aeff9883191f2310d5a998e638893fc56775f7a3b04b296d76",
+  "webSha256": "8c151e4bf8ce87bb2a4735ea01864c5d7e0da97eec6ef2d59f94ff61fd54d6b3",
   "webReleaseNotes": "My Diary Web 848 candidate: My Kharcha Category shows all 9 fixed options when opened and keeps all options visible while typing; typing does not filter the list. Selecting Custom still allows a custom category name. The separate saved-entry Category Filter and all other features are unchanged.",
   "approvedWebVersion": 847,
   "approvedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/88c55b599c82145cf0ef3c16c2002f1ee73acb3e/web-source/index.html",
