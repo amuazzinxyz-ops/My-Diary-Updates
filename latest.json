@@ -11,12 +11,12 @@
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "3d6d0f5210c00f24e6d0cf35e9b9f3b895d690f352423075be7062794789811a",
   "webReleaseNotes": "My Kharcha: Edit Entry allows editing entry name and original date; Edit button scope fix included. Original amount and dated expense history remain preserved.",
-  "approvedWebVersion": 840,
-  "approvedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/d70c1b59579ee830c5dafed5dce9e893a5aa91f3/web-source/index.html",
-  "approvedWebSha256": "21fda745a7daeb01ed4deec80ec95858030f4ac8bbcfe71beb69a3efa870e458",
+  "approvedWebVersion": 841,
+  "approvedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/6ff909e53bfe68e2e2f9cbcd4e38fab46927533f/web-source/index.html",
+  "approvedWebSha256": "3d6d0f5210c00f24e6d0cf35e9b9f3b895d690f352423075be7062794789811a",
   "apkBundledWebVersion": 817,
   "apkBundledWebSha256": "2bebc6d2b1b5567d50e268e6d9b578e6655b4ee0dec3b1a8f02b6dabf79c50ff",
-  "previousApprovedWebVersion": 837,
-  "previousApprovedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/46b76cd000092dbad64c70a27a9bf1299c3b239a/web-source/index.html",
-  "previousApprovedWebSha256": "c4861cd9389d0a9bd0f8f09f758a685100fd128c25cce6b96e827e8aa822f3f5"
+  "previousApprovedWebVersion": 840,
+  "previousApprovedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/d70c1b59579ee830c5dafed5dce9e893a5aa91f3/web-source/index.html",
+  "previousApprovedWebSha256": "21fda745a7daeb01ed4deec80ec95858030f4ac8bbcfe71beb69a3efa870e458"
 }
