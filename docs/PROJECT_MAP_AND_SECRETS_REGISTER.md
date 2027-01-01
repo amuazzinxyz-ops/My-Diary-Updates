@@ -1,15 +1,18 @@
-# My Diary — Web 847 — My Kharcha PDF Report One-Line Table Values — CANDIDATE / PHONE TEST PENDING — 2027-01-01
+# My Diary — Web 847 — My Kharcha PDF Report One-Line Table Values — APPROVED PASS — 2027-01-01
 
-- User supplied a phone screenshot and requested that complete words/category names/details and full rupee amounts in the **My Kharcha PDF report popup** remain on one line instead of breaking across multiple lines.
-- Exact CSS-only change in the report preview: table width expands to content with a minimum of 100%, and the table wrapper scrolls horizontally on narrow screens. Table header and cell text use `white-space:nowrap`, with normal word-breaking so words and amounts do not split. Print layout changes to **A4 landscape**, uses automatic table layout, and keeps cell contents on one line.
+- User explicitly confirmed on **2027-01-01**: **Check For Update: PASS** and **Phone Test: PASS** for Web **847**.
+- Exact CSS-only change in the My Kharcha report popup: complete table values (dates, amounts, category names and details) stay on one line rather than breaking words or digits. The preview table can scroll horizontally on narrow screens; printed PDF uses A4 landscape.
 - No report rows, values, calculations, data storage, category logic, copy-report text, or other screens were changed.
-- Candidate Web **847**. Current approved baseline remains **Web 846**; previous approved baseline remains **Web 844**. Web 847 is pending user Check For Update and Phone Test; do not approve or rotate selectors until user confirms both PASS.
-- Source and mirror are intended to be byte-identical; candidate SHA-256: **9d33cc4308ca27c0d99ff063bab523f193db79b6868fbf0b703c11a64192779f**.
-- Safety backup branch before edits: `backup/pre-web847-kharcha-report-one-line-2027-01-01`.
+- Web 847 candidate PR **#1268** merged successfully as **88c55b599c82145cf0ef3c16c2002f1ee73acb3e**.
+- Source and mirror `web-source/index.html` and `diary-web/index.html` were freshly verified byte-identical, both Git blob SHA **3e66206cbe0351696739a4830d14b8843add9a28**. Live `latest.json` Web 847 checksum: **dc079492cea01c503e8542c89ba8e024ac58ec758c5fabff86a935c028c3433b**.
+- Live approved selectors after this approval: **New Update = Web 847 (APPROVED PASS)**; **Pichla Update = Web 846 (previous approved PASS)**. Web 845 remains withdrawn/skipped.
 - APK remains **My Diary 1.0.243 / versionCode 242**, APK-bundled Web **817**. No APK build or native Android changes.
+- Safety backup immediately before this approval update: `backup/pre-web847-approval-register-2027-01-01`.
+- **Check For Update: PASS (user-confirmed 2027-01-01). Phone Test: PASS (user-confirmed 2027-01-01). Web 847: APPROVED PASS.**
 - My Diary only; MUAZZIN untouched.
 
 ---
+
 
 # My Diary — Web 846 — My Kharcha Custom Category Suggestions — APPROVED PASS — 2027-01-01
 
