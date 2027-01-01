@@ -1,3 +1,13 @@
+# My Diary — Web 843 — My Kharcha: Add Custom Category in Same Box — PUBLISHED CANDIDATE / PHONE TEST PENDING — 2027-01-01
+
+- User requested a **Custom** option in the existing My Kharcha Category field. Selecting Custom clears the suggestion in that same input so the user can type their own category there; no separate input box opens. The existing eight category suggestions and category filter options remain unchanged. Roman, English, and Hindi labels/placeholders were added. No native Android, APK, saved data, PIN, alarms, notes, photos, or MUAZZIN changes were made.
+- Pre-edit safety backup branch: `backup/before-web843-kharcha-custom-category-2027-01-01`. Feature PR **#1252** merged as commit `e4019e580c7a3da7f246dcaf8ba94924f16921e2`. PR diff confirms only `web-source/index.html` was modified (4 additions, 4 deletions).
+- Normal web-only publisher workflow **#1391 / run ID 53101699871** completed **SUCCESS**. It published candidate Web **843** with SHA-256 `f7941b413ae5737bb97c0f99b79f8774cbb0f32f88f834ab9f0800200d60074c`. Publisher commit: `d90d3880` (published mirror and latest metadata). Main `web-source/index.html` and `diary-web/index.html` were re-fetched and verified byte-identical at Git blob SHA `52df1695a8aaf0ef35acbb02e8947a0e02dfb2ac`.
+- Live `latest.json` read-back confirms **webVersion=843**, **approvedWebVersion=842**, **previousApprovedWebVersion=841**. While this candidate awaits user testing, **New Update = Web 843 candidate** and **Pichla Update = Web 842 approved PASS**. Web 842 remains the approved baseline; no approval rotation has been performed for Web 843.
+- APK remains **My Diary 1.0.243 / versionCode 242**, APK-bundled Web **817**. No APK build or native Android changes were made.
+- **Feature merge: PASS. Publisher workflow: SUCCESS. Candidate SHA-256/read-back: PASS. Source/mirror byte parity: PASS. Check for Update: PENDING USER TEST. Phone Test: PENDING USER TEST. Web 843 is NOT yet approved PASS.**
+- My Diary only; MUAZZIN untouched.
+
 # My Diary — Web 842 — My Kharcha: Move Naam Field Above Tareekh — APPROVED PASS — 2027-01-01
 
 - Exact scope: move the existing **My Kharcha** `Naam` field to the first position in the form, above `Tareekh`. The field remains hidden in New Entry as before and remains available in Edit Entry as before. Existing name fill/save behavior and all other form fields remain unchanged.
