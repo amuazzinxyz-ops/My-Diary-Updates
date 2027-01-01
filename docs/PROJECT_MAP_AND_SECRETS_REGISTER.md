@@ -1,3 +1,18 @@
+# My Diary — Web 844 — My Kharcha Summary Fields on Separate Lines — APPROVED PASS — 2027-01-01
+
+- Exact requested scope: in the saved My Kharcha entry summary immediately above **Kharcha History**, display **Asal Raqam**, **Total Kharcha**, **Baqi**, **Category**, **Tafseel** (when present), and **Asal Tareekh** (when present) on separate lines. Existing values, calculations, Edit/Save behavior, field order, and the complete Kharcha History rendering remain unchanged.
+- User explicitly confirmed on **2027-01-01**: **Check For Update: PASS** and **Phone Test: PASS** for Web **844**.
+- Pre-change safety backup branch: `backup/before-web844-kharcha-summary-separate-lines-2027-01-01`. Feature PR **#1254** merged as commit `de32c5a19ad9722543f4ea16efd7f3024ff7f238`. The exact feature diff changed only `web-source/index.html` (one line replacement); the Kharcha History markup in that same line and all other application code were left unchanged.
+- Candidate publisher workflow **#1393 / run ID 53103462329** completed **SUCCESS**. Published Web **844** SHA-256: `728bc758c3504c7ed087cc87916c57640c7b79ceac7b977b7a0acf639cb00206`.
+- Approval PR **#1255** merged as `55dd4045b742c0207b475ef38d13a882fcaa9db8`. Live Main `latest.json` read-back confirms **webVersion=844; approvedWebVersion=844; previousApprovedWebVersion=843**. Therefore **New Update = Web 844 approved PASS** and **Pichla Update = Web 843 previous approved PASS**. Web 844 is pinned to immutable source commit `de32c5a19ad9722543f4ea16efd7f3024ff7f238` and the SHA-256 above; Web 843 remains pinned to commit `e4019e580c7a3da7f246dcaf8ba94924f16921e2`, SHA-256 `f7941b413ae5737bb97c0f99b79f8774cbb0f32f88f834ab9f0800200d60074c`.
+- Approval-triggered publisher workflow **#1394 / run ID 53104212995** ended **FAILURE** because its verification script found the published mirror and advertised checksum already matched the source and there was nothing to commit. This was a no-op publisher failure, not an HTML publish failure. A metadata-only follow-up PR **#1256** merged as `0003a32bb07ee17338103221f6b4bfbb3c77d87f`; the resulting live Main `latest.json` was re-read and confirms the approved selectors above. Live `web-source/index.html` and `diary-web/index.html` were re-fetched and verified byte-identical at Git blob SHA `a6ebd92442c83cc5689feebe438bb5bae638b5d1`. The advertised Web 844 checksum matches the candidate publisher's published SHA-256.
+- Register safety backup immediately before this Register edit: `backup/pre-web844-register-pass-2027-01-01`; its Register blob SHA `49d039c7df26c73011267692f7911f7f172ea5ea` was verified identical to Main before editing.
+- APK remains **My Diary 1.0.243 / versionCode 242**, APK-bundled Web **817**. No APK rebuild, native Android, PIN, notes, photos, alarms, saved data, or MUAZZIN changes were made.
+- **Feature PR: PASS. Candidate publisher workflow #1393: SUCCESS. Source/mirror byte parity: PASS. Published Web 844 SHA-256/read-back: PASS. Approval selector read-back: PASS. Check For Update: PASS (user-confirmed 2027-01-01). Phone Test: PASS (user-confirmed 2027-01-01). Web 844: APPROVED PASS.**
+- My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — Web 843 — My Kharcha: Add Custom Category in Same Box — APPROVED PASS — 2027-01-01
 
 - User requested a **Custom** option in the existing My Kharcha Category field. Selecting Custom clears the suggestion in that same input so the user can type their own category there; no separate input box opens. The existing eight category suggestions and category filter options remain unchanged. Roman, English, and Hindi labels/placeholders were added. No native Android, APK, saved data, PIN, alarms, notes, photos, or MUAZZIN changes were made.
