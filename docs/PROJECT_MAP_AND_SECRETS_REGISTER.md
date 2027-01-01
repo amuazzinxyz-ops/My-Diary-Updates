@@ -1,3 +1,16 @@
+# My Diary — Web 845 — WITHDRAWN — Restore Web 844 / Web 843 Selectors — 2027-01-01
+
+- User requested removal of the untested Web 845 candidate so the app returns to the exact approved selector pair that existed before it: **New Update = Web 844** and **Pichla Update = Web 843**.
+- Web 845 was an unapproved candidate only. It had no user-confirmed Check For Update PASS or Phone Test PASS and is not promoted or retained as a selectable release.
+- Restored the live Web bundle to the exact approved Web 844 HTML from immutable commit `de32c5a19ad9722543f4ea16efd7f3024ff7f238`. Published SHA-256 remains `728bc758c3504c7ed087cc87916c57640c7b79ceac7b977b7a0acf639cb00206`. Both `web-source/index.html` and `diary-web/index.html` are restored to the Web 844 bytes.
+- Restored `latest.json` candidate selector to Web 844, with the main source URL and Web 844 SHA-256. Approved selector remains Web 844; previous-approved selector remains Web 843 with its existing immutable URL and SHA-256. No approval rotation was performed.
+- Safety backup branch created before edits from live Main: `backup/pre-withdraw-web845-2027-01-01`. The backup Register and `latest.json` blobs were verified identical to Main before edits. Feature changes are limited to the Web source, published mirror, update metadata, and this Register record.
+- No APK build, native Android code, saved user data, PINs, notes, photos, alarms, or MUAZZIN project files were changed. Web 845 remains only in Git history for audit and is no longer the live app bundle or update-feed candidate.
+- **Withdrawal is not a user phone test. Check For Update and Phone Test for this rollback remain to be confirmed by the user.**
+- My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — Web 844 — My Kharcha Summary Fields on Separate Lines — APPROVED PASS — 2027-01-01
 
 - Exact requested scope: in the saved My Kharcha entry summary immediately above **Kharcha History**, display **Asal Raqam**, **Total Kharcha**, **Baqi**, **Category**, **Tafseel** (when present), and **Asal Tareekh** (when present) on separate lines. Existing values, calculations, Edit/Save behavior, field order, and the complete Kharcha History rendering remain unchanged.
