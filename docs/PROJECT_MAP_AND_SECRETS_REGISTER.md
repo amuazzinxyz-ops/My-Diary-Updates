@@ -1,3 +1,17 @@
+# My Diary — Web 849 — My Kharcha Category Dropdown Reopens After Selection — APPROVED PASS — 2027-01-01
+
+- User explicitly confirmed on **2027-01-01**: **Check For Update: PASS** and **Phone Test: PASS** for Web **849**.
+- Exact change: after selecting any preset in **My Kharcha → Kharche ka Naam**, tapping the same field again reopens all **9** options so the user can change category. Typing does not filter the options; **Custom** still allows a custom name. The separate saved-entry **Category Filter** remains unchanged.
+- Feature PR **#1272** merged as commit **aed285b00fbfcb49686465e3edcd5994033ccda4**. The feature change was limited to web-source/index.html and diary-web/index.html; both live files were verified byte-identical at Git blob SHA **00b3c6c0e4b4943b6c2bf3b1173a4fe6a5374abf**.
+- Web 849 publisher workflow **#53127347135** completed **SUCCESS**. Published SHA-256: **8c151e4bf8ce87bb2a4735ea01864c5d7e0da97eec6ef2d59f94ff61fd54d6b3**. Live latest.json candidate checksum matched the published checksum.
+- Approval rotates the selectors to **New Update = Web 849 (APPROVED PASS)** and **Pichla Update = Web 847 (previous approved PASS)**. Web 849 is pinned to immutable commit aed285b00fbfcb49686465e3edcd5994033ccda4 and the SHA-256 above. Web 847 remains pinned to its existing approved URL and SHA-256; Web 846 remains in release history, not the immediate Pichla selector.
+- Register safety backup branch immediately before this approval update: backup/pre-web849-register-approval-2027-01-01. Its Register blob SHA **fe152b7e4dfa0fd530d1e9bbe869781a569514c0** and latest.json blob SHA **ea5749a5e001d6fc37ad43cf2bac66156f5fb9b1** were verified identical to Main before editing.
+- APK remains **My Diary 1.0.243 / versionCode 242**, APK-bundled Web **817**. No APK build, native Android code, saved data, PINs, notes, photos, alarms, or MUAZZIN project files were changed.
+- **Check For Update: PASS (user-confirmed 2027-01-01). Phone Test: PASS (user-confirmed 2027-01-01). Web 849: APPROVED PASS.**
+- My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — Web 847 — My Kharcha PDF Report One-Line Table Values — APPROVED PASS — 2027-01-01
 
 - User explicitly confirmed on **2027-01-01**: **Check For Update: PASS** and **Phone Test: PASS** for Web **847**.
