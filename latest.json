@@ -9,7 +9,7 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 850,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "707b4d7c274818b1e9824d9d196fb00f16bf03f86a4dd4643b716ef13690343e",
+  "webSha256": "c20d2d360ce94b42d75549e5bdb71c8b526ca06fe240f3415ad3f9cc3d667fee",
   "webReleaseNotes": "My Diary Web 850: In Heading BG Colour → Mobile se Image Lagayein, tapping Copy copies 1400 × 900 Pixels without opening Gallery. Tapping elsewhere in the existing popup still opens Gallery. Other behavior and saved data are unchanged.",
   "approvedWebVersion": 850,
   "approvedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/82764f22adf794564c6f89d10e18ea0b36090b4b/web-source/index.html",
