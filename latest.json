@@ -9,7 +9,7 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 847,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "dc079492cea01c503e8542c89ba8e024ac58ec758c5fabff86a935c028c3433b",
+  "webSha256": "a6853e7c1e89a3aeff9883191f2310d5a998e638893fc56775f7a3b04b296d76",
   "webReleaseNotes": "My Diary Web 847 candidate: My Kharcha PDF report preview and printed PDF keep complete dates, amounts, category names and details on one line instead of breaking words/digits into multiple lines. On narrow screens the table can be scrolled horizontally; print uses landscape A4. No report data or calculations changed.",
   "approvedWebVersion": 847,
   "approvedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
