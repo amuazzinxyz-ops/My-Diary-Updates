@@ -1,3 +1,18 @@
+# My Diary — Web 846 — My Kharcha Custom Category Suggestions — APPROVED PASS — 2027-01-01
+
+- User explicitly confirmed on **2027-01-01**: **Check For Update: PASS** and **Phone Test: PASS** for Web **846**.
+- Exact change: after selecting **Custom** in My Kharcha Category, the Category input no longer shows the eight preset suggestions while the user types a custom name. The eight preset categories remain available for normal selection; the original datalist and placeholder are restored on form reset. The separate Category Filter is unchanged.
+- Feature PR **#1264** merged as **4d2c114e80df520dcf7bce8f149509cdb4d03f08**. The feature diff changed exactly one file, one line added and one line deleted. Safety backup before feature edit: `backup/pre-kharcha-custom-no-suggestions-2027-01-01`.
+- Metadata-only Web 846 assignment PR **#1265** merged as **193629286222356867669c6cd96ef9200e808b26**; this avoided reusing withdrawn Web 845 and did not alter source content.
+- Source and mirror `web-source/index.html` and `diary-web/index.html` were verified byte-identical at Git blob SHA **ae066098b28636fc3849a8bd30c17e92359aae63**. Independently calculated UTF-8 SHA-256 **8494139f9b45c56d07464509125107bbf7b0888c44c9bd3b35b415a6dd9b3837** matches the published Web 846 checksum in `latest.json`.
+- Live approved selectors after this approval: **New Update = Web 846 (APPROVED PASS)**; **Pichla Update = Web 844 (previous approved PASS)**. Web 845 remains withdrawn and is skipped; Web 843 remains in history but is no longer the immediately previous approved baseline.
+- APK remains **My Diary 1.0.243 / versionCode 242**, APK-bundled Web **817**. No APK build, native Android code, saved data, PINs, notes, photos, alarms, or MUAZZIN files were changed.
+- Register safety backup immediately before this approval update: `backup/pre-web846-approval-register-2027-01-01`.
+- **Check For Update: PASS (user-confirmed 2027-01-01). Phone Test: PASS (user-confirmed 2027-01-01). Web 846: APPROVED PASS.**
+- My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — Web 846 — My Kharcha Custom Category Suggestions — CANDIDATE / PHONE TEST PENDING — 2027-01-01
 
 - User requested that after selecting **Custom** in My Kharcha Category, the user can type a custom category name without the eight preset category suggestions appearing. The fix removes the datalist connection from the Category input only after Custom is selected. The original datalist and original placeholder are restored on form reset, so the next entry retains the eight normal suggestions.
