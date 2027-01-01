@@ -1,3 +1,16 @@
+# My Diary — Web 846 — My Kharcha Custom Category Suggestions — CANDIDATE / PHONE TEST PENDING — 2027-01-01
+
+- User requested that after selecting **Custom** in My Kharcha Category, the user can type a custom category name without the eight preset category suggestions appearing. The fix removes the datalist connection from the Category input only after Custom is selected. The original datalist and original placeholder are restored on form reset, so the next entry retains the eight normal suggestions.
+- The eight preset categories, their separate Category Filter options, category values, saved records, Edit/Save behavior, and all other My Kharcha logic remain unchanged. The only feature-source change is one line in `web-source/index.html`; PR **#1264** merged as **4d2c114e80df520dcf7bce8f149509cdb4d03f08**. Diff verification: exactly one file changed, one line added and one line deleted.
+- Safety backup before feature edit: `backup/pre-kharcha-custom-no-suggestions-2027-01-01`. Source and published mirror were re-fetched after publishing and verified byte-identical at Git blob SHA **ae066098b28636fc3849a8bd30c17e92359aae63**. Independently calculated UTF-8 SHA-256 **8494139f9b45c56d07464509125107bbf7b0888c44c9bd3b35b415a6dd9b3837** matches live `latest.json.webSha256`.
+- The web publisher initially assigned the withdrawn Web 845 number when processing the new source. To avoid reusing the withdrawn number, metadata-only PR **#1265** was merged as **193629286222356867669c6cd96ef9200e808b26**, setting the candidate to **Web 846** without changing the source, mirror, or checksum. Live `latest.json` read-back: **webVersion=846; approvedWebVersion=844; previousApprovedWebVersion=843**. Therefore **New Update = Web 846 candidate (pending phone test)**; the latest approved baseline remains **Web 844** and the prior approved baseline remains **Web 843**. Web 845 remains withdrawn/not selected.
+- **Check For Update and Phone Test for Web 846 are NOT yet user-confirmed.** Do not mark Web 846 approved PASS until the user applies it and confirms both tests.
+- APK remains **My Diary 1.0.243 / versionCode 242**, APK-bundled Web **817**. No APK build, native Android code, saved data, PINs, notes, photos, alarms, or MUAZZIN files were changed.
+- Register safety backup immediately before this update: `backup/pre-web846-kharcha-custom-register-2027-01-01`; backup Register blob SHA was verified identical to Main before editing.
+- My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — Web 845 — WITHDRAWN — Restore Web 844 / Web 843 Selectors — 2027-01-01
 
 - User requested removal of the untested Web 845 candidate so the app returns to the exact approved selector pair that existed before it: **New Update = Web 844** and **Pichla Update = Web 843**.
