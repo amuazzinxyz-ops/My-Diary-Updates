@@ -6,7 +6,8 @@
 - Restored `latest.json` candidate selector to Web 844, with the main source URL and Web 844 SHA-256. Approved selector remains Web 844; previous-approved selector remains Web 843 with its existing immutable URL and SHA-256. No approval rotation was performed.
 - Safety backup branch created before edits from live Main: `backup/pre-withdraw-web845-2027-01-01`. The backup Register and `latest.json` blobs were verified identical to Main before edits. Feature changes are limited to the Web source, published mirror, update metadata, and this Register record.
 - No APK build, native Android code, saved user data, PINs, notes, photos, alarms, or MUAZZIN project files were changed. Web 845 remains only in Git history for audit and is no longer the live app bundle or update-feed candidate.
-- **Withdrawal is not a user phone test. Check For Update and Phone Test for this rollback remain to be confirmed by the user.**
+- User explicitly confirmed on **2027-01-01** after the rollback: **Check For Update: PASS** and **Phone Test: PASS**. The phone shows the restored approved pair: **New Update = Web 844** and **Pichla Update = Web 843**.
+- **Rollback verification: Check For Update PASS (user-confirmed 2027-01-01). Phone Test PASS (user-confirmed 2027-01-01). Web 845 remains WITHDRAWN and is not selectable.**
 - My Diary only; MUAZZIN untouched.
 
 ---
