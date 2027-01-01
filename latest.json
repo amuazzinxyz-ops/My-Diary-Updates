@@ -9,7 +9,7 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 849,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "8c151e4bf8ce87bb2a4735ea01864c5d7e0da97eec6ef2d59f94ff61fd54d6b3",
+  "webSha256": "707b4d7c274818b1e9824d9d196fb00f16bf03f86a4dd4643b716ef13690343e",
   "webReleaseNotes": "My Diary Web 849 candidate: After selecting a preset in My Kharcha Category, tapping the same field again reopens all 9 options so the category can be changed. The no-filter typing behavior and Custom custom-name entry remain unchanged. The separate saved-entry Category Filter and all other features are unchanged.",
   "approvedWebVersion": 849,
   "approvedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/aed285b00fbfcb49686465e3edcd5994033ccda4/web-source/index.html",
