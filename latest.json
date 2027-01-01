@@ -10,13 +10,13 @@
   "webVersion": 846,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "8494139f9b45c56d07464509125107bbf7b0888c44c9bd3b35b415a6dd9b3837",
-  "webReleaseNotes": "My Diary Web 846 candidate: My Kharcha Custom category entry no longer shows the eight preset suggestions after Custom is selected. The eight preset categories and separate Category Filter remain unchanged. Phone test pending.",
-  "approvedWebVersion": 844,
-  "approvedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/de32c5a19ad9722543f4ea16efd7f3024ff7f238/web-source/index.html",
-  "approvedWebSha256": "728bc758c3504c7ed087cc87916c57640c7b79ceac7b977b7a0acf639cb00206",
+  "webReleaseNotes": "My Diary Web 846 APPROVED PASS: My Kharcha Custom category entry no longer shows the eight preset suggestions after Custom is selected. The eight preset categories and separate Category Filter remain unchanged. Check For Update PASS and Phone Test PASS confirmed by user on 2027-01-01.",
+  "approvedWebVersion": 846,
+  "approvedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/4d2c114e80df520dcf7bce8f149509cdb4d03f08/web-source/index.html",
+  "approvedWebSha256": "8494139f9b45c56d07464509125107bbf7b0888c44c9bd3b35b415a6dd9b3837",
   "apkBundledWebVersion": 817,
   "apkBundledWebSha256": "2bebc6d2b1b5567d50e268e6d9b578e6655b4ee0dec3b1a8f02b6dabf79c50ff",
-  "previousApprovedWebVersion": 843,
-  "previousApprovedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/e4019e580c7a3da7f246dcaf8ba94924f16921e2/web-source/index.html",
-  "previousApprovedWebSha256": "f7941b413ae5737bb97c0f99b79f8774cbb0f32f88f834ab9f0800200d60074c"
+  "previousApprovedWebVersion": 844,
+  "previousApprovedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/de32c5a19ad9722543f4ea16efd7f3024ff7f238/web-source/index.html",
+  "previousApprovedWebSha256": "728bc758c3504c7ed087cc87916c57640c7b79ceac7b977b7a0acf639cb00206"
 }
