@@ -4126,7 +4126,7 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
    {value:'charcoal',label:'Charcoal',gradient:'linear-gradient(135deg,#242833,#434a59 58%,#606979)',base:'#434a59'},
    {value:'chocolate',label:'Chocolate',gradient:'linear-gradient(135deg,#4a2c1e,#795038 58%,#9e6b4b)',base:'#795038'}
   ];
-  var interfaceThemeGrid=el('div',{style:'display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 6px;'});
+  var interfaceThemeGrid=el('div',{style:'display:grid;grid-column:1/-1;width:100%;box-sizing:border-box;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 6px;'});
   function refreshInterfaceThemeSelection(){
    interfaceThemeOptions.forEach(function(item){
     var active=document.querySelector('#diaryInterfaceColoursPanel button[data-theme="'+item.value+'"]');
