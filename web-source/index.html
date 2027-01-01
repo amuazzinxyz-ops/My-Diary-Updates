@@ -4731,6 +4731,7 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
    headingImageSizePopup.appendChild(headingImageSizeCard);
    headingImageSizeCopy.addEventListener('click',function(e){
     e.preventDefault();
+    e.stopPropagation();
     var value='1400 × 900 Pixels';
     if(navigator.clipboard&&navigator.clipboard.writeText){
      navigator.clipboard.writeText(value).then(function(){headingImageSizeCopy.textContent='✓ Copy Ho Gaya';},function(){headingImageSizeCopy.textContent='Size: '+value;});
