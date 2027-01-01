@@ -1,3 +1,17 @@
+# My Diary — Web 841 — My Kharcha: Edit Button Scope Fix and Entry Name/Date Editing — APPROVED PASS — 2027-01-01
+
+- Exact scope: continue the Web 840 My Kharcha dated-expense-history behavior. In Edit Entry, the user can edit the entry name and original date while preserving the original amount and all existing dated expense-history items. A new expense entered during Edit continues to append as a separate history item dated today. New Save Entry behavior remains unchanged.
+- User explicitly confirmed on **2027-01-01**: **Check for Update: PASS** and **Phone Test: PASS** for Web **841**.
+- The Edit Button failure was traced to the click handler referencing `kharchaName` outside the function scope where it was declared. The handler now finds the existing form field using `form.querySelector('[name="kharchaName"]')`. This is a one-line targeted correction; no other feature was intentionally changed.
+- Safety backup before the Edit Button correction: `backup/before-web841-edit-button-fix-2027-01-01`. Fix PR **#1250** merged as `6ff909e53bfe68e2e2f9cbcd4e38fab46927533f` (feature commit `ad1155b9cdfd1f06492f08de184ec963226f1da8`). The fix changed only the Edit handler line in `web-source/index.html`.
+- Live Main `web-source/index.html` and `diary-web/index.html` were re-fetched and verified byte-identical at Git blob SHA **0d21b55345a915f26a966815bd0c9fb1b4190bc2**. Published Web 841 SHA-256: **3d6d0f5210c00f24e6d0cf35e9b9f3b895d690f352423075be7062794789811a**. Immutable source URL: https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/6ff909e53bfe68e2e2f9cbcd4e38fab46927533f/web-source/index.html.
+- Before approval, live `latest.json` showed **webVersion=841**, **approvedWebVersion=840**, **previousApprovedWebVersion=837**. After approval, selectors are **New Update = Web 841 approved PASS** and **Pichla Update = Web 840 previous approved PASS**. Web 841 is pinned to the immutable source URL and SHA-256 above; previous-approved Web 840 remains pinned to commit `d70c1b59579ee830c5dafed5dce9e893a5aa91f3`, SHA-256 `21fda745a7daeb01ed4deec80ec95858030f4ac8bbcfe71beb69a3efa870e458`.
+- APK remains **My Diary 1.0.243 / versionCode 242**, APK-bundled Web **817**. No APK build, signing, native Android code, PIN, notes, photos, alarms, saved data, or MUAZZIN project changes were made.
+- **Edit Button scope correction: PASS. PR #1250 merged: PASS. Source/mirror byte parity: PASS. Web 841 SHA-256/read-back: PASS. Check for Update: PASS (user-confirmed 2027-01-01). Phone Test: PASS (user-confirmed 2027-01-01). Web 841: APPROVED PASS.**
+- My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — Web 840 — My Kharcha: Dated Expense History Within One Entry — APPROVED PASS — 2026-12-31
 
 - Exact scope: update only **My Kharcha** so repeated edits add separately dated expense-history items inside the same original entry. The original entry date and original amount remain preserved; each edit appends only the newly entered expense with its date. Total Kharcha and Baqi are calculated from the complete history. No separate main record is created for each edit. Existing legacy entries remain compatible.
