@@ -1,15 +1,16 @@
-# My Diary — Web 850 — Heading Image Size Copy Does Not Open Gallery — CANDIDATE / PHONE TEST PENDING — 2027-01-01
+# My Diary — Web 850 — Heading Image Size Copy Does Not Open Gallery — APPROVED PASS — 2027-01-02
 
-- Exact requested change: inside **Heading BG Colour → 📷 Mobile se Image Lagayein**, tapping **📋 Copy** copies `1400 × 900 Pixels` without opening Gallery. Tapping any other part of the existing popup continues to open Gallery exactly as before.
+- User explicitly confirmed on **2027-01-02**: **Check For Update: PASS** and **Phone Test: PASS** for Web **850**.
+- Exact change: inside **Heading BG Colour → 📷 Mobile se Image Lagayein**, tapping **📋 Copy** copies `1400 × 900 Pixels` without opening Gallery. Tapping any other part of the existing popup continues to open Gallery exactly as before.
 - The only feature-code change is one added `e.stopPropagation();` inside the existing `headingImageSizeCopy` click handler. The popup's Gallery-opening click handler, popup design, image picker, image processing, other UI/features, saved data, and all other application behavior are unchanged.
-- Feature PR **#1275** merged as commit **82764f22adf794564c6f89d10e18ea0b36090b4b**. Compare against the pre-change Main baseline: exactly two files changed — `web-source/index.html` and `diary-web/index.html` — with **1 addition and 0 deletions in each file**. Both live files were re-fetched and verified byte-identical at Git blob SHA **a85329a1b1913f565b25a5bfebc2a21afc58f82a**.
-- Web-only publisher workflow **#1411 / run ID 53180715079** completed **SUCCESS**. Published candidate is **Web 850**; SHA-256 **707b4d7c274818b1e9824d9d196fb00f16bf03f86a4dd4643b716ef13690343e**. Live `latest.json` was re-read and confirms **webVersion=850; approvedWebVersion=849; previousApprovedWebVersion=847**. Therefore **New Update = Web 850 candidate (pending user test)** and **Pichla Update = Web 849 latest approved PASS**. Web 849 and Web 847 approved selectors/checksums remain unchanged.
-- Safety backup before this Register candidate entry: `backup/pre-web850-register-candidate-2027-01-01`. Register blob SHA **b4fb439f34437dc31910d626901166e9f1c81623** and latest.json blob SHA **0baf0d36ae84316c174260949ae5dc62215d37a8** were verified identical between Main and the backup branch before this edit.
+- Feature PR **#1275** merged as commit **82764f22adf794564c6f89d10e18ea0b36090b4b**. Compared with the pre-change Main baseline, exactly two files changed — `web-source/index.html` and `diary-web/index.html` — with **1 addition and 0 deletions in each file**. Both live files were freshly verified byte-identical at Git blob SHA **a85329a1b1913f565b25a5bfebc2a21afc58f82a**.
+- Web-only publisher workflow **#1411 / run ID 53180715079** completed **SUCCESS**. Published Web 850 SHA-256: **707b4d7c274818b1e9824d9d196fb00f16bf03f86a4dd4643b716ef13690343e**. Live `latest.json` confirms candidate Web 850 and matching SHA-256.
+- Approval rotates selectors to **New Update = Web 850 (APPROVED PASS)** and **Pichla Update = Web 849 (previous approved PASS)**. Web 850 is pinned to immutable commit **82764f22adf794564c6f89d10e18ea0b36090b4b** and its SHA-256 above. Web 849 remains pinned to immutable commit **aed285b00fbfcb49686465e3edcd5994033ccda4** and SHA-256 **8c151e4bf8ce87bb2a4735ea01864c5d7e0da97eec6ef2d59f94ff61fd54d6b3**. Web 847 remains in release history, not the immediate Pichla selector.
+- Approval safety backup branch: `backup/pre-web850-approval-2027-01-02`. Register blob SHA **78206aebb696d859347953ec171c223e0d7e66fe** and latest.json blob SHA **0baf0d36ae84316c174260949ae5dc62215d37a8** were verified identical between Main and the backup branch before this approval edit.
 - APK remains **My Diary 1.0.243 / versionCode 242**, APK-bundled Web **817**. No APK build, native Android code, signing, PINs, notes, photos, alarms, saved data, or MUAZZIN project files were changed.
-- **Publisher workflow: SUCCESS. Source/mirror byte parity: PASS. Published Web 850 SHA-256/read-back: PASS. Check For Update and Phone Test: NOT YET USER-CONFIRMED.** Do not mark Web 850 approved PASS or rotate New/Pichla approved selectors until the user confirms both tests.
+- **Check For Update: PASS (user-confirmed 2027-01-02). Phone Test: PASS (user-confirmed 2027-01-02). Web 850: APPROVED PASS.**
 - My Diary only; MUAZZIN untouched.
 
----
 
 # My Diary — Web 849 — My Kharcha Category Dropdown Reopens After Selection — APPROVED PASS — 2027-01-01
 
