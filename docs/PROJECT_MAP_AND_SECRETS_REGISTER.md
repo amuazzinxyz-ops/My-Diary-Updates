@@ -1,3 +1,16 @@
+# My Diary — Web 853 — Interface Colours 20-Colour Palette Full-Width Match — APPROVED PASS — 2027-01-02
+
+- User explicitly confirmed on **2027-01-02** for Web **853**: **Check For Update: PASS** and **Phone Test: PASS**.
+- Exact change: the **Interface Colours** 20-colour swatch grid now spans the full panel width, matching the **Heading BG Colour** palette layout. The existing four-column grid, 34px swatch height, rounded gradient buttons, labels, selected border/shadow, Custom Colour Button, Original Colour reset, theme saving, and all other features remain unchanged.
+- Feature PR **#1281** merged as commit **31a35da7ac8715580025ec77077d1a8c8e21ce94**. Exactly two files changed: `web-source/index.html` and `diary-web/index.html`, one inline style line in each. The correction adds full-width spanning to the existing palette grid; no other feature logic was changed.
+- Main source and mirror were freshly fetched and verified byte-identical at Git blob SHA **34f1ca278c5f6e67759111c07bd7a0bc456c05ee**. Published Web 853 SHA-256: **52ae023c7eb67fe87896f0a0c0349bf4702624e5540d4463d1fcd7e9f86ce7ef**. Web-only publisher workflow **#1418 / run ID 53185056012** completed **SUCCESS**; its verification step confirmed the published mirror and advertised checksum already matched the source, so no APK rebuild or HTML republish was needed.
+- Candidate assignment/approval metadata PR **#1282** merged as **a724e149fa1c6568e405ad48edb6b990604dceba**. Web 851 and Web 852 were not user-approved and are not selected as approved baselines. Web 853 is pinned to immutable commit **31a35da7ac8715580025ec77077d1a8c8e21ce94** and the SHA-256 above.
+- Live `latest.json` approval selectors are rotated to **New Update = Web 853 (APPROVED PASS)** and **Pichla Update = Web 850 (previous approved PASS)**. Web 850 remains pinned to immutable commit **82764f22adf794564c6f89d10e18ea0b36090b4b**, SHA-256 **707b4d7c274818b1e9824d9d196fb00f16bf03f86a4dd4643b716ef13690343e**. Web 849 remains in release history and is no longer the immediate Pichla selector.
+- Register safety backup branch immediately before this approval/Register edit: `backup/pre-web853-register-approval-2027-01-02`. Its Register blob SHA **bba70b0c390c2e1eba79c62ba4eceda11391ab48** and `latest.json` blob SHA **3b637607721c1d9f0f79736432f3a3169e0a10d2** were verified identical to Main before editing.
+- APK remains **My Diary 1.0.243 / versionCode 242**, APK-bundled Web **817**. No APK build, native Android code, signing, PINs, notes, photos, alarms, saved data, or MUAZZIN project files were changed.
+- **Check For Update: PASS (user-confirmed 2027-01-02). Phone Test: PASS (user-confirmed 2027-01-02). Web 853: APPROVED PASS.**
+- My Diary only; MUAZZIN untouched.
+
 # My Diary — Web 850 — Heading Image Size Copy Does Not Open Gallery — APPROVED PASS — 2027-01-02
 
 - User explicitly confirmed on **2027-01-02**: **Check For Update: PASS** and **Phone Test: PASS** for Web **850**.
