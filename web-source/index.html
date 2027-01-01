@@ -4105,39 +4105,55 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
   originalDiaryColourBtn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();applyDiaryInterfaceTheme('default');});
   interfaceColoursPanel.appendChild(originalDiaryColourBtn);
   var interfaceThemeOptions=[
-   {value:'blue',label:t('themeBlue'),icon:'🔵'},
-   {value:'green',label:t('themeGreen'),icon:'🟢'},
-   {value:'rose',label:t('themeRose'),icon:'🌸'},
-   {value:'purple',label:t('themePurple'),icon:'🟣'},
-   {value:'teal',label:t('themeTeal'),icon:'🩵'},
-   {value:'orange',label:t('themeOrange'),icon:'🟠'},
-   {value:'dark',label:t('themeDark'),icon:'⚫'},
-   {value:'lavender',label:t('themeLavender'),icon:'💜'},
-   {value:'mint',label:t('themeMint'),icon:'🌿'},
-   {value:'sunset',label:t('themeSunset'),icon:'🌅'}
+   {value:'royal-purple',label:'Royal Purple',gradient:'linear-gradient(135deg,#54258f,#9256e8 58%,#c4a2ff)',base:'#9256e8'},
+   {value:'soft-lavender',label:'Soft Lavender',gradient:'linear-gradient(135deg,#49306f,#70529e 58%,#9477bd)',base:'#70529e'},
+   {value:'deep-violet',label:'Deep Violet',gradient:'linear-gradient(135deg,#241044,#54258f 58%,#8052bd)',base:'#54258f'},
+   {value:'rose',label:'Rose',gradient:'linear-gradient(135deg,#6f2947,#a9436a 58%,#c96b8d)',base:'#a9436a'},
+   {value:'pink',label:'Pink',gradient:'linear-gradient(135deg,#71254d,#ae3d7c 58%,#c95a99)',base:'#ae3d7c'},
+   {value:'red',label:'Red',gradient:'linear-gradient(135deg,#6b1f28,#a52e3b 58%,#c7474f)',base:'#a52e3b'},
+   {value:'coral',label:'Coral',gradient:'linear-gradient(135deg,#78322a,#b64e3e 58%,#d36c55)',base:'#b64e3e'},
+   {value:'orange',label:'Orange',gradient:'linear-gradient(135deg,#71350d,#b75a17 58%,#d67b2a)',base:'#b75a17'},
+   {value:'gold',label:'Gold',gradient:'linear-gradient(135deg,#64420b,#9b6d12 58%,#c08c22)',base:'#9b6d12'},
+   {value:'lemon',label:'Lemon',gradient:'linear-gradient(135deg,#4e4d0d,#81801a 58%,#a5a438)',base:'#81801a'},
+   {value:'lime',label:'Lime',gradient:'linear-gradient(135deg,#35520d,#5f8518 58%,#80a92e)',base:'#5f8518'},
+   {value:'green',label:'Green',gradient:'linear-gradient(135deg,#16462c,#247347 58%,#398b5a)',base:'#247347'},
+   {value:'emerald',label:'Emerald',gradient:'linear-gradient(135deg,#0c5142,#147a63 58%,#279b80)',base:'#147a63'},
+   {value:'teal',label:'Teal',gradient:'linear-gradient(135deg,#104e54,#1b7781 58%,#2b98a2)',base:'#1b7781'},
+   {value:'sky-blue',label:'Sky Blue',gradient:'linear-gradient(135deg,#124b6a,#1f779f 58%,#3999c3)',base:'#1f779f'},
+   {value:'blue',label:'Blue',gradient:'linear-gradient(135deg,#18376c,#2855a0 58%,#4278c8)',base:'#2855a0'},
+   {value:'navy',label:'Navy',gradient:'linear-gradient(135deg,#142746,#213d65 58%,#365982)',base:'#213d65'},
+   {value:'indigo',label:'Indigo',gradient:'linear-gradient(135deg,#292b67,#4147a2 58%,#6066c4)',base:'#4147a2'},
+   {value:'charcoal',label:'Charcoal',gradient:'linear-gradient(135deg,#242833,#434a59 58%,#606979)',base:'#434a59'},
+   {value:'chocolate',label:'Chocolate',gradient:'linear-gradient(135deg,#4a2c1e,#795038 58%,#9e6b4b)',base:'#795038'}
   ];
   interfaceThemeOptions.forEach(function(item){
-   var option=el('button',{type:'button',class:'diary-interface-theme-option','data-theme':item.value,'aria-pressed':'false'},item.icon+' '+item.label);
+   var option=el('button',{type:'button',class:'diary-interface-theme-option','data-theme':item.value,'aria-pressed':'false'},item.label);
+   option.style.setProperty('background',item.gradient,'important');
+   option.style.setProperty('color','#ffffff','important');
+   option.style.setProperty('border','1px solid rgba(0,0,0,.22)','important');
    option.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();applyDiaryInterfaceTheme(item.value);});
    interfaceColoursPanel.appendChild(option);
   });
   mePanel.appendChild(interfaceColoursBtn);
   mePanel.appendChild(interfaceColoursPanel);
-  var diaryThemeColours={purple:'#8b5cf6',teal:'#159c9a',orange:'#e58a35',dark:'#64748b',lavender:'#a78bfa',mint:'#55a889',sunset:'#e87952'};
+  var diaryThemeColours={};
+  interfaceThemeOptions.forEach(function(item){diaryThemeColours[item.value]=item.base;});
+  var legacyDiaryThemeMap={purple:'royal-purple',lavender:'soft-lavender',rose:'rose',teal:'teal',orange:'orange',dark:'charcoal',mint:'emerald',sunset:'coral'};
   var customColourLabel=el('label',{id:'diaryCustomColourLabel',for:'diaryCustomColourInput'},t('customColourLabel'));
   var customColourInput=el('input',{id:'diaryCustomColourInput',type:'color',value:'#8b5cf6','aria-label':t('customColourLabel')});
   customColourLabel.appendChild(customColourInput);interfaceColoursPanel.appendChild(customColourLabel);
   function diaryMixColour(hex,amount,target){var a=[1,3,5].map(function(i){return parseInt(hex.slice(i,i+2),16);});var b=[1,3,5].map(function(i){return parseInt(target.slice(i,i+2),16);});return '#'+a.map(function(v,i){return Math.round(v+(b[i]-v)*amount).toString(16).padStart(2,'0');}).join('');}
   function applyDiaryInterfaceTheme(theme,customHex){
-   var allowed=['default','blue','green','rose','purple','teal','orange','dark','lavender','mint','sunset','custom'];
+   if(legacyDiaryThemeMap[theme])theme=legacyDiaryThemeMap[theme];
+   var allowed=['default'].concat(interfaceThemeOptions.map(function(item){return item.value;}),['custom']);
    theme=allowed.indexOf(theme)>=0?theme:'default';
    try{localStorage.setItem('diary_interface_theme_v1',theme);if(theme==='custom')localStorage.setItem('diary_interface_custom_colour_v1',customHex||customColourInput.value);}catch(e){}
    if(theme==='default'){
     document.body.removeAttribute('data-diary-interface-theme');
     ['--diary-theme-bg','--diary-theme-panel','--diary-theme-border','--diary-theme-head','--diary-theme-head2','--diary-theme-body','--diary-theme-text','--diary-theme-field','--diary-theme-button'].forEach(function(k){document.body.style.removeProperty(k);});
    }else{
-    var base=theme==='custom'?(customHex||customColourInput.value):(diaryThemeColours[theme]||({blue:'#438bd1',green:'#4d9b68',rose:'#d77b9c'}[theme])||'#8b5cf6');
-    var isDark=theme==='dark';
+    var base=theme==='custom'?(customHex||customColourInput.value):(diaryThemeColours[theme]||'#9256e8');
+    var isDark=theme==='charcoal';
     document.body.setAttribute('data-diary-interface-theme',theme);
     document.body.style.setProperty('--diary-theme-bg',diaryMixColour(base,.91,'#ffffff'));
     document.body.style.setProperty('--diary-theme-panel',diaryMixColour(base,.96,'#ffffff'));
