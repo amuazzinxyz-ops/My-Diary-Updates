@@ -11,12 +11,12 @@
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "7f8a3e836d4967edd5ef9643742b8787e57ea7542accffa1838c1d58f514bab6",
   "webReleaseNotes": "My Kharcha: Naam option moved to the top of the form, above Tareekh. Existing Edit behavior preserved.",
-  "approvedWebVersion": 841,
-  "approvedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/6ff909e53bfe68e2e2f9cbcd4e38fab46927533f/web-source/index.html",
-  "approvedWebSha256": "3d6d0f5210c00f24e6d0cf35e9b9f3b895d690f352423075be7062794789811a",
+  "approvedWebVersion": 842,
+  "approvedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/603fbd02933eaeee37be4294c194e9179816231e/web-source/index.html",
+  "approvedWebSha256": "7f8a3e836d4967edd5ef9643742b8787e57ea7542accffa1838c1d58f514bab6",
   "apkBundledWebVersion": 817,
   "apkBundledWebSha256": "2bebc6d2b1b5567d50e268e6d9b578e6655b4ee0dec3b1a8f02b6dabf79c50ff",
-  "previousApprovedWebVersion": 840,
-  "previousApprovedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/d70c1b59579ee830c5dafed5dce9e893a5aa91f3/web-source/index.html",
-  "previousApprovedWebSha256": "21fda745a7daeb01ed4deec80ec95858030f4ac8bbcfe71beb69a3efa870e458"
+  "previousApprovedWebVersion": 841,
+  "previousApprovedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/6ff909e53bfe68e2e2f9cbcd4e38fab46927533f/web-source/index.html",
+  "previousApprovedWebSha256": "3d6d0f5210c00f24e6d0cf35e9b9f3b895d690f352423075be7062794789811a"
 }
