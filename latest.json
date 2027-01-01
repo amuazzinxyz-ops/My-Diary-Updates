@@ -11,12 +11,12 @@
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "8c151e4bf8ce87bb2a4735ea01864c5d7e0da97eec6ef2d59f94ff61fd54d6b3",
   "webReleaseNotes": "My Diary Web 849 candidate: After selecting a preset in My Kharcha Category, tapping the same field again reopens all 9 options so the category can be changed. The no-filter typing behavior and Custom custom-name entry remain unchanged. The separate saved-entry Category Filter and all other features are unchanged.",
-  "approvedWebVersion": 847,
-  "approvedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/88c55b599c82145cf0ef3c16c2002f1ee73acb3e/web-source/index.html",
-  "approvedWebSha256": "dc079492cea01c503e8542c89ba8e024ac58ec758c5fabff86a935c028c3433b",
+  "approvedWebVersion": 849,
+  "approvedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/aed285b00fbfcb49686465e3edcd5994033ccda4/web-source/index.html",
+  "approvedWebSha256": "8c151e4bf8ce87bb2a4735ea01864c5d7e0da97eec6ef2d59f94ff61fd54d6b3",
   "apkBundledWebVersion": 817,
   "apkBundledWebSha256": "2bebc6d2b1b5567d50e268e6d9b578e6655b4ee0dec3b1a8f02b6dabf79c50ff",
-  "previousApprovedWebVersion": 846,
-  "previousApprovedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/4d2c114e80df520dcf7bce8f149509cdb4d03f08/web-source/index.html",
-  "previousApprovedWebSha256": "8494139f9b45c56d07464509125107bbf7b0888c44c9bd3b35b415a6dd9b3837"
+  "previousApprovedWebVersion": 847,
+  "previousApprovedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/88c55b599c82145cf0ef3c16c2002f1ee73acb3e/web-source/index.html",
+  "previousApprovedWebSha256": "dc079492cea01c503e8542c89ba8e024ac58ec758c5fabff86a935c028c3433b"
 }
