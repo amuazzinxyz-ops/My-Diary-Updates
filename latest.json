@@ -7,10 +7,10 @@
   "sha256": "1e6dab0dfdd081d8eef3591b7008fd68d9d97323524ca1a5f5b7ed0e892a7708",
   "releaseNotes": "My Diary 1.0.243: update over 1.0.242. New Update selects the newest candidate/latest PASS; Pichla Update selects latest approved PASS while a candidate is pending, then the previous approved PASS after approval. Failed/withdrawn Web candidates are skipped. Embeds latest approved Web 817; candidate and latest approved Web versions are independently hash-verified. Existing Safe Version recovery, 10-option Home Screen Widget, alarm flows, app identity, signing certificate, PINs, notes, photos, backups and saved data are preserved.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 849,
+  "webVersion": 850,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "707b4d7c274818b1e9824d9d196fb00f16bf03f86a4dd4643b716ef13690343e",
-  "webReleaseNotes": "My Diary Web 849 candidate: After selecting a preset in My Kharcha Category, tapping the same field again reopens all 9 options so the category can be changed. The no-filter typing behavior and Custom custom-name entry remain unchanged. The separate saved-entry Category Filter and all other features are unchanged.",
+  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved.",
   "approvedWebVersion": 849,
   "approvedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/aed285b00fbfcb49686465e3edcd5994033ccda4/web-source/index.html",
   "approvedWebSha256": "8c151e4bf8ce87bb2a4735ea01864c5d7e0da97eec6ef2d59f94ff61fd54d6b3",
@@ -20,4 +20,3 @@
   "previousApprovedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/88c55b599c82145cf0ef3c16c2002f1ee73acb3e/web-source/index.html",
   "previousApprovedWebSha256": "dc079492cea01c503e8542c89ba8e024ac58ec758c5fabff86a935c028c3433b"
 }
-
