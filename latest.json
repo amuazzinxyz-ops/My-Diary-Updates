@@ -9,7 +9,7 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 851,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "c20d2d360ce94b42d75549e5bdb71c8b526ca06fe240f3415ad3f9cc3d667fee",
+  "webSha256": "32364a987c167dc6657de6b0164bb47cb9d27d3f5d042d248bf90fbbb41f1a82",
   "webReleaseNotes": "My Diary Web 851: Interface Colours now has the same 20 named gradient colours as Heading BG Colour. The existing Custom Colour Button, Original Colour reset, two-column layout, saved theme behaviour and other features are preserved.",
   "approvedWebVersion": 850,
   "approvedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/82764f22adf794564c6f89d10e18ea0b36090b4b/web-source/index.html",
