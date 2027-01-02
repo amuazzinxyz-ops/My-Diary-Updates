@@ -10,7 +10,7 @@
   "webVersion": 862,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "c2e29a9792bbd7f8a5438279dd0905ab9accf153408e7b29f920ad645779f207",
-  "webReleaseNotes": "My Diary web-only update 862: Heading BG Colour dono instruction lines white panel ke center mein align ki gayi hain. Existing text, 11px/10px sizes, bold weights, colours, 6px gap, palette, behavior and saved data preserved.",
+  "webReleaseNotes": "My Diary web-only update 862: Heading BG Colour dono instruction lines white panel ke center mein align ki gayi hain. Existing text, 11px/10px sizes, bold weights, colours, 6px gap, palette, behavior and saved data preserved. Approved PASS: New Update 862; Pichla Update 860.",
   "approvedWebVersion": 862,
   "approvedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/078630febc9fe3121eb1c76712dec3c2e2df7fc9/web-source/index.html",
   "approvedWebSha256": "c2e29a9792bbd7f8a5438279dd0905ab9accf153408e7b29f920ad645779f207",
