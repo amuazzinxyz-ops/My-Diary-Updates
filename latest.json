@@ -11,12 +11,12 @@
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "c2e29a9792bbd7f8a5438279dd0905ab9accf153408e7b29f920ad645779f207",
   "webReleaseNotes": "My Diary web-only update 862: Heading BG Colour dono instruction lines white panel ke center mein align ki gayi hain. Existing text, 11px/10px sizes, bold weights, colours, 6px gap, palette, behavior and saved data preserved.",
-  "approvedWebVersion": 860,
-  "approvedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/69c19601e6f2109513625bce8854eaba5a93efc2/web-source/index.html",
-  "approvedWebSha256": "3c4ed5ab2572a0ae90e2c0733182d0b425cc9ce63d0733ba54d8a2e0869c66eb",
+  "approvedWebVersion": 862,
+  "approvedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/078630febc9fe3121eb1c76712dec3c2e2df7fc9/web-source/index.html",
+  "approvedWebSha256": "c2e29a9792bbd7f8a5438279dd0905ab9accf153408e7b29f920ad645779f207",
   "apkBundledWebVersion": 817,
   "apkBundledWebSha256": "2bebc6d2b1b5567d50e268e6d9b578e6655b4ee0dec3b1a8f02b6dabf79c50ff",
-  "previousApprovedWebVersion": 859,
-  "previousApprovedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/5b116644a9a60158566ac783ac4286065805b982/web-source/index.html",
-  "previousApprovedWebSha256": "e4fc21671dda58669b27af30df0b4f23f5f4f6a3d423d0c3f3bf3f65551c13b1"
+  "previousApprovedWebVersion": 860,
+  "previousApprovedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/69c19601e6f2109513625bce8854eaba5a93efc2/web-source/index.html",
+  "previousApprovedWebSha256": "3c4ed5ab2572a0ae90e2c0733182d0b425cc9ce63d0733ba54d8a2e0869c66eb"
 }
