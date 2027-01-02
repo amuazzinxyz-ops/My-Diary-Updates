@@ -7,10 +7,10 @@
   "sha256": "1e6dab0dfdd081d8eef3591b7008fd68d9d97323524ca1a5f5b7ed0e892a7708",
   "releaseNotes": "My Diary 1.0.243: update over 1.0.242. New Update selects the newest candidate/latest PASS; Pichla Update selects latest approved PASS while a candidate is pending, then the previous approved PASS after approval. Failed/withdrawn Web candidates are skipped. Embeds latest approved Web 817; candidate and latest approved Web versions are independently hash-verified. Existing Safe Version recovery, 10-option Home Screen Widget, alarm flows, app identity, signing certificate, PINs, notes, photos, backups and saved data are preserved.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 853,
+  "webVersion": 854,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "f8b65c92cfc451e33c437d47d123a3bbbdc2c74a590d3837533bbd5f36c77ca9",
-  "webReleaseNotes": "My Diary Web 853: Interface Colours 20-colour palette now spans the full panel width and matches the Heading BG Colour palette layout. The same 4-column swatches, 34px button size, rounded gradient style, labels and selected border are retained. Custom Colour Button, Original Colour reset, theme saving and all other features are unchanged.",
+  "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved.",
   "approvedWebVersion": 853,
   "approvedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/31a35da7ac8715580025ec77077d1a8c8e21ce94/web-source/index.html",
   "approvedWebSha256": "52ae023c7eb67fe87896f0a0c0349bf4702624e5540d4463d1fcd7e9f86ce7ef",
@@ -20,4 +20,3 @@
   "previousApprovedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/82764f22adf794564c6f89d10e18ea0b36090b4b/web-source/index.html",
   "previousApprovedWebSha256": "707b4d7c274818b1e9824d9d196fb00f16bf03f86a4dd4643b716ef13690343e"
 }
-
