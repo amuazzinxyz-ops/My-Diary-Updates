@@ -5736,3 +5736,15 @@ This is the mandatory sequence for every future My Diary Web task. Do not skip, 
 - APK remains **My Diary 1.0.243 / versionCode 242**, APK-bundled Web **817**. No APK build, signing, native Android, PIN, notes, photos, alarms, saved-data, or MUAZZIN changes were made.
 - **Source/mirror equality: PASS. SHA-256: PASS. Check for Update: PASS (user-confirmed 2026-12-31). Phone Test: PASS (user-confirmed 2026-12-31).**
 - My Diary only; MUAZZIN untouched.
+
+
+# My Diary — Remove “(optional)” from All Interface Labels — Web Update 857 — CANDIDATE PUBLISHED — 2027-01-02
+
+- User requested removing the literal suffix `(optional)` everywhere in the My Diary web interface. Removed all **11 occurrences** across the translated labels, including Note title, Mobile Number, Return Date, Smart Reminder Details/Related Note, and the Note-name input. The exact label wording changed only; all affected fields remain optional and their validation, storage, and behavior are unchanged.
+- Pre-publication safety backup branch: `backup/pre-web857-publish-register-2027-01-02`, created from Main before the Web 857 feed/Register metadata updates. Earlier source-edit backup branch: `backup/pre-mobile-tafseel-labels-web856-2027-01-02` (created before the label edit).
+- Feature PR **#1297** merged as commit `b60e5cc986af8929a525eae868e71138374c8b59`. Its only changed files were `web-source/index.html` and `diary-web/index.html`; no APK/native files or MUAZZIN files were changed.
+- Main source and mirror were fetched after merge and verified byte-identical at Git blob SHA `46a1d27cb5d68b661ad40b872681d4ed947f94a5`. Both contain **zero** occurrences of `(optional)`. Independently computed UTF-8 SHA-256: `94bcae7b4c128daafb8129e7023ec93e9b5aff9159bb614f29e6416027b33b6d`.
+- Live Main `latest.json` read-back confirms **webVersion 857**, with the same SHA-256. **New Update = 857** (candidate). **Approved Web remains 856; previous approved Web remains 855** until the user confirms Check for Update and Phone Test PASS. No approved baseline was rotated by this candidate publication.
+- APK remains **My Diary 1.0.243 / versionCode 242**, APK-bundled Web **817**. No APK build, signing, Android/native changes, or MUAZZIN changes were made.
+- **Feature merge: PASS. Source/mirror equality: PASS. SHA-256/feed match: PASS. Candidate Web 857 is advertised in live latest.json. Check for Update and Phone Test are pending user confirmation.**
+- My Diary only; MUAZZIN untouched.
