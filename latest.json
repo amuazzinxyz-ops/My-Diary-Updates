@@ -9,7 +9,7 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 857,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "94bcae7b4c128daafb8129e7023ec93e9b5aff9159bb614f29e6416027b33b6d",
+  "webSha256": "7c9fa622a505ae978ddb28934706cc473fc06e891c90ec3ec8d5522d387f5916",
   "webReleaseNotes": "My Diary web update 857: Removed the literal “(optional)” suffix from all 11 interface labels. The corresponding fields remain optional; validation and behavior are unchanged.",
   "approvedWebVersion": 857,
   "approvedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/b60e5cc986af8929a525eae868e71138374c8b59/web-source/index.html",
