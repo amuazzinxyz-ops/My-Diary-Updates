@@ -5738,13 +5738,17 @@ This is the mandatory sequence for every future My Diary Web task. Do not skip, 
 - My Diary only; MUAZZIN untouched.
 
 
-# My Diary — Remove “(optional)” from All Interface Labels — Web Update 857 — CANDIDATE PUBLISHED — 2027-01-02
+# My Diary — Remove “(optional)” from All Interface Labels — Web Update 857 — APPROVED PASS — 2027-01-02
 
 - User requested removing the literal suffix `(optional)` everywhere in the My Diary web interface. Removed all **11 occurrences** across the translated labels, including Note title, Mobile Number, Return Date, Smart Reminder Details/Related Note, and the Note-name input. The exact label wording changed only; all affected fields remain optional and their validation, storage, and behavior are unchanged.
 - Pre-publication safety backup branch: `backup/pre-web857-publish-register-2027-01-02`, created from Main before the Web 857 feed/Register metadata updates. Earlier source-edit backup branch: `backup/pre-mobile-tafseel-labels-web856-2027-01-02` (created before the label edit).
 - Feature PR **#1297** merged as commit `b60e5cc986af8929a525eae868e71138374c8b59`. Its only changed files were `web-source/index.html` and `diary-web/index.html`; no APK/native files or MUAZZIN files were changed.
 - Main source and mirror were fetched after merge and verified byte-identical at Git blob SHA `46a1d27cb5d68b661ad40b872681d4ed947f94a5`. Both contain **zero** occurrences of `(optional)`. Independently computed UTF-8 SHA-256: `94bcae7b4c128daafb8129e7023ec93e9b5aff9159bb614f29e6416027b33b6d`.
-- Live Main `latest.json` read-back confirms **webVersion 857**, with the same SHA-256. **New Update = 857** (candidate). **Approved Web remains 856; previous approved Web remains 855** until the user confirms Check for Update and Phone Test PASS. No approved baseline was rotated by this candidate publication.
+- User explicitly confirmed on **2027-01-02** for Web **857**: **Check For Update: PASS** and **Phone Test: PASS**.
+- Approval selectors are now **New Update = Web 857 (APPROVED PASS)** and **Pichla Update = Web 856 (previous approved PASS)**. Web 857 is pinned to immutable commit `b60e5cc986af8929a525eae868e71138374c8b59`, SHA-256 `94bcae7b4c128daafb8129e7023ec93e9b5aff9159bb614f29e6416027b33b6d`. Web 856 remains pinned to immutable commit `1d2cd9dcc5071b8a70fa5b83a5eb2043b11f1c08`, SHA-256 `c9f24b2fea2ce1b4a5cc7e57cfbc9b835edd87028f352bb295420ad21d4aa873`. Web 855 remains in release history and is no longer the immediate Pichla selector.
+- Approval/Register safety backup branch immediately before these approval edits: `backup/pre-web857-approval-register-2027-01-02`. Its live Main baseline was fetched before edits; Register blob SHA `7484fad998547b038811cd4ea38f353aa81d6fd2` and `latest.json` blob SHA `ceddf9ef198b5626ea0207988b9f9106e379672b` were recorded.
+- APK remains **My Diary 1.0.243 / versionCode 242**, APK-bundled Web **817**. No APK build, signing, Android/native changes, saved data, PINs, notes, photos, alarms, or MUAZZIN files were changed.
+- **Source/mirror equality: PASS. SHA-256/feed match: PASS. Check For Update: PASS (user-confirmed 2027-01-02). Phone Test: PASS (user-confirmed 2027-01-02). Web 857: APPROVED PASS.**
 - APK remains **My Diary 1.0.243 / versionCode 242**, APK-bundled Web **817**. No APK build, signing, Android/native changes, or MUAZZIN changes were made.
 - **Feature merge: PASS. Source/mirror equality: PASS. SHA-256/feed match: PASS. Candidate Web 857 is advertised in live latest.json. Check for Update and Phone Test are pending user confirmation.**
 - My Diary only; MUAZZIN untouched.
