@@ -1,3 +1,15 @@
+# My Diary — Web 856 — My Udhaar Hisab: Wapsi ki Tareekh Label — APPROVED PASS — 2027-01-02
+
+- User explicitly confirmed on **2027-01-02** for Web **856**: **Check For Update: PASS** and **Phone Test: PASS**.
+- Exact requested change: in My Udhaar Hisab form, label changed from **“Wapsi ki Tareekh (optional)”** to **“Wapsi ki Tareekh”**. Only the displayed label text changed; the return-date field remains optional and its input/validation/record behavior is unchanged.
+- Feature PR **#1294** merged as commit **1d2cd9dcc5071b8a70fa5b83a5eb2043b11f1c08**. Publisher-trigger PR **#1295** merged as commit **a00595382caaedaaac0f0fbf2b60676b62eba940**. Candidate Web 856 HTML SHA-256: **c9f24b2fea2ce1b4a5cc7e57cfbc9b835edd87028f352bb295420ad21d4aa873**.
+- Main source and mirror were re-fetched and verified byte-identical at Git blob SHA **9b7673ab67ab7adff200544171a2fcc14238db5e**. The exact old label is absent and the new label is present.
+- Approval rotates selectors: **New Update = Web 856 (APPROVED PASS)** and **Pichla Update = Web 855 (previous approved PASS)**. Web 855 remains pinned to immutable commit **424a6ce35acda5f4e88445b0bc6325d88f1d0f52**, SHA-256 **1ccce6afe6490c485d58bb446908ea4dc4777796fa346e413f2e42214d0ba1e1**.
+- Register/latest safety backup immediately before this approval edit: **backup/pre-web856-approval-2027-01-02**. Register blob SHA **e8e8759ac979fab337aaa58f2a2024a3855bd533** and latest.json blob SHA **be18b3c339aa597f44b4d61263ffa606cd76cfbb** were verified identical to Main before editing.
+- APK remains **My Diary 1.0.243 / versionCode 242**, APK-bundled Web **817**. No APK rebuild, native Android code, signing, PIN, notes, photos, alarms, saved data, or MUAZZIN files were changed.
+
+---
+
 # My Diary — Web 855 — My Udhaar Hisab: Saved Entry Separate Lines; All Text Dark Black and Bold — APPROVED PASS — 2027-01-02
 
 - User explicitly confirmed on **2027-01-02** for Web **855**: **Check For Update: PASS** and **Phone Test: PASS**.
