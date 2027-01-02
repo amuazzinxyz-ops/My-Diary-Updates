@@ -1,3 +1,17 @@
+# My Diary — Web 860 — Heading BG Colour: Instruction Label Wording — APPROVED PASS — 2027-01-02
+
+- User explicitly confirmed on **2027-01-02** for Web **860**: **Check For Update: PASS** and **Phone Test: PASS**.
+- Exact requested change: in **Heading BG Colour**, change only the second instruction label from **“Colour Select Karne Par Khud Save Hoga”** to **“Colour Select Kare Khud Save Hoga”**. The first label, 10px text size, bold weight, dark-purple colour, centered alignment, 6px gap, horizontal alignment, colour palette, and save behavior remain unchanged.
+- Feature PR **#1307** merged as commit **69c19601e6f2109513625bce8854eaba5a93efc2**. Only web-source/index.html and diary-web/index.html were changed for the feature. Both were verified byte-identical at Git blob SHA **e795fc23ab63eeddf1c845b7e31dd1b4f64d1867**. The old label occurs zero times and the new label occurs once.
+- Web-only publisher workflow **#1442** completed **SUCCESS**. Published Web 860 SHA-256: **3c4ed5ab2572a0ae90e2c0733182d0b425cc9ce63d0733ba54d8a2e0869c66eb**. Live candidate latest.json advertised Web 860 with the matching SHA-256.
+- Approval/Register safety backup branch: backup/pre-web860-register-approval-2027-01-02. Before approval edits, its Register blob SHA **56c10499e73973f393eeedf5fc9a5b4c4f18401b** and latest.json blob SHA **90a40c0219388b278a95c5a8033aa83999fe9d28** were verified identical to live Main.
+- Approval selectors are now **New Update = Web 860 (APPROVED PASS)** and **Pichla Update = Web 859 (previous approved PASS)**. Web 860 is pinned to immutable commit **69c19601e6f2109513625bce8854eaba5a93efc2** and SHA-256 **3c4ed5ab2572a0ae90e2c0733182d0b425cc9ce63d0733ba54d8a2e0869c66eb**. Web 859 remains pinned to immutable commit **5b116644a9a60158566ac783ac4286065805b982**, SHA-256 **e4fc21671dda58669b27af30df0b4f23f5f4f6a3d423d0c3f3bf3f65551c13b1**.
+- APK remains **My Diary 1.0.243 / versionCode 242**, APK-bundled Web **817**. No APK rebuild, signing, native Android code, PIN, notes, photos, alarms, saved data, or MUAZZIN files were changed.
+- **Feature merge: PASS. Source/mirror equality: PASS. Publisher workflow: SUCCESS. Web 860 SHA-256/feed match: PASS. Check For Update: PASS (user-confirmed 2027-01-02). Phone Test: PASS (user-confirmed 2027-01-02).**
+- My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — Web 859 — Heading BG Colour: Reduce Gap Between Two Instruction Lines to 6px — APPROVED PASS — 2027-01-02
 
 - User explicitly confirmed on **2027-01-02** for Web **859**: **Check For Update: PASS** and **Phone Test: PASS**.
