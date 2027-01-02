@@ -3862,7 +3862,7 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
       card.appendChild(mfEl('p',{},(record.direction==='taken'?'🤝 '+mf('taken'):'🤝 '+mf('given'))+' • '+mf('totalAmount')+': ₹'+Number(record.amount||0).toFixed(2)));
       card.appendChild(mfEl('p',{},mf('paid')+': ₹'+udhaarPaid.toFixed(2)+' • '+mf('remaining')+': ₹'+udhaarRemaining.toFixed(2)));
       if(record.phone)card.appendChild(mfEl('small',{},'📞 '+record.phone));if(record.dueDate)card.appendChild(mfEl('small',{},'📅 '+mf('returnDate')+': '+meFeatureDisplayDate(record.dueDate)));if(record.details)card.appendChild(mfEl('p',{},record.details));
-      if(record.payments&&record.payments.length)card.appendChild(mfEl('small',{},mf('paymentHistory')+': '+record.payments.map(function(p){return meFeatureDisplayDate(p.date)+' ₹'+Number(p.amount||0).toFixed(2);}).join(' • ')));
+      if(record.payments&&record.payments.length){var paymentHistoryNode=mfEl('div',{},mf('paymentHistory')+':');record.payments.forEach(function(p){paymentHistoryNode.appendChild(mfEl('div',{},meFeatureDisplayDate(p.date)+' ₹'+Number(p.amount||0).toFixed(2)));});card.appendChild(paymentHistoryNode);}
       var udhaarEdit=mfEl('button',{type:'button',class:'diary-me-feature-edit'},'✏️ '+mf('edit'));recordEditButton=udhaarEdit;
       udhaarEdit.addEventListener('click',function(){var editForm=meFeatureContent.querySelector('.diary-me-feature-form');if(!editForm)return;var editPaymentSnapshot=Array.isArray(record.payments)?record.payments.map(function(item){return Object.assign({},item);}):[];editForm._editingRecord=Object.assign({},record,{payments:editPaymentSnapshot});editForm.querySelector('[name="title"]').value=record.title||'';editForm.querySelector('[name="phone"]').value=record.phone||'';editForm.querySelector('[name="direction"]').value=record.direction||'given';editForm.querySelector('[name="date"]').value=record.date||meFeatureToday();editForm.querySelector('[name="date"]').readOnly=true;editForm.querySelector('[name="lastEditedDisplay"]').value=meFeatureToday();editForm.querySelector('[name="lastEditedDisplay"]').parentNode.hidden=false;editForm.querySelector('[name="amount"]').value=record.amount||'';editForm.querySelector('[name="paidAmount"]').value='';editForm.querySelector('[name="paidAmount"]').parentNode.querySelector('span').textContent=mf('newPayment');editForm.querySelector('[name="dueDate"]').value=record.dueDate||'';editForm.querySelector('[name="details"]').value=record.details||'';editForm.querySelector('button[type="submit"]').textContent=mf('save');var cancelEdit=editForm.querySelector('[aria-label="Cancel edit"]');if(cancelEdit){cancelEdit.hidden=false;cancelEdit.style.display='inline-flex';}meFeatureStatus.textContent='';editForm.scrollIntoView({behavior:'smooth',block:'start'});});
       // Separate lower ＋ Jama Karein button removed in Web Update 617. Paid amount remains editable through Edit.
@@ -7394,6 +7394,11 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
 
 
 
+
+<style id="web854-udhaar-save-entry-text-black-bold">
+/* Web 854: dark bold text for My Udhaar Hisab form labels only; preserve layout and controls. */
+#diaryMeFeatureModal.diary-me-feature-udhaar .diary-me-feature-form .diary-me-feature-field>span{color:#000!important;font-weight:900!important;}
+</style>
 </body>
 <!-- Publisher trigger: publish Meri Diary Button Set Karein as a new web version. -->
 </html>
