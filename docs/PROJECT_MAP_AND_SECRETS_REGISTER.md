@@ -1,3 +1,16 @@
+# My Diary — Web 858 — My Kharcha: Custom Category Options Reopen on Tap — APPROVED PASS — 2027-01-02
+
+- User explicitly confirmed on **2027-01-02** for Web **858**: **Check For Update: PASS** and **Phone Test: PASS**.
+- Exact requested fix: in **My Kharcha → Kharche ka Naam**, after selecting **Custom**, tapping the same category box again reopens the existing 9 category options. Custom-name typing remains unchanged. No search/filter was added; the separate Category Filter and all other category behavior remain unchanged.
+- Feature PR **#1299** merged as commit **bfc02e20166e03ffb7381e172051220e67c30749**. Only web-source/index.html and diary-web/index.html were changed for the feature, with the same single-line logic change in each. Main source and mirror were freshly re-fetched and verified byte-identical at Git blob SHA **bf168d5b8bcf54b4c070460b39d45b1459d7cd2d**.
+- Published Web 858 SHA-256: **7c9fa622a505ae978ddb28934706cc473fc06e891c90ec3ec8d5522d387f5916**. The immutable Web 858 HTML at commit **bfc02e20166e03ffb7381e172051220e67c30749** was re-fetched and its Git blob SHA matched Main and mirror. Web-only publisher workflow **#1434 / run ID 53258598413** completed **SUCCESS**; live latest.json advertised Web 858 with the matching SHA-256 before approval.
+- Approval selectors are now **New Update = Web 858 (APPROVED PASS)** and **Pichla Update = Web 857 (previous approved PASS)**. Web 858 is pinned to immutable commit **bfc02e20166e03ffb7381e172051220e67c30749** and the SHA-256 above. Web 857 remains pinned to immutable commit **b60e5cc986af8929a525eae868e71138374c8b59**, SHA-256 **94bcae7b4c128daafb8129e7023ec93e9b5aff9159bb614f29e6416027b33b6d**. Web 856 remains in release history and is no longer the immediate Pichla selector.
+- Approval/Register safety backup branch immediately before these approval edits: **backup/pre-web858-approval-register-2027-01-02**. Its Register blob SHA **6cb25ea307c97631841b5099591e0eefc5fba8ff** and latest.json blob SHA **8839db560004e1b78970a8360d6558fb3728bdf2** were verified identical to Main before editing.
+- APK remains **My Diary 1.0.243 / versionCode 242**, APK-bundled Web **817**. No APK rebuild, signing, native Android code, PIN, notes, photos, alarms, saved data, or MUAZZIN files were changed.
+- **Publisher verification: PASS. Source/mirror/immutable-source equality: PASS. SHA-256/feed match: PASS. Approval selector read-back: PASS. Check For Update: PASS (user-confirmed 2027-01-02). Phone Test: PASS (user-confirmed 2027-01-02).**
+- My Diary only; MUAZZIN untouched.
+
+---
 # My Diary — Web 856 — My Udhaar Hisab: Wapsi ki Tareekh Label — APPROVED PASS — 2027-01-02
 
 - User explicitly confirmed on **2027-01-02** for Web **856**: **Check For Update: PASS** and **Phone Test: PASS**.
