@@ -9,7 +9,7 @@
   "minimumSupportedVersionCode": 1,
   "webVersion": 861,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
-  "webSha256": "eb536554bb85ae13491a5ea7b99837db30d4afec5b656319bb74e8d6b66cd54e",
+  "webSha256": "c2e29a9792bbd7f8a5438279dd0905ab9accf153408e7b29f920ad645779f207",
   "webReleaseNotes": "My Diary web-only update 861: Heading BG Colour label changed to 11px. Existing design, behavior and saved data preserved.",
   "approvedWebVersion": 860,
   "approvedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/69c19601e6f2109513625bce8854eaba5a93efc2/web-source/index.html",
