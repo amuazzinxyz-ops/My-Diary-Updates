@@ -1,3 +1,17 @@
+# My Diary — Web 859 — Heading BG Colour: Reduce Gap Between Two Instruction Lines to 6px — APPROVED PASS — 2027-01-02
+
+- User explicitly confirmed on **2027-01-02** for Web **859**: **Check For Update: PASS** and **Phone Test: PASS**.
+- Exact requested adjustment: in **Heading BG Colour**, reduce only the gap between the two existing instruction lines from 8px to 6px. The first line bottom margin and second line top margin are both 6px. Both texts, 10px font sizes, bold weights, dark-purple colour, centered alignment, second-line horizontal transform, colour grid, and all other behavior remain unchanged.
+- Feature PR **#1305** merged as commit **5b116644a9a60158566ac783ac4286065805b982**. Exactly two files changed: `web-source/index.html` and `diary-web/index.html`. Both were freshly re-fetched and verified byte-identical at Git blob SHA **ccc67b7cbf73fb641258bc5b32be354be04ac7e6**. Both requested margin declarations were verified at 6px.
+- Web-only publisher workflow **#1439 / run ID 53292869638** completed **SUCCESS**. It verified the HTML bundle and published mirror/checksum without rebuilding the APK. Published Web 859 SHA-256: **e4fc21671dda58669b27af30df0b4f23f5f4f6a3d423d0c3f3bf3f65551c13b1**. Immutable feature source commit: **5b116644a9a60158566ac783ac4286065805b982**.
+- Approval/Register safety backup branch: `backup/pre-web859-register-approval-2027-01-02`. Before edits, its Register blob SHA **0796208edd9a17d9f93d8364fada8f7203622abe** and latest.json blob SHA **cc2377a4f23d682de835dbfa8fd5865dffeb1865** were verified identical to live Main.
+- Approval selector target: **New Update = Web 859 (APPROVED PASS)** and **Pichla Update = Web 858 (previous approved PASS)**. Web 858 remains pinned to immutable commit **bfc02e20166e03ffb7381e172051220e67c30749**, SHA-256 **7c9fa622a505ae978ddb28934706cc473fc06e891c90ec3ec8d5522d387f5916**. Web 857 remains in release history and is no longer the immediate Pichla selector.
+- APK remains **My Diary 1.0.243 / versionCode 242**, APK-bundled Web **817**. No APK rebuild, signing, native Android code, PIN, notes, photos, alarms, saved data, or MUAZZIN files were changed.
+- **Feature merge: PASS. Source/mirror equality: PASS. Publisher workflow: SUCCESS. Web 859 SHA-256/feed match: PASS. Check For Update: PASS (user-confirmed 2027-01-02). Phone Test: PASS (user-confirmed 2027-01-02).**
+- My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — Web 858 — My Kharcha: Custom Category Options Reopen on Tap — APPROVED PASS — 2027-01-02
 
 - User explicitly confirmed on **2027-01-02** for Web **858**: **Check For Update: PASS** and **Phone Test: PASS**.
