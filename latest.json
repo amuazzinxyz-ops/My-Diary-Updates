@@ -7,7 +7,7 @@
   "sha256": "1e6dab0dfdd081d8eef3591b7008fd68d9d97323524ca1a5f5b7ed0e892a7708",
   "releaseNotes": "My Diary 1.0.243: update over 1.0.242. New Update selects the newest candidate/latest PASS; Pichla Update selects latest approved PASS while a candidate is pending, then the previous approved PASS after approval. Failed/withdrawn Web candidates are skipped. Embeds latest approved Web 817; candidate and latest approved Web versions are independently hash-verified. Existing Safe Version recovery, 10-option Home Screen Widget, alarm flows, app identity, signing certificate, PINs, notes, photos, backups and saved data are preserved.",
   "minimumSupportedVersionCode": 1,
-  "webVersion": 859,
+  "webVersion": 860,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "3c4ed5ab2572a0ae90e2c0733182d0b425cc9ce63d0733ba54d8a2e0869c66eb",
   "webReleaseNotes": "My Diary web bundle update. Existing saved data and app identity are preserved.",
