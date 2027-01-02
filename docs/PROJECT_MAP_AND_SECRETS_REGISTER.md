@@ -1,3 +1,16 @@
+# My Diary — Web 855 — My Udhaar Hisab: Saved Entry Separate Lines; All Text Dark Black and Bold — CANDIDATE / PHONE TEST PENDING — 2027-01-02
+
+- Exact requested change in **My Udhaar Hisab saved entries**: the entry kind, total amount, Jama Hui Raqam, and Baqi Raqam now appear on separate lines instead of sharing lines. Saved-entry text (entry date, last-edited date, kind, amounts, phone, return date, details, and Jama History heading/rows) is dark black **#000** and bold **900**. Existing Edit button is unchanged.
+- Only the saved Udhaar entry renderer and its narrowly scoped saved-entry CSS were changed. Payment calculations, stored payment records, dates/amounts, Edit/Save behavior, form labels, other features, buttons, PIN, Android code, APK, notes, photos, alarms, saved data, and MUAZZIN files were not changed.
+- Feature PR **#1289** merged as commit **15338b1caf6f0d32d127918b1e5e4a98ee310fff**. Publisher-trigger PR **#1290** merged as commit **aad29ce32d01d4b192efbfb271756f3327c0500a**. Source and mirror were re-fetched and verified byte-identical at Git blob SHA **8bde3bf496cd8be641615a1a3cd76fee284f36b8**.
+- Web-only publisher workflow run **53234372704 / run #1425** completed **SUCCESS**. latest.json now advertises candidate **Web 855** with SHA-256 **1ccce6afe6490c485d58bb446908ea4dc4777796fa346e413f2e42214d0ba1e1**. Candidate is not yet approved: **New Update = Web 855 candidate**; existing approved baseline remains **Web 854**; previous approved baseline remains **Web 853**. No approval rotation has occurred.
+- Safety backup before this Register update: backup/pre-web855-register-pending-2027-01-02; its Register and latest.json blobs were verified identical to Main before the Register edit.
+- APK remains **My Diary 1.0.243 / versionCode 242**, APK-bundled Web **817**. No APK rebuild or native Android change was made.
+- **Check For Update: PENDING. Phone Test: PENDING. Web 855 must not be marked APPROVED PASS until the user confirms both.**
+- My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — Web 854 — My Udhaar Hisab: Save Entry Labels Black and Bold; Jama History Separate Lines — APPROVED PASS — 2027-01-02
 
 - User explicitly confirmed on **2027-01-02** for Web **854**: **Check For Update: PASS** and **Phone Test: PASS**.
