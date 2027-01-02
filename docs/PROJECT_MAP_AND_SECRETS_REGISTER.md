@@ -1,3 +1,17 @@
+# My Diary — Web 862 — Heading BG Colour: Center Both Instruction Lines — APPROVED PASS — 2027-01-02
+
+- User explicitly confirmed on **2027-01-02** for Web **862**: **Check For Update: PASS** and **Phone Test: PASS**.
+- Exact requested adjustment: center both instruction lines within the white Heading BG Colour panel. First line horizontal offset is **-7px** and second line is **+2px**. The gap remains **6px** (first line bottom margin 6px; second line top margin 6px). Existing wording, 11px/10px font sizes, bold weights, dark-purple colours, palette, save behavior, and all other UI remain unchanged.
+- Pre-edit source safety backup branch: `backup/pre-heading-center-correction-2027-01-02`. Approval/Register safety backup branch: `backup/pre-web862-register-approval-2027-01-02`; its Register blob SHA **1c98e15e548e81047c804ea4e273233f31e9a0f3** and latest.json blob SHA **f3d15690be1b96fd1b86b5b17f77bd2854e6b4c7** were verified against live Main before approval edits.
+- Feature PR **#1313** merged as commit **078630febc9fe3121eb1c76712dec3c2e2df7fc9**. Main `web-source/index.html` and `diary-web/index.html` were re-fetched and verified byte-identical at Git blob SHA **986520462fd1269d2434d89caef81a363228378b**. Published Web 862 SHA-256: **c2e29a9792bbd7f8a5438279dd0905ab9accf153408e7b29f920ad645779f207**.
+- Web-only publisher workflow **#1449 / run ID 53297473653** completed **SUCCESS**, verifying and publishing the HTML bundle without rebuilding the APK.
+- Approval selectors are **New Update = Web 862 (APPROVED PASS)** and **Pichla Update = Web 860 (previous approved PASS)**. Web 862 is pinned to immutable commit **078630febc9fe3121eb1c76712dec3c2e2df7fc9** and SHA-256 above. Previous-approved Web 860 remains pinned to immutable commit **69c19601e6f2109513625bce8854eaba5a93efc2**, SHA-256 **3c4ed5ab2572a0ae90e2c0733182d0b425cc9ce63d0733ba54d8a2e0869c66eb**. Web 859 remains in release history and is no longer the immediate Pichla selector.
+- APK remains **My Diary 1.0.243 / versionCode 242**, APK-bundled Web **817**. No APK rebuild, signing, native Android code, PIN, notes, photos, alarms, saved data, or MUAZZIN files were changed.
+- **Feature merge: PASS. Source/mirror equality: PASS. Publisher workflow: SUCCESS. Web 862 SHA-256/feed match: PASS. Approval selector read-back: PASS. Check For Update: PASS (user-confirmed 2027-01-02). Phone Test: PASS (user-confirmed 2027-01-02).**
+- My Diary only; MUAZZIN untouched.
+
+---
+
 # My Diary — Web 860 — Heading BG Colour: Instruction Label Wording — APPROVED PASS — 2027-01-02
 
 - User explicitly confirmed on **2027-01-02** for Web **860**: **Check For Update: PASS** and **Phone Test: PASS**.
