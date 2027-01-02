@@ -8,7 +8,7 @@
 - Approval rotates selectors: **New Update = Web 855 (APPROVED PASS)** and **Pichla Update = Web 854 (previous approved PASS)**. Web 854 remains pinned to immutable commit **2279bf69c1d1aa0a233f82ac4c75d4454c6f435a**, SHA-256 **f8b65c92cfc451e33c437d47d123a3bbbdc2c74a590d3837533bbd5f36c77ca9**. Web 853 remains in release history and is no longer the immediate Pichla selector.
 - Register safety backup immediately before this approval edit: **backup/pre-web855-approval-2027-01-02**. Its Register blob SHA **3ca4dce65822b0927aa9f9f666a1fedc882db54f** and `latest.json` blob SHA **88ea4ae7cd409d83ce53fce5f34a376a25007743** were verified identical to Main before editing.
 - APK remains **My Diary 1.0.243 / versionCode 242**, APK-bundled Web **817**. No APK rebuild, native Android code, signing, PIN, notes, photos, alarms, saved data, or MUAZZIN files were changed.
-- **Publisher verification: PASS. Source/mirror equality: PASS. Web 855 approval and selector read-back: PENDING. Check For Update: PASS (user-confirmed 2027-01-02). Phone Test: PASS (user-confirmed 2027-01-02).**
+- **Web 855 publisher verification: PASS. Source/mirror equality: PASS. Approval PR #1292 merged; live latest.json selector read-back: PASS (New Update = Web 855, Pichla Update = Web 854). Check For Update: PASS (user-confirmed 2027-01-02). Phone Test: PASS (user-confirmed 2027-01-02).**
 - My Diary only; MUAZZIN untouched.
 ---
 
