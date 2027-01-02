@@ -10,7 +10,7 @@
   "webVersion": 858,
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "b54c2f383156dfc5d066f70769d9f40f7fe724dd258bab05161af32ec09a8c5a",
-  "webReleaseNotes": "My Diary web update 858: In My Kharcha, tapping the Kharche ka Naam field after choosing Custom reopens the existing category options. Custom typing remains unchanged; no search/filter or Category Filter behavior was changed.",
+  "webReleaseNotes": "My Diary Web 859: Heading BG Colour ke andar 'Colour Select Karne Par Khud Save Hoga' ko 'Heading ka background colour chunein' ke bilkul niche rakha. Dono text ka size, rang, bold aur styling same; colour buttons dono lines ke baad.",
   "approvedWebVersion": 858,
   "approvedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/bfc02e20166e03ffb7381e172051220e67c30749/web-source/index.html",
   "approvedWebSha256": "7c9fa622a505ae978ddb28934706cc473fc06e891c90ec3ec8d5522d387f5916",
