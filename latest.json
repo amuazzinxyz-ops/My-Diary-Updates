@@ -11,12 +11,12 @@
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "94bcae7b4c128daafb8129e7023ec93e9b5aff9159bb614f29e6416027b33b6d",
   "webReleaseNotes": "My Diary web update 857: Removed the literal “(optional)” suffix from all 11 interface labels. The corresponding fields remain optional; validation and behavior are unchanged.",
-  "approvedWebVersion": 856,
-  "approvedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/1d2cd9dcc5071b8a70fa5b83a5eb2043b11f1c08/web-source/index.html",
-  "approvedWebSha256": "c9f24b2fea2ce1b4a5cc7e57cfbc9b835edd87028f352bb295420ad21d4aa873",
+  "approvedWebVersion": 857,
+  "approvedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/b60e5cc986af8929a525eae868e71138374c8b59/web-source/index.html",
+  "approvedWebSha256": "94bcae7b4c128daafb8129e7023ec93e9b5aff9159bb614f29e6416027b33b6d",
   "apkBundledWebVersion": 817,
   "apkBundledWebSha256": "2bebc6d2b1b5567d50e268e6d9b578e6655b4ee0dec3b1a8f02b6dabf79c50ff",
-  "previousApprovedWebVersion": 855,
-  "previousApprovedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/424a6ce35acda5f4e88445b0bc6325d88f1d0f52/web-source/index.html",
-  "previousApprovedWebSha256": "1ccce6afe6490c485d58bb446908ea4dc4777796fa346e413f2e42214d0ba1e1"
+  "previousApprovedWebVersion": 856,
+  "previousApprovedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/1d2cd9dcc5071b8a70fa5b83a5eb2043b11f1c08/web-source/index.html",
+  "previousApprovedWebSha256": "c9f24b2fea2ce1b4a5cc7e57cfbc9b835edd87028f352bb295420ad21d4aa873"
 }
