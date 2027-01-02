@@ -3857,10 +3857,13 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
       calendarEdit.addEventListener('click',function(){var editForm=meFeatureContent.querySelector('.diary-me-feature-form');if(!editForm)return;editForm._editingRecord=record;editForm.querySelector('[name="title"]').value=record.title||'';editForm.querySelector('[name="date"]').value=record.date||meFeatureToday();editForm.querySelector('[name="time"]').value=record.time||'09:00';editForm.querySelector('[name="details"]').value=record.details||'';editForm.querySelector('[name="type"]').value=record.type||'event';editForm.querySelector('[name="type"]').dispatchEvent(new Event('change'));editForm.querySelector('[name="customType"]').value=record.customType||'';editForm.querySelector('[name="repeat"]').value=record.repeat||'none';var calendarRepeatSelect=editForm.querySelector('[name="repeat"]');calendarRepeatSelect.dispatchEvent(new Event('change'));var calendarDaysGrid=editForm.querySelectorAll('[name="repeatCustomDay"]');calendarDaysGrid.forEach(function(box){box.checked=(record.repeatCustomDays||[]).map(Number).indexOf(Number(box.value))>=0;});editForm.querySelector('[name="snoozeMinutes"]').value=String(record.snoozeMinutes||10);editForm.querySelector('[name="snoozeLimit"]').value=String(record.snoozeLimit===undefined?3:record.snoozeLimit);editForm.querySelector('[name="ringDurationSeconds"]').value=String(record.ringDurationSeconds||30);var calendarVolume=editForm.querySelector('[name="ringVolumePercent"]');if(calendarVolume){calendarVolume.value=String(record.ringVolumePercent===undefined?80:record.ringVolumePercent);calendarVolume.dispatchEvent(new Event('input'));}var calendarSoundInput=editForm.querySelector('[name="reminderSoundUri"]');if(calendarSoundInput)calendarSoundInput.value=record.soundUri||'';var calendarSoundLabel=editForm.querySelector('.diary-me-feature-sound-label');if(calendarSoundLabel)calendarSoundLabel.textContent=record.soundLabel||mf('reminderSoundDefault');editForm.querySelector('button[type="submit"]').textContent=mf('save');var cancelFeatureEdit=editForm.querySelector('[aria-label="Cancel edit"]');if(cancelFeatureEdit){cancelFeatureEdit.hidden=false;cancelFeatureEdit.style.display='inline-flex';}meFeatureStatus.textContent='';editForm.scrollIntoView({behavior:'smooth',block:'start'});});
      }
      if(kind==='udhaar'){
+      card.classList.add('diary-me-feature-udhaar-saved');
       var udhaarPaid=(record.payments||[]).reduce(function(sum,item){return sum+(Number(item.amount)||0);},0),udhaarRemaining=Math.max(0,Number(record.amount||0)-udhaarPaid);
       card.appendChild(mfEl('small',{},'📅 '+mf('entryDate')+': '+meFeatureDisplayDate(record.date)));if(record.lastEditedDate)card.appendChild(mfEl('small',{},'✏️ '+mf('lastEdited')+': '+meFeatureDisplayDate(record.lastEditedDate)));
-      card.appendChild(mfEl('p',{},(record.direction==='taken'?'🤝 '+mf('taken'):'🤝 '+mf('given'))+' • '+mf('totalAmount')+': ₹'+Number(record.amount||0).toFixed(2)));
-      card.appendChild(mfEl('p',{},mf('paid')+': ₹'+udhaarPaid.toFixed(2)+' • '+mf('remaining')+': ₹'+udhaarRemaining.toFixed(2)));
+      card.appendChild(mfEl('p',{},(record.direction==='taken'?'🤝 '+mf('taken'):'🤝 '+mf('given'))));
+      card.appendChild(mfEl('p',{},mf('totalAmount')+': ₹'+Number(record.amount||0).toFixed(2)));
+      card.appendChild(mfEl('p',{},mf('paid')+': ₹'+udhaarPaid.toFixed(2)));
+      card.appendChild(mfEl('p',{},mf('remaining')+': ₹'+udhaarRemaining.toFixed(2)));
       if(record.phone)card.appendChild(mfEl('small',{},'📞 '+record.phone));if(record.dueDate)card.appendChild(mfEl('small',{},'📅 '+mf('returnDate')+': '+meFeatureDisplayDate(record.dueDate)));if(record.details)card.appendChild(mfEl('p',{},record.details));
       if(record.payments&&record.payments.length){var paymentHistoryNode=mfEl('div',{},mf('paymentHistory')+':');record.payments.forEach(function(p){paymentHistoryNode.appendChild(mfEl('div',{},meFeatureDisplayDate(p.date)+' ₹'+Number(p.amount||0).toFixed(2)));});card.appendChild(paymentHistoryNode);}
       var udhaarEdit=mfEl('button',{type:'button',class:'diary-me-feature-edit'},'✏️ '+mf('edit'));recordEditButton=udhaarEdit;
@@ -7398,6 +7401,19 @@ body{background:radial-gradient(ellipse at 50% 12%,#fff 0%,#f5edff 42%,#e8dcf8 1
 <style id="web854-udhaar-save-entry-text-black-bold">
 /* Web 854: dark bold text for My Udhaar Hisab form labels only; preserve layout and controls. */
 #diaryMeFeatureModal.diary-me-feature-udhaar .diary-me-feature-form .diary-me-feature-field>span{color:#000!important;font-weight:900!important;}
+</style>
+
+<style id="web855-udhaar-saved-entry-lines-black-bold">
+/* Web 855: only saved My Udhaar entry text; separate lines and dark black bold text. */
+#diaryMeFeatureModal.diary-me-feature-udhaar .diary-me-feature-card.diary-me-feature-udhaar-saved > :not(button){
+  display:block!important;
+  color:#000!important;
+  font-weight:900!important;
+}
+#diaryMeFeatureModal.diary-me-feature-udhaar .diary-me-feature-card.diary-me-feature-udhaar-saved > :not(button) *{
+  color:#000!important;
+  font-weight:900!important;
+}
 </style>
 </body>
 <!-- Publisher trigger: publish Meri Diary Button Set Karein as a new web version. -->
