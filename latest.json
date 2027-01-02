@@ -11,12 +11,12 @@
   "webUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/main/web-source/index.html",
   "webSha256": "7c9fa622a505ae978ddb28934706cc473fc06e891c90ec3ec8d5522d387f5916",
   "webReleaseNotes": "My Diary web update 858: In My Kharcha, tapping the Kharche ka Naam field after choosing Custom reopens the existing category options. Custom typing remains unchanged; no search/filter or Category Filter behavior was changed.",
-  "approvedWebVersion": 857,
-  "approvedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/b60e5cc986af8929a525eae868e71138374c8b59/web-source/index.html",
-  "approvedWebSha256": "94bcae7b4c128daafb8129e7023ec93e9b5aff9159bb614f29e6416027b33b6d",
+  "approvedWebVersion": 858,
+  "approvedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/bfc02e20166e03ffb7381e172051220e67c30749/web-source/index.html",
+  "approvedWebSha256": "7c9fa622a505ae978ddb28934706cc473fc06e891c90ec3ec8d5522d387f5916",
   "apkBundledWebVersion": 817,
   "apkBundledWebSha256": "2bebc6d2b1b5567d50e268e6d9b578e6655b4ee0dec3b1a8f02b6dabf79c50ff",
-  "previousApprovedWebVersion": 856,
-  "previousApprovedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/1d2cd9dcc5071b8a70fa5b83a5eb2043b11f1c08/web-source/index.html",
-  "previousApprovedWebSha256": "c9f24b2fea2ce1b4a5cc7e57cfbc9b835edd87028f352bb295420ad21d4aa873"
+  "previousApprovedWebVersion": 857,
+  "previousApprovedWebUrl": "https://raw.githubusercontent.com/amuazzinxyz-ops/My-Diary-Updates/b60e5cc986af8929a525eae868e71138374c8b59/web-source/index.html",
+  "previousApprovedWebSha256": "94bcae7b4c128daafb8129e7023ec93e9b5aff9159bb614f29e6416027b33b6d"
 }
